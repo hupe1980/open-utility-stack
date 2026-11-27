@@ -1,0 +1,1954 @@
+{
+  "generated": "2026-11-27",
+  "totals": {
+    "members": 46,
+    "present": 46,
+    "rust_loc": 4568156,
+    "tests": 41279,
+    "commits": 2003,
+    "standards": 103,
+    "edges": 68,
+    "platforms": 9,
+    "drift": 14,
+    "tests_label": "41k",
+    "rust_loc_label": "4.6M"
+  },
+  "domains": [
+    {
+      "id": "energy",
+      "order": 1,
+      "name": "Energy",
+      "blurb": "Electricity and gas: supplier, grid operator, metering point operator, flexibility."
+    },
+    {
+      "id": "emobility",
+      "order": 2,
+      "name": "E-mobility",
+      "blurb": "Charge point operation, mobility services and roaming."
+    },
+    {
+      "id": "telco",
+      "order": 3,
+      "name": "Telco",
+      "blurb": "Fibre and telecommunications for the Stadtwerk."
+    }
+  ],
+  "layers": [
+    {
+      "id": "platforms",
+      "order": 1,
+      "name": "Platforms",
+      "blurb": "Optional reference implementations, shipped as containers. Each is replaceable by any system that speaks the same REST, MCP, CloudEvents and Standard Webhooks contracts."
+    },
+    {
+      "id": "device",
+      "order": 2,
+      "name": "Device & building",
+      "blurb": "Behind the meter: heat pumps, wallboxes, batteries, PV, building automation and the meter itself. Sans-I/O cores that run on a gateway or a microcontroller."
+    },
+    {
+      "id": "grid",
+      "order": 3,
+      "name": "Grid & field",
+      "blurb": "Substations, telecontrol, demand response and the grid model — what a DSO's control room speaks."
+    },
+    {
+      "id": "charging",
+      "order": 4,
+      "name": "Charging & roaming",
+      "blurb": "From the car to the charger to the backend to the roaming hub, with signed meter values for Eichrecht."
+    },
+    {
+      "id": "market",
+      "order": 5,
+      "name": "Market communication",
+      "blurb": "Business-to-business messaging between market roles: EDIFACT over AS4 and the BO4E object model."
+    },
+    {
+      "id": "telecom",
+      "order": 6,
+      "name": "Telecom interfaces",
+      "blurb": "Carrier processes, TM Forum APIs and network-to-billing mediation."
+    },
+    {
+      "id": "evidence",
+      "order": 7,
+      "name": "Quantities",
+      "blurb": "Exact energy quantities in Europe/Berlin time and hot/cold storage for metering time series."
+    },
+    {
+      "id": "money",
+      "order": 8,
+      "name": "Money & ledger",
+      "blurb": "Integer-exact invoice arithmetic, EN 16931 e-invoices, SEPA and a tamper-evident double-entry ledger."
+    },
+    {
+      "id": "security",
+      "order": 9,
+      "name": "Security",
+      "blurb": "TLS and certificate profiles shared by every protocol crate: one policy, checked the same way everywhere."
+    },
+    {
+      "id": "runtime",
+      "order": 10,
+      "name": "Runtime",
+      "blurb": "General-purpose infrastructure the platforms run on: the agent runtime, Kafka, time-series storage, raw Ethernet. Nothing utility-specific."
+    }
+  ],
+  "members": [
+    {
+      "id": "mako",
+      "name": "mako",
+      "kind": "platform",
+      "tier": "vertical",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "core",
+      "role": "Market communication and settlement for German electricity and gas: 83 workflows over 499 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents.",
+      "standards": [
+        "EDI@Energy",
+        "GPKE",
+        "WiM",
+        "GeLi Gas",
+        "MaBiS",
+        "Redispatch 2.0",
+        "§14a EnWG"
+      ],
+      "crate": "mako",
+      "repo": "https://github.com/hupe1980/mako",
+      "docs": "https://hupe1980.github.io/mako",
+      "present": true,
+      "version": "0.47.0",
+      "has_site": true,
+      "commits": 341,
+      "last": "2026-11-26",
+      "rust_loc": 861528,
+      "tests": 9171,
+      "deps": {
+        "agentplane": {
+          "crate": "agentplane",
+          "req": "0.61",
+          "exact": false,
+          "current": "0.61.0",
+          "lagging": false
+        },
+        "asx": {
+          "crate": "asx",
+          "req": "0.21",
+          "exact": false,
+          "current": "0.21.0",
+          "lagging": false
+        },
+        "billing": {
+          "crate": "billing",
+          "req": "0.16.0",
+          "exact": false,
+          "current": "0.16.0",
+          "lagging": false
+        },
+        "doubleentry": {
+          "crate": "doubleentry",
+          "req": "0.9.0",
+          "exact": false,
+          "current": "0.9.0",
+          "lagging": false
+        },
+        "edifact": {
+          "crate": "edifact",
+          "req": "~0.20",
+          "exact": false,
+          "current": "0.20.0",
+          "lagging": false
+        },
+        "en16931": {
+          "crate": "en16931",
+          "req": "0.10.0",
+          "exact": false,
+          "current": "0.10.1",
+          "lagging": false
+        },
+        "krafka": {
+          "crate": "krafka",
+          "req": "0.28",
+          "exact": false,
+          "current": "0.32.1",
+          "lagging": true
+        },
+        "metering": {
+          "crate": "metering",
+          "req": "0.25",
+          "exact": false,
+          "current": "0.26.0",
+          "lagging": true
+        },
+        "meterstore": {
+          "crate": "meterstore",
+          "req": "0.16",
+          "exact": false,
+          "current": "0.18.1",
+          "lagging": true
+        },
+        "rubo4e": {
+          "crate": "rubo4e",
+          "req": "0.15.0",
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
+        },
+        "sepa": {
+          "crate": "sepa",
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "smgw",
+      "name": "imsys",
+      "kind": "platform",
+      "tier": "specialist",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "active",
+      "role": "Smart-meter gateway administration (GWA) for the intelligent metering system, on PostgreSQL, with gateway and meter simulators.",
+      "standards": [
+        "BSI TR-03109-1 v2.0",
+        "MsbG"
+      ],
+      "crate": "imsys",
+      "repo": "https://github.com/hupe1980/imsys",
+      "docs": "https://hupe1980.github.io/imsys",
+      "present": true,
+      "version": "0.5.0",
+      "has_site": true,
+      "commits": 6,
+      "last": "2026-11-24",
+      "rust_loc": 22575,
+      "tests": 166,
+      "deps": {
+        "cls-eedi": {
+          "crate": "cls-eedi",
+          "req": "0.1.0",
+          "exact": false,
+          "current": "0.1.0",
+          "lagging": false
+        },
+        "dlms-cosem-rs": {
+          "crate": "dlms-cosem-kit",
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
+        },
+        "eebus": {
+          "crate": "eebus",
+          "req": "0.14",
+          "exact": false,
+          "current": "0.14.0",
+          "lagging": false
+        },
+        "iec61850-kit": {
+          "crate": "iec61850-kit",
+          "req": "0.8",
+          "exact": false,
+          "current": "0.8.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "ems",
+      "name": "ems",
+      "kind": "platform",
+      "tier": "specialist",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "core",
+      "role": "Energy management behind the meter: hemsd for homes, bemsd for buildings, industrial sites, a fleet desk and a household portal.",
+      "standards": [
+        "§14a EnWG",
+        "BK6-22-300",
+        "VDE-AR-N 4100"
+      ],
+      "crate": "ems",
+      "repo": "https://github.com/hupe1980/ems",
+      "docs": "https://hupe1980.github.io/ems",
+      "present": true,
+      "version": "0.9.0",
+      "has_site": true,
+      "commits": 40,
+      "last": "2026-11-25",
+      "rust_loc": 143665,
+      "tests": 1505,
+      "deps": {
+        "agentplane": {
+          "crate": "agentplane",
+          "req": "0.61",
+          "exact": false,
+          "current": "0.61.0",
+          "lagging": false
+        },
+        "bacnet-kit": {
+          "crate": "bacnet-kit",
+          "req": "0.1.0",
+          "exact": false,
+          "current": "0.1.0",
+          "lagging": false
+        },
+        "chronix": {
+          "crate": "chronix",
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": false
+        },
+        "eebus": {
+          "crate": "eebus",
+          "req": "0.13.1",
+          "exact": false,
+          "current": "0.14.0",
+          "lagging": true
+        },
+        "knx": {
+          "crate": "knx",
+          "req": "0.1.1",
+          "exact": false,
+          "current": "0.1.1",
+          "lagging": false
+        },
+        "matter-kit": {
+          "crate": "matter-kit",
+          "req": "0.4",
+          "exact": false,
+          "current": "0.4.0",
+          "lagging": false
+        },
+        "metering": {
+          "crate": "metering",
+          "req": "0.26",
+          "exact": false,
+          "current": "0.26.0",
+          "lagging": false
+        },
+        "meterstore": {
+          "crate": "meterstore",
+          "req": "=0.18.1",
+          "exact": true,
+          "current": "0.18.1",
+          "lagging": false
+        },
+        "ocpp-kit": {
+          "crate": "ocpp-kit",
+          "req": "0.8",
+          "exact": false,
+          "current": "0.8.0",
+          "lagging": false
+        },
+        "opcua-kit": {
+          "crate": "opcua-kit",
+          "req": "=0.2.0",
+          "exact": true,
+          "current": "0.2.0",
+          "lagging": false
+        },
+        "openadr": {
+          "crate": "openadr",
+          "req": "=0.6.0",
+          "exact": true,
+          "current": "0.7.0",
+          "lagging": true
+        },
+        "s2-kit": {
+          "crate": "s2-kit",
+          "req": "0.4",
+          "exact": false,
+          "current": "0.4.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "fms",
+      "name": "fms",
+      "kind": "platform",
+      "tier": "specialist",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "active",
+      "role": "DSO flexibility management: estimate low-voltage feeder loading from the CIM model, compute §14a limits, record every decision as evidence.",
+      "standards": [
+        "§14a EnWG",
+        "BK6-22-300",
+        "Redispatch 2.0"
+      ],
+      "crate": "fms",
+      "repo": "https://github.com/hupe1980/fms",
+      "docs": "https://hupe1980.github.io/fms",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-22",
+      "rust_loc": 16887,
+      "tests": 138,
+      "deps": {
+        "cim-kit": {
+          "crate": "cim-kit",
+          "req": "=0.4.1",
+          "exact": true,
+          "current": "0.4.1",
+          "lagging": false
+        },
+        "iec60870": {
+          "crate": "iec60870",
+          "req": "=0.2.0",
+          "exact": true,
+          "current": "0.2.0",
+          "lagging": false
+        },
+        "mako": {
+          "crate": "energy-api",
+          "req": "=0.46.0",
+          "exact": true,
+          "current": "0.47.0",
+          "lagging": true
+        },
+        "openadr": {
+          "crate": "openadr",
+          "req": "=0.7.0",
+          "exact": true,
+          "current": "0.7.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {
+        "cls-eedi": {
+          "crate": "cls-eedi",
+          "req": "=0.1.0",
+          "exact": true,
+          "current": "0.1.0",
+          "lagging": false
+        }
+      }
+    },
+    {
+      "id": "flexpool",
+      "name": "flexpool",
+      "kind": "platform",
+      "tier": "specialist",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "early",
+      "role": "Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first.",
+      "standards": [
+        "aFRR / mFRR",
+        "MaBiS",
+        "Redispatch 2.0"
+      ],
+      "crate": "flexpool",
+      "repo": "https://github.com/hupe1980/flexpool",
+      "docs": "https://hupe1980.github.io/flexpool",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 1,
+      "last": "2026-11-26",
+      "rust_loc": 26216,
+      "tests": 218,
+      "deps": {
+        "ems": {
+          "crate": "ems-drv",
+          "req": "0.9",
+          "exact": false,
+          "current": "0.9.0",
+          "lagging": false
+        },
+        "iec60870": {
+          "crate": "iec60870",
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
+        "metering": {
+          "crate": "metering",
+          "req": "0.26",
+          "exact": false,
+          "current": "0.26.0",
+          "lagging": false
+        },
+        "rubo4e": {
+          "crate": "rubo4e",
+          "req": "0.15",
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "emob",
+      "name": "emob",
+      "kind": "platform",
+      "tier": "vertical",
+      "layer": "platforms",
+      "domain": "emobility",
+      "status": "core",
+      "role": "Self-hosted CPO + eMSP platform: stations, driver cards, prices, Eichrecht-verified billing, roaming settlement, AFIR compliance as code.",
+      "standards": [
+        "AFIR",
+        "LSV",
+        "PAngV",
+        "Eichrecht",
+        "THG"
+      ],
+      "crate": "emob",
+      "repo": "https://github.com/hupe1980/emob",
+      "docs": "https://hupe1980.github.io/emob",
+      "present": true,
+      "version": "0.7.0",
+      "has_site": true,
+      "commits": 29,
+      "last": "2026-11-25",
+      "rust_loc": 166264,
+      "tests": 1422,
+      "deps": {
+        "agentplane": {
+          "crate": "agentplane",
+          "req": "0.61",
+          "exact": false,
+          "current": "0.61.0",
+          "lagging": false
+        },
+        "datex2": {
+          "crate": "datex2",
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
+        },
+        "doubleentry": {
+          "crate": "doubleentry",
+          "req": "0.9",
+          "exact": false,
+          "current": "0.9.0",
+          "lagging": false
+        },
+        "eebus": {
+          "crate": "eebus",
+          "req": "0.13",
+          "exact": false,
+          "current": "0.14.0",
+          "lagging": true
+        },
+        "en16931": {
+          "crate": "en16931",
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.1",
+          "lagging": false
+        },
+        "iso15118": {
+          "crate": "iso15118",
+          "req": "0.9",
+          "exact": false,
+          "current": "0.9.0",
+          "lagging": false
+        },
+        "ocmf": {
+          "crate": "ocmf",
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
+        "ocpi-kit": {
+          "crate": "ocpi-kit",
+          "req": "0.5",
+          "exact": false,
+          "current": "0.5.0",
+          "lagging": false
+        },
+        "ocpp-kit": {
+          "crate": "ocpp-kit",
+          "req": "0.8",
+          "exact": false,
+          "current": "0.8.0",
+          "lagging": false
+        },
+        "oicp-kit": {
+          "crate": "oicp-kit",
+          "req": "0.1",
+          "exact": false,
+          "current": "0.1.0",
+          "lagging": false
+        },
+        "sepa": {
+          "crate": "sepa",
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "telco",
+      "name": "telco",
+      "kind": "platform",
+      "tier": "vertical",
+      "layer": "platforms",
+      "domain": "telco",
+      "status": "active",
+      "role": "Fibre and telco billing: contract, tariff and usage become a sealed invoice with a plain-German explanation per charge.",
+      "standards": [
+        "TKG §§ 59/65",
+        "XRechnung"
+      ],
+      "crate": "telco",
+      "repo": "https://github.com/hupe1980/telco",
+      "docs": "http://localhost:1111",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-23",
+      "rust_loc": 74874,
+      "tests": 445,
+      "deps": {
+        "agentplane": {
+          "crate": "agentplane",
+          "req": "0.61",
+          "exact": false,
+          "current": "0.61.0",
+          "lagging": false
+        },
+        "billing": {
+          "crate": "billing",
+          "req": "0.16",
+          "exact": false,
+          "current": "0.16.0",
+          "lagging": false
+        },
+        "doubleentry": {
+          "crate": "doubleentry",
+          "req": "0.9",
+          "exact": false,
+          "current": "0.9.0",
+          "lagging": false
+        },
+        "en16931": {
+          "crate": "en16931",
+          "req": "0.10.1",
+          "exact": false,
+          "current": "0.10.1",
+          "lagging": false
+        },
+        "mediation": {
+          "crate": "mediation",
+          "req": "0.3.0",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
+        },
+        "rutmf": {
+          "crate": "rutmf",
+          "req": "0.3.0",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
+        },
+        "sepa": {
+          "crate": "sepa",
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": false
+        },
+        "telco-interop": {
+          "crate": "spri",
+          "req": "=0.1.3",
+          "exact": true,
+          "current": "0.1.3",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "esales",
+      "name": "esales",
+      "kind": "platform",
+      "tier": "cross-domain",
+      "layer": "platforms",
+      "domain": "shared",
+      "status": "active",
+      "role": "Sales across energy, telco and mobility: offers with signed, recomputable prices, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout — 6 services, MCP agents.",
+      "standards": [
+        "UWG § 7",
+        "BGB §§ 312 ff.",
+        "EnWG § 41",
+        "TKG § 54"
+      ],
+      "crate": "esales",
+      "repo": "https://github.com/hupe1980/esales",
+      "docs": "https://hupe1980.github.io/esales",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 131,
+      "last": "2026-11-21",
+      "rust_loc": 189370,
+      "tests": 1862,
+      "deps": {
+        "billing": {
+          "crate": "billing",
+          "req": "0.16",
+          "exact": false,
+          "current": "0.16.0",
+          "lagging": false
+        },
+        "doubleentry": {
+          "crate": "doubleentry",
+          "req": "0.7",
+          "exact": false,
+          "current": "0.9.0",
+          "lagging": true
+        },
+        "en16931": {
+          "crate": "en16931",
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.1",
+          "lagging": false
+        },
+        "mako": {
+          "crate": "mako-fristen",
+          "req": "0.38",
+          "exact": false,
+          "current": "0.47.0",
+          "lagging": true
+        },
+        "metering": {
+          "crate": "metering",
+          "req": "0.25",
+          "exact": false,
+          "current": "0.26.0",
+          "lagging": true
+        },
+        "rubo4e": {
+          "crate": "rubo4e",
+          "req": "0.15",
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
+        },
+        "sepa": {
+          "crate": "sepa",
+          "req": "0.9",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": true
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "fieldlink",
+      "name": "fieldlink",
+      "kind": "platform",
+      "tier": "cross-domain",
+      "layer": "platforms",
+      "domain": "shared",
+      "status": "active",
+      "role": "Contracted field work: whether a firm and its Monteur may do the job, whether the visit's evidence is complete, and what the week's statement owes — with a signed Akte per job.",
+      "standards": [
+        "§ 640 BGB",
+        "CloudEvents 1.0"
+      ],
+      "crate": "fieldlink",
+      "repo": "https://github.com/hupe1980/fieldlink",
+      "docs": "https://hupe1980.github.io/fieldlink",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-20",
+      "rust_loc": 76475,
+      "tests": 623,
+      "deps": {
+        "metering": {
+          "crate": "metering",
+          "req": "0.25",
+          "exact": false,
+          "current": "0.26.0",
+          "lagging": true
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "eebus",
+      "name": "eebus",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "core",
+      "role": "SHIP + SPINE, both actors, 28 use cases (LPC, LPP, MPC, CEVC …) — the §14a control path into the home.",
+      "standards": [
+        "EEBUS SHIP 1.0",
+        "SPINE 1.3",
+        "EN 50491-12"
+      ],
+      "crate": "eebus",
+      "repo": "https://github.com/hupe1980/eebus",
+      "docs": "https://hupe1980.github.io/eebus",
+      "present": true,
+      "version": "0.14.0",
+      "has_site": true,
+      "commits": 58,
+      "last": "2026-11-24",
+      "rust_loc": 101269,
+      "tests": 897,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "s2-kit",
+      "name": "s2-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "active",
+      "role": "S2 JSON (36 messages) and S2 Connect — device-agnostic flexibility between a CEM and an appliance.",
+      "standards": [
+        "EN 50491-12-2",
+        "IEC 63402-2-2"
+      ],
+      "crate": "s2-kit",
+      "repo": "https://github.com/hupe1980/s2-kit",
+      "docs": "https://hupe1980.github.io/s2-kit",
+      "present": true,
+      "version": "0.4.0",
+      "has_site": true,
+      "commits": 12,
+      "last": "2026-11-14",
+      "rust_loc": 39797,
+      "tests": 378,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "cls-eedi",
+      "name": "cls-eedi",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "early",
+      "role": "KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel.",
+      "standards": [
+        "CLS.EEDI 1.2.0",
+        "FNN guidance"
+      ],
+      "crate": "cls-eedi",
+      "repo": "https://github.com/hupe1980/cls-eedi",
+      "docs": "https://hupe1980.github.io/cls-eedi",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 4,
+      "last": "2026-11-24",
+      "rust_loc": 11610,
+      "tests": 101,
+      "deps": {
+        "eebus": {
+          "crate": "eebus",
+          "req": "0.14.0",
+          "exact": false,
+          "current": "0.14.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {
+        "smgw": {
+          "crate": "smgw-cls",
+          "req": "0.5",
+          "exact": false,
+          "current": "0.5.0",
+          "lagging": false
+        }
+      }
+    },
+    {
+      "id": "dlms-cosem-rs",
+      "name": "dlms-cosem-rs",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "active",
+      "role": "DLMS/COSEM client and server, sans-I/O, no_std, caller-provided buffers; DSMR P1.",
+      "standards": [
+        "IEC 62056",
+        "DLMS Blue Book 18",
+        "Green Book 12"
+      ],
+      "crate": "dlms-cosem-kit",
+      "repo": "https://github.com/hupe1980/dlms-cosem-kit",
+      "docs": "https://hupe1980.github.io/dlms-cosem-kit",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 12,
+      "last": "2026-11-26",
+      "rust_loc": 30480,
+      "tests": 353,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "sml-kit",
+      "name": "sml-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "early",
+      "role": "SML for German electricity meters: transport framing, TL encoding, typed readings from the optical interface or the gateway LMN; sans-I/O, no_std, no allocator.",
+      "standards": [
+        "BSI TR-03109-1 Annex IV (SML 1.04)",
+        "IEC 62056-61 (OBIS)"
+      ],
+      "crate": "sml-kit",
+      "repo": "https://github.com/hupe1980/sml-kit",
+      "docs": "https://hupe1980.github.io/sml-kit",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-27",
+      "rust_loc": 2167,
+      "tests": 26,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "mbus-kit",
+      "name": "mbus-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "early",
+      "role": "Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption planned.",
+      "standards": [
+        "EN 13757-2",
+        "EN 13757-3",
+        "EN 13757-4",
+        "OMS"
+      ],
+      "crate": "mbus-kit",
+      "repo": "https://github.com/hupe1980/mbus-kit",
+      "docs": "https://hupe1980.github.io/mbus-kit",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-27",
+      "rust_loc": 8223,
+      "tests": 93,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "matter-kit",
+      "name": "matter-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "active",
+      "role": "Matter 1.6 without a runtime: no_std, no-alloc; commissions over IPv6, BLE, Wi-Fi PAF and NFC; passes CSA Test Harness cases.",
+      "standards": [
+        "Matter 1.6"
+      ],
+      "crate": "matter-kit",
+      "repo": "https://github.com/hupe1980/matter-kit",
+      "docs": "https://hupe1980.github.io/matter-kit",
+      "present": true,
+      "version": "0.4.0",
+      "has_site": true,
+      "commits": 17,
+      "last": "2026-11-22",
+      "rust_loc": 240794,
+      "tests": 1855,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "knx",
+      "name": "knx",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "early",
+      "role": "KNX datapoints, group telegrams, KNXnet/IP tunnelling, routing and IP/Data Secure.",
+      "standards": [
+        "KNX / ISO 14543-3",
+        "KNXnet/IP"
+      ],
+      "crate": "knx",
+      "repo": "https://github.com/hupe1980/knx",
+      "docs": "https://hupe1980.github.io/knx",
+      "present": true,
+      "version": "0.1.1",
+      "has_site": true,
+      "commits": 4,
+      "last": "2026-11-23",
+      "rust_loc": 24829,
+      "tests": 206,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "bacnet-kit",
+      "name": "bacnet-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "early",
+      "role": "BACnet commissioning CLI and library: BACnet/IP, Secure Connect hub, offline MS/TP inspection.",
+      "standards": [
+        "ASHRAE 135-2024",
+        "ISO 16484-5"
+      ],
+      "crate": "bacnet-kit",
+      "repo": "https://github.com/hupe1980/bacnet-kit",
+      "docs": "https://hupe1980.github.io/bacnet-kit",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-24",
+      "rust_loc": 7155,
+      "tests": 51,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "opcua-kit",
+      "name": "opcua-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "early",
+      "role": "OPC UA client with encrypted sessions and subscriptions, read-only server, UADP PubSub codec — aimed at industrial energy management.",
+      "standards": [
+        "OPC UA Parts 4/6/7/14"
+      ],
+      "crate": "opcua-kit",
+      "repo": "https://github.com/hupe1980/opcua-kit",
+      "docs": "https://hupe1980.github.io/opcua-kit",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "commits": 5,
+      "last": "2026-11-27",
+      "rust_loc": 23370,
+      "tests": 130,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "iec61850-kit",
+      "name": "iec61850-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "core",
+      "role": "Substation automation: GOOSE and Sampled Values publishers/subscribers, MMS client and server, SCL.",
+      "standards": [
+        "IEC 61850-8-1",
+        "IEC 61850-9-2LE",
+        "IEC 61869-9",
+        "IEC 61850-6"
+      ],
+      "crate": "iec61850-kit",
+      "repo": "https://github.com/hupe1980/iec61850-kit",
+      "docs": "https://hupe1980.github.io/iec61850-kit",
+      "present": true,
+      "version": "0.8.0",
+      "has_site": true,
+      "commits": 61,
+      "last": "2026-11-24",
+      "rust_loc": 51258,
+      "tests": 549,
+      "deps": {
+        "rawether": {
+          "crate": "rawether",
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "iec60870",
+      "name": "iec60870",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "active",
+      "role": "Telecontrol: controlling station and outstation for 101 and 104, file transfer, published PICS.",
+      "standards": [
+        "IEC 60870-5-101",
+        "IEC 60870-5-104"
+      ],
+      "crate": "iec60870",
+      "repo": "https://github.com/hupe1980/iec60870",
+      "docs": "https://hupe1980.github.io/iec60870",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "commits": 4,
+      "last": "2026-11-23",
+      "rust_loc": 34358,
+      "tests": 377,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "openadr",
+      "name": "openadr",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "core",
+      "role": "OpenADR 3.1 VTN server, VEN runtime, typed client and an open conformance suite.",
+      "standards": [
+        "OpenADR 3.1"
+      ],
+      "crate": "openadr",
+      "repo": "https://github.com/hupe1980/openadr",
+      "docs": "https://hupe1980.github.io/openadr",
+      "present": true,
+      "version": "0.7.0",
+      "has_site": true,
+      "commits": 14,
+      "last": "2026-11-24",
+      "rust_loc": 57415,
+      "tests": 568,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "cim-kit",
+      "name": "cim-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "active",
+      "role": "IEC Common Information Model and CGMES 3 for power systems — the grid model fms reads its feeders from.",
+      "standards": [
+        "IEC 61970",
+        "IEC 61968",
+        "CGMES 3.0"
+      ],
+      "crate": "cim-kit",
+      "repo": "https://github.com/hupe1980/cim-kit",
+      "docs": "https://hupe1980.github.io/cim-kit",
+      "present": true,
+      "version": "0.4.1",
+      "has_site": true,
+      "commits": 15,
+      "last": "2026-11-21",
+      "rust_loc": 425941,
+      "tests": 232,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "iso15118",
+      "name": "iso15118",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "charging",
+      "domain": "emobility",
+      "status": "active",
+      "role": "Vehicle ↔ charger: ISO 15118-2 and -20 incl. bidirectional, AC_DER, MCS; generated EXI codec round-trips all 166 messages; Plug & Charge PKI.",
+      "standards": [
+        "ISO 15118-2",
+        "ISO 15118-20",
+        "DIN SPEC 70121 (planned)"
+      ],
+      "crate": "iso15118",
+      "repo": "https://github.com/hupe1980/iso15118",
+      "docs": "https://hupe1980.github.io/iso15118",
+      "present": true,
+      "version": "0.9.0",
+      "has_site": true,
+      "commits": 16,
+      "last": "2026-11-10",
+      "rust_loc": 138452,
+      "tests": 588,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "ocpp-kit",
+      "name": "ocpp-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "charging",
+      "domain": "emobility",
+      "status": "core",
+      "role": "Charger ↔ backend: OCPP 1.6J, 2.0.1 and 2.1, generated from OCA schemas; no_std engine; V2X/DER smart charging.",
+      "standards": [
+        "OCPP 1.6J",
+        "OCPP 2.0.1",
+        "OCPP 2.1"
+      ],
+      "crate": "ocpp-kit",
+      "repo": "https://github.com/hupe1980/ocpp-kit",
+      "docs": "https://hupe1980.github.io/ocpp-kit",
+      "present": true,
+      "version": "0.8.0",
+      "has_site": true,
+      "commits": 35,
+      "last": "2026-11-21",
+      "rust_loc": 112522,
+      "tests": 486,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "ocpi-kit",
+      "name": "ocpi-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "charging",
+      "domain": "emobility",
+      "status": "active",
+      "role": "Roaming between CPOs, eMSPs and hubs: OCPI 2.3.0 with edge translation to 2.2.1/2.1.1 and loss reports; exact-decimal tariffs.",
+      "standards": [
+        "OCPI 2.3.0",
+        "OCPI 2.2.1",
+        "OCPI 2.1.1"
+      ],
+      "crate": "ocpi-kit",
+      "repo": "https://github.com/hupe1980/ocpi-kit",
+      "docs": "https://hupe1980.github.io/ocpi-kit",
+      "present": true,
+      "version": "0.5.0",
+      "has_site": true,
+      "commits": 15,
+      "last": "2026-11-20",
+      "rust_loc": 48792,
+      "tests": 580,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "oicp-kit",
+      "name": "oicp-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "charging",
+      "domain": "emobility",
+      "status": "early",
+      "role": "Hubject OICP 2.3 CPO and EMP roles over mTLS, with an in-process MockHubject.",
+      "standards": [
+        "OICP 2.3"
+      ],
+      "crate": "oicp-kit",
+      "repo": "https://github.com/hupe1980/oicp-kit",
+      "docs": "https://hupe1980.github.io/oicp-kit",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 4,
+      "last": "2026-09-04",
+      "rust_loc": 22724,
+      "tests": 349,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "ocmf",
+      "name": "ocmf",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "charging",
+      "domain": "emobility",
+      "status": "active",
+      "role": "Parse, verify and sign OCMF records for German Eichrecht without re-serialising the signed bytes; all seven curves.",
+      "standards": [
+        "OCMF",
+        "MessEG / Eichrecht"
+      ],
+      "crate": "ocmf",
+      "repo": "https://github.com/hupe1980/ocmf",
+      "docs": "https://hupe1980.github.io/ocmf",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "commits": 8,
+      "last": "2026-11-20",
+      "rust_loc": 18702,
+      "tests": 245,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "datex2",
+      "name": "datex2",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "charging",
+      "domain": "emobility",
+      "status": "early",
+      "role": "DATEX II v3.7 in XML and JSON, including the AFIR recharging profile: emob's static and dynamic charge-point feed to the national access point.",
+      "standards": [
+        "DATEX II 3.7",
+        "AFIR"
+      ],
+      "crate": "datex2",
+      "repo": "https://github.com/hupe1980/datex2",
+      "docs": "https://hupe1980.github.io/datex2",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 5,
+      "last": "2026-11-20",
+      "rust_loc": 214975,
+      "tests": 182,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "edifact",
+      "name": "edifact",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "core",
+      "role": "ISO 9735 parser, writer and validator: zero-copy, derive macros, bounded against hostile input.",
+      "standards": [
+        "ISO 9735 (syntax 4)"
+      ],
+      "crate": "edifact",
+      "repo": "https://github.com/hupe1980/edifact",
+      "docs": "https://hupe1980.github.io/edifact",
+      "present": true,
+      "version": "0.20.0",
+      "has_site": true,
+      "commits": 108,
+      "last": "2026-11-15",
+      "rust_loc": 59506,
+      "tests": 919,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "asx",
+      "name": "asx",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "core",
+      "role": "Embeddable AS2 and AS4 — BDEW AS4-Profil 1.2 end-to-end, Peppol, eDelivery, ENTSOG — pure-Rust crypto.",
+      "standards": [
+        "RFC 4130",
+        "OASIS ebMS3 / AS4",
+        "BDEW AS4-Profil 1.2"
+      ],
+      "crate": "asx",
+      "repo": "https://github.com/hupe1980/asx",
+      "docs": "https://hupe1980.github.io/asx",
+      "present": true,
+      "version": "0.21.0",
+      "has_site": true,
+      "commits": 61,
+      "last": "2026-11-27",
+      "rust_loc": 79799,
+      "tests": 1186,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "rubo4e",
+      "name": "rubo4e",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "core",
+      "role": "The BO4E object model, generated from upstream JSON Schema, with check-digit-validated MaLo/MeLo/NeLo/EIC/OBIS IDs.",
+      "standards": [
+        "BO4E v202607"
+      ],
+      "crate": "rubo4e",
+      "repo": "https://github.com/hupe1980/bo4e-rs",
+      "docs": "https://hupe1980.github.io/rubo4e",
+      "present": true,
+      "version": "0.15.0",
+      "has_site": true,
+      "commits": 33,
+      "last": "2026-11-07",
+      "rust_loc": 79135,
+      "tests": 648,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "telco-interop",
+      "name": "telco-interop",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "telecom",
+      "domain": "telco",
+      "status": "active",
+      "role": "German carrier interfaces: WBCI for the §59 TKG provider switch, S/PRI for open-access fibre orders.",
+      "standards": [
+        "WBCI",
+        "S/PRI",
+        "§59 TKG"
+      ],
+      "crate": "telco-interop",
+      "repo": "https://github.com/hupe1980/telco-interop",
+      "docs": "https://hupe1980.github.io/telco-interop",
+      "present": true,
+      "version": "0.1.3",
+      "has_site": true,
+      "commits": 8,
+      "last": "2026-11-22",
+      "rust_loc": 30841,
+      "tests": 424,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "rutmf",
+      "name": "rutmf",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "telecom",
+      "domain": "telco",
+      "status": "active",
+      "role": "Rust types and clients for TM Forum Open APIs, v5 first.",
+      "standards": [
+        "TMF Open APIs v5"
+      ],
+      "crate": "rutmf",
+      "repo": "https://github.com/hupe1980/tmforum",
+      "docs": "https://hupe1980.github.io/rutmf",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 10,
+      "last": "2026-11-23",
+      "rust_loc": 38147,
+      "tests": 433,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "mediation",
+      "name": "mediation",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "telecom",
+      "domain": "telco",
+      "status": "active",
+      "role": "Zero-I/O arithmetic between a telecom network and billing: dedup, correlation, reconciliation that must balance.",
+      "standards": [
+        "3GPP TS 32.298",
+        "GSMA TAP"
+      ],
+      "crate": "mediation",
+      "repo": "https://github.com/hupe1980/mediation",
+      "docs": "https://hupe1980.github.io/mediation",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 7,
+      "last": "2026-11-20",
+      "rust_loc": 43884,
+      "tests": 818,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "metering",
+      "name": "metering",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "evidence",
+      "domain": "shared",
+      "status": "core",
+      "role": "The checkable reference for German metering quantities: exact decimals, 23/25-hour days, the 06:00 gas day, every rule cited by clause.",
+      "standards": [
+        "MsbG",
+        "EnWG",
+        "EEG",
+        "HeizkostenV"
+      ],
+      "crate": "metering",
+      "repo": "https://github.com/hupe1980/metering",
+      "docs": "https://hupe1980.github.io/metering",
+      "present": true,
+      "version": "0.26.0",
+      "has_site": true,
+      "commits": 17,
+      "last": "2026-11-20",
+      "rust_loc": 36102,
+      "tests": 647,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "meterstore",
+      "name": "meterstore",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "evidence",
+      "domain": "shared",
+      "status": "core",
+      "role": "Hot/cold metering storage: PostgreSQL for the recent window, Iceberg for history, one SQL statement across both. Sized for 1M measuring points.",
+      "standards": [
+        "Apache Iceberg"
+      ],
+      "crate": "meterstore",
+      "repo": "https://github.com/hupe1980/meterstore",
+      "docs": "https://hupe1980.github.io/meterstore",
+      "present": true,
+      "version": "0.18.1",
+      "has_site": true,
+      "commits": 35,
+      "last": "2026-11-23",
+      "rust_loc": 73867,
+      "tests": 1050,
+      "deps": {
+        "metering": {
+          "crate": "metering",
+          "req": "0.26",
+          "exact": false,
+          "current": "0.26.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "billing",
+      "name": "billing",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "money",
+      "domain": "shared",
+      "status": "core",
+      "role": "Integer-exact invoice arithmetic: tariffs, tiers, VAT breakdown, Skonto, Abschlag, credits.",
+      "standards": [
+        "EN 16931 arithmetic"
+      ],
+      "crate": "billing",
+      "repo": "https://github.com/hupe1980/billing",
+      "docs": "https://hupe1980.github.io/billing",
+      "present": true,
+      "version": "0.16.0",
+      "has_site": true,
+      "commits": 28,
+      "last": "2026-10-10",
+      "rust_loc": 17797,
+      "tests": 317,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "en16931",
+      "name": "en16931",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "money",
+      "domain": "shared",
+      "status": "core",
+      "role": "The European e-invoice: semantic model, 334 business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung.",
+      "standards": [
+        "EN 16931",
+        "XRechnung",
+        "ZUGFeRD"
+      ],
+      "crate": "en16931",
+      "repo": "https://github.com/hupe1980/en16931",
+      "docs": "https://hupe1980.github.io/en16931",
+      "present": true,
+      "version": "0.10.1",
+      "has_site": true,
+      "commits": 67,
+      "last": "2026-11-07",
+      "rust_loc": 72857,
+      "tests": 733,
+      "deps": {
+        "billing": {
+          "crate": "billing",
+          "req": "0.16",
+          "exact": false,
+          "current": "0.16.0",
+          "lagging": false
+        },
+        "sepa": {
+          "crate": "sepa",
+          "req": "0.5",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": true
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "sepa",
+      "name": "sepa",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "money",
+      "domain": "shared",
+      "status": "core",
+      "role": "SEPA credit transfer, instant, direct debit, Verification of Payee and camt statements — checked against pinned ISO 20022 XSDs.",
+      "standards": [
+        "ISO 20022 pain/camt",
+        "GBIC 5"
+      ],
+      "crate": "sepa",
+      "repo": "https://github.com/hupe1980/sepa",
+      "docs": "https://hupe1980.github.io/sepa",
+      "present": true,
+      "version": "0.10.0",
+      "has_site": true,
+      "commits": 19,
+      "last": "2026-11-20",
+      "rust_loc": 33994,
+      "tests": 536,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "doubleentry",
+      "name": "doubleentry",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "money",
+      "domain": "shared",
+      "status": "core",
+      "role": "Immutable, tamper-evident double-entry bookkeeping on an RFC 6962 Merkle log.",
+      "standards": [
+        "GoBD",
+        "HGB",
+        "§§ 146/147 AO"
+      ],
+      "crate": "doubleentry",
+      "repo": "https://github.com/hupe1980/doubleentry",
+      "docs": "https://hupe1980.github.io/doubleentry",
+      "present": true,
+      "version": "0.9.0",
+      "has_site": true,
+      "commits": 19,
+      "last": "2026-11-07",
+      "rust_loc": 73425,
+      "tests": 643,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "utility-pki",
+      "name": "utility-pki",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "security",
+      "domain": "shared",
+      "status": "early",
+      "role": "TLS and certificate profiles as checkable data: EEBUS SHIP, IEC 62351-3, IEEE 2030.5, BSI TR-03116-3, BDEW AS4, OCPP, OpenADR; transcribed from the protocol crates, verification next.",
+      "standards": [
+        "IEC 62351-3",
+        "BSI TR-03116-3",
+        "EEBUS SHIP",
+        "IEEE 2030.5",
+        "OCPP security profiles"
+      ],
+      "crate": "utility-pki",
+      "repo": "https://github.com/hupe1980/utility-pki",
+      "docs": "https://hupe1980.github.io/utility-pki",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 2,
+      "last": "2026-11-27",
+      "rust_loc": 944,
+      "tests": 9,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "agentplane",
+      "name": "agentplane",
+      "kind": "library",
+      "tier": null,
+      "layer": "runtime",
+      "domain": "shared",
+      "status": "active",
+      "role": "Durable, replayable, policy-governed runtime for AI agents: a hash-chained journal as the plan of record, human oversight on the exact call, per-case erasure keys, MCP and A2A on both sides.",
+      "standards": [
+        "MCP",
+        "A2A",
+        "EU AI Act Art. 12/14 (technical means)"
+      ],
+      "crate": "agentplane",
+      "repo": "https://github.com/hupe1980/agentplane",
+      "docs": "https://hupe1980.github.io/agentplane",
+      "present": true,
+      "version": "0.61.0",
+      "has_site": true,
+      "commits": 161,
+      "last": "2026-11-14",
+      "rust_loc": 323460,
+      "tests": 2816,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "krafka",
+      "name": "krafka",
+      "kind": "library",
+      "tier": null,
+      "layer": "runtime",
+      "domain": "shared",
+      "status": "active",
+      "role": "Async Apache Kafka client for Tokio: produce, transactions, consumer and share groups, cluster administration.",
+      "standards": [
+        "Apache Kafka protocol"
+      ],
+      "crate": "krafka",
+      "repo": "https://github.com/hupe1980/krafka",
+      "docs": "https://hupe1980.github.io/krafka",
+      "present": true,
+      "version": "0.32.1",
+      "has_site": true,
+      "commits": 503,
+      "last": "2026-11-25",
+      "rust_loc": 147813,
+      "tests": 2188,
+      "deps": {},
+      "dev_deps": {}
+    },
+    {
+      "id": "chronix",
+      "name": "chronix",
+      "kind": "library",
+      "tier": null,
+      "layer": "runtime",
+      "domain": "shared",
+      "status": "active",
+      "role": "Embedded-first time-series database with analytics built in: a Cargo dependency inside a gateway binary, or a server behind Grafana.",
+      "standards": [],
+      "crate": "chronix",
+      "repo": "https://github.com/hupe1980/chronix",
+      "docs": "https://hupe1980.github.io/chronix",
+      "present": true,
+      "version": "0.10.0",
+      "has_site": true,
+      "commits": 57,
+      "last": "2026-11-23",
+      "rust_loc": 257124,
+      "tests": 4046,
+      "deps": {
+        "krafka": {
+          "crate": "krafka",
+          "req": "0.21",
+          "exact": false,
+          "current": "0.32.1",
+          "lagging": true
+        }
+      },
+      "dev_deps": {}
+    },
+    {
+      "id": "rawether",
+      "name": "rawether",
+      "kind": "library",
+      "tier": null,
+      "layer": "runtime",
+      "domain": "shared",
+      "status": "early",
+      "role": "Raw layer-2 Ethernet I/O: whole frames on a named interface, with a TPACKET_V3 receive ring — the transport under GOOSE and Sampled Values.",
+      "standards": [
+        "IEEE 802.3"
+      ],
+      "crate": "rawether",
+      "repo": "https://github.com/hupe1980/rawether",
+      "docs": "https://hupe1980.github.io/rawether",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "commits": 19,
+      "last": "2026-11-09",
+      "rust_loc": 6774,
+      "tests": 70,
+      "deps": {},
+      "dev_deps": {}
+    }
+  ],
+  "drift": [
+    {
+      "from": "mako",
+      "to": "krafka",
+      "req": "0.28",
+      "current": "0.32.1"
+    },
+    {
+      "from": "mako",
+      "to": "metering",
+      "req": "0.25",
+      "current": "0.26.0"
+    },
+    {
+      "from": "mako",
+      "to": "meterstore",
+      "req": "0.16",
+      "current": "0.18.1"
+    },
+    {
+      "from": "ems",
+      "to": "eebus",
+      "req": "0.13.1",
+      "current": "0.14.0"
+    },
+    {
+      "from": "ems",
+      "to": "openadr",
+      "req": "=0.6.0",
+      "current": "0.7.0"
+    },
+    {
+      "from": "fms",
+      "to": "mako",
+      "req": "=0.46.0",
+      "current": "0.47.0"
+    },
+    {
+      "from": "emob",
+      "to": "eebus",
+      "req": "0.13",
+      "current": "0.14.0"
+    },
+    {
+      "from": "esales",
+      "to": "doubleentry",
+      "req": "0.7",
+      "current": "0.9.0"
+    },
+    {
+      "from": "esales",
+      "to": "mako",
+      "req": "0.38",
+      "current": "0.47.0"
+    },
+    {
+      "from": "esales",
+      "to": "metering",
+      "req": "0.25",
+      "current": "0.26.0"
+    },
+    {
+      "from": "esales",
+      "to": "sepa",
+      "req": "0.9",
+      "current": "0.10.0"
+    },
+    {
+      "from": "fieldlink",
+      "to": "metering",
+      "req": "0.25",
+      "current": "0.26.0"
+    },
+    {
+      "from": "en16931",
+      "to": "sepa",
+      "req": "0.5",
+      "current": "0.10.0"
+    },
+    {
+      "from": "chronix",
+      "to": "krafka",
+      "req": "0.21",
+      "current": "0.32.1"
+    }
+  ],
+  "exact_pins": [
+    {
+      "from": "ems",
+      "to": "meterstore",
+      "req": "=0.18.1"
+    },
+    {
+      "from": "ems",
+      "to": "opcua-kit",
+      "req": "=0.2.0"
+    },
+    {
+      "from": "ems",
+      "to": "openadr",
+      "req": "=0.6.0"
+    },
+    {
+      "from": "fms",
+      "to": "cim-kit",
+      "req": "=0.4.1"
+    },
+    {
+      "from": "fms",
+      "to": "iec60870",
+      "req": "=0.2.0"
+    },
+    {
+      "from": "fms",
+      "to": "mako",
+      "req": "=0.46.0"
+    },
+    {
+      "from": "fms",
+      "to": "openadr",
+      "req": "=0.7.0"
+    },
+    {
+      "from": "fms",
+      "to": "cls-eedi",
+      "req": "=0.1.0"
+    },
+    {
+      "from": "telco",
+      "to": "telco-interop",
+      "req": "=0.1.3"
+    }
+  ]
+}

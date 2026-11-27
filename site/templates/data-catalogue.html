@@ -1,0 +1,16 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+{%- for l in m.layers %}
+<h2 id="layer-{{ l.id }}">{{ l.name }}</h2>
+<p>{{ l.blurb }}</p>
+<div class="cat">
+{%- for p in m.members %}{% if p.layer == l.id %}
+  <article class="cat-item {{ p.domain }}" id="{{ p.id }}">
+    <header><h3>{{ p.name }}</h3><span class="badge {{ p.status }}">{{ p.status }}</span><span class="ver">v{{ p.version }}</span></header>
+    <p>{{ p.role }}</p>
+    {% if p.standards %}<p class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</p>{% endif %}
+    <p class="meta">crate <code>{{ p.crate }}</code> · {{ p.tests }} tests · {{ p.commits }} commits · last change {{ p.last }}</p>
+    <p class="links"><a href="{{ p.docs }}">Docs</a> <a href="{{ p.repo }}">Source</a>{% if p.deps %} · uses {% for d, v in p.deps %}<a href="#{{ d }}">{{ d }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+  </article>
+{%- endif %}{% endfor %}
+</div>
+{%- endfor %}

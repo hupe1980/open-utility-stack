@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body_class %}docs{% endblock %}
+{% block content %}
+<div class="wrap docs-grid">
+  {% include "docs-nav.html" %}
+  <article class="prose">
+    <p class="crumb"><a href="{{ get_url(path='@/docs/_index.md') }}">Docs</a> / {{ page.extra.group }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    {% if page.toc and page.extra.toc | default(value=true) %}
+    <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul>
+      {% for h in page.toc %}<li><a href="{{ h.permalink | safe }}">{{ h.title }}</a></li>{% endfor %}
+    </ul></nav>
+    {% endif %}
+    {{ page.content | safe }}
+    {%- set block = page.extra.data | default(value="") %}
+    {%- if block == "catalogue" %}{% include "data-catalogue.html" %}
+    {%- elif block == "standards" %}{% include "data-stdmap.html" %}
+    {%- elif block == "matrix" %}<h2 id="drift">Drift</h2>{% include "data-drift.html" %}<h2 id="all-members">All members</h2>{% include "data-versions.html" %}
+    {%- elif block == "platforms" %}
+      {%- set m = load_data(path="data/matrix.json") %}
+      {%- for p in m.members %}{% if p.kind == "platform" %}
+      <h2 id="{{ p.id }}">{{ p.name }}</h2>
+      {% include "data-platform.html" %}
+      {{ page.extra.prose[p.id] | default(value="") | markdown | safe }}
+      {%- endif %}{% endfor %}
+    {%- endif %}
+    <nav class="pager">
+      {% if page.lower %}<a href="{{ page.lower.permalink }}">← {{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.higher %}<a href="{{ page.higher.permalink }}">{{ page.higher.title }} →</a>{% endif %}
+    </nav>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body_class %}docs{% endblock %}
+{% block content %}
+<div class="wrap docs-grid">
+  {% include "docs-nav.html" %}
+  <article class="prose">
+    <h1>{{ section.title }}</h1>
+    {{ section.content | safe }}
+    {%- set groups = ["Start", "Background", "The stack", "Direction"] %}
+    {%- for g in groups %}
+    <h2>{{ g }}</h2>
+    <div class="doc-cards">
+    {%- for p in section.pages %}{% if p.extra.group == g %}
+      <a class="doc-card" href="{{ p.permalink }}"><strong>{{ p.title }}</strong><span>{{ p.description }}</span></a>
+    {%- endif %}{% endfor %}
+    </div>
+    {%- endfor %}
+  </article>
+</div>
+{% endblock %}

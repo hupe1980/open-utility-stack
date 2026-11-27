@@ -1,0 +1,11 @@
+# Strategy, roadmap and research notes — local only, never published.
+concepts/
+
+# Zola build output
+/site/public
+
+.DS_Store
+.claude/
+
+# Python bytecode from scripts/
+__pycache__/

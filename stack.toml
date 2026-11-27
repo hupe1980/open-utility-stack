@@ -1,0 +1,561 @@
+# Open Utility Stack — the canonical manifest.
+#
+# The stack is nine platforms — mako, imsys, ems, fms, flexpool (energy),
+# emob (e-mobility), telco (telco), esales and fieldlink (cross-domain) —
+# and the protocol, library and runtime crates
+# they are built from. Membership is this list, maintained by hand: a crate
+# is a member because it is listed here, and nothing derives it.
+#
+# `just matrix` enriches this file with live data from the sibling checkouts
+# (version, commits, last change, Rust LOC, dependency edges, drift) into
+# site/data/matrix.json; the site renders from that file.
+#
+# Paths are relative to this file; the default is ../<id>.
+#
+# status:  core — load-bearing, actively developed
+#          active — real code and tests, still finding its shape
+#          early — first commits, scope agreed, little behaviour yet
+#
+# domain:  energy | emobility | telco | shared (shared platforms serve every domain)
+#
+# tier:    platforms only — vertical (one per sector: mako, telco, emob)
+#          | cross-domain (serve every sector: esales, fieldlink)
+#          | specialist (one job: imsys, ems, fms, flexpool)
+#
+# kind:    platform | protocol | library — a platform is an optional
+#          reference implementation; protocol and library crates are
+#          standalone products, useful without any platform.
+
+[meta]
+name    = "Open Utility Stack"
+tagline = "The open, verifiable operating system for the multi-utility."
+docs    = "https://hupe1980.github.io/open-utility-stack"
+# ────────────────────────────────────────────────────────────── domains ──
+
+[[domain]]
+id    = "energy"
+order = 1
+name  = "Energy"
+blurb = "Electricity and gas: supplier, grid operator, metering point operator, flexibility."
+
+[[domain]]
+id    = "emobility"
+order = 2
+name  = "E-mobility"
+blurb = "Charge point operation, mobility services and roaming."
+
+[[domain]]
+id    = "telco"
+order = 3
+name  = "Telco"
+blurb = "Fibre and telecommunications for the Stadtwerk."
+
+# ─────────────────────────────────────────────────────────────── layers ──
+
+[[layer]]
+id    = "platforms"
+order = 1
+name  = "Platforms"
+blurb = "Optional reference implementations, shipped as containers. Each is replaceable by any system that speaks the same REST, MCP, CloudEvents and Standard Webhooks contracts."
+
+[[layer]]
+id    = "device"
+order = 2
+name  = "Device & building"
+blurb = "Behind the meter: heat pumps, wallboxes, batteries, PV, building automation and the meter itself. Sans-I/O cores that run on a gateway or a microcontroller."
+
+[[layer]]
+id    = "grid"
+order = 3
+name  = "Grid & field"
+blurb = "Substations, telecontrol, demand response and the grid model — what a DSO's control room speaks."
+
+[[layer]]
+id    = "charging"
+order = 4
+name  = "Charging & roaming"
+blurb = "From the car to the charger to the backend to the roaming hub, with signed meter values for Eichrecht."
+
+[[layer]]
+id    = "market"
+order = 5
+name  = "Market communication"
+blurb = "Business-to-business messaging between market roles: EDIFACT over AS4 and the BO4E object model."
+
+[[layer]]
+id    = "telecom"
+order = 6
+name  = "Telecom interfaces"
+blurb = "Carrier processes, TM Forum APIs and network-to-billing mediation."
+
+[[layer]]
+id    = "evidence"
+order = 7
+name  = "Quantities"
+blurb = "Exact energy quantities in Europe/Berlin time and hot/cold storage for metering time series."
+
+[[layer]]
+id    = "money"
+order = 8
+name  = "Money & ledger"
+blurb = "Integer-exact invoice arithmetic, EN 16931 e-invoices, SEPA and a tamper-evident double-entry ledger."
+
+[[layer]]
+id    = "security"
+order = 9
+name  = "Security"
+blurb = "TLS and certificate profiles shared by every protocol crate: one policy, checked the same way everywhere."
+
+[[layer]]
+id    = "runtime"
+order = 10
+name  = "Runtime"
+blurb = "General-purpose infrastructure the platforms run on: the agent runtime, Kafka, time-series storage, raw Ethernet. Nothing utility-specific."
+
+# ──────────────────────────────────────────────────────────── platforms ──
+
+[[member]]
+id = "mako"
+kind = "platform"
+tier = "vertical"
+layer = "platforms"
+domain = "energy"
+status = "core"
+role = "Market communication and settlement for German electricity and gas: 83 workflows over 499 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents."
+standards = ["EDI@Energy", "GPKE", "WiM", "GeLi Gas", "MaBiS", "Redispatch 2.0", "§14a EnWG"]
+
+[[member]]
+id = "smgw"
+name = "imsys"
+crate = "imsys"
+kind = "platform"
+tier = "specialist"
+layer = "platforms"
+domain = "energy"
+status = "active"
+role = "Smart-meter gateway administration (GWA) for the intelligent metering system, on PostgreSQL, with gateway and meter simulators."
+standards = ["BSI TR-03109-1 v2.0", "MsbG"]
+
+[[member]]
+id = "ems"
+kind = "platform"
+tier = "specialist"
+layer = "platforms"
+domain = "energy"
+status = "core"
+role = "Energy management behind the meter: hemsd for homes, bemsd for buildings, industrial sites, a fleet desk and a household portal."
+standards = ["§14a EnWG", "BK6-22-300", "VDE-AR-N 4100"]
+
+[[member]]
+id = "fms"
+kind = "platform"
+tier = "specialist"
+layer = "platforms"
+domain = "energy"
+status = "active"
+role = "DSO flexibility management: estimate low-voltage feeder loading from the CIM model, compute §14a limits, record every decision as evidence."
+standards = ["§14a EnWG", "BK6-22-300", "Redispatch 2.0"]
+
+[[member]]
+id = "flexpool"
+kind = "platform"
+tier = "specialist"
+layer = "platforms"
+domain = "energy"
+status = "early"
+role = "Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first."
+standards = ["aFRR / mFRR", "MaBiS", "Redispatch 2.0"]
+
+[[member]]
+id = "emob"
+kind = "platform"
+tier = "vertical"
+layer = "platforms"
+domain = "emobility"
+status = "core"
+role = "Self-hosted CPO + eMSP platform: stations, driver cards, prices, Eichrecht-verified billing, roaming settlement, AFIR compliance as code."
+standards = ["AFIR", "LSV", "PAngV", "Eichrecht", "THG"]
+
+[[member]]
+id = "telco"
+kind = "platform"
+tier = "vertical"
+layer = "platforms"
+domain = "telco"
+status = "active"
+role = "Fibre and telco billing: contract, tariff and usage become a sealed invoice with a plain-German explanation per charge."
+standards = ["TKG §§ 59/65", "XRechnung"]
+
+[[member]]
+id = "esales"
+kind = "platform"
+tier = "cross-domain"
+layer = "platforms"
+domain = "shared"
+status = "active"
+role = "Sales across energy, telco and mobility: offers with signed, recomputable prices, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout — 6 services, MCP agents."
+standards = ["UWG § 7", "BGB §§ 312 ff.", "EnWG § 41", "TKG § 54"]
+
+[[member]]
+id = "fieldlink"
+kind = "platform"
+tier = "cross-domain"
+layer = "platforms"
+domain = "shared"
+status = "active"
+role = "Contracted field work: whether a firm and its Monteur may do the job, whether the visit's evidence is complete, and what the week's statement owes — with a signed Akte per job."
+standards = ["§ 640 BGB", "CloudEvents 1.0"]
+
+# ── Device & building ─────────────────────────────────────────────────────
+
+[[member]]
+id = "eebus"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "core"
+role = "SHIP + SPINE, both actors, 28 use cases (LPC, LPP, MPC, CEVC …) — the §14a control path into the home."
+standards = ["EEBUS SHIP 1.0", "SPINE 1.3", "EN 50491-12"]
+
+[[member]]
+id = "s2-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "active"
+role = "S2 JSON (36 messages) and S2 Connect — device-agnostic flexibility between a CEM and an appliance."
+standards = ["EN 50491-12-2", "IEC 63402-2-2"]
+
+[[member]]
+id = "cls-eedi"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "early"
+role = "KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel."
+standards = ["CLS.EEDI 1.2.0", "FNN guidance"]
+
+[[member]]
+id = "dlms-cosem-rs"
+crate = "dlms-cosem-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "active"
+role = "DLMS/COSEM client and server, sans-I/O, no_std, caller-provided buffers; DSMR P1."
+standards = ["IEC 62056", "DLMS Blue Book 18", "Green Book 12"]
+
+[[member]]
+id = "sml-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "early"
+role = "SML for German electricity meters: transport framing, TL encoding, typed readings from the optical interface or the gateway LMN; sans-I/O, no_std, no allocator."
+standards = ["BSI TR-03109-1 Annex IV (SML 1.04)", "IEC 62056-61 (OBIS)"]
+
+[[member]]
+id = "mbus-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "early"
+role = "Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption planned."
+standards = ["EN 13757-2", "EN 13757-3", "EN 13757-4", "OMS"]
+
+[[member]]
+id = "matter-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "active"
+role = "Matter 1.6 without a runtime: no_std, no-alloc; commissions over IPv6, BLE, Wi-Fi PAF and NFC; passes CSA Test Harness cases."
+standards = ["Matter 1.6"]
+
+[[member]]
+id = "knx"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "early"
+role = "KNX datapoints, group telegrams, KNXnet/IP tunnelling, routing and IP/Data Secure."
+standards = ["KNX / ISO 14543-3", "KNXnet/IP"]
+
+[[member]]
+id = "bacnet-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "early"
+role = "BACnet commissioning CLI and library: BACnet/IP, Secure Connect hub, offline MS/TP inspection."
+standards = ["ASHRAE 135-2024", "ISO 16484-5"]
+
+[[member]]
+id = "opcua-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "early"
+role = "OPC UA client with encrypted sessions and subscriptions, read-only server, UADP PubSub codec — aimed at industrial energy management."
+standards = ["OPC UA Parts 4/6/7/14"]
+
+# ── Grid & field ──────────────────────────────────────────────────────────
+
+[[member]]
+id = "iec61850-kit"
+kind = "protocol"
+layer = "grid"
+domain = "energy"
+status = "core"
+role = "Substation automation: GOOSE and Sampled Values publishers/subscribers, MMS client and server, SCL."
+standards = ["IEC 61850-8-1", "IEC 61850-9-2LE", "IEC 61869-9", "IEC 61850-6"]
+
+[[member]]
+id = "iec60870"
+kind = "protocol"
+layer = "grid"
+domain = "energy"
+status = "active"
+role = "Telecontrol: controlling station and outstation for 101 and 104, file transfer, published PICS."
+standards = ["IEC 60870-5-101", "IEC 60870-5-104"]
+
+[[member]]
+id = "openadr"
+kind = "protocol"
+layer = "grid"
+domain = "energy"
+status = "core"
+role = "OpenADR 3.1 VTN server, VEN runtime, typed client and an open conformance suite."
+standards = ["OpenADR 3.1"]
+
+[[member]]
+id = "cim-kit"
+path = "../../cim-kit"
+kind = "protocol"
+layer = "grid"
+domain = "energy"
+status = "active"
+role = "IEC Common Information Model and CGMES 3 for power systems — the grid model fms reads its feeders from."
+standards = ["IEC 61970", "IEC 61968", "CGMES 3.0"]
+
+# ── Charging & roaming ────────────────────────────────────────────────────
+
+[[member]]
+id = "iso15118"
+kind = "protocol"
+layer = "charging"
+domain = "emobility"
+status = "active"
+role = "Vehicle ↔ charger: ISO 15118-2 and -20 incl. bidirectional, AC_DER, MCS; generated EXI codec round-trips all 166 messages; Plug & Charge PKI."
+standards = ["ISO 15118-2", "ISO 15118-20", "DIN SPEC 70121 (planned)"]
+
+[[member]]
+id = "ocpp-kit"
+kind = "protocol"
+layer = "charging"
+domain = "emobility"
+status = "core"
+role = "Charger ↔ backend: OCPP 1.6J, 2.0.1 and 2.1, generated from OCA schemas; no_std engine; V2X/DER smart charging."
+standards = ["OCPP 1.6J", "OCPP 2.0.1", "OCPP 2.1"]
+
+[[member]]
+id = "ocpi-kit"
+kind = "protocol"
+layer = "charging"
+domain = "emobility"
+status = "active"
+role = "Roaming between CPOs, eMSPs and hubs: OCPI 2.3.0 with edge translation to 2.2.1/2.1.1 and loss reports; exact-decimal tariffs."
+standards = ["OCPI 2.3.0", "OCPI 2.2.1", "OCPI 2.1.1"]
+
+[[member]]
+id = "oicp-kit"
+kind = "protocol"
+layer = "charging"
+domain = "emobility"
+status = "early"
+role = "Hubject OICP 2.3 CPO and EMP roles over mTLS, with an in-process MockHubject."
+standards = ["OICP 2.3"]
+
+[[member]]
+id = "ocmf"
+kind = "protocol"
+layer = "charging"
+domain = "emobility"
+status = "active"
+role = "Parse, verify and sign OCMF records for German Eichrecht without re-serialising the signed bytes; all seven curves."
+standards = ["OCMF", "MessEG / Eichrecht"]
+
+[[member]]
+id = "datex2"
+kind = "protocol"
+layer = "charging"
+domain = "emobility"
+status = "early"
+role = "DATEX II v3.7 in XML and JSON, including the AFIR recharging profile: emob's static and dynamic charge-point feed to the national access point."
+standards = ["DATEX II 3.7", "AFIR"]
+
+# ── Market communication ──────────────────────────────────────────────────
+
+[[member]]
+id = "edifact"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "core"
+role = "ISO 9735 parser, writer and validator: zero-copy, derive macros, bounded against hostile input."
+standards = ["ISO 9735 (syntax 4)"]
+
+[[member]]
+id = "asx"
+crate = "asx"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "core"
+role = "Embeddable AS2 and AS4 — BDEW AS4-Profil 1.2 end-to-end, Peppol, eDelivery, ENTSOG — pure-Rust crypto."
+standards = ["RFC 4130", "OASIS ebMS3 / AS4", "BDEW AS4-Profil 1.2"]
+
+[[member]]
+id = "rubo4e"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "core"
+role = "The BO4E object model, generated from upstream JSON Schema, with check-digit-validated MaLo/MeLo/NeLo/EIC/OBIS IDs."
+standards = ["BO4E v202607"]
+
+# ── Telecom interfaces ────────────────────────────────────────────────────
+
+[[member]]
+id = "telco-interop"
+kind = "protocol"
+layer = "telecom"
+domain = "telco"
+status = "active"
+role = "German carrier interfaces: WBCI for the §59 TKG provider switch, S/PRI for open-access fibre orders."
+standards = ["WBCI", "S/PRI", "§59 TKG"]
+
+[[member]]
+id = "rutmf"
+kind = "protocol"
+layer = "telecom"
+domain = "telco"
+status = "active"
+role = "Rust types and clients for TM Forum Open APIs, v5 first."
+standards = ["TMF Open APIs v5"]
+
+[[member]]
+id = "mediation"
+kind = "protocol"
+layer = "telecom"
+domain = "telco"
+status = "active"
+role = "Zero-I/O arithmetic between a telecom network and billing: dedup, correlation, reconciliation that must balance."
+standards = ["3GPP TS 32.298", "GSMA TAP"]
+
+# ── Quantities ────────────────────────────────────────────────────────────
+
+[[member]]
+id = "metering"
+kind = "protocol"
+layer = "evidence"
+domain = "shared"
+status = "core"
+role = "The checkable reference for German metering quantities: exact decimals, 23/25-hour days, the 06:00 gas day, every rule cited by clause."
+standards = ["MsbG", "EnWG", "EEG", "HeizkostenV"]
+
+[[member]]
+id = "meterstore"
+kind = "protocol"
+layer = "evidence"
+domain = "shared"
+status = "core"
+role = "Hot/cold metering storage: PostgreSQL for the recent window, Iceberg for history, one SQL statement across both. Sized for 1M measuring points."
+standards = ["Apache Iceberg"]
+
+# ── Money & ledger ────────────────────────────────────────────────────────
+
+[[member]]
+id = "billing"
+kind = "protocol"
+layer = "money"
+domain = "shared"
+status = "core"
+role = "Integer-exact invoice arithmetic: tariffs, tiers, VAT breakdown, Skonto, Abschlag, credits."
+standards = ["EN 16931 arithmetic"]
+
+[[member]]
+id = "en16931"
+kind = "protocol"
+layer = "money"
+domain = "shared"
+status = "core"
+role = "The European e-invoice: semantic model, 334 business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung."
+standards = ["EN 16931", "XRechnung", "ZUGFeRD"]
+
+[[member]]
+id = "sepa"
+kind = "protocol"
+layer = "money"
+domain = "shared"
+status = "core"
+role = "SEPA credit transfer, instant, direct debit, Verification of Payee and camt statements — checked against pinned ISO 20022 XSDs."
+standards = ["ISO 20022 pain/camt", "GBIC 5"]
+
+[[member]]
+id = "doubleentry"
+kind = "protocol"
+layer = "money"
+domain = "shared"
+status = "core"
+role = "Immutable, tamper-evident double-entry bookkeeping on an RFC 6962 Merkle log."
+standards = ["GoBD", "HGB", "§§ 146/147 AO"]
+
+# ── Security ──────────────────────────────────────────────────────────────
+
+[[member]]
+id = "utility-pki"
+kind = "protocol"
+layer = "security"
+domain = "shared"
+status = "early"
+role = "TLS and certificate profiles as checkable data: EEBUS SHIP, IEC 62351-3, IEEE 2030.5, BSI TR-03116-3, BDEW AS4, OCPP, OpenADR; transcribed from the protocol crates, verification next."
+standards = ["IEC 62351-3", "BSI TR-03116-3", "EEBUS SHIP", "IEEE 2030.5", "OCPP security profiles"]
+
+# ── Runtime ───────────────────────────────────────────────────────────────
+
+[[member]]
+id = "agentplane"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "active"
+role = "Durable, replayable, policy-governed runtime for AI agents: a hash-chained journal as the plan of record, human oversight on the exact call, per-case erasure keys, MCP and A2A on both sides."
+standards = ["MCP", "A2A", "EU AI Act Art. 12/14 (technical means)"]
+
+[[member]]
+id = "krafka"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "active"
+role = "Async Apache Kafka client for Tokio: produce, transactions, consumer and share groups, cluster administration."
+standards = ["Apache Kafka protocol"]
+
+[[member]]
+id = "chronix"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "active"
+role = "Embedded-first time-series database with analytics built in: a Cargo dependency inside a gateway binary, or a server behind Grafana."
+standards = []
+
+[[member]]
+id = "rawether"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "early"
+role = "Raw layer-2 Ethernet I/O: whole frames on a named interface, with a TPACKET_V3 receive ring — the transport under GOOSE and Sampled Values."
+standards = ["IEEE 802.3"]

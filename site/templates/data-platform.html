@@ -1,0 +1,4 @@
+<div class="plat {{ p.domain }}">
+  <p class="plat-meta"><span class="badge {{ p.status }}">{{ p.status }}</span> v{{ p.version }} · {{ p.tests }} tests · {{ p.commits }} commits · <a href="{{ p.docs }}">Docs</a> · <a href="{{ p.repo }}">Source</a></p>
+  <p class="plat-uses"><strong>Built from:</strong> {% for d, v in p.deps %}<a class="chip mini" href="{{ get_url(path='@/docs/catalogue.md') }}#{{ d }}">{{ d }}</a>{% endfor %}</p>
+</div>

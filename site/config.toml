@@ -1,0 +1,15 @@
+base_url = "https://hupe1980.github.io/open-utility-stack"
+title = "Open Utility Stack"
+description = "The open, verifiable operating system for the multi-utility: seven platforms across energy, e-mobility and telco, built from 33 Rust protocol and library crates."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = true
+insert_anchor_links = "heading"
+
+[extra]
+repository = "https://github.com/hupe1980/open-utility-stack"
+tagline = "the open, verifiable operating system for the multi-utility"

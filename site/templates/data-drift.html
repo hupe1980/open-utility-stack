@@ -1,0 +1,9 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+{%- if m.drift | length == 0 %}
+<p class="ok">No version drift: every intra-stack dependency uses the current minor version.</p>
+{%- else %}
+<p class="warn"><strong>{{ m.drift | length }} lagging requirements</strong> on {{ m.generated }}. Each row is a member that depends on an older minor version of another member.</p>
+<table><thead><tr><th>Member</th><th>Depends on</th><th>Requires</th><th>Current</th></tr></thead><tbody>
+{%- for d in m.drift %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ d.from }}">{{ d.from }}</a></td><td>{{ d.to }}</td><td><code>{{ d.req }}</code></td><td><code>{{ d.current }}</code></td></tr>{% endfor %}
+</tbody></table>
+{%- endif %}

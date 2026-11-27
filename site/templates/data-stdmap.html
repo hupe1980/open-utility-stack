@@ -1,0 +1,7 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+{%- for l in m.layers %}
+<h3>{{ l.name }}</h3>
+<table><thead><tr><th>Member</th><th>Standards, specifications and rules</th></tr></thead><tbody>
+{%- for p in m.members %}{% if p.layer == l.id and p.standards %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ p.id }}">{{ p.name }}</a></td><td class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}{% endfor %}
+</tbody></table>
+{%- endfor %}

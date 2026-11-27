@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{%- set m = load_data(path="data/matrix.json") -%}
+{%- set t = m.totals -%}
+
+<section class="hero">
+  <div class="wrap">
+   <div class="hero-grid">
+    <div>
+    <p class="eyebrow"><span class="dot energy"></span>Energy <span class="dot emobility"></span>E-mobility <span class="dot telco"></span>Telco</p>
+    <h1>The open, verifiable operating system for the multi-utility.</h1>
+    <p class="lead">Nine platforms run what a European Stadtwerk does: market communication, smart-meter gateways, home and grid flexibility, virtual power plants, EV charging, fibre billing, sales and field work. They are built from {{ t.members - t.platforms }} open Rust protocol and library crates, each exact by construction, tested against outside implementations and honest about what is still unproven.</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ get_url(path='@/docs/introduction.md') }}">Read the introduction</a>
+      <a class="btn" href="#stack">See the stack</a>
+      <a class="btn ghost" href="{{ get_url(path='@/docs/background.md') }}">Why utilities need this now →</a>
+    </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="slab"><b>9 platforms</b>&nbsp;mako · imsys · ems · fms · flexpool · emob · telco · esales · fieldlink</div>
+      <div class="slab"><b>device · grid</b>&nbsp;eebus · s2 · iec61850 · openadr</div>
+      <div class="slab"><b>charging · market</b>&nbsp;iso15118 · ocpp · datex2 · edifact · asx</div>
+      <div class="slab"><b>telecom</b>&nbsp;wbci · s/pri · tmf · mediation</div>
+      <div class="slab"><b>quantities · money</b>&nbsp;metering · billing · sepa · ledger</div>
+      <div class="slab"><b>meters · security</b>&nbsp;dlms · sml · mbus · utility-pki</div>
+    </div>
+   </div>
+    <dl class="stats">
+      <div><dt>Platforms</dt><dd>{{ t.platforms }}</dd></div>
+      <div><dt>Protocol &amp; library crates</dt><dd>{{ t.members - t.platforms }}</dd></div>
+      <div><dt>Standards &amp; rules implemented</dt><dd>{{ t.standards }}+</dd></div>
+      <div><dt>Tests</dt><dd>{{ t.tests_label }}</dd></div>
+      <div><dt>Lines of Rust</dt><dd>{{ t.rust_loc_label }}</dd></div>
+    </dl>
+    <p class="fine">Live from <code>stack.toml</code> and the member repositories, generated {{ m.generated }}. Line counts include generated codec and schema code.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="kicker">Why now</h2>
+    <p class="section-lead">Utilities must rebuild their software this decade. Five forces arrive at the same time.</p>
+    <div class="grid five">
+      <article class="card force"><span class="num">01</span><h3>Forced re-platforming</h3><p>SAP ECC mainstream maintenance ends in 2027. Kraken is licensing its platform to other utilities. Every Stadtwerk will choose its next core within a few years.</p></article>
+      <article class="card force"><span class="num">02</span><h3>Regulation every six months</h3><p>BDEW format releases every April and October, AS4 Profile 1.2 from October 2026, MaBiS and Redispatch revisions, new grid charges from 2029.</p></article>
+      <article class="card force"><span class="num">03</span><h3>Flexibility is the business</h3><p>§14a control of heat pumps and wallboxes, dynamic tariffs, energy sharing, V2G. The value sits behind the meter, but the edge, grid and market systems are separate.</p></article>
+      <article class="card force"><span class="num">04</span><h3>Software must be accountable</h3><p>The Cyber Resilience Act, NIS2, Eichrecht, GoBD and e-invoicing mandates require evidence for every claim, not just a vendor's assurance.</p></article>
+      <article class="card force"><span class="num">05</span><h3>AI that proposes, people who decide</h3><p>Exception queues and clearing cases suit assistants. Regulators will not accept "the model decided", so assistants propose and people decide.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="stack-section">
+  <div class="wrap">
+    <h2 class="kicker">The stack</h2>
+    <p class="section-lead">Nine platforms at the top: three verticals, two cross-domain platforms and four specialists, each an optional reference implementation. Below them, the protocol, library and runtime crates, grouped by layer. Every crate is a standalone product; the platforms are compositions of them.</p>
+
+    <div class="stack">
+      <div class="layer platforms-row">
+        <div class="layer-label"><strong>Platforms</strong><span>Optional reference implementations, each replaceable</span></div>
+        <div class="tiles">
+        {%- for p in m.members %}{% if p.kind == "platform" %}
+          <a class="tile {{ p.domain }}" href="{{ get_url(path='@/docs/platforms.md') }}#{{ p.id }}">
+            <span class="tile-name">{{ p.name }}</span>
+            <span class="tile-role">{{ p.role | split(pat=":") | first | truncate(length=72) }}</span>
+            <span class="tile-meta">v{{ p.version }} · {% if p.domain != "shared" %}{{ p.domain | replace(from="emobility", to="e-mobility") }} · {% endif %}{{ p.tier }}</span>
+          </a>
+        {%- endif %}{% endfor %}
+        </div>
+      </div>
+      {%- for l in m.layers %}{% if l.id != "platforms" %}
+      <div class="layer">
+        <div class="layer-label"><strong>{{ l.name }}</strong><span>{{ l.blurb | split(pat=".") | first }}</span></div>
+        <div class="chips">
+        {%- for p in m.members %}{% if p.layer == l.id %}
+          <a class="chip {{ p.status }}" href="{{ get_url(path='@/docs/catalogue.md') }}#{{ p.id }}" title="{{ p.role }}">{{ p.crate }}<small>{{ p.version }}</small></a>
+        {%- endif %}{% endfor %}
+        </div>
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+    <p class="legend"><span class="chip core sample">core</span> load-bearing <span class="chip active sample">active</span> finding its shape <span class="chip early sample">early</span> first commits · <a href="{{ get_url(path='@/docs/catalogue.md') }}">Full catalogue →</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="kicker">Three journeys no one else ships open</h2>
+    <p class="section-lead">Each platform is useful on its own. These are the end-to-end flows across platforms that the stack will prove in CI and then with utilities.</p>
+    <div class="journeys">
+      <article class="journey energy">
+        <h3>§14a end to end</h3>
+        <p>A DSO limits a feeder. The limit reaches a heat pump and a wallbox. Every step leaves evidence.</p>
+        <ol class="flow"><li>fms<small>feeder limit from CGMES</small></li><li>imsys<small>gateway admin</small></li><li>cls-eedi<small>CLS channel</small></li><li>eebus<small>LPC use case</small></li><li>ems<small>hemsd throttles</small></li><li>metering<small>evidence</small></li></ol>
+      </article>
+      <article class="journey emobility">
+        <h3>Charge to cash</h3>
+        <p>A car plugs in. A signed meter reading becomes a sealed posting, and a third party can verify each step.</p>
+        <ol class="flow"><li>iso15118<small>Plug &amp; Charge</small></li><li>ocpp-kit<small>CSMS</small></li><li>ocmf<small>Eichrecht</small></li><li>emob<small>CDR, tariff</small></li><li>en16931<small>XRechnung</small></li><li>sepa → doubleentry<small>collect, seal</small></li></ol>
+      </article>
+      <article class="journey market">
+        <h3>Switch to settlement</h3>
+        <p>A customer switches supplier within 24 hours. Messages, deadlines, meter data and the invoice all run through one auditable chain.</p>
+        <ol class="flow"><li>asx<small>AS4</small></li><li>edifact<small>UTILMD</small></li><li>mako<small>GPKE, Fristen</small></li><li>meterstore<small>MSCONS</small></li><li>billing<small>exact</small></li><li>doubleentry<small>GoBD ledger</small></li></ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="kicker">Principles</h2>
+    <p class="section-lead">Every member follows the same engineering rules, and each rule can be checked against the repository.</p>
+    <div class="grid three">
+      <article class="card principle"><h3>Exact by construction</h3><p>Money and energy are never floating-point values. Time is Europe/Berlin, including 23- and 25-hour days and the 06:00 gas day. CI fails if a float appears.</p></article>
+      <article class="card principle"><h3>Sans-I/O cores</h3><p>Protocol logic contains no sockets or clocks. The same engine runs on a microcontroller, in a Tokio service, in a browser or in a fuzzer.</p></article>
+      <article class="card principle"><h3>Regulation, cited</h3><p>Every regulatory rule names its source and clause, such as BK6-22-300, an MsbG section or an AHB table, so a reviewer can check it.</p></article>
+      <article class="card principle"><h3>Proof over claims</h3><p>Conformance suites, interoperability statements (PICS) and differential tests against EVerest, exificient, OpenSSL and other implementations. Unproven items are labelled unproven.</p></article>
+      <article class="card principle"><h3>Evidence trails</h3><p>Signed journals, a Merkle-tree ledger, OCMF receipts and an evidence bundle for every control action. An auditor can replay what happened.</p></article>
+      <article class="card principle"><h3>People decide</h3><p>Assistants run on a durable, policy-governed runtime. They prepare proposals, and a person approves before anything is sent.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="kicker">Positioning</h2>
+    <div class="compare">
+      <div class="col"><h3>Migrate</h3><p class="who">The incumbent suite</p><p>One core for everything, with a large migration project and a release cycle set by the vendor.</p></div>
+      <div class="col"><h3>Rent</h3><p class="who">Closed SaaS</p><p>Fast and polished, but you cannot inspect the code, you pay per customer, and the roadmap belongs to someone else.</p></div>
+      <div class="col ours"><h3>Verify</h3><p class="who">Open Utility Stack</p><p>Open code you can audit. Adopt one seam at a time next to your current core, starting with market communication, §14a or e-mobility.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="kicker">Roadmap</h2>
+    <ol class="horizons">
+      <li><span class="h">H0</span><strong>Cohere</strong><em>Dec 2026 – Mar 2027</em><p>One manifest, zero version drift, one quality bar, a shared event contract, release trains on the BDEW calendar.</p></li>
+      <li><span class="h">H1</span><strong>Prove</strong><em>Apr 2027 – Mar 2028</em><p>Three journeys green in CI, plus OCPP, EEBUS, OpenADR and Matter test reports and a second AS4 peer.</p></li>
+      <li><span class="h">H2</span><strong>Produce</strong><em>Oct 2027 – 2028</em><p>Design-partner Stadtwerke in production, a 1M-meter benchmark, an LTS train ready for the CRA.</p></li>
+      <li><span class="h">H3</span><strong>Ecosystem</strong><em>2029 →</em><p>Neutral governance, certified partners, other European markets.</p></li>
+    </ol>
+    <p><a class="btn" href="{{ get_url(path='@/docs/roadmap.md') }}">The full roadmap →</a></p>
+  </div>
+</section>
+{% endblock %}
