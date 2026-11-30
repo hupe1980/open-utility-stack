@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "contracts/**"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 
@@ -30,6 +31,8 @@ jobs:
         with:
           tool: zola
       - run: cd site && zola build
+      # The contracts' canonical URLs: <docs>/contracts/<path> (schemas, examples, rules).
+      - run: mkdir -p site/public/contracts && cp -R contracts/. site/public/contracts/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

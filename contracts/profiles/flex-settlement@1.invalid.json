@@ -1,0 +1,92 @@
+[
+  {
+    "why": "delivered more than ordered (passive contributions are not rewarded)",
+    "set": {
+      "isps": [
+        {
+          "start": 69,
+          "duration": 1,
+          "baseline_power": 10000000,
+          "ordered_flex_power": -2000000,
+          "actual_power": 6000000,
+          "delivered_flex_power": -3000000,
+          "power_deficiency": 0
+        }
+      ]
+    }
+  },
+  {
+    "why": "a deficiency that is not ordered minus delivered",
+    "set": {
+      "isps": [
+        {
+          "start": 69,
+          "duration": 1,
+          "baseline_power": 10000000,
+          "ordered_flex_power": -2000000,
+          "actual_power": 9000000,
+          "delivered_flex_power": -1000000,
+          "power_deficiency": 0
+        }
+      ]
+    }
+  },
+  {
+    "why": "a negative deficiency",
+    "set": {
+      "isps": [
+        {
+          "start": 69,
+          "duration": 1,
+          "baseline_power": 10000000,
+          "ordered_flex_power": -2000000,
+          "actual_power": 7000000,
+          "delivered_flex_power": -2000000,
+          "power_deficiency": -1
+        }
+      ]
+    }
+  },
+  {
+    "why": "delivered carrying the opposite sign of the order",
+    "set": {
+      "isps": [
+        {
+          "start": 69,
+          "duration": 1,
+          "baseline_power": 10000000,
+          "ordered_flex_power": -2000000,
+          "actual_power": 11000000,
+          "delivered_flex_power": 1000000,
+          "power_deficiency": 3000000
+        }
+      ]
+    }
+  },
+  {
+    "why": "net settlement that is not price minus penalty",
+    "set": {
+      "net_settlement": {
+        "currency": "EUR",
+        "value": "150.00",
+        "scale": 2
+      }
+    }
+  },
+  {
+    "why": "a negative penalty",
+    "set": {
+      "penalty": {
+        "currency": "EUR",
+        "value": "-36.00",
+        "scale": 2
+      }
+    }
+  },
+  {
+    "why": "a settlement without its baseline",
+    "drop": [
+      "baseline"
+    ]
+  }
+]

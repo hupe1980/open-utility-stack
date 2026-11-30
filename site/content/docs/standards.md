@@ -13,6 +13,6 @@ The stack implements protocols and rules from IEC, ISO, CEN/CENELEC, IEEE, ASHRA
 OASIS, the Open Charge Alliance, EVRoaming, the Connectivity Standards Alliance,
 the EEBUS Initiative, the OpenADR Alliance, the TM Forum, the BDEW, the BSI and the
 German legislator. Purchased standards are implemented from their texts. Items that
-cannot be verified without a certification lab are labelled as such in each member's
-documentation.
+cannot be verified against an independent implementation yet are labelled as such in
+each member's documentation.
 

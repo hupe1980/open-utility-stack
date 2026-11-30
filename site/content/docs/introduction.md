@@ -11,11 +11,11 @@ group = "Start"
 Open Utility Stack is an open-source operating system for a **multi-utility**: the
 kind of company, typically a German *Stadtwerk*, that is at once an electricity and gas
 supplier, a distribution grid operator, a metering point operator, a charge point
-operator and often a fibre provider. It consists of **nine platforms**, which are
+operator and often a fibre provider. It consists of **ten platforms**, which are
 deployable sets of services, one per market role or cross-domain function. They are built from **open Rust
 protocol and library crates**, and each crate is usable on its own.
 
-## The nine platforms
+## The ten platforms
 
 | Platform | Domain | Runs | Replaces or complements |
 |---|---|---|---|
@@ -28,17 +28,20 @@ protocol and library crates**, and each crate is usable on its own.
 | **telco** | Telco | Fibre and telco billing: contracts, tariffs, usage, sealed invoices, provider switching | Telco-only billing systems |
 | **esales** | Cross-domain | Sales for every product line: tariff comparison against the Grundversorgung, signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout | Sales and partner-commission tools bolted onto the billing system |
 | **fieldlink** | Cross-domain | Contracted field work (meter exchange, fibre repair, commissioning, inspection): who may do the job, whether the visit is complete, what is owed, and a signed Akte per job | E-mail, spreadsheets and the contractor's own portal |
+| **konto** *(early)* | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning and one bill that proves itself; it bills the engines' rated charges and proposes, never decides, a suspension | A separate billing and dunning system per sector |
 
 ## The protocol and library crates
 
 Below the platforms sit the crates they are built from, grouped into layers:
 *device & building* (EEBUS, S2, Matter, KNX, BACnet, OPC UA, DLMS/COSEM, SML, M-Bus, CLS),
-*grid & field* (IEC 61850, IEC 60870-5, OpenADR, CIM/CGMES), *charging & roaming*
+*grid & field* (IEC 61850, IEC 60870-5, OpenADR, CIM/CGMES and, experimental, UFTP), *charging & roaming*
 (ISO 15118, OCPP, OCPI, OICP, OCMF, DATEX II), *market communication* (EDIFACT, AS2/AS4, BO4E),
 *telecom interfaces* (WBCI, S/PRI, TM Forum, mediation), *quantities* (metering
-quantities, hot/cold meter storage) and *money & ledger* (invoice arithmetic, EN 16931,
+quantities, hot/cold meter storage, flexibility arithmetic) and *money & ledger* (invoice arithmetic, EN 16931,
 SEPA, a double-entry ledger), *security* (shared TLS and certificate profiles) and
-*runtime* (the agent runtime agentplane, Kafka, time-series storage, raw Ethernet).
+*runtime* (the agent runtime agentplane, Kafka, a schema registry client, time-series
+storage, raw Ethernet) and, experimental, a *lakehouse* (an Iceberg catalog that
+enforces row and column policy, table maintenance, change data capture).
 
 Each crate is published on crates.io, documented on its own site, and useful
 without the rest. An OEM can embed `eebus` in a heat pump without ever running
@@ -47,7 +50,7 @@ without the rest. An OEM can embed `eebus` in a heat pump without ever running
 ## How membership is decided
 
 The stack is the list in the umbrella repository's `stack.toml`, maintained by hand:
-the nine platforms and the protocol, library and runtime crates. Every crate is a
+the ten platforms and the protocol, library and runtime crates. Every crate is a
 standalone product, useful without any platform. A crate belongs to the stack because
 it serves the multi-utility, not because a platform happens to depend on it today, so
 some crates have no platform user yet. The platforms are optional reference

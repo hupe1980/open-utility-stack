@@ -1,8 +1,8 @@
 # Open Utility Stack — the canonical manifest.
 #
-# The stack is nine platforms — mako, imsys, ems, fms, flexpool (energy),
-# emob (e-mobility), telco (telco), esales and fieldlink (cross-domain) —
-# and the protocol, library and runtime crates
+# The stack is ten platforms — mako, imsys, ems, fms, flexpool (energy),
+# emob (e-mobility), telco (telco), esales, fieldlink and konto (cross-domain) —
+# and the protocol, library, runtime and (experimental) lakehouse crates
 # they are built from. Membership is this list, maintained by hand: a crate
 # is a member because it is listed here, and nothing derives it.
 #
@@ -10,17 +10,23 @@
 # (version, commits, last change, Rust LOC, dependency edges, drift) into
 # site/data/matrix.json; the site renders from that file.
 #
-# Paths are relative to this file; the default is ../<id>.
+# Paths are relative to this file; the default is ../<id>, and ../<home>/crates/<id>
+# for a crate developed in another member's workspace (`home`).
 #
 # status:  core — load-bearing, actively developed
 #          active — real code and tests, still finding its shape
 #          early — first commits, scope agreed, little behaviour yet
+#          experimental — on trial in the stack: real code, but no platform is
+#                   built on it yet; its place may change, or it may leave
 #
 # domain:  energy | emobility | telco | shared (shared platforms serve every domain)
 #
 # tier:    platforms only — vertical (one per sector: mako, telco, emob)
-#          | cross-domain (serve every sector: esales, fieldlink)
+#          | cross-domain (serve every sector: esales, fieldlink, konto)
 #          | specialist (one job: imsys, ems, fms, flexpool)
+#
+# standards_crate: true on a crate that implements a data standard every
+#          platform may use (G9): edifact, rubo4e, rutmf.
 #
 # kind:    platform | protocol | library — a platform is an optional
 #          reference implementation; protocol and library crates are
@@ -80,7 +86,7 @@ blurb = "From the car to the charger to the backend to the roaming hub, with sig
 id    = "market"
 order = 5
 name  = "Market communication"
-blurb = "Business-to-business messaging between market roles: EDIFACT over AS4 and the BO4E object model."
+blurb = "Business-to-business messaging between market roles: EDIFACT over AS4, the BO4E object model, and the German message formats — EDI@Energy, DVGW gas nominations, Redispatch 2.0, the BDEW API web services and the TSOs' ESS schedules."
 
 [[layer]]
 id    = "telecom"
@@ -112,6 +118,12 @@ order = 10
 name  = "Runtime"
 blurb = "General-purpose infrastructure the platforms run on: the agent runtime, Kafka, time-series storage, raw Ethernet. Nothing utility-specific."
 
+[[layer]]
+id    = "data"
+order = 11
+name  = "Lakehouse"
+blurb = "Experimental. An Apache Iceberg lakehouse over the platforms' events and history: a policy-enforcing catalog, table maintenance that makes erasure physical, change data capture. Derived and read-only — never a shared operational database."
+
 # ──────────────────────────────────────────────────────────── platforms ──
 
 [[member]]
@@ -126,6 +138,7 @@ standards = ["EDI@Energy", "GPKE", "WiM", "GeLi Gas", "MaBiS", "Redispatch 2.0",
 
 [[member]]
 id = "smgw"
+path = "../imsys"
 name = "imsys"
 crate = "imsys"
 kind = "platform"
@@ -206,6 +219,16 @@ status = "active"
 role = "Contracted field work: whether a firm and its Monteur may do the job, whether the visit's evidence is complete, and what the week's statement owes — with a signed Akte per job."
 standards = ["§ 640 BGB", "CloudEvents 1.0"]
 
+[[member]]
+id = "konto"
+kind = "platform"
+tier = "cross-domain"
+layer = "platforms"
+domain = "shared"
+status = "early"
+role = "One customer account for every sector: party, contract account, ledger, payments, dunning and the bill that proves itself. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges and proposes, never decides, a suspension."
+standards = ["EN 16931", "SEPA", "TMF666", "§ 19 StromGVV", "§ 61 TKG"]
+
 # ── Device & building ─────────────────────────────────────────────────────
 
 [[member]]
@@ -236,8 +259,7 @@ role = "KEO CLS.EEDI backend and local-device roles: power limits, state reads, 
 standards = ["CLS.EEDI 1.2.0", "FNN guidance"]
 
 [[member]]
-id = "dlms-cosem-rs"
-crate = "dlms-cosem-kit"
+id = "dlms-cosem-kit"
 kind = "protocol"
 layer = "device"
 domain = "energy"
@@ -260,7 +282,7 @@ kind = "protocol"
 layer = "device"
 domain = "energy"
 status = "early"
-role = "Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption planned."
+role = "Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption (modes 5, 7, 10)."
 standards = ["EN 13757-2", "EN 13757-3", "EN 13757-4", "OMS"]
 
 [[member]]
@@ -330,13 +352,21 @@ standards = ["OpenADR 3.1"]
 
 [[member]]
 id = "cim-kit"
-path = "../../cim-kit"
 kind = "protocol"
 layer = "grid"
 domain = "energy"
 status = "active"
 role = "IEC Common Information Model and CGMES 3 for power systems — the grid model fms reads its feeders from."
 standards = ["IEC 61970", "IEC 61968", "CGMES 3.0"]
+
+[[member]]
+id = "uftp"
+kind = "protocol"
+layer = "grid"
+domain = "energy"
+status = "experimental"
+role = "UFTP 3.1 (USEF Flex Trading Protocol, LF Energy Shapeshifter), sans I/O: all 26 messages, CS1 (Ed25519) signing and a receive pipeline — the wire between a DSO that buys flexibility (fms) and an aggregator that sells it (flexpool)."
+standards = ["UFTP 3.1", "Shapeshifter"]
 
 # ── Charging & roaming ────────────────────────────────────────────────────
 
@@ -398,6 +428,7 @@ standards = ["DATEX II 3.7", "AFIR"]
 
 [[member]]
 id = "edifact"
+standards_crate = true
 kind = "protocol"
 layer = "market"
 domain = "energy"
@@ -417,12 +448,67 @@ standards = ["RFC 4130", "OASIS ebMS3 / AS4", "BDEW AS4-Profil 1.2"]
 
 [[member]]
 id = "rubo4e"
+standards_crate = true
 kind = "protocol"
 layer = "market"
 domain = "energy"
 status = "core"
 role = "The BO4E object model, generated from upstream JSON Schema, with check-digit-validated MaLo/MeLo/NeLo/EIC/OBIS IDs."
 standards = ["BO4E v202607"]
+
+# Developed in mako's workspace (`home = "mako"`) and published on their own:
+# standalone (G9), and they name no stack contract. The matrix counts their lines
+# with mako.
+
+[[member]]
+id = "edi-energy"
+home = "mako"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "core"
+role = "EDI@Energy EDIFACT parser, validator and builder, with the message and application guides read from BDEW's published MIGs and AHBs."
+standards = ["EDI@Energy (UTILMD, MSCONS, INVOIC, REMADV, APERAK, …)"]
+
+[[member]]
+id = "dvgw-edi"
+home = "mako"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "active"
+role = "DVGW EDIFACT for the gas transport market: ALOCAT, NOMINT, NOMRES and SSQNOT."
+standards = ["DVGW EDIFACT (KoV Gas)"]
+
+[[member]]
+id = "redispatch-xml"
+home = "mako"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "active"
+role = "Redispatch 2.0 XML parser and validator: the nine document types of the BDEW specification."
+standards = ["Redispatch 2.0 (BDEW XML)"]
+
+[[member]]
+id = "energy-api"
+home = "mako"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "active"
+role = "BDEW API web services for electricity: typed REST and WebSocket clients and an Axum server."
+standards = ["EDI@Energy API-Webdienste Strom"]
+
+[[member]]
+id = "entsoe-edi"
+home = "mako"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "early"
+role = "ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO."
+standards = ["ENTSO-E ESS 2.3"]
 
 # ── Telecom interfaces ────────────────────────────────────────────────────
 
@@ -437,6 +523,7 @@ standards = ["WBCI", "S/PRI", "§59 TKG"]
 
 [[member]]
 id = "rutmf"
+standards_crate = true
 kind = "protocol"
 layer = "telecom"
 domain = "telco"
@@ -463,6 +550,15 @@ domain = "shared"
 status = "core"
 role = "The checkable reference for German metering quantities: exact decimals, 23/25-hour days, the 06:00 gas day, every rule cited by clause."
 standards = ["MsbG", "EnWG", "EEG", "HeizkostenV"]
+
+[[member]]
+id = "flexibility"
+kind = "library"
+layer = "evidence"
+domain = "energy"
+status = "early"
+role = "Grid flexibility as exact, replayable arithmetic: limits, schedules and envelopes in one sign convention, versioned baseline methods, and the settlement of delivered flexibility that DSO and aggregator both recompute."
+standards = ["UFTP 3.1", "Network Code on Demand Response"]
 
 [[member]]
 id = "meterstore"
@@ -559,3 +655,102 @@ domain = "shared"
 status = "early"
 role = "Raw layer-2 Ethernet I/O: whole frames on a named interface, with a TPACKET_V3 receive ring — the transport under GOOSE and Sampled Values."
 standards = ["IEEE 802.3"]
+
+[[member]]
+id = "schemreg"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "experimental"
+role = "Async schema-registry client for Kafka: Confluent framing (schema ID, GUID, header), Apicurio v3 and AWS Glue — the compatibility check behind every event schema on the wire."
+standards = ["Confluent Schema Registry API", "Apicurio Registry v3"]
+
+# ── Lakehouse (experimental) ─────────────────────────────────────────────
+
+[[member]]
+id = "rustberg"
+kind = "library"
+layer = "data"
+domain = "shared"
+status = "experimental"
+role = "Policy-first Iceberg REST catalog: Cedar on every request, row and column restrictions with scan plans that name only permitted files, scoped storage credentials, and an audit trail of every grant."
+standards = ["Apache Iceberg REST Catalog", "Apache Iceberg v1–v3", "Cedar"]
+
+[[member]]
+id = "bergman"
+kind = "library"
+layer = "data"
+domain = "shared"
+status = "experimental"
+role = "Rust-native Iceberg maintenance: compaction, delete-file and deletion-vector retirement, snapshot expiry, manifest re-packing, orphan cleanup — the steps that turn a logical erasure into a physical one."
+standards = ["Apache Iceberg v1–v3"]
+
+[[member]]
+id = "rustcdc"
+kind = "library"
+layer = "data"
+domain = "shared"
+status = "experimental"
+role = "Change data capture behind one Source trait (PostgreSQL, MySQL, MariaDB, SQL Server, Snowflake), one envelope and one checkpoint model; the server lands changes in Kafka or Iceberg."
+standards = ["PostgreSQL logical replication", "MySQL binlog", "Apache Iceberg"]
+
+# ─────────────────────────────────────────────────────────── policies ──
+# G9: dependencies point down, never sideways. `just check` refuses a platform
+# that depends on another platform's internal crate, and a cross-domain platform
+# that depends on a sector crate (one whose domain is not `shared`), except a
+# standards crate. G9 judges a crate by what it depends on, not by the workspace
+# it lives in: a crate listed below is standalone although it is developed in a
+# platform's repository, and `just matrix` checks that it depends on no platform
+# crate that is not listed too. A known violation goes in `[[policy.g9.exception]]`
+# with the roadmap item that removes it; a new one fails the check. There is none.
+
+[[policy.g9.standalone]]
+crate = "energy-api"     # BDEW API-Webdienste; rubo4e and generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "edi-energy"     # EDI@Energy; edifact, rubo4e and generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "dvgw-edi"       # DVGW gas EDIFACT; edifact and generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "redispatch-xml" # Redispatch 2.0 XML; generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "entsoe-edi"     # ENTSO-E ESS schedules; rubo4e and generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "mako-fristen"   # BDEW Werktage and the MaKo calendar; time only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "ems-core"       # units, assets, measurements; metering and generic crates
+home  = "ems"
+
+[[policy.g9.standalone]]
+crate = "ems-grid"
+home  = "ems"
+
+[[policy.g9.standalone]]
+crate = "ems-drv"        # device adapters over the protocol crates
+home  = "ems"
+
+# Third-party versions every member shares. Reported by `just matrix` and on the
+# site's version matrix; `just check` enforces them once `enforce = true`.
+[policy.baseline]
+enforce = false
+tokio = "1"
+axum = "0.8"
+sqlx = "0.9"
+reqwest = "0.13"
+jiff = "1"
+sha2 = "0.11"
+quick-xml = "0.42"
+schemars = "1"
+thiserror = "2"
+standardwebhooks = "1"

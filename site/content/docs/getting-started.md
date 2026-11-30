@@ -50,7 +50,7 @@ role:
 | Grid operations (§14a) | fms | see the [fms docs](https://hupe1980.github.io/fms) |
 | Fibre and telco | telco | see the telco repository's `site/` |
 | Sales, partners, call centre | esales | `just demo`, then sign in as **Innendienst** |
-| Field work and contractors | fieldlink | the [playground](https://hupe1980.github.io/fieldlink/playground/) runs in the browser; `cargo install --path crates/fieldlink-cli` for the CLI |
+| Field work and contractors | fieldlink | `cargo install fieldlink` for the CLI; the [repository](https://github.com/hupe1980/fieldlink) has the demo |
 
 ## Use a single crate
 

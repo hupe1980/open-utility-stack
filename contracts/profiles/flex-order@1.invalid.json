@@ -1,0 +1,41 @@
+[
+  {
+    "why": "a solicited order without the offer it orders",
+    "drop": [
+      "flex_offer"
+    ]
+  },
+  {
+    "why": "no order reference",
+    "drop": [
+      "client_reference"
+    ]
+  },
+  {
+    "why": "a price as a JSON number",
+    "set": {
+      "price": {
+        "currency": "EUR",
+        "value": 180,
+        "scale": 2
+      }
+    }
+  },
+  {
+    "why": "overlapping ISP spans",
+    "set": {
+      "isps": [
+        {
+          "start": 69,
+          "duration": 5,
+          "power": -2000000
+        },
+        {
+          "start": 70,
+          "duration": 1,
+          "power": -1000000
+        }
+      ]
+    }
+  }
+]

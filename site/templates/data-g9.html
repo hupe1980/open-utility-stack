@@ -1,0 +1,9 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+{%- if m.g9 | length == 0 %}
+<p class="ok">No sideways dependencies: every platform depends only on standalone and standards crates (G9).</p>
+{%- else %}
+<p class="warn"><strong>{{ m.g9 | length }} sideways dependencies</strong> (G9: dependencies point down, never sideways). Each is listed as an exception until the roadmap item that removes it; a new one fails <code>just check</code>.</p>
+<table><thead><tr><th>Platform</th><th>Depends on</th><th>Crate</th><th>Until</th></tr></thead><tbody>
+{%- for v in m.g9 %}<tr><td>{{ v.from }}</td><td>{{ v.to }}</td><td><code>{{ v.crate }}</code></td><td>{{ v.exception | default(value="not allowed") }}</td></tr>{% endfor %}
+</tbody></table>
+{%- endif %}

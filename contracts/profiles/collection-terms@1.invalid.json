@@ -1,0 +1,11 @@
+[
+  { "why": "a minimum as a bare number without a currency", "set": { "minimum": { "at_least": "100" } } },
+  { "why": "no minimum at all", "set": { "minimum": {} } },
+  { "why": "a lead unit the stack does not define", "set": { "threat_lead": { "days": 28, "unit": "werktage" } } },
+  { "why": "a plan on a contract that cannot be suspended", "set": { "suspension": false } },
+  { "why": "the old version field instead of the profile", "set": { "version": 1 }, "drop": ["profile"] },
+  { "why": "a contract reference without the producer prefix", "set": { "contract": "V-77" } },
+  { "why": "a claim nature outside civil and public", "set": { "claim_nature": "tax" } },
+  { "why": "no legal basis", "set": { "legal_basis": [] } },
+  { "why": "a block id with spaces", "set": { "blocks": { "threat": [ { "id": "Ein wand", "text": "x" } ] } } }
+]

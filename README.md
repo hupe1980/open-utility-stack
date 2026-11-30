@@ -1,65 +1,89 @@
-# Open Utility Stack ⚡
+<p align="center">
+  <img src="site/static/favicon.svg" alt="" width="72" height="72">
+</p>
 
-**The open, verifiable operating system for the multi-utility.**
+<h1 align="center">Open Utility Stack</h1>
 
-Open Utility Stack is the umbrella over **nine platforms** that run a European
-multi-utility across **energy, e-mobility and telco**, and the **37 protocol, library and
-runtime crates** they are built from:
+<p align="center"><b>The open, verifiable operating system for the multi-utility.</b></p>
 
-| Platform | Domain | What it runs |
+<p align="center">
+  🌐 <a href="https://hupe1980.github.io/open-utility-stack">Website</a> ·
+  📚 <a href="https://hupe1980.github.io/open-utility-stack/docs/">Docs</a> ·
+  📜 <a href="https://hupe1980.github.io/open-utility-stack/docs/contracts/">Contracts</a> ·
+  🗺️ <a href="https://hupe1980.github.io/open-utility-stack/docs/roadmap/">Roadmap</a> ·
+  🤖 <a href="https://hupe1980.github.io/open-utility-stack/llms.txt">llms.txt</a>
+</p>
+
+> 🧪 **Experimental.** Every member is pre-1.0 and none runs in production yet. APIs and
+> contracts can change. Test with your counterparties before production use.
+
+Ten platforms run what a European Stadtwerk does across **energy, e-mobility and
+telco**. They are built from standalone Rust protocol and library crates, each useful
+without any platform, and meet only through published contracts.
+
+## 🧩 The platforms
+
+| | Platform | What it runs |
 |---|---|---|
-| [mako](https://github.com/hupe1980/mako) | Energy | Market communication and settlement for electricity and gas |
-| [imsys](https://github.com/hupe1980/imsys) | Energy | Smart-meter gateway administration (BSI TR-03109) |
-| [ems](https://github.com/hupe1980/ems) | Energy | Home, building and site energy management (§14a, dynamic tariffs) |
-| [fms](https://github.com/hupe1980/fms) | Energy | DSO flexibility management for the low-voltage grid |
-| [flexpool](https://github.com/hupe1980/flexpool) | Energy | Virtual power plant for wholesale, balancing and Redispatch |
-| [emob](https://github.com/hupe1980/emob) | E-mobility | CPO and eMSP back office with Eichrecht and roaming |
-| [telco](https://github.com/hupe1980/telco) | Telco | Fibre and telco billing |
-| [esales](https://github.com/hupe1980/esales) | Cross-domain | Sales, CRM, checkout and partner commission for every product line |
-| [fieldlink](https://github.com/hupe1980/fieldlink) | Cross-domain | Contracted field work: eligibility, visit evidence, acceptance, weekly statements |
+| ⚡ | [mako](https://github.com/hupe1980/mako) | Market communication and settlement for electricity and gas |
+| ⚡ | [imsys](https://github.com/hupe1980/imsys) | Smart-meter gateway administration (BSI TR-03109) |
+| ⚡ | [ems](https://github.com/hupe1980/ems) | Home, building and site energy management (§ 14a, dynamic tariffs) |
+| ⚡ | [fms](https://github.com/hupe1980/fms) | DSO flexibility management for the low-voltage grid |
+| ⚡ | [flexpool](https://github.com/hupe1980/flexpool) | Virtual power plant for wholesale, balancing and Redispatch |
+| 🔌 | [emob](https://github.com/hupe1980/emob) | CPO and eMSP back office with Eichrecht and roaming |
+| 📡 | [telco](https://github.com/hupe1980/telco) | Fibre and telco billing |
+| 🤝 | [esales](https://github.com/hupe1980/esales) | Sales, CRM, checkout and partner commission · 🚧 *coming soon* |
+| 🤝 | [fieldlink](https://github.com/hupe1980/fieldlink) | Contracted field work: visits, evidence, acceptance, statements |
+| 🤝 | [konto](https://github.com/hupe1980/konto) | One customer account for every sector: ledger, payments, dunning, one bill |
 
-Membership is the list in [`stack.toml`](stack.toml), maintained by hand.
+⚡ energy · 🔌 e-mobility · 📡 telco · 🤝 cross-domain. Every platform is an optional
+reference implementation; replace any of them.
 
-This repository holds no product code. It holds the **map**:
+## 🧱 The crates
+
+Below the platforms sit the crates, by layer: device & building, grid & field, charging
+& roaming, market communication, telecom interfaces, quantities, money & ledger,
+security, runtime and an experimental lakehouse. The
+[catalogue](https://hupe1980.github.io/open-utility-stack/docs/catalogue/) lists each
+one with its version, status and standards.
+
+## 📜 The contracts
+
+Platforms exchange role contracts: JSON Schemas with examples and cases they must
+refuse, routed by URN as the CloudEvent's `dataschema`. A vendor system that follows
+them takes a platform's place.
+
+```sh
+uv run contracts/check.py order@1 your.json
+```
+
+## 🗂️ This repository
+
+It holds no product code, only the map:
 
 | Path | What it is |
 |---|---|
-| [`stack.toml`](stack.toml) | The canonical manifest: every member, its layer, status, role and the standards it implements |
-| [`scripts/matrix.py`](scripts/matrix.py) | Reads the sibling checkouts and builds the live matrix: versions, commits, tests, dependency edges, **version drift** |
-| [`site/`](site/) | The landing page and documentation — [hupe1980.github.io/open-utility-stack](https://hupe1980.github.io/open-utility-stack) |
-| `concepts/` | Strategy and roadmap. Local only, gitignored, like in every member repository |
+| [`stack.toml`](stack.toml) | Every member: layer, status, role and standards. Membership is this list |
+| [`contracts/`](contracts/) | The role contracts and their checker |
+| [`calendar.toml`](calendar.toml) | The regulatory dates the roadmap follows |
+| [`scripts/matrix.py`](scripts/matrix.py) | Builds the live matrix from the member checkouts: versions, drift, Bronze checks, `llms.txt` |
+| [`site/`](site/) | The website and documentation |
 
-## Use it
+## 🚀 Use it
 
-The workspace expects the members to be checked out next to it
-(`../mako`, `../emob`, …). `cim-kit` lives one level up.
+Check the members out next to this repository (`../mako`, `../emob`, …), then:
 
 ```sh
-just matrix   # rebuild site/data/matrix.json and print the drift report
-just check    # same, exit 1 if any member depends on an outdated version of another
-just status   # branch, dirty state and last commit for every member
-just serve    # the site on http://127.0.0.1:1111
+just matrix     # rebuild the matrix and print the drift report
+just check      # the same, failing on drift or a passed calendar date
+just contracts  # check every contract schema, example and refused case
+just status     # branch, dirty state and last commit of every member
+just serve      # the site on http://127.0.0.1:1111
 ```
 
-Python ≥ 3.11 (standard library only), [`just`](https://just.systems) and
-[`zola`](https://www.getzola.org) are all it needs.
+Needs Python ≥ 3.11, [`just`](https://just.systems), [`zola`](https://www.getzola.org)
+and, for the contracts, [`uv`](https://docs.astral.sh/uv/).
 
-## The layers
-
-| Layer | Members |
-|---|---|
-| Platforms | mako, imsys, ems, fms, flexpool, emob, telco, esales, fieldlink |
-| Device & building | eebus, s2-kit, cls-eedi, dlms-cosem-kit, sml-kit, mbus-kit, matter-kit, knx, bacnet-kit, opcua-kit |
-| Grid & field | iec61850-kit, iec60870, openadr, cim-kit |
-| Charging & roaming | iso15118, ocpp-kit, ocpi-kit, oicp-kit, ocmf, datex2 |
-| Market communication | edifact, asx, rubo4e |
-| Telecom interfaces | telco-interop, rutmf, mediation |
-| Quantities | metering, meterstore |
-| Money & ledger | billing, en16931, sepa, doubleentry |
-| Security | utility-pki |
-| Runtime | agentplane, krafka, chronix, rawether |
-
-
-## License
+## ⚖️ License
 
 MIT OR Apache-2.0, like every member.

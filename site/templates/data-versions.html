@@ -1,4 +1,4 @@
 {%- set m = load_data(path="data/matrix.json") -%}
 <table class="matrix"><thead><tr><th>Member</th><th>Layer</th><th>Status</th><th>Version</th><th class="r">Tests</th><th class="r">Commits</th><th>Last change</th></tr></thead><tbody>
-{%- for p in m.members %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ p.id }}">{{ p.name }}</a></td><td>{{ p.layer }}</td><td><span class="badge {{ p.status }}">{{ p.status }}</span></td><td><code>{{ p.version }}</code></td><td class="r">{{ p.tests }}</td><td class="r">{{ p.commits }}</td><td>{{ p.last }}</td></tr>{% endfor %}
+{%- for p in m.members %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ p.id }}">{{ p.name }}</a></td><td>{{ p.layer }}</td><td><span class="badge {{ p.status }}">{{ p.status }}</span></td><td><code>{{ p.version }}</code>{% if p.unreleased %} <small>unreleased</small>{% endif %}</td><td class="r">{{ p.tests }}</td><td class="r">{{ p.commits }}</td><td>{{ p.last }}</td></tr>{% endfor %}
 </tbody></table>

@@ -1,0 +1,200 @@
+# Every contract the umbrella owns. Ports and events stay in their owner's
+# repository and are listed there; this file holds the role contracts and the
+# common definitions they share (conventions G1).
+#
+# A profile's `dataschema` URI is its schema's `$id`: `urn:open-utility-stack:<name>:<major>`.
+# An additive change keeps the URI (producer schemas are closed, so the change is
+# checked compatible in CI); a breaking change is a new major and a new URI.
+#
+# `classification` is what every event carrying the profile sets in its envelope
+# (conventions CE-6): `dataclassification` always; `dataregulation` and
+# `datacategory` when the data is about a person. A reference to a person's contract
+# or account is personal data, so most profiles are GDPR-regulated.
+
+[[common]]
+name = "money"
+version = 1
+schema = "common/money.schema.json"
+
+[[common]]
+name = "time"
+version = 1
+schema = "common/time.schema.json"
+
+[[common]]
+name = "reference"
+version = 1
+schema = "common/reference.schema.json"
+
+[[common]]
+name = "flex"
+version = 1
+schema = "common/flex.schema.json"
+
+[[profile]]
+name = "rated-charge"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/rated-charge@1.schema.json"
+example = "profiles/rated-charge@1.example.json"
+examples = ["profiles/rated-charge@1.reverse-charge.example.json", "profiles/rated-charge@1.not-subject.example.json", "profiles/rated-charge@1.correction.example.json"]
+invalid = "profiles/rated-charge@1.invalid.json"
+emitted_by = ["energy rating (mako billingd)"]
+consumed_by = ["invoice settlement (mako billingd)", "the account system (konto)"]
+probe = "profiles/check-rated-charge.py"
+standard = "TMF635 Usage v5"
+
+[[profile]]
+name = "product-lifecycle"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/product-lifecycle@1.schema.json"
+example = "profiles/product-lifecycle@1.example.json"
+invalid = "profiles/product-lifecycle@1.invalid.json"
+standard = "TMF637 Product Inventory v5"
+emitted_by = ["the contract system (mako vertragd, telco contractd, emob)"]
+consumed_by = ["the sales system (esales)", "the account system (konto)"]
+
+[[profile]]
+name = "order"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/order@1.schema.json"
+example = "profiles/order@1.example.json"
+invalid = "profiles/order@1.invalid.json"
+standard = "TMF622 Product Ordering v5"
+emitted_by = ["the contract system (mako vertragd)"]
+consumed_by = ["the sales system (esales)", "the account system (konto)"]
+
+[[profile.document]]
+defs = "Request"
+example = "profiles/order@1.request.example.json"
+invalid = "profiles/order@1.request.invalid.json"
+
+[[profile]]
+name = "appointment"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/appointment@1.schema.json"
+example = "profiles/appointment@1.example.json"
+invalid = "profiles/appointment@1.invalid.json"
+standard = "TMF646 Appointment v4"
+emitted_by = ["the field-service system (fieldlink, or any vendor system)"]
+consumed_by = ["the sales system (esales)", "the telco contract system (telco contractd)"]
+
+[[profile]]
+name = "collection-terms"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/collection-terms@1.schema.json"
+example = "profiles/collection-terms@1.example.json"
+invalid = "profiles/collection-terms@1.invalid.json"
+standard = "none (stack's own; the rules cite § 19 StromGVV, §§ 41f, 41g EnWG, § 61 TKG, AVBFernwärmeV § 33, AVBWasserV § 33)"
+emitted_by = ["every contract system (mako vertragd, telco contractd, a heat or water engine)"]
+consumed_by = ["the account system (konto, konto-collect)"]
+
+[[profile]]
+name = "bill-section"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/bill-section@1.schema.json"
+example = "profiles/bill-section@1.example.json"
+invalid = "profiles/bill-section@1.invalid.json"
+standard = "none (stack's own; carries § 40 EnWG, § 62 TKG, AVBWasserV, AVBFernwärmeV and FFVAV content)"
+emitted_by = ["every contract system (mako, telco, emob)"]
+consumed_by = ["the account system (konto)"]
+
+[[profile]]
+name = "bill"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/bill@1.schema.json"
+example = "profiles/bill@1.example.json"
+invalid = "profiles/bill@1.invalid.json"
+digest = "sha256:29910f2fa36bb69a2f419edfead0be64622d9ae4b4153b5d261c1a0787555e23"
+standard = "TMF678 Customer Bill v5, with the EN 16931 invoice attached"
+emitted_by = ["the account system (konto)"]
+consumed_by = ["the customer portal", "anyone who wants to verify a bill"]
+
+[[profile]]
+name = "flex-request"
+version = 1
+classification = { dataclassification = "internal" }
+schema = "profiles/flex-request@1.schema.json"
+example = "profiles/flex-request@1.example.json"
+invalid = "profiles/flex-request@1.invalid.json"
+standard = "UFTP 3.1 FlexRequest (§ 4.2.24)"
+emitted_by = ["the DSO role (fms)"]
+consumed_by = ["aggregators (flexpool)"]
+
+[[profile]]
+name = "flex-offer"
+version = 1
+classification = { dataclassification = "confidential" }
+schema = "profiles/flex-offer@1.schema.json"
+example = "profiles/flex-offer@1.example.json"
+invalid = "profiles/flex-offer@1.invalid.json"
+standard = "UFTP 3.1 FlexOffer (§ 4.2.26)"
+emitted_by = ["aggregators (flexpool)"]
+consumed_by = ["the DSO role (fms)"]
+
+[[profile]]
+name = "flex-prognosis"
+version = 1
+classification = { dataclassification = "confidential" }
+schema = "profiles/flex-prognosis@1.schema.json"
+example = "profiles/flex-prognosis@1.example.json"
+invalid = "profiles/flex-prognosis@1.invalid.json"
+standard = "UFTP 3.1 D-Prognosis"
+emitted_by = ["aggregators (flexpool)"]
+consumed_by = ["the DSO role (fms), for `dprognosis@1` settlements"]
+
+[[profile]]
+name = "flex-order"
+version = 1
+classification = { dataclassification = "confidential" }
+schema = "profiles/flex-order@1.schema.json"
+example = "profiles/flex-order@1.example.json"
+invalid = "profiles/flex-order@1.invalid.json"
+standard = "UFTP 3.1 FlexOrder (§ 4.2.27)"
+emitted_by = ["the DSO role (fms)"]
+consumed_by = ["aggregators (flexpool), then the device path"]
+
+[[profile]]
+name = "flex-settlement"
+version = 1
+classification = { dataclassification = "confidential" }
+schema = "profiles/flex-settlement@1.schema.json"
+example = "profiles/flex-settlement@1.example.json"
+digest = "sha256:d562cf9b2746a1e4ce52762045a20b46a865556708f0f0586f5c9972c22ae151"
+invalid = "profiles/flex-settlement@1.invalid.json"
+standard = "UFTP 3.1 FlexOrderSettlement (§ 4.2.28), computed as § 2.6"
+emitted_by = ["the DSO role (fms)"]
+consumed_by = ["aggregators (flexpool), the account system (konto)"]
+
+[[profile]]
+name = "erasure"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/erasure@1.schema.json"
+example = "profiles/erasure@1.example.json"
+invalid = "profiles/erasure@1.invalid.json"
+standard = "none (stack's own; Art. 17(2) and Art. 19 GDPR)"
+emitted_by = ["every role that holds personal data (esales, konto, mako, telco, emob, fieldlink)"]
+consumed_by = ["every consumer of that role's events"]
+
+[[profile.document]]
+defs = "Confirmation"
+example = "profiles/erasure@1.confirmation.example.json"
+invalid = "profiles/erasure@1.confirmation.invalid.json"
+
+[[profile]]
+name = "flex-register"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/flex-register@1.schema.json"
+example = "profiles/flex-register@1.example.json"
+invalid = "profiles/flex-register@1.invalid.json"
+standard = "none yet (the shapes the EU network code on demand response will require)"
+emitted_by = ["the DSO role (fms), served read-only"]
+consumed_by = ["service providers (flexpool)", "the DSO's own flex-request@1 and flex-order@1"]

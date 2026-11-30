@@ -1,6 +1,6 @@
 +++
 title = "Platforms"
-description = "The nine deployable estates: what each runs, for whom, and which crates it is built from."
+description = "The ten deployable estates: what each runs, for whom, and which crates it is built from."
 weight = 21
 [extra]
 data = "platforms"
@@ -107,6 +107,18 @@ answered with reasons: „Darf er?" (may this firm and this Monteur do it on thi
 week's sealed statement owes). The Monteur works in a phone's browser. Each job ends in
 a signed Akte that verifies offline, and every change is a CloudEvent. One service runs
 meter exchange, fibre repair, commissioning and site inspection side by side.
+"""
+konto = """
+**One customer account for every sector, and the bill that proves itself.**
+
+
+Party, contract account, ledger, payments, dunning and the bill. The engines (mako for
+energy, telco for fibre, emob for charging) keep their contracts and rate their usage;
+konto takes the rated charges and their bill sections and issues one bill per account.
+Every bill can be recomputed by anyone: its totals add up line by line, and its digest
+is published, so a customer, an auditor or a probe can check it. Dunning ends in a
+proposed suspension that the engine carries out under its own law; konto never decides
+it.
 """
 +++
 

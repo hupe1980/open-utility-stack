@@ -12,7 +12,6 @@ short = "Market landscape"
 | | Migrate | Rent | Verify |
 |---|---|---|---|
 | **Model** | One incumbent suite for the whole company | A closed cloud platform, licensed per customer | Open components, adopted one seam at a time |
-| **Examples** | SAP S/4HANA Utilities, Schleupen, Wilken | Kraken | Open Utility Stack |
 | **Strength** | Completeness, ecosystem of partners | Speed, customer experience, product iteration | Openness, verifiability, no lock-in, regulatory depth cited to source |
 | **Cost of change** | A multi-year migration | A big-bang move into someone else's platform | One seam at a time, next to what you run |
 | **Who controls the roadmap** | The vendor | The vendor | You, the community, and the regulator's calendar |

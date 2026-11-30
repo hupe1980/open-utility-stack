@@ -1,17 +1,22 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-11-30",
   "totals": {
-    "members": 46,
-    "present": 46,
-    "rust_loc": 4568156,
-    "tests": 41279,
-    "commits": 2003,
-    "standards": 103,
-    "edges": 68,
-    "platforms": 9,
-    "drift": 14,
-    "tests_label": "41k",
-    "rust_loc_label": "4.6M"
+    "members": 58,
+    "present": 58,
+    "rust_loc": 5038564,
+    "tests": 47676,
+    "commits": 2466,
+    "standards": 122,
+    "edges": 95,
+    "platforms": 10,
+    "drift": 10,
+    "bronze": 12,
+    "g9": 0,
+    "g9_new": 0,
+    "off_baseline": 11,
+    "d018": 0,
+    "tests_label": "48k",
+    "rust_loc_label": "5.0M"
   },
   "domains": [
     {
@@ -62,7 +67,7 @@
       "id": "market",
       "order": 5,
       "name": "Market communication",
-      "blurb": "Business-to-business messaging between market roles: EDIFACT over AS4 and the BO4E object model."
+      "blurb": "Business-to-business messaging between market roles: EDIFACT over AS4, the BO4E object model, and the German message formats — EDI@Energy, DVGW gas nominations, Redispatch 2.0, the BDEW API web services and the TSOs' ESS schedules."
     },
     {
       "id": "telecom",
@@ -93,6 +98,12 @@
       "order": 10,
       "name": "Runtime",
       "blurb": "General-purpose infrastructure the platforms run on: the agent runtime, Kafka, time-series storage, raw Ethernet. Nothing utility-specific."
+    },
+    {
+      "id": "data",
+      "order": 11,
+      "name": "Lakehouse",
+      "blurb": "Experimental. An Apache Iceberg lakehouse over the platforms' events and history: a policy-enforcing catalog, table maintenance that makes erasure physical, change data capture. Derived and read-only — never a shared operational database."
     }
   ],
   "members": [
@@ -118,15 +129,18 @@
       "repo": "https://github.com/hupe1980/mako",
       "docs": "https://hupe1980.github.io/mako",
       "present": true,
-      "version": "0.47.0",
+      "version": "0.49.0",
       "has_site": true,
-      "commits": 341,
-      "last": "2026-11-26",
-      "rust_loc": 861528,
-      "tests": 9171,
+      "commits": 343,
+      "last": "2026-11-30",
+      "rust_loc": 880253,
+      "tests": 9335,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
+          "crates": [
+            "agentplane"
+          ],
           "req": "0.61",
           "exact": false,
           "current": "0.61.0",
@@ -134,6 +148,9 @@
         },
         "asx": {
           "crate": "asx",
+          "crates": [
+            "asx"
+          ],
           "req": "0.21",
           "exact": false,
           "current": "0.21.0",
@@ -141,20 +158,49 @@
         },
         "billing": {
           "crate": "billing",
-          "req": "0.16.0",
+          "crates": [
+            "billing"
+          ],
+          "req": "0.17.0",
           "exact": false,
-          "current": "0.16.0",
+          "current": "0.17.0",
           "lagging": false
         },
         "doubleentry": {
           "crate": "doubleentry",
-          "req": "0.9.0",
+          "crates": [
+            "doubleentry"
+          ],
+          "req": "0.10.0",
           "exact": false,
-          "current": "0.9.0",
+          "current": "0.10.0",
+          "lagging": false
+        },
+        "dvgw-edi": {
+          "crate": "dvgw-edi",
+          "crates": [
+            "dvgw-edi"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.49.0",
+          "lagging": false
+        },
+        "edi-energy": {
+          "crate": "edi-energy",
+          "crates": [
+            "edi-energy"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.49.0",
           "lagging": false
         },
         "edifact": {
           "crate": "edifact",
+          "crates": [
+            "edifact"
+          ],
           "req": "~0.20",
           "exact": false,
           "current": "0.20.0",
@@ -162,34 +208,50 @@
         },
         "en16931": {
           "crate": "en16931",
-          "req": "0.10.0",
+          "crates": [
+            "en16931",
+            "en16931-formats"
+          ],
+          "req": "0.11.0",
           "exact": false,
-          "current": "0.10.1",
+          "current": "0.11.0",
           "lagging": false
         },
         "krafka": {
           "crate": "krafka",
-          "req": "0.28",
+          "crates": [
+            "krafka"
+          ],
+          "req": "0.32.1",
           "exact": false,
           "current": "0.32.1",
-          "lagging": true
+          "lagging": false
         },
         "metering": {
           "crate": "metering",
-          "req": "0.25",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29",
           "exact": false,
-          "current": "0.26.0",
-          "lagging": true
+          "current": "0.29.1",
+          "lagging": false
         },
         "meterstore": {
           "crate": "meterstore",
-          "req": "0.16",
+          "crates": [
+            "meterstore"
+          ],
+          "req": "0.21.0",
           "exact": false,
-          "current": "0.18.1",
-          "lagging": true
+          "current": "0.21.0",
+          "lagging": false
         },
         "rubo4e": {
           "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
           "req": "0.15.0",
           "exact": false,
           "current": "0.15.0",
@@ -197,13 +259,41 @@
         },
         "sepa": {
           "crate": "sepa",
+          "crates": [
+            "sepa"
+          ],
           "req": "0.10",
           "exact": false,
           "current": "0.10.0",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {
+        "entsoe-edi": {
+          "crate": "entsoe-edi",
+          "crates": [
+            "entsoe-edi"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.49.0",
+          "lagging": false
+        }
+      },
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "smgw",
@@ -222,43 +312,89 @@
       "repo": "https://github.com/hupe1980/imsys",
       "docs": "https://hupe1980.github.io/imsys",
       "present": true,
-      "version": "0.5.0",
+      "version": "0.6.0",
       "has_site": true,
-      "commits": 6,
-      "last": "2026-11-24",
-      "rust_loc": 22575,
-      "tests": 166,
+      "commits": 15,
+      "last": "2026-11-30",
+      "rust_loc": 28990,
+      "tests": 213,
       "deps": {
         "cls-eedi": {
           "crate": "cls-eedi",
-          "req": "0.1.0",
-          "exact": false,
-          "current": "0.1.0",
-          "lagging": false
-        },
-        "dlms-cosem-rs": {
-          "crate": "dlms-cosem-kit",
+          "crates": [
+            "cls-eedi"
+          ],
           "req": "0.3",
           "exact": false,
           "current": "0.3.0",
           "lagging": false
         },
+        "dlms-cosem-kit": {
+          "crate": "dlms-cosem-kit",
+          "crates": [
+            "dlms-cosem-kit"
+          ],
+          "req": "0.4",
+          "exact": false,
+          "current": "0.4.0",
+          "lagging": false
+        },
         "eebus": {
           "crate": "eebus",
-          "req": "0.14",
+          "crates": [
+            "eebus"
+          ],
+          "req": "0.16",
           "exact": false,
-          "current": "0.14.0",
+          "current": "0.16.0",
           "lagging": false
         },
         "iec61850-kit": {
           "crate": "iec61850-kit",
+          "crates": [
+            "iec61850-kit"
+          ],
           "req": "0.8",
           "exact": false,
-          "current": "0.8.0",
+          "current": "0.8.1",
+          "lagging": false
+        },
+        "mbus-kit": {
+          "crate": "mbus-kit",
+          "crates": [
+            "mbus-kit"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.4.0",
+          "lagging": true
+        },
+        "sml-kit": {
+          "crate": "sml-kit",
+          "crates": [
+            "sml-kit"
+          ],
+          "req": "0.1.2",
+          "exact": false,
+          "current": "0.1.2",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": false,
+          "B8": true
+        }
+      }
     },
     {
       "id": "ems",
@@ -278,15 +414,18 @@
       "repo": "https://github.com/hupe1980/ems",
       "docs": "https://hupe1980.github.io/ems",
       "present": true,
-      "version": "0.9.0",
+      "version": "0.12.0",
       "has_site": true,
-      "commits": 40,
-      "last": "2026-11-25",
-      "rust_loc": 143665,
-      "tests": 1505,
+      "commits": 54,
+      "last": "2026-11-30",
+      "rust_loc": 148707,
+      "tests": 1579,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
+          "crates": [
+            "agentplane"
+          ],
           "req": "0.61",
           "exact": false,
           "current": "0.61.0",
@@ -294,6 +433,9 @@
         },
         "bacnet-kit": {
           "crate": "bacnet-kit",
+          "crates": [
+            "bacnet-kit"
+          ],
           "req": "0.1.0",
           "exact": false,
           "current": "0.1.0",
@@ -301,20 +443,29 @@
         },
         "chronix": {
           "crate": "chronix",
-          "req": "0.10",
+          "crates": [
+            "chronix"
+          ],
+          "req": "0.11",
           "exact": false,
-          "current": "0.10.0",
+          "current": "0.11.0",
           "lagging": false
         },
         "eebus": {
           "crate": "eebus",
-          "req": "0.13.1",
+          "crates": [
+            "eebus"
+          ],
+          "req": "0.16",
           "exact": false,
-          "current": "0.14.0",
-          "lagging": true
+          "current": "0.16.0",
+          "lagging": false
         },
         "knx": {
           "crate": "knx",
+          "crates": [
+            "knx"
+          ],
           "req": "0.1.1",
           "exact": false,
           "current": "0.1.1",
@@ -322,55 +473,100 @@
         },
         "matter-kit": {
           "crate": "matter-kit",
+          "crates": [
+            "matter-kit"
+          ],
           "req": "0.4",
+          "exact": false,
+          "current": "0.4.0",
+          "lagging": false
+        },
+        "mbus-kit": {
+          "crate": "mbus-kit",
+          "crates": [
+            "mbus-kit"
+          ],
+          "req": "0.4.0",
           "exact": false,
           "current": "0.4.0",
           "lagging": false
         },
         "metering": {
           "crate": "metering",
-          "req": "0.26",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29",
           "exact": false,
-          "current": "0.26.0",
+          "current": "0.29.1",
           "lagging": false
         },
         "meterstore": {
           "crate": "meterstore",
-          "req": "=0.18.1",
-          "exact": true,
-          "current": "0.18.1",
+          "crates": [
+            "meterstore"
+          ],
+          "req": "0.21",
+          "exact": false,
+          "current": "0.21.0",
           "lagging": false
         },
         "ocpp-kit": {
           "crate": "ocpp-kit",
-          "req": "0.8",
+          "crates": [
+            "ocpp-kit"
+          ],
+          "req": "0.9",
           "exact": false,
-          "current": "0.8.0",
+          "current": "0.9.0",
           "lagging": false
         },
         "opcua-kit": {
           "crate": "opcua-kit",
-          "req": "=0.2.0",
-          "exact": true,
+          "crates": [
+            "opcua-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
           "current": "0.2.0",
           "lagging": false
         },
         "openadr": {
           "crate": "openadr",
-          "req": "=0.6.0",
-          "exact": true,
-          "current": "0.7.0",
-          "lagging": true
+          "crates": [
+            "openadr"
+          ],
+          "req": "0.11",
+          "exact": false,
+          "current": "0.11.1",
+          "lagging": false
         },
         "s2-kit": {
           "crate": "s2-kit",
-          "req": "0.4",
+          "crates": [
+            "s2-kit"
+          ],
+          "req": "0.8",
           "exact": false,
-          "current": "0.4.0",
+          "current": "0.8.0",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "fms",
@@ -390,49 +586,98 @@
       "repo": "https://github.com/hupe1980/fms",
       "docs": "https://hupe1980.github.io/fms",
       "present": true,
-      "version": "0.2.0",
+      "version": "0.6.0",
       "has_site": true,
-      "commits": 2,
-      "last": "2026-11-22",
-      "rust_loc": 16887,
-      "tests": 138,
+      "commits": 15,
+      "last": "2026-11-30",
+      "rust_loc": 21553,
+      "tests": 184,
       "deps": {
         "cim-kit": {
           "crate": "cim-kit",
-          "req": "=0.4.1",
-          "exact": true,
-          "current": "0.4.1",
+          "crates": [
+            "cim-kit"
+          ],
+          "req": "0.6",
+          "exact": false,
+          "current": "0.6.0",
           "lagging": false
+        },
+        "energy-api": {
+          "crate": "energy-api",
+          "crates": [
+            "energy-api"
+          ],
+          "req": "0.48",
+          "exact": false,
+          "current": "0.49.0",
+          "lagging": true
+        },
+        "flexibility": {
+          "crate": "flexibility",
+          "crates": [
+            "flexibility"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": true
         },
         "iec60870": {
           "crate": "iec60870",
-          "req": "=0.2.0",
-          "exact": true,
-          "current": "0.2.0",
-          "lagging": false
-        },
-        "mako": {
-          "crate": "energy-api",
-          "req": "=0.46.0",
-          "exact": true,
-          "current": "0.47.0",
+          "crates": [
+            "iec60870"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.3.0",
           "lagging": true
         },
         "openadr": {
           "crate": "openadr",
-          "req": "=0.7.0",
-          "exact": true,
-          "current": "0.7.0",
+          "crates": [
+            "openadr"
+          ],
+          "req": "0.11.1",
+          "exact": false,
+          "current": "0.11.1",
+          "lagging": false
+        },
+        "uftp": {
+          "crate": "uftp",
+          "crates": [
+            "uftp"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
           "lagging": false
         }
       },
       "dev_deps": {
         "cls-eedi": {
           "crate": "cls-eedi",
-          "req": "=0.1.0",
-          "exact": true,
-          "current": "0.1.0",
-          "lagging": false
+          "crates": [
+            "cls-eedi"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": true
+        }
+      },
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": false,
+          "B8": true
         }
       }
     },
@@ -454,43 +699,90 @@
       "repo": "https://github.com/hupe1980/flexpool",
       "docs": "https://hupe1980.github.io/flexpool",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.4.0",
       "has_site": true,
-      "commits": 1,
-      "last": "2026-11-26",
-      "rust_loc": 26216,
-      "tests": 218,
+      "commits": 28,
+      "last": "2026-11-30",
+      "rust_loc": 34585,
+      "tests": 268,
       "deps": {
         "ems": {
           "crate": "ems-drv",
-          "req": "0.9",
+          "crates": [
+            "ems-core",
+            "ems-drv"
+          ],
+          "req": "0.11",
           "exact": false,
-          "current": "0.9.0",
+          "current": "0.12.0",
+          "lagging": true
+        },
+        "flexibility": {
+          "crate": "flexibility",
+          "crates": [
+            "flexibility"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
           "lagging": false
         },
         "iec60870": {
           "crate": "iec60870",
+          "crates": [
+            "iec60870"
+          ],
           "req": "0.2",
           "exact": false,
-          "current": "0.2.0",
-          "lagging": false
+          "current": "0.3.0",
+          "lagging": true
         },
         "metering": {
           "crate": "metering",
-          "req": "0.26",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29",
           "exact": false,
-          "current": "0.26.0",
+          "current": "0.29.1",
           "lagging": false
         },
         "rubo4e": {
           "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
           "req": "0.15",
           "exact": false,
           "current": "0.15.0",
           "lagging": false
+        },
+        "uftp": {
+          "crate": "uftp",
+          "crates": [
+            "uftp"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": false,
+          "B8": true
+        }
+      }
     },
     {
       "id": "emob",
@@ -512,15 +804,18 @@
       "repo": "https://github.com/hupe1980/emob",
       "docs": "https://hupe1980.github.io/emob",
       "present": true,
-      "version": "0.7.0",
+      "version": "0.9.1",
       "has_site": true,
-      "commits": 29,
-      "last": "2026-11-25",
-      "rust_loc": 166264,
-      "tests": 1422,
+      "commits": 34,
+      "last": "2026-11-30",
+      "rust_loc": 173297,
+      "tests": 1459,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
+          "crates": [
+            "agentplane"
+          ],
           "req": "0.61",
           "exact": false,
           "current": "0.61.0",
@@ -528,6 +823,9 @@
         },
         "datex2": {
           "crate": "datex2",
+          "crates": [
+            "datex2"
+          ],
           "req": "0.3",
           "exact": false,
           "current": "0.3.0",
@@ -535,27 +833,40 @@
         },
         "doubleentry": {
           "crate": "doubleentry",
-          "req": "0.9",
+          "crates": [
+            "doubleentry"
+          ],
+          "req": "0.10",
           "exact": false,
-          "current": "0.9.0",
+          "current": "0.10.0",
           "lagging": false
         },
         "eebus": {
           "crate": "eebus",
-          "req": "0.13",
+          "crates": [
+            "eebus"
+          ],
+          "req": "0.16",
           "exact": false,
-          "current": "0.14.0",
-          "lagging": true
+          "current": "0.16.0",
+          "lagging": false
         },
         "en16931": {
           "crate": "en16931",
-          "req": "0.10",
+          "crates": [
+            "en16931",
+            "en16931-formats"
+          ],
+          "req": "0.11",
           "exact": false,
-          "current": "0.10.1",
+          "current": "0.11.0",
           "lagging": false
         },
         "iso15118": {
           "crate": "iso15118",
+          "crates": [
+            "iso15118"
+          ],
           "req": "0.9",
           "exact": false,
           "current": "0.9.0",
@@ -563,6 +874,9 @@
         },
         "ocmf": {
           "crate": "ocmf",
+          "crates": [
+            "ocmf"
+          ],
           "req": "0.2",
           "exact": false,
           "current": "0.2.0",
@@ -570,6 +884,9 @@
         },
         "ocpi-kit": {
           "crate": "ocpi-kit",
+          "crates": [
+            "ocpi-kit"
+          ],
           "req": "0.5",
           "exact": false,
           "current": "0.5.0",
@@ -577,13 +894,19 @@
         },
         "ocpp-kit": {
           "crate": "ocpp-kit",
-          "req": "0.8",
+          "crates": [
+            "ocpp-kit"
+          ],
+          "req": "0.9",
           "exact": false,
-          "current": "0.8.0",
+          "current": "0.9.0",
           "lagging": false
         },
         "oicp-kit": {
           "crate": "oicp-kit",
+          "crates": [
+            "oicp-kit"
+          ],
           "req": "0.1",
           "exact": false,
           "current": "0.1.0",
@@ -591,13 +914,30 @@
         },
         "sepa": {
           "crate": "sepa",
+          "crates": [
+            "sepa"
+          ],
           "req": "0.10",
           "exact": false,
           "current": "0.10.0",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "telco",
@@ -614,17 +954,20 @@
       ],
       "crate": "telco",
       "repo": "https://github.com/hupe1980/telco",
-      "docs": "http://localhost:1111",
+      "docs": "https://hupe1980.github.io/telco",
       "present": true,
       "version": "0.1.0",
       "has_site": true,
-      "commits": 2,
-      "last": "2026-11-23",
-      "rust_loc": 74874,
-      "tests": 445,
+      "commits": 5,
+      "last": "2026-11-30",
+      "rust_loc": 75373,
+      "tests": 450,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
+          "crates": [
+            "agentplane"
+          ],
           "req": "0.61",
           "exact": false,
           "current": "0.61.0",
@@ -632,27 +975,40 @@
         },
         "billing": {
           "crate": "billing",
-          "req": "0.16",
+          "crates": [
+            "billing"
+          ],
+          "req": "0.17",
           "exact": false,
-          "current": "0.16.0",
+          "current": "0.17.0",
           "lagging": false
         },
         "doubleentry": {
           "crate": "doubleentry",
-          "req": "0.9",
+          "crates": [
+            "doubleentry"
+          ],
+          "req": "0.10",
           "exact": false,
-          "current": "0.9.0",
+          "current": "0.10.0",
           "lagging": false
         },
         "en16931": {
           "crate": "en16931",
-          "req": "0.10.1",
+          "crates": [
+            "en16931",
+            "en16931-formats"
+          ],
+          "req": "0.11",
           "exact": false,
-          "current": "0.10.1",
+          "current": "0.11.0",
           "lagging": false
         },
         "mediation": {
           "crate": "mediation",
+          "crates": [
+            "mediation"
+          ],
           "req": "0.3.0",
           "exact": false,
           "current": "0.3.0",
@@ -660,6 +1016,9 @@
         },
         "rutmf": {
           "crate": "rutmf",
+          "crates": [
+            "rutmf"
+          ],
           "req": "0.3.0",
           "exact": false,
           "current": "0.3.0",
@@ -667,6 +1026,9 @@
         },
         "sepa": {
           "crate": "sepa",
+          "crates": [
+            "sepa"
+          ],
           "req": "0.10",
           "exact": false,
           "current": "0.10.0",
@@ -674,13 +1036,30 @@
         },
         "telco-interop": {
           "crate": "spri",
-          "req": "=0.1.3",
-          "exact": true,
+          "crates": [
+            "spri"
+          ],
+          "req": "0.1.3",
+          "exact": false,
           "current": "0.1.3",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "esales",
@@ -703,48 +1082,68 @@
       "present": true,
       "version": "0.1.0",
       "has_site": true,
-      "commits": 131,
-      "last": "2026-11-21",
-      "rust_loc": 189370,
-      "tests": 1862,
+      "unreleased": true,
+      "commits": 159,
+      "last": "2026-11-30",
+      "rust_loc": 192349,
+      "tests": 1888,
       "deps": {
         "billing": {
           "crate": "billing",
-          "req": "0.16",
+          "crates": [
+            "billing"
+          ],
+          "req": "0.17",
           "exact": false,
-          "current": "0.16.0",
+          "current": "0.17.0",
           "lagging": false
         },
         "doubleentry": {
           "crate": "doubleentry",
-          "req": "0.7",
+          "crates": [
+            "doubleentry"
+          ],
+          "req": "0.10",
           "exact": false,
-          "current": "0.9.0",
-          "lagging": true
+          "current": "0.10.0",
+          "lagging": false
         },
         "en16931": {
           "crate": "en16931",
-          "req": "0.10",
+          "crates": [
+            "en16931",
+            "en16931-formats"
+          ],
+          "req": "0.11",
           "exact": false,
-          "current": "0.10.1",
+          "current": "0.11.0",
           "lagging": false
         },
         "mako": {
           "crate": "mako-fristen",
-          "req": "0.38",
+          "crates": [
+            "mako-fristen"
+          ],
+          "req": "0.48",
           "exact": false,
-          "current": "0.47.0",
+          "current": "0.49.0",
           "lagging": true
         },
         "metering": {
           "crate": "metering",
-          "req": "0.25",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29",
           "exact": false,
-          "current": "0.26.0",
-          "lagging": true
+          "current": "0.29.1",
+          "lagging": false
         },
         "rubo4e": {
           "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
           "req": "0.15",
           "exact": false,
           "current": "0.15.0",
@@ -752,13 +1151,30 @@
         },
         "sepa": {
           "crate": "sepa",
-          "req": "0.9",
+          "crates": [
+            "sepa"
+          ],
+          "req": "0.10",
           "exact": false,
           "current": "0.10.0",
-          "lagging": true
+          "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": false,
+          "B8": true
+        }
+      }
     },
     {
       "id": "fieldlink",
@@ -779,20 +1195,122 @@
       "present": true,
       "version": "0.1.0",
       "has_site": true,
-      "commits": 2,
-      "last": "2026-11-20",
-      "rust_loc": 76475,
-      "tests": 623,
+      "commits": 5,
+      "last": "2026-11-30",
+      "rust_loc": 78632,
+      "tests": 641,
       "deps": {
         "metering": {
           "crate": "metering",
-          "req": "0.25",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29",
           "exact": false,
-          "current": "0.26.0",
-          "lagging": true
+          "current": "0.29.1",
+          "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "konto",
+      "name": "konto",
+      "kind": "platform",
+      "tier": "cross-domain",
+      "layer": "platforms",
+      "domain": "shared",
+      "status": "early",
+      "role": "One customer account for every sector: party, contract account, ledger, payments, dunning and the bill that proves itself. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges and proposes, never decides, a suspension.",
+      "standards": [
+        "EN 16931",
+        "SEPA",
+        "TMF666",
+        "§ 19 StromGVV",
+        "§ 61 TKG"
+      ],
+      "crate": "konto",
+      "repo": "https://github.com/hupe1980/konto",
+      "docs": "https://hupe1980.github.io/konto",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 8,
+      "last": "2026-11-30",
+      "rust_loc": 26681,
+      "tests": 219,
+      "deps": {
+        "billing": {
+          "crate": "billing",
+          "crates": [
+            "billing"
+          ],
+          "req": "0.17",
+          "exact": false,
+          "current": "0.17.0",
+          "lagging": false
+        },
+        "doubleentry": {
+          "crate": "doubleentry",
+          "crates": [
+            "doubleentry"
+          ],
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": false
+        },
+        "en16931": {
+          "crate": "en16931",
+          "crates": [
+            "en16931",
+            "en16931-formats"
+          ],
+          "req": "0.11",
+          "exact": false,
+          "current": "0.11.0",
+          "lagging": false
+        },
+        "sepa": {
+          "crate": "sepa",
+          "crates": [
+            "sepa"
+          ],
+          "req": "0.10",
+          "exact": false,
+          "current": "0.10.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "eebus",
@@ -812,14 +1330,28 @@
       "repo": "https://github.com/hupe1980/eebus",
       "docs": "https://hupe1980.github.io/eebus",
       "present": true,
-      "version": "0.14.0",
+      "version": "0.16.0",
       "has_site": true,
-      "commits": 58,
-      "last": "2026-11-24",
-      "rust_loc": 101269,
-      "tests": 897,
+      "commits": 51,
+      "last": "2026-11-29",
+      "rust_loc": 102851,
+      "tests": 928,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "s2-kit",
@@ -838,14 +1370,28 @@
       "repo": "https://github.com/hupe1980/s2-kit",
       "docs": "https://hupe1980.github.io/s2-kit",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.8.0",
       "has_site": true,
-      "commits": 12,
-      "last": "2026-11-14",
-      "rust_loc": 39797,
-      "tests": 378,
+      "commits": 16,
+      "last": "2026-11-30",
+      "rust_loc": 41517,
+      "tests": 413,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "cls-eedi",
@@ -864,34 +1410,54 @@
       "repo": "https://github.com/hupe1980/cls-eedi",
       "docs": "https://hupe1980.github.io/cls-eedi",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.3.0",
       "has_site": true,
-      "commits": 4,
-      "last": "2026-11-24",
-      "rust_loc": 11610,
-      "tests": 101,
+      "commits": 6,
+      "last": "2026-11-30",
+      "rust_loc": 11919,
+      "tests": 106,
       "deps": {
         "eebus": {
           "crate": "eebus",
-          "req": "0.14.0",
+          "crates": [
+            "eebus"
+          ],
+          "req": "0.16.0",
           "exact": false,
-          "current": "0.14.0",
+          "current": "0.16.0",
           "lagging": false
         }
       },
       "dev_deps": {
         "smgw": {
           "crate": "smgw-cls",
+          "crates": [
+            "smgw-cls"
+          ],
           "req": "0.5",
           "exact": false,
-          "current": "0.5.0",
-          "lagging": false
+          "current": "0.6.0",
+          "lagging": true
+        }
+      },
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
         }
       }
     },
     {
-      "id": "dlms-cosem-rs",
-      "name": "dlms-cosem-rs",
+      "id": "dlms-cosem-kit",
+      "name": "dlms-cosem-kit",
       "kind": "protocol",
       "tier": null,
       "layer": "device",
@@ -907,14 +1473,28 @@
       "repo": "https://github.com/hupe1980/dlms-cosem-kit",
       "docs": "https://hupe1980.github.io/dlms-cosem-kit",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "commits": 12,
-      "last": "2026-11-26",
-      "rust_loc": 30480,
-      "tests": 353,
+      "commits": 13,
+      "last": "2026-11-30",
+      "rust_loc": 31164,
+      "tests": 367,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "sml-kit",
@@ -933,14 +1513,28 @@
       "repo": "https://github.com/hupe1980/sml-kit",
       "docs": "https://hupe1980.github.io/sml-kit",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.1.2",
       "has_site": true,
-      "commits": 2,
-      "last": "2026-11-27",
-      "rust_loc": 2167,
-      "tests": 26,
+      "commits": 6,
+      "last": "2026-11-30",
+      "rust_loc": 7377,
+      "tests": 121,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "mbus-kit",
@@ -950,7 +1544,7 @@
       "layer": "device",
       "domain": "energy",
       "status": "early",
-      "role": "Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption planned.",
+      "role": "Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption (modes 5, 7, 10).",
       "standards": [
         "EN 13757-2",
         "EN 13757-3",
@@ -961,14 +1555,28 @@
       "repo": "https://github.com/hupe1980/mbus-kit",
       "docs": "https://hupe1980.github.io/mbus-kit",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.4.0",
       "has_site": true,
-      "commits": 2,
-      "last": "2026-11-27",
-      "rust_loc": 8223,
-      "tests": 93,
+      "commits": 10,
+      "last": "2026-11-30",
+      "rust_loc": 14058,
+      "tests": 181,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "matter-kit",
@@ -993,7 +1601,21 @@
       "rust_loc": 240794,
       "tests": 1855,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "knx",
@@ -1019,7 +1641,21 @@
       "rust_loc": 24829,
       "tests": 206,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": false,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "bacnet-kit",
@@ -1045,7 +1681,21 @@
       "rust_loc": 7155,
       "tests": 51,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "opcua-kit",
@@ -1070,7 +1720,21 @@
       "rust_loc": 23370,
       "tests": 130,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "iec61850-kit",
@@ -1091,22 +1755,39 @@
       "repo": "https://github.com/hupe1980/iec61850-kit",
       "docs": "https://hupe1980.github.io/iec61850-kit",
       "present": true,
-      "version": "0.8.0",
+      "version": "0.8.1",
       "has_site": true,
-      "commits": 61,
-      "last": "2026-11-24",
-      "rust_loc": 51258,
+      "commits": 56,
+      "last": "2026-11-30",
+      "rust_loc": 51238,
       "tests": 549,
       "deps": {
         "rawether": {
           "crate": "rawether",
+          "crates": [
+            "rawether"
+          ],
           "req": "0.2",
           "exact": false,
           "current": "0.2.0",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "iec60870",
@@ -1125,14 +1806,28 @@
       "repo": "https://github.com/hupe1980/iec60870",
       "docs": "https://hupe1980.github.io/iec60870",
       "present": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "has_site": true,
-      "commits": 4,
-      "last": "2026-11-23",
-      "rust_loc": 34358,
-      "tests": 377,
+      "commits": 14,
+      "last": "2026-11-30",
+      "rust_loc": 36200,
+      "tests": 401,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "openadr",
@@ -1150,14 +1845,28 @@
       "repo": "https://github.com/hupe1980/openadr",
       "docs": "https://hupe1980.github.io/openadr",
       "present": true,
-      "version": "0.7.0",
+      "version": "0.11.1",
       "has_site": true,
-      "commits": 14,
-      "last": "2026-11-24",
-      "rust_loc": 57415,
-      "tests": 568,
+      "commits": 19,
+      "last": "2026-11-29",
+      "rust_loc": 58784,
+      "tests": 599,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "cim-kit",
@@ -1177,14 +1886,68 @@
       "repo": "https://github.com/hupe1980/cim-kit",
       "docs": "https://hupe1980.github.io/cim-kit",
       "present": true,
-      "version": "0.4.1",
+      "version": "0.6.0",
       "has_site": true,
-      "commits": 15,
-      "last": "2026-11-21",
-      "rust_loc": 425941,
-      "tests": 232,
+      "commits": 19,
+      "last": "2026-11-29",
+      "rust_loc": 427686,
+      "tests": 269,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "uftp",
+      "name": "uftp",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "experimental",
+      "role": "UFTP 3.1 (USEF Flex Trading Protocol, LF Energy Shapeshifter), sans I/O: all 26 messages, CS1 (Ed25519) signing and a receive pipeline — the wire between a DSO that buys flexibility (fms) and an aggregator that sells it (flexpool).",
+      "standards": [
+        "UFTP 3.1",
+        "Shapeshifter"
+      ],
+      "crate": "uftp",
+      "repo": "https://github.com/hupe1980/uftp",
+      "docs": "https://hupe1980.github.io/uftp",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 6,
+      "last": "2026-11-29",
+      "rust_loc": 15023,
+      "tests": 238,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "iso15118",
@@ -1211,7 +1974,21 @@
       "rust_loc": 138452,
       "tests": 588,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "ocpp-kit",
@@ -1231,14 +2008,28 @@
       "repo": "https://github.com/hupe1980/ocpp-kit",
       "docs": "https://hupe1980.github.io/ocpp-kit",
       "present": true,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "has_site": true,
-      "commits": 35,
-      "last": "2026-11-21",
-      "rust_loc": 112522,
-      "tests": 486,
+      "commits": 28,
+      "last": "2026-11-28",
+      "rust_loc": 112536,
+      "tests": 487,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "ocpi-kit",
@@ -1260,12 +2051,26 @@
       "present": true,
       "version": "0.5.0",
       "has_site": true,
-      "commits": 15,
+      "commits": 14,
       "last": "2026-11-20",
       "rust_loc": 48792,
       "tests": 580,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "oicp-kit",
@@ -1290,7 +2095,21 @@
       "rust_loc": 22724,
       "tests": 349,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "ocmf",
@@ -1311,12 +2130,26 @@
       "present": true,
       "version": "0.2.0",
       "has_site": true,
-      "commits": 8,
+      "commits": 7,
       "last": "2026-11-20",
       "rust_loc": 18702,
       "tests": 245,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "datex2",
@@ -1342,7 +2175,21 @@
       "rust_loc": 214975,
       "tests": 182,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "edifact",
@@ -1362,12 +2209,26 @@
       "present": true,
       "version": "0.20.0",
       "has_site": true,
-      "commits": 108,
+      "commits": 100,
       "last": "2026-11-15",
       "rust_loc": 59506,
       "tests": 919,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "asx",
@@ -1389,12 +2250,26 @@
       "present": true,
       "version": "0.21.0",
       "has_site": true,
-      "commits": 61,
+      "commits": 57,
       "last": "2026-11-27",
       "rust_loc": 79799,
       "tests": 1186,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "rubo4e",
@@ -1419,7 +2294,275 @@
       "rust_loc": 79135,
       "tests": 648,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "edi-energy",
+      "name": "edi-energy",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "core",
+      "role": "EDI@Energy EDIFACT parser, validator and builder, with the message and application guides read from BDEW's published MIGs and AHBs.",
+      "standards": [
+        "EDI@Energy (UTILMD, MSCONS, INVOIC, REMADV, APERAK, …)"
+      ],
+      "crate": "edi-energy",
+      "repo": "https://github.com/hupe1980/mako/tree/main/crates/edi-energy",
+      "docs": "https://docs.rs/edi-energy",
+      "present": true,
+      "version": "0.49.0",
+      "has_site": false,
+      "home": "mako",
+      "commits": 107,
+      "last": "2026-11-30",
+      "rust_loc": 47862,
+      "tests": 479,
+      "deps": {
+        "edifact": {
+          "crate": "edifact",
+          "crates": [
+            "edifact"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.20.0",
+          "lagging": false
+        },
+        "rubo4e": {
+          "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "dvgw-edi",
+      "name": "dvgw-edi",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "active",
+      "role": "DVGW EDIFACT for the gas transport market: ALOCAT, NOMINT, NOMRES and SSQNOT.",
+      "standards": [
+        "DVGW EDIFACT (KoV Gas)"
+      ],
+      "crate": "dvgw-edi",
+      "repo": "https://github.com/hupe1980/mako/tree/main/crates/dvgw-edi",
+      "docs": "https://docs.rs/dvgw-edi",
+      "present": true,
+      "version": "0.49.0",
+      "has_site": false,
+      "home": "mako",
+      "commits": 24,
+      "last": "2026-11-30",
+      "rust_loc": 5775,
+      "tests": 74,
+      "deps": {
+        "edifact": {
+          "crate": "edifact",
+          "crates": [
+            "edifact"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.20.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "redispatch-xml",
+      "name": "redispatch-xml",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "active",
+      "role": "Redispatch 2.0 XML parser and validator: the nine document types of the BDEW specification.",
+      "standards": [
+        "Redispatch 2.0 (BDEW XML)"
+      ],
+      "crate": "redispatch-xml",
+      "repo": "https://github.com/hupe1980/mako/tree/main/crates/redispatch-xml",
+      "docs": "https://docs.rs/redispatch-xml",
+      "present": true,
+      "version": "0.49.0",
+      "has_site": false,
+      "home": "mako",
+      "commits": 23,
+      "last": "2026-11-30",
+      "rust_loc": 6838,
+      "tests": 40,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "energy-api",
+      "name": "energy-api",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "active",
+      "role": "BDEW API web services for electricity: typed REST and WebSocket clients and an Axum server.",
+      "standards": [
+        "EDI@Energy API-Webdienste Strom"
+      ],
+      "crate": "energy-api",
+      "repo": "https://github.com/hupe1980/mako/tree/main/crates/energy-api",
+      "docs": "https://docs.rs/energy-api",
+      "present": true,
+      "version": "0.49.0",
+      "has_site": false,
+      "home": "mako",
+      "commits": 28,
+      "last": "2026-11-30",
+      "rust_loc": 4619,
+      "tests": 25,
+      "deps": {
+        "rubo4e": {
+          "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
+          "req": null,
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "entsoe-edi",
+      "name": "entsoe-edi",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "market",
+      "domain": "energy",
+      "status": "early",
+      "role": "ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO.",
+      "standards": [
+        "ENTSO-E ESS 2.3"
+      ],
+      "crate": "entsoe-edi",
+      "repo": "https://github.com/hupe1980/mako/tree/main/crates/entsoe-edi",
+      "docs": "https://docs.rs/entsoe-edi",
+      "present": true,
+      "version": "0.49.0",
+      "has_site": false,
+      "home": "mako",
+      "commits": 1,
+      "last": "2026-11-30",
+      "rust_loc": 681,
+      "tests": 7,
+      "deps": {
+        "rubo4e": {
+          "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
+          "req": "0.15",
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "telco-interop",
@@ -1446,7 +2589,21 @@
       "rust_loc": 30841,
       "tests": 424,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "rutmf",
@@ -1466,12 +2623,26 @@
       "present": true,
       "version": "0.3.0",
       "has_site": true,
-      "commits": 10,
+      "commits": 8,
       "last": "2026-11-23",
       "rust_loc": 38147,
       "tests": 433,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "mediation",
@@ -1497,7 +2668,21 @@
       "rust_loc": 43884,
       "tests": 818,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 4,
+        "checks": {
+          "B1": false,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "metering",
@@ -1518,14 +2703,139 @@
       "repo": "https://github.com/hupe1980/metering",
       "docs": "https://hupe1980.github.io/metering",
       "present": true,
-      "version": "0.26.0",
+      "version": "0.29.1",
       "has_site": true,
-      "commits": 17,
-      "last": "2026-11-20",
-      "rust_loc": 36102,
-      "tests": 647,
+      "commits": 22,
+      "last": "2026-11-29",
+      "rust_loc": 38283,
+      "tests": 691,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "flexibility",
+      "name": "flexibility",
+      "kind": "library",
+      "tier": null,
+      "layer": "evidence",
+      "domain": "energy",
+      "status": "early",
+      "role": "Grid flexibility as exact, replayable arithmetic: limits, schedules and envelopes in one sign convention, versioned baseline methods, and the settlement of delivered flexibility that DSO and aggregator both recompute.",
+      "standards": [
+        "UFTP 3.1",
+        "Network Code on Demand Response"
+      ],
+      "crate": "flexibility",
+      "repo": "https://github.com/hupe1980/flexibility",
+      "docs": "https://hupe1980.github.io/flexibility",
+      "present": true,
+      "version": "0.3.0",
+      "has_site": true,
+      "commits": 6,
+      "last": "2026-11-30",
+      "rust_loc": 17839,
+      "tests": 330,
+      "deps": {
+        "cls-eedi": {
+          "crate": "cls-eedi",
+          "crates": [
+            "cls-eedi"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": true
+        },
+        "eebus": {
+          "crate": "eebus",
+          "crates": [
+            "eebus"
+          ],
+          "req": "0.16",
+          "exact": false,
+          "current": "0.16.0",
+          "lagging": false
+        },
+        "iec60870": {
+          "crate": "iec60870",
+          "crates": [
+            "iec60870"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
+        },
+        "metering": {
+          "crate": "metering",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29",
+          "exact": false,
+          "current": "0.29.1",
+          "lagging": false
+        },
+        "openadr": {
+          "crate": "openadr",
+          "crates": [
+            "openadr"
+          ],
+          "req": "0.11",
+          "exact": false,
+          "current": "0.11.1",
+          "lagging": false
+        },
+        "s2-kit": {
+          "crate": "s2-kit",
+          "crates": [
+            "s2-kit"
+          ],
+          "req": "0.7",
+          "exact": false,
+          "current": "0.8.0",
+          "lagging": true
+        },
+        "uftp": {
+          "crate": "uftp",
+          "crates": [
+            "uftp"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": false,
+          "B8": true
+        }
+      }
     },
     {
       "id": "meterstore",
@@ -1543,22 +2853,39 @@
       "repo": "https://github.com/hupe1980/meterstore",
       "docs": "https://hupe1980.github.io/meterstore",
       "present": true,
-      "version": "0.18.1",
+      "version": "0.21.0",
       "has_site": true,
-      "commits": 35,
-      "last": "2026-11-23",
-      "rust_loc": 73867,
-      "tests": 1050,
+      "commits": 39,
+      "last": "2026-11-29",
+      "rust_loc": 75641,
+      "tests": 1073,
       "deps": {
         "metering": {
           "crate": "metering",
-          "req": "0.26",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.29.1",
           "exact": false,
-          "current": "0.26.0",
+          "current": "0.29.1",
           "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "billing",
@@ -1576,14 +2903,28 @@
       "repo": "https://github.com/hupe1980/billing",
       "docs": "https://hupe1980.github.io/billing",
       "present": true,
-      "version": "0.16.0",
+      "version": "0.17.0",
       "has_site": true,
       "commits": 28,
-      "last": "2026-10-10",
-      "rust_loc": 17797,
-      "tests": 317,
+      "last": "2026-11-29",
+      "rust_loc": 18874,
+      "tests": 348,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "en16931",
@@ -1603,29 +2944,49 @@
       "repo": "https://github.com/hupe1980/en16931",
       "docs": "https://hupe1980.github.io/en16931",
       "present": true,
-      "version": "0.10.1",
+      "version": "0.11.0",
       "has_site": true,
-      "commits": 67,
-      "last": "2026-11-07",
-      "rust_loc": 72857,
-      "tests": 733,
+      "commits": 58,
+      "last": "2026-11-29",
+      "rust_loc": 73789,
+      "tests": 739,
       "deps": {
         "billing": {
           "crate": "billing",
-          "req": "0.16",
+          "crates": [
+            "billing"
+          ],
+          "req": "0.17",
           "exact": false,
-          "current": "0.16.0",
+          "current": "0.17.0",
           "lagging": false
         },
         "sepa": {
           "crate": "sepa",
+          "crates": [
+            "sepa"
+          ],
           "req": "0.5",
           "exact": false,
           "current": "0.10.0",
           "lagging": true
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 5,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": false,
+          "B8": false
+        }
+      }
     },
     {
       "id": "sepa",
@@ -1651,7 +3012,21 @@
       "rust_loc": 33994,
       "tests": 536,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "doubleentry",
@@ -1671,14 +3046,28 @@
       "repo": "https://github.com/hupe1980/doubleentry",
       "docs": "https://hupe1980.github.io/doubleentry",
       "present": true,
-      "version": "0.9.0",
+      "version": "0.10.0",
       "has_site": true,
-      "commits": 19,
-      "last": "2026-11-07",
-      "rust_loc": 73425,
-      "tests": 643,
+      "commits": 20,
+      "last": "2026-11-29",
+      "rust_loc": 75777,
+      "tests": 661,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "utility-pki",
@@ -1702,12 +3091,26 @@
       "present": true,
       "version": "0.1.0",
       "has_site": true,
-      "commits": 2,
-      "last": "2026-11-27",
-      "rust_loc": 944,
-      "tests": 9,
+      "commits": 3,
+      "last": "2026-11-30",
+      "rust_loc": 4196,
+      "tests": 57,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "agentplane",
@@ -1734,7 +3137,21 @@
       "rust_loc": 323460,
       "tests": 2816,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": false,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "krafka",
@@ -1754,12 +3171,26 @@
       "present": true,
       "version": "0.32.1",
       "has_site": true,
-      "commits": 503,
+      "commits": 443,
       "last": "2026-11-25",
       "rust_loc": 147813,
       "tests": 2188,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
     },
     {
       "id": "chronix",
@@ -1775,22 +3206,39 @@
       "repo": "https://github.com/hupe1980/chronix",
       "docs": "https://hupe1980.github.io/chronix",
       "present": true,
-      "version": "0.10.0",
+      "version": "0.11.0",
       "has_site": true,
-      "commits": 57,
-      "last": "2026-11-23",
-      "rust_loc": 257124,
-      "tests": 4046,
+      "commits": 60,
+      "last": "2026-11-27",
+      "rust_loc": 257074,
+      "tests": 4047,
       "deps": {
         "krafka": {
           "crate": "krafka",
-          "req": "0.21",
+          "crates": [
+            "krafka"
+          ],
+          "req": "0.32.1",
           "exact": false,
           "current": "0.32.1",
-          "lagging": true
+          "lagging": false
         }
       },
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     },
     {
       "id": "rawether",
@@ -1810,145 +3258,1139 @@
       "present": true,
       "version": "0.2.0",
       "has_site": true,
-      "commits": 19,
+      "commits": 17,
       "last": "2026-11-09",
       "rust_loc": 6774,
       "tests": 70,
       "deps": {},
-      "dev_deps": {}
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "schemreg",
+      "name": "schemreg",
+      "kind": "library",
+      "tier": null,
+      "layer": "runtime",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "Async schema-registry client for Kafka: Confluent framing (schema ID, GUID, header), Apicurio v3 and AWS Glue — the compatibility check behind every event schema on the wire.",
+      "standards": [
+        "Confluent Schema Registry API",
+        "Apicurio Registry v3"
+      ],
+      "crate": "schemreg",
+      "repo": "https://github.com/hupe1980/schemreg",
+      "docs": "https://hupe1980.github.io/schemreg",
+      "present": true,
+      "version": "0.7.0",
+      "has_site": true,
+      "commits": 16,
+      "last": "2026-11-09",
+      "rust_loc": 28216,
+      "tests": 565,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "rustberg",
+      "name": "rustberg",
+      "kind": "library",
+      "tier": null,
+      "layer": "data",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "Policy-first Iceberg REST catalog: Cedar on every request, row and column restrictions with scan plans that name only permitted files, scoped storage credentials, and an audit trail of every grant.",
+      "standards": [
+        "Apache Iceberg REST Catalog",
+        "Apache Iceberg v1–v3",
+        "Cedar"
+      ],
+      "crate": "rustberg",
+      "repo": "https://github.com/hupe1980/rustberg",
+      "docs": "https://hupe1980.github.io/rustberg",
+      "present": true,
+      "version": "0.5.0",
+      "has_site": true,
+      "commits": 46,
+      "last": "2026-11-20",
+      "rust_loc": 72419,
+      "tests": 1213,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "bergman",
+      "name": "bergman",
+      "kind": "library",
+      "tier": null,
+      "layer": "data",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "Rust-native Iceberg maintenance: compaction, delete-file and deletion-vector retirement, snapshot expiry, manifest re-packing, orphan cleanup — the steps that turn a logical erasure into a physical one.",
+      "standards": [
+        "Apache Iceberg v1–v3"
+      ],
+      "crate": "bergman",
+      "repo": "https://github.com/hupe1980/bergman",
+      "docs": "https://hupe1980.github.io/bergman",
+      "present": true,
+      "version": "0.5.0",
+      "has_site": true,
+      "commits": 29,
+      "last": "2026-11-20",
+      "rust_loc": 28508,
+      "tests": 445,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "rustcdc",
+      "name": "rustcdc",
+      "kind": "library",
+      "tier": null,
+      "layer": "data",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "Change data capture behind one Source trait (PostgreSQL, MySQL, MariaDB, SQL Server, Snowflake), one envelope and one checkpoint model; the server lands changes in Kafka or Iceberg.",
+      "standards": [
+        "PostgreSQL logical replication",
+        "MySQL binlog",
+        "Apache Iceberg"
+      ],
+      "crate": "rustcdc",
+      "repo": "https://github.com/hupe1980/rustcdc",
+      "docs": "https://hupe1980.github.io/rustcdc",
+      "present": true,
+      "version": "0.24.0",
+      "has_site": true,
+      "commits": 302,
+      "last": "2026-11-30",
+      "rust_loc": 194029,
+      "tests": 2388,
+      "deps": {
+        "krafka": {
+          "crate": "krafka",
+          "crates": [
+            "krafka"
+          ],
+          "req": "0.32.0",
+          "exact": false,
+          "current": "0.32.1",
+          "lagging": false
+        },
+        "schemreg": {
+          "crate": "schemreg",
+          "crates": [
+            "schemreg"
+          ],
+          "req": "0.7.0",
+          "exact": false,
+          "current": "0.7.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": false,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": true
+        }
+      }
     }
   ],
   "drift": [
     {
-      "from": "mako",
-      "to": "krafka",
-      "req": "0.28",
-      "current": "0.32.1"
-    },
-    {
-      "from": "mako",
-      "to": "metering",
-      "req": "0.25",
-      "current": "0.26.0"
-    },
-    {
-      "from": "mako",
-      "to": "meterstore",
-      "req": "0.16",
-      "current": "0.18.1"
-    },
-    {
-      "from": "ems",
-      "to": "eebus",
-      "req": "0.13.1",
-      "current": "0.14.0"
-    },
-    {
-      "from": "ems",
-      "to": "openadr",
-      "req": "=0.6.0",
-      "current": "0.7.0"
+      "from": "smgw",
+      "to": "mbus-kit",
+      "req": "0.3",
+      "current": "0.4.0"
     },
     {
       "from": "fms",
-      "to": "mako",
-      "req": "=0.46.0",
-      "current": "0.47.0"
+      "to": "energy-api",
+      "req": "0.48",
+      "current": "0.49.0"
     },
     {
-      "from": "emob",
-      "to": "eebus",
-      "req": "0.13",
-      "current": "0.14.0"
+      "from": "fms",
+      "to": "flexibility",
+      "req": "0.2",
+      "current": "0.3.0"
+    },
+    {
+      "from": "fms",
+      "to": "iec60870",
+      "req": "0.2",
+      "current": "0.3.0"
+    },
+    {
+      "from": "flexpool",
+      "to": "ems",
+      "req": "0.11",
+      "current": "0.12.0"
+    },
+    {
+      "from": "flexpool",
+      "to": "iec60870",
+      "req": "0.2",
+      "current": "0.3.0"
     },
     {
       "from": "esales",
-      "to": "doubleentry",
+      "to": "mako",
+      "req": "0.48",
+      "current": "0.49.0"
+    },
+    {
+      "from": "flexibility",
+      "to": "cls-eedi",
+      "req": "0.2",
+      "current": "0.3.0"
+    },
+    {
+      "from": "flexibility",
+      "to": "s2-kit",
       "req": "0.7",
-      "current": "0.9.0"
-    },
-    {
-      "from": "esales",
-      "to": "mako",
-      "req": "0.38",
-      "current": "0.47.0"
-    },
-    {
-      "from": "esales",
-      "to": "metering",
-      "req": "0.25",
-      "current": "0.26.0"
-    },
-    {
-      "from": "esales",
-      "to": "sepa",
-      "req": "0.9",
-      "current": "0.10.0"
-    },
-    {
-      "from": "fieldlink",
-      "to": "metering",
-      "req": "0.25",
-      "current": "0.26.0"
+      "current": "0.8.0"
     },
     {
       "from": "en16931",
       "to": "sepa",
       "req": "0.5",
       "current": "0.10.0"
-    },
-    {
-      "from": "chronix",
-      "to": "krafka",
-      "req": "0.21",
-      "current": "0.32.1"
     }
   ],
-  "exact_pins": [
+  "exact_pins": [],
+  "g9": [],
+  "g9_standalone": [
+    "dvgw-edi",
+    "edi-energy",
+    "ems-core",
+    "ems-drv",
+    "ems-grid",
+    "energy-api",
+    "entsoe-edi",
+    "mako-fristen",
+    "redispatch-xml"
+  ],
+  "g9_misfits": [],
+  "d018": [],
+  "baseline": {
+    "enforce": false,
+    "versions": {
+      "tokio": "1",
+      "axum": "0.8",
+      "sqlx": "0.9",
+      "reqwest": "0.13",
+      "jiff": "1",
+      "sha2": "0.11",
+      "quick-xml": "0.42",
+      "schemars": "1",
+      "thiserror": "2",
+      "standardwebhooks": "1"
+    },
+    "off": [
+      {
+        "member": "eebus",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
+      },
+      {
+        "member": "knx",
+        "crate": "sha2",
+        "req": "0.10.9",
+        "baseline": "0.11"
+      },
+      {
+        "member": "bacnet-kit",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
+      },
+      {
+        "member": "opcua-kit",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
+      },
+      {
+        "member": "oicp-kit",
+        "crate": "reqwest",
+        "req": "0.12.28",
+        "baseline": "0.13"
+      },
+      {
+        "member": "meterstore",
+        "crate": "reqwest",
+        "req": "0.12",
+        "baseline": "0.13"
+      },
+      {
+        "member": "meterstore",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
+      },
+      {
+        "member": "meterstore",
+        "crate": "sqlx",
+        "req": "0.8",
+        "baseline": "0.9"
+      },
+      {
+        "member": "sepa",
+        "crate": "quick-xml",
+        "req": "0.41",
+        "baseline": "0.42"
+      },
+      {
+        "member": "rustberg",
+        "crate": "sqlx",
+        "req": "0.8",
+        "baseline": "0.9"
+      },
+      {
+        "member": "rustcdc",
+        "crate": "reqwest",
+        "req": "0.12",
+        "baseline": "0.13"
+      }
+    ]
+  },
+  "contracts": {
+    "families": [
+      {
+        "id": "customer",
+        "title": "Orders, products and visits",
+        "items": [
+          {
+            "name": "order",
+            "version": 1,
+            "kind": "profile",
+            "label": "order@1",
+            "urn": "urn:open-utility-stack:order:1",
+            "summary": "An order handed to a contract system changed state",
+            "standard": "TMF622 Product Ordering v5",
+            "emitted_by": [
+              "the contract system (mako vertragd)"
+            ],
+            "consumed_by": [
+              "the sales system (esales)",
+              "the account system (konto)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/order@1.schema.json",
+            "example": "profiles/order@1.example.json",
+            "examples": [],
+            "invalid": "profiles/order@1.invalid.json",
+            "documents": [
+              "Request"
+            ]
+          },
+          {
+            "name": "product-lifecycle",
+            "version": 1,
+            "kind": "profile",
+            "label": "product-lifecycle@1",
+            "urn": "urn:open-utility-stack:product-lifecycle:1",
+            "summary": "A product (a supply contract, a line, a charging contract) changed state",
+            "standard": "TMF637 Product Inventory v5",
+            "emitted_by": [
+              "the contract system (mako vertragd, telco contractd, emob)"
+            ],
+            "consumed_by": [
+              "the sales system (esales)",
+              "the account system (konto)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/product-lifecycle@1.schema.json",
+            "example": "profiles/product-lifecycle@1.example.json",
+            "examples": [],
+            "invalid": "profiles/product-lifecycle@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "appointment",
+            "version": 1,
+            "kind": "profile",
+            "label": "appointment@1",
+            "urn": "urn:open-utility-stack:appointment:1",
+            "summary": "A field visit was agreed, done, failed or called off",
+            "standard": "TMF646 Appointment v4",
+            "emitted_by": [
+              "the field-service system (fieldlink, or any vendor system)"
+            ],
+            "consumed_by": [
+              "the sales system (esales)",
+              "the telco contract system (telco contractd)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/appointment@1.schema.json",
+            "example": "profiles/appointment@1.example.json",
+            "examples": [],
+            "invalid": "profiles/appointment@1.invalid.json",
+            "documents": []
+          }
+        ]
+      },
+      {
+        "id": "billing",
+        "title": "Charges, bills and collection",
+        "items": [
+          {
+            "name": "rated-charge",
+            "version": 1,
+            "kind": "profile",
+            "label": "rated-charge@1",
+            "urn": "urn:open-utility-stack:rated-charge:1",
+            "summary": "One rated line for one settlement period, before invoice rounding",
+            "standard": "TMF635 Usage v5",
+            "emitted_by": [
+              "energy rating (mako billingd)"
+            ],
+            "consumed_by": [
+              "invoice settlement (mako billingd)",
+              "the account system (konto)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/rated-charge@1.schema.json",
+            "example": "profiles/rated-charge@1.example.json",
+            "examples": [
+              "profiles/rated-charge@1.reverse-charge.example.json",
+              "profiles/rated-charge@1.not-subject.example.json",
+              "profiles/rated-charge@1.correction.example.json"
+            ],
+            "invalid": "profiles/rated-charge@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "bill-section",
+            "version": 1,
+            "kind": "profile",
+            "label": "bill-section@1",
+            "urn": "urn:open-utility-stack:bill-section:1",
+            "summary": "What a contract engine contributes to a convergent bill: its section's heading and the texts and facts its sector's law requires on every bill (§ 40 EnWG for electricity and gas, § 62 TKG and the TK-Transparenzverordnung for telecoms, AVBWasserV, AVBFernwärmeV and FFVAV for water and heat)",
+            "standard": "the stack's own",
+            "emitted_by": [
+              "every contract system (mako, telco, emob)"
+            ],
+            "consumed_by": [
+              "the account system (konto)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/bill-section@1.schema.json",
+            "example": "profiles/bill-section@1.example.json",
+            "examples": [],
+            "invalid": "profiles/bill-section@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "bill",
+            "version": 1,
+            "kind": "profile",
+            "label": "bill@1",
+            "urn": "urn:open-utility-stack:bill:1",
+            "summary": "An issued bill for one contract account: every sector's sections, each line rounded once, the VAT groups, the totals and what was prepaid",
+            "standard": "TMF678 Customer Bill v5, with the EN 16931 invoice attached",
+            "emitted_by": [
+              "the account system (konto)"
+            ],
+            "consumed_by": [
+              "the customer portal",
+              "anyone who wants to verify a bill"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/bill@1.schema.json",
+            "example": "profiles/bill@1.example.json",
+            "examples": [],
+            "invalid": "profiles/bill@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "collection-terms",
+            "version": 1,
+            "kind": "profile",
+            "label": "collection-terms@1",
+            "urn": "urn:open-utility-stack:collection-terms:1",
+            "summary": "The rules under which an overdue claim from one contract may lead to a suspension of supply, as the contract's engine states them under its own law (§ 19 StromGVV and §§ 41f, 41g EnWG for electricity and gas, § 61 TKG, AVBFernwärmeV § 33, AVBWasserV § 33). The engine publishes it per contract or product; the account system (konto) evaluates it and proposes, never decides (D2). A suspension it proposes reaches the engine as an order@1 Request with a suspend item",
+            "standard": "the stack's own",
+            "emitted_by": [
+              "every contract system (mako vertragd, telco contractd, a heat or water engine)"
+            ],
+            "consumed_by": [
+              "the account system (konto, konto-collect)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/collection-terms@1.schema.json",
+            "example": "profiles/collection-terms@1.example.json",
+            "examples": [],
+            "invalid": "profiles/collection-terms@1.invalid.json",
+            "documents": []
+          }
+        ]
+      },
+      {
+        "id": "flex",
+        "title": "Grid flexibility",
+        "items": [
+          {
+            "name": "flex-request",
+            "version": 1,
+            "kind": "profile",
+            "label": "flex-request@1",
+            "urn": "urn:open-utility-stack:flex-request:1",
+            "summary": "A grid operator asks aggregators for flexibility on a congestion point: per ISP, the power range it can accept, and where it needs a deviation",
+            "standard": "UFTP 3.1 FlexRequest (§ 4.2.24)",
+            "emitted_by": [
+              "the DSO role (fms)"
+            ],
+            "consumed_by": [
+              "aggregators (flexpool)"
+            ],
+            "classification": "internal",
+            "schema": "profiles/flex-request@1.schema.json",
+            "example": "profiles/flex-request@1.example.json",
+            "examples": [],
+            "invalid": "profiles/flex-request@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "flex-offer",
+            "version": 1,
+            "kind": "profile",
+            "label": "flex-offer@1",
+            "urn": "urn:open-utility-stack:flex-offer:1",
+            "summary": "An aggregator offers flexibility, answering a flex-request@1 or unsolicited: one or more priced options, of which the grid operator may order at most one",
+            "standard": "UFTP 3.1 FlexOffer (§ 4.2.26)",
+            "emitted_by": [
+              "aggregators (flexpool)"
+            ],
+            "consumed_by": [
+              "the DSO role (fms)"
+            ],
+            "classification": "confidential",
+            "schema": "profiles/flex-offer@1.schema.json",
+            "example": "profiles/flex-offer@1.example.json",
+            "examples": [],
+            "invalid": "profiles/flex-offer@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "flex-prognosis",
+            "version": 1,
+            "kind": "profile",
+            "label": "flex-prognosis@1",
+            "urn": "urn:open-utility-stack:flex-prognosis:1",
+            "summary": "An aggregator's D-Prognosis: the power it expects at one congestion point for one day, per ISP, before any order",
+            "standard": "UFTP 3.1 D-Prognosis",
+            "emitted_by": [
+              "aggregators (flexpool)"
+            ],
+            "consumed_by": [
+              "the DSO role (fms), for `dprognosis@1` settlements"
+            ],
+            "classification": "confidential",
+            "schema": "profiles/flex-prognosis@1.schema.json",
+            "example": "profiles/flex-prognosis@1.example.json",
+            "examples": [],
+            "invalid": "profiles/flex-prognosis@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "flex-order",
+            "version": 1,
+            "kind": "profile",
+            "label": "flex-order@1",
+            "urn": "urn:open-utility-stack:flex-order:1",
+            "summary": "A grid operator orders flexibility, usually one option of a flex-offer@1, at a share of it. A profile of UFTP 3.1 FlexOrder (§ 4.2.27). The activation it carries reaches devices as a limit or schedule",
+            "standard": "UFTP 3.1 FlexOrder (§ 4.2.27)",
+            "emitted_by": [
+              "the DSO role (fms)"
+            ],
+            "consumed_by": [
+              "aggregators (flexpool), then the device path"
+            ],
+            "classification": "confidential",
+            "schema": "profiles/flex-order@1.schema.json",
+            "example": "profiles/flex-order@1.example.json",
+            "examples": [],
+            "invalid": "profiles/flex-order@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "flex-settlement",
+            "version": 1,
+            "kind": "profile",
+            "label": "flex-settlement@1",
+            "urn": "urn:open-utility-stack:flex-settlement:1",
+            "summary": "The settlement of one flex-order@1 for one day: per ISP, baseline, ordered, actual and delivered power and the deficiency, and the price less the penalty",
+            "standard": "UFTP 3.1 FlexOrderSettlement (§ 4.2.28), computed as § 2.6",
+            "emitted_by": [
+              "the DSO role (fms)"
+            ],
+            "consumed_by": [
+              "aggregators (flexpool), the account system (konto)"
+            ],
+            "classification": "confidential",
+            "schema": "profiles/flex-settlement@1.schema.json",
+            "example": "profiles/flex-settlement@1.example.json",
+            "examples": [],
+            "invalid": "profiles/flex-settlement@1.invalid.json",
+            "documents": []
+          },
+          {
+            "name": "flex-register",
+            "version": 1,
+            "kind": "profile",
+            "label": "flex-register@1",
+            "urn": "urn:open-utility-stack:flex-register:1",
+            "summary": "A grid operator's registers of flexibility service providers and controllable units, as one data file it serves read-only (fms)",
+            "standard": "the stack's own",
+            "emitted_by": [
+              "the DSO role (fms), served read-only"
+            ],
+            "consumed_by": [
+              "service providers (flexpool)",
+              "the DSO's own flex-request@1 and flex-order@1"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/flex-register@1.schema.json",
+            "example": "profiles/flex-register@1.example.json",
+            "examples": [],
+            "invalid": "profiles/flex-register@1.invalid.json",
+            "documents": []
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Privacy",
+        "items": [
+          {
+            "name": "erasure",
+            "version": 1,
+            "kind": "profile",
+            "label": "erasure@1",
+            "urn": "urn:open-utility-stack:erasure:1",
+            "summary": "A person's data was erased by the emitter, and every consumer that received data about them must erase or anonymise its copies (G7; Art. 17(2) and Art. 19 GDPR). The event names the person only by references consumers already hold",
+            "standard": "the stack's own",
+            "emitted_by": [
+              "every role that holds personal data (esales, konto, mako, telco, emob, fieldlink)"
+            ],
+            "consumed_by": [
+              "every consumer of that role's events"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/erasure@1.schema.json",
+            "example": "profiles/erasure@1.example.json",
+            "examples": [],
+            "invalid": "profiles/erasure@1.invalid.json",
+            "documents": [
+              "Confirmation"
+            ]
+          }
+        ]
+      }
+    ],
+    "common": [
+      {
+        "name": "money",
+        "version": 1,
+        "kind": "common",
+        "label": "common/money",
+        "urn": "urn:open-utility-stack:common:money:1",
+        "summary": "An exact amount of money",
+        "standard": null,
+        "emitted_by": [],
+        "consumed_by": [],
+        "classification": "",
+        "schema": "common/money.schema.json",
+        "example": null,
+        "examples": [],
+        "invalid": null,
+        "documents": []
+      },
+      {
+        "name": "time",
+        "version": 1,
+        "kind": "common",
+        "label": "common/time",
+        "urn": "urn:open-utility-stack:common:time:1",
+        "summary": "Instants are UTC; business dates are civil dates in a named zone",
+        "standard": null,
+        "emitted_by": [],
+        "consumed_by": [],
+        "classification": "",
+        "schema": "common/time.schema.json",
+        "example": null,
+        "examples": [],
+        "invalid": null,
+        "documents": []
+      },
+      {
+        "name": "reference",
+        "version": 1,
+        "kind": "common",
+        "label": "common/reference",
+        "urn": "urn:open-utility-stack:common:reference:1",
+        "summary": "The client reference of a command (conventions REF-1 to REF-6) and the reference tuple of a market message (REF-7)",
+        "standard": null,
+        "emitted_by": [],
+        "consumed_by": [],
+        "classification": "",
+        "schema": "common/reference.schema.json",
+        "example": null,
+        "examples": [],
+        "invalid": null,
+        "documents": []
+      },
+      {
+        "name": "flex",
+        "version": 1,
+        "kind": "common",
+        "label": "common/flex",
+        "urn": "urn:open-utility-stack:common:flex:1",
+        "summary": "What the four flexibility profiles share: the market context of a UFTP exchange, ISP spans and powers",
+        "standard": null,
+        "emitted_by": [],
+        "consumed_by": [],
+        "classification": "",
+        "schema": "common/flex.schema.json",
+        "example": null,
+        "examples": [],
+        "invalid": null,
+        "documents": []
+      }
+    ]
+  },
+  "calendar": [
     {
-      "from": "ems",
-      "to": "meterstore",
-      "req": "=0.18.1"
+      "date": "2024-01-01",
+      "since": true,
+      "event": "§ 14a EnWG controllable consumers (BK6-22-300)",
+      "members": [
+        "fms",
+        "ems",
+        "smgw",
+        "eebus",
+        "cls-eedi"
+      ]
     },
     {
-      "from": "ems",
-      "to": "opcua-kit",
-      "req": "=0.2.0"
+      "date": "2024-04-01",
+      "since": true,
+      "event": "AS4 mandatory for electricity market communication (gas since 2025-04-01)",
+      "members": [
+        "asx",
+        "mako"
+      ]
     },
     {
-      "from": "ems",
-      "to": "openadr",
-      "req": "=0.6.0"
+      "date": "2025-01-01",
+      "since": true,
+      "event": "B2B e-invoice reception; dynamic tariffs offered by every supplier (§ 41a EnWG)",
+      "members": [
+        "en16931",
+        "esales",
+        "ems"
+      ]
     },
     {
-      "from": "fms",
-      "to": "cim-kit",
-      "req": "=0.4.1"
+      "date": "2025-04",
+      "since": true,
+      "event": "§ 14a Modul 3: time-variable grid fees offered",
+      "members": [
+        "billing",
+        "mako"
+      ]
     },
     {
-      "from": "fms",
-      "to": "iec60870",
-      "req": "=0.2.0"
+      "date": "2025-06-06",
+      "since": true,
+      "event": "24-hour supplier switch, electricity (gas: no date; GeLi Gas 2.0 since 2026-04-01 has none)",
+      "members": [
+        "mako"
+      ],
+      "refs": [
+        "J2"
+      ]
     },
     {
-      "from": "fms",
-      "to": "mako",
-      "req": "=0.46.0"
+      "date": "2025-12-06",
+      "since": true,
+      "event": "NIS2UmsuCG: Stadtwerke are „wichtige“ entities from 50 staff, with a 24-hour first incident report",
+      "members": [],
+      "refs": [
+        "every platform a Stadtwerk runs"
+      ]
     },
     {
-      "from": "fms",
-      "to": "openadr",
-      "req": "=0.7.0"
+      "date": "2026-06-01",
+      "since": true,
+      "event": "§ 42c energy sharing within a balancing area; Dienstleistungsmodell per Mitteilung 73 (2026-07-07)",
+      "members": [
+        "mako"
+      ],
+      "refs": [
+        "J3"
+      ]
     },
     {
-      "from": "fms",
-      "to": "cls-eedi",
-      "req": "=0.1.0"
+      "date": "2026-07-01",
+      "since": true,
+      "event": "Redispatch 2.0: TSOs take over balancing compensation (BK6-23-241); BilAReM annex since 2026-10-01",
+      "members": [
+        "mako",
+        "flexpool"
+      ]
     },
     {
-      "from": "telco",
-      "to": "telco-interop",
-      "req": "=0.1.3"
+      "date": "2026-07-14",
+      "since": true,
+      "event": "Gebäudemodernisierungsgesetz replaces the GEG's 65 % renewable-heating rule; gas and oil heating climate-neutral by 2045",
+      "members": [
+        "esales"
+      ],
+      "refs": [
+        "J10"
+      ]
+    },
+    {
+      "date": "2026-07-27",
+      "since": true,
+      "event": "AI Act amended by the Digital Omnibus, Regulation (EU) 2026/1744",
+      "members": [],
+      "refs": [
+        "A8"
+      ]
+    },
+    {
+      "date": "2026-08-02",
+      "since": true,
+      "event": "AI Act Art. 50 transparency for every customer-facing agent",
+      "members": [],
+      "refs": [
+        "A7"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "since": true,
+      "event": "Cyber Resilience Act reporting for manufacturers; the stack is non-commercial, so it applies to whoever ships a product built on it",
+      "members": []
+    },
+    {
+      "date": "2026-10-01",
+      "since": true,
+      "event": "§ 13k EnWG (Nutzen statt Abregeln): daily TSO tenders in relief regions",
+      "members": [
+        "flexpool"
+      ],
+      "refs": [
+        "J10"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "since": true,
+      "event": "BDEW AS4-Profil 1.2 applies; format version FV2026-10",
+      "members": [
+        "asx",
+        "mako"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "since": true,
+      "event": "MiSpeL decided (BNetzA 618-25-02); before 2027-09-30 only with the grid and metering operators' consent; the Pauschaloption waits for state-aid clearance",
+      "members": [
+        "ems",
+        "emob",
+        "mako"
+      ],
+      "refs": [
+        "J1",
+        "J9"
+      ]
+    },
+    {
+      "date": "2026-12",
+      "event": "AgNes framework determination expected (GBK-25-01-1#3; draft 2026-08-06); the new grid-charge system applies from 2029, when StromNEV expires",
+      "members": [
+        "billing",
+        "metering"
+      ]
+    },
+    {
+      "date": "2026-12",
+      "event": "EEG reform and Netzanschlusspaket: committee 9 Dec, Bundestag 10/11 Dec, Bundesrat 18 Dec planned; fixed feed-in tariffs for new plants end from 2027 in the draft; mandatory flexible connection agreements for stand-alone batteries (not law yet)",
+      "members": [
+        "mako",
+        "esales",
+        "flexpool",
+        "fms"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "event": "AI Act Art. 50(2) grace period ends for generative systems placed on the market before 2026-08-02",
+      "members": [],
+      "refs": [
+        "A7"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "event": "KWKG amendment in cabinet (moved to this date)",
+      "members": [
+        "mako",
+        "flexpool"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "event": "EU supplier-switching reference model (Implementing Regulation (EU) 2026/855, Art. 3): electricity retailers apply its process steps, information objects and roles",
+      "members": [
+        "mako",
+        "esales"
+      ],
+      "refs": [
+        "J1"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "event": "Heat meters remotely readable (FFVAV, supplier) and heat cost allocators (HeizkostenV, landlord); monthly consumption information from 2027",
+      "members": [
+        "mbus-kit",
+        "meterstore"
+      ],
+      "refs": [
+        "J10"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "event": "MsbG rollout quota (§ 45 Abs. 1 Nr. 4 b): 90 % of the mandatory installations due since 2025-02-25",
+      "members": [
+        "smgw"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "event": "E-invoice issuing for companies over €800k turnover",
+      "members": [
+        "en16931",
+        "konto"
+      ]
+    },
+    {
+      "date": "2027-04-01",
+      "event": "No EDIFACT format change (Mitteilung 58); Redispatch ActivationDocument 1.1g and transport rules 1.11 (client certificates for mTLS) apply",
+      "members": [
+        "asx",
+        "mako",
+        "utility-pki"
+      ]
+    },
+    {
+      "date": "2027-04-01",
+      "event": "Prozessbeschreibung Fahrplananmeldung v4.7 (BK6-18-061, Mitteilung 17): schedules to the TSOs in the ENTSO-E Scheduling System format",
+      "members": [
+        "mako",
+        "flexpool"
+      ],
+      "refs": [
+        "FX6"
+      ]
+    },
+    {
+      "date": "2027-09-30",
+      "event": "MiSpeL transition ends",
+      "members": [
+        "ems",
+        "emob",
+        "mako"
+      ]
+    },
+    {
+      "date": "2027-10-01",
+      "event": "Regelungen zum sicheren Austausch im Fahrplanprozess v2.4 (BK6-18-061, Mitteilung 17)",
+      "members": [
+        "mako",
+        "flexpool",
+        "asx"
+      ],
+      "refs": [
+        "FX6"
+      ]
+    },
+    {
+      "date": "2027-12-02",
+      "event": "AI Act Annex III high-risk obligations, including safety components in electricity, gas, heat and water supply",
+      "members": [],
+      "refs": [
+        "A8"
+      ]
+    },
+    {
+      "date": "2027-12-11",
+      "event": "Cyber Resilience Act fully applicable, including steward reporting (Art. 24)",
+      "members": []
+    },
+    {
+      "date": "2028-01-01",
+      "event": "E-invoice issuing for all B2B",
+      "members": [
+        "en16931",
+        "konto"
+      ]
+    },
+    {
+      "date": "2028-06-01",
+      "event": "§ 42c energy sharing across neighbouring balancing areas",
+      "members": [
+        "mako"
+      ]
+    },
+    {
+      "date": "2028-06-30",
+      "event": "Municipal heat plans due for towns up to 100,000 inhabitants (large cities: 2026-06-30)",
+      "members": [
+        "mako"
+      ],
+      "refs": [
+        "J10"
+      ]
+    },
+    {
+      "date": "2028-08-02",
+      "event": "AI Act Annex I obligations",
+      "members": []
+    },
+    {
+      "date": "2029-01-01",
+      "event": "AgNes grid charges",
+      "members": [
+        "metering",
+        "billing"
+      ]
+    },
+    {
+      "date": "open",
+      "event": "Wärmenetzpaket: AVBFernwärmeV and FFVAV merge into a Wärmenetzgesetz with a price transparency platform; cabinet outline 2026-08-26, no draft bill yet",
+      "members": [
+        "mako",
+        "konto"
+      ],
+      "refs": [
+        "J10"
+      ]
+    },
+    {
+      "date": "open",
+      "event": "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided, go-live expected H2 2028",
+      "members": [
+        "asx",
+        "mako"
+      ]
+    },
+    {
+      "date": "open",
+      "event": "EU Network Code on Demand Response: comitology pending, then 12 months for national terms; § 14c EnWG stays suspended until BNetzA sets specifications",
+      "members": [
+        "fms",
+        "flexpool",
+        "uftp",
+        "flexibility"
+      ],
+      "refs": [
+        "E9"
+      ]
+    },
+    {
+      "date": "open",
+      "event": "Gas package (Drs. 21/5440): distribution-grid development plans, decommissioning with about ten years' notice; the EU transposition deadline passed in August 2026",
+      "members": [
+        "mako",
+        "konto",
+        "esales"
+      ]
     }
-  ]
+  ],
+  "bronze_criteria": {
+    "B1": "forbid(unsafe_code) in every library crate (deny for a cdylib/staticlib export)",
+    "B2": "cargo-deny configured (deny.toml)",
+    "B3": "MSRV declared (rust-version)",
+    "B4": "MIT OR Apache-2.0 licence files",
+    "B5": "CHANGELOG.md",
+    "B6": "SECURITY.md or THREAT_MODEL.md",
+    "B7": "no intra-stack version drift",
+    "B8": "docs site with a status section"
+  }
 }

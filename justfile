@@ -23,6 +23,7 @@ status:
     import tomllib, subprocess, pathlib
     root = pathlib.Path(".").resolve()
     for m in tomllib.loads(open("stack.toml").read())["member"]:
+        if m.get("home"): continue  # a crate in another member's checkout
         p = (root / m.get("path", f"../{m['id']}")).resolve()
         if not p.is_dir():
             print(f"{m['id']:<24} — not checked out"); continue
@@ -38,6 +39,7 @@ pull:
     python3 - <<'PY'
     import tomllib, subprocess, pathlib
     for m in tomllib.loads(open("stack.toml").read())["member"]:
+        if m.get("home"): continue  # pulled with its home's checkout
         p = (pathlib.Path(".").resolve() / m.get("path", f"../{m['id']}")).resolve()
         if not p.is_dir(): continue
         if subprocess.run(["git","-C",str(p),"status","--porcelain"],capture_output=True,text=True).stdout.strip():
@@ -53,3 +55,9 @@ serve: matrix
 # Build the site into site/public
 site: matrix
     cd site && zola build
+    mkdir -p site/public/contracts && cp -R contracts/. site/public/contracts/
+
+# Check every contract schema, example and invalid case in contracts/
+contracts:
+    uv run -q contracts/check.py
+    uv run -q contracts/profiles/check-rated-charge.py

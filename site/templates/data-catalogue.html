@@ -5,7 +5,7 @@
 <div class="cat">
 {%- for p in m.members %}{% if p.layer == l.id %}
   <article class="cat-item {{ p.domain }}" id="{{ p.id }}">
-    <header><h3>{{ p.name }}</h3><span class="badge {{ p.status }}">{{ p.status }}</span><span class="ver">v{{ p.version }}</span></header>
+    <header><h3>{{ p.name }}</h3><span class="badge {{ p.status }}">{{ p.status }}</span><span class="ver">{% if p.unreleased %}coming soon{% else %}v{{ p.version }}{% endif %}</span></header>
     <p>{{ p.role }}</p>
     {% if p.standards %}<p class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</p>{% endif %}
     <p class="meta">crate <code>{{ p.crate }}</code> · {{ p.tests }} tests · {{ p.commits }} commits · last change {{ p.last }}</p>

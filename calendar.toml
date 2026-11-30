@@ -1,0 +1,233 @@
+# The regulatory calendar behind the stack's release trains.
+#
+# One row per dated obligation, decision or expected event. `just check` refuses:
+#   - a row whose date has passed and that is not marked `since = true` (the stack
+#     must notice when a date arrives, and say what happened);
+#   - a member id that is not in stack.toml.
+# `date` is YYYY-MM-DD, YYYY-MM or "open". `members` are stack.toml ids; `refs` are
+# journeys, roadmap items or architecture sections (J2, M9, A8, E9). They point into the
+# private concepts/ and are never rendered on the site.
+#
+# Check every date against the BNetzA, BDEW or EU original before relying on it.
+
+[[event]]
+date = "2024-01-01"
+since = true
+event = "§ 14a EnWG controllable consumers (BK6-22-300)"
+members = ["fms", "ems", "smgw", "eebus", "cls-eedi"]
+
+[[event]]
+date = "2024-04-01"
+since = true
+event = "AS4 mandatory for electricity market communication (gas since 2025-04-01)"
+members = ["asx", "mako"]
+
+[[event]]
+date = "2025-01-01"
+since = true
+event = "B2B e-invoice reception; dynamic tariffs offered by every supplier (§ 41a EnWG)"
+members = ["en16931", "esales", "ems"]
+
+[[event]]
+date = "2025-04"
+since = true
+event = "§ 14a Modul 3: time-variable grid fees offered"
+members = ["billing", "mako"]
+
+[[event]]
+date = "2025-06-06"
+since = true
+event = "24-hour supplier switch, electricity (gas: no date; GeLi Gas 2.0 since 2026-04-01 has none)"
+members = ["mako"]
+refs = ["J2"]
+
+[[event]]
+date = "2025-12-06"
+since = true
+event = "NIS2UmsuCG: Stadtwerke are „wichtige“ entities from 50 staff, with a 24-hour first incident report"
+members = []
+refs = ["every platform a Stadtwerk runs"]
+
+[[event]]
+date = "2026-06-01"
+since = true
+event = "§ 42c energy sharing within a balancing area; Dienstleistungsmodell per Mitteilung 73 (2026-07-07)"
+members = ["mako"]
+refs = ["J3"]
+
+[[event]]
+date = "2026-07-01"
+since = true
+event = "Redispatch 2.0: TSOs take over balancing compensation (BK6-23-241); BilAReM annex since 2026-10-01"
+members = ["mako", "flexpool"]
+
+[[event]]
+date = "2026-07-14"
+since = true
+event = "Gebäudemodernisierungsgesetz replaces the GEG's 65 % renewable-heating rule; gas and oil heating climate-neutral by 2045"
+members = ["esales"]
+refs = ["J10"]
+
+[[event]]
+date = "2026-07-27"
+since = true
+event = "AI Act amended by the Digital Omnibus, Regulation (EU) 2026/1744"
+members = []
+refs = ["A8"]
+
+[[event]]
+date = "2026-08-02"
+since = true
+event = "AI Act Art. 50 transparency for every customer-facing agent"
+members = []
+refs = ["A7"]
+
+[[event]]
+date = "2026-09-11"
+since = true
+event = "Cyber Resilience Act reporting for manufacturers; the stack is non-commercial, so it applies to whoever ships a product built on it"
+members = []
+
+[[event]]
+date = "2026-10-01"
+since = true
+event = "§ 13k EnWG (Nutzen statt Abregeln): daily TSO tenders in relief regions"
+members = ["flexpool"]
+refs = ["J10"]
+
+[[event]]
+date = "2026-10-01"
+since = true
+event = "BDEW AS4-Profil 1.2 applies; format version FV2026-10"
+members = ["asx", "mako"]
+
+[[event]]
+date = "2026-10-01"
+since = true
+event = "MiSpeL decided (BNetzA 618-25-02); before 2027-09-30 only with the grid and metering operators' consent; the Pauschaloption waits for state-aid clearance"
+members = ["ems", "emob", "mako"]
+refs = ["J1", "J9"]
+
+[[event]]
+date = "2026-12-02"
+event = "AI Act Art. 50(2) grace period ends for generative systems placed on the market before 2026-08-02"
+members = []
+refs = ["A7"]
+
+[[event]]
+date = "2026-12"
+event = "AgNes framework determination expected (GBK-25-01-1#3; draft 2026-08-06); the new grid-charge system applies from 2029, when StromNEV expires"
+members = ["billing", "metering"]
+
+[[event]]
+date = "2026-12"
+event = "EEG reform and Netzanschlusspaket: committee 9 Dec, Bundestag 10/11 Dec, Bundesrat 18 Dec planned; fixed feed-in tariffs for new plants end from 2027 in the draft; mandatory flexible connection agreements for stand-alone batteries (not law yet)"
+members = ["mako", "esales", "flexpool", "fms"]
+
+[[event]]
+date = "2026-12-09"
+event = "KWKG amendment in cabinet (moved to this date)"
+members = ["mako", "flexpool"]
+
+[[event]]
+date = "2026-12-31"
+event = "EU supplier-switching reference model (Implementing Regulation (EU) 2026/855, Art. 3): electricity retailers apply its process steps, information objects and roles"
+members = ["mako", "esales"]
+refs = ["J1"]
+
+[[event]]
+date = "2026-12-31"
+event = "Heat meters remotely readable (FFVAV, supplier) and heat cost allocators (HeizkostenV, landlord); monthly consumption information from 2027"
+members = ["mbus-kit", "meterstore"]
+refs = ["J10"]
+
+[[event]]
+date = "2026-12-31"
+event = "MsbG rollout quota (§ 45 Abs. 1 Nr. 4 b): 90 % of the mandatory installations due since 2025-02-25"
+members = ["smgw"]
+
+[[event]]
+date = "2027-01-01"
+event = "E-invoice issuing for companies over €800k turnover"
+members = ["en16931", "konto"]
+
+[[event]]
+date = "2027-04-01"
+event = "No EDIFACT format change (Mitteilung 58); Redispatch ActivationDocument 1.1g and transport rules 1.11 (client certificates for mTLS) apply"
+members = ["asx", "mako", "utility-pki"]
+
+[[event]]
+date = "2027-04-01"
+event = "Prozessbeschreibung Fahrplananmeldung v4.7 (BK6-18-061, Mitteilung 17): schedules to the TSOs in the ENTSO-E Scheduling System format"
+members = ["mako", "flexpool"]
+refs = ["FX6"]
+
+[[event]]
+date = "2027-09-30"
+event = "MiSpeL transition ends"
+members = ["ems", "emob", "mako"]
+
+[[event]]
+date = "2027-10-01"
+event = "Regelungen zum sicheren Austausch im Fahrplanprozess v2.4 (BK6-18-061, Mitteilung 17)"
+members = ["mako", "flexpool", "asx"]
+refs = ["FX6"]
+
+[[event]]
+date = "2027-12-02"
+event = "AI Act Annex III high-risk obligations, including safety components in electricity, gas, heat and water supply"
+members = []
+refs = ["A8"]
+
+[[event]]
+date = "2027-12-11"
+event = "Cyber Resilience Act fully applicable, including steward reporting (Art. 24)"
+members = []
+
+[[event]]
+date = "2028-01-01"
+event = "E-invoice issuing for all B2B"
+members = ["en16931", "konto"]
+
+[[event]]
+date = "2028-06-01"
+event = "§ 42c energy sharing across neighbouring balancing areas"
+members = ["mako"]
+
+[[event]]
+date = "2028-06-30"
+event = "Municipal heat plans due for towns up to 100,000 inhabitants (large cities: 2026-06-30)"
+members = ["mako"]
+refs = ["J10"]
+
+[[event]]
+date = "2028-08-02"
+event = "AI Act Annex I obligations"
+members = []
+
+[[event]]
+date = "2029-01-01"
+event = "AgNes grid charges"
+members = ["metering", "billing"]
+
+[[event]]
+date = "open"
+event = "Wärmenetzpaket: AVBFernwärmeV and FFVAV merge into a Wärmenetzgesetz with a price transparency platform; cabinet outline 2026-08-26, no draft bill yet"
+members = ["mako", "konto"]
+refs = ["J10"]
+
+[[event]]
+date = "open"
+event = "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided, go-live expected H2 2028"
+members = ["asx", "mako"]
+
+[[event]]
+date = "open"
+event = "EU Network Code on Demand Response: comitology pending, then 12 months for national terms; § 14c EnWG stays suspended until BNetzA sets specifications"
+members = ["fms", "flexpool", "uftp", "flexibility"]
+refs = ["E9"]
+
+[[event]]
+date = "open"
+event = "Gas package (Drs. 21/5440): distribution-grid development plans, decommissioning with about ten years' notice; the EU transposition deadline passed in August 2026"
+members = ["mako", "konto", "esales"]

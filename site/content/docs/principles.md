@@ -4,6 +4,7 @@ description = "The engineering rules every member follows, and the tiers that sa
 weight = 24
 [extra]
 group = "The stack"
+data = "quality"
 short = "Principles & quality"
 +++
 
@@ -31,8 +32,8 @@ the law.
 Every member says plainly what is proven and what is not. Proof means conformance
 suites, interoperability statements (PICS), differential tests against independent
 implementations (EVerest, Josev, exificient, OpenSSL, Gurux, chip-tool, rs-matter …),
-fuzzing and mutation testing, and eventually external certification. "Pre-1.0" and
-"not lab-tested" stay on the page until an artefact removes them.
+fuzzing and mutation testing, and live peers. "Pre-1.0" and "not tested against a
+peer" stay on the page until an artefact removes them.
 
 ### Evidence trails
 Operations leave evidence that a third party can check: signed meter values, signed
@@ -41,8 +42,9 @@ decision record for every control action.
 
 ### People decide
 Assistants run on a governed runtime with policies, durable journals and replay. They
-prepare, check and propose. A person with the right role approves before anything
-leaves the system.
+prepare, check and propose; a person with the right role decides. An assistant acts
+alone only up to the level an operation declares, and a business step only inside an envelope a person approved
+(AUT-1 to AUT-6), and every calculation of record is recomputed before it takes effect.
 
 ## Quality bar
 
@@ -53,11 +55,12 @@ every member automatically.
 |---|---|---|
 | **Bronze** | Safe to depend on | `forbid(unsafe_code)` · `cargo deny` green · MSRV declared · MIT OR Apache-2.0 · CHANGELOG with semver · threat model and security contact · no intra-stack drift · docs with honest status |
 | **Silver** | Proven by more than itself | Fuzzing of every untrusted decoder · exact arithmetic gate · conformance suite or PICS · differential tests against an independent implementation · SBOM and provenance on every release · clause citations for regulatory rules |
-| **Gold** | Proven in the world | External certification or counterparty-signed interop report · published mutation score · production use by another organisation · 1.0 with a stability policy · two or more maintainers |
+| **Gold** | Proven in the world | Interop report signed by a counterparty · published mutation score · production use by another organisation · 1.0 with a stability policy · two or more maintainers |
 
 ## House conventions
 
-Every member repository has the same layout, so moving between them is cheap:
+The rules between platforms are on [Conventions](@/docs/conventions.md). Inside, every
+member repository has the same layout, so moving between them is cheap:
 
 | Path | Holds |
 |---|---|

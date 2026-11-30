@@ -1,5 +1,7 @@
 {%- set docs = get_section(path="docs/_index.md") -%}
 <aside class="side" aria-label="Documentation">
+ <details class="side-menu" open>
+  <summary>Docs menu{% if page %}<span>{{ page.extra.short | default(value=page.title) }}</span>{% endif %}</summary>
   <a class="side-home{% if current_path == docs.path %} on{% endif %}" href="{{ docs.permalink }}">Documentation</a>
   {%- set groups = ["Start", "Background", "The stack", "Direction"] %}
   {%- for g in groups %}
@@ -10,4 +12,6 @@
   {%- endif %}{% endfor %}
   </ul>
   {%- endfor %}
+ </details>
+ <script>if (matchMedia("(max-width: 900px)").matches) document.currentScript.previousElementSibling.removeAttribute("open");</script>
 </aside>

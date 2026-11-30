@@ -1,0 +1,52 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+{%- set base = get_url(path="contracts/") -%}
+{%- for f in m.contracts.families %}
+<h2 id="{{ f.id }}">{{ f.title }}</h2>
+<div class="contracts">
+{%- for c in f.items %}
+  <article class="contract" id="{{ c.name }}">
+    <header>
+      <h3>{{ c.label }}</h3>
+      {% if c.standard %}<span class="std">{{ c.standard }}</span>{% endif %}
+      {% if c.classification %}<span class="cls" title="dataclassification · dataregulation every event carrying it sets">{{ c.classification }}</span>{% endif %}
+    </header>
+    <p class="sum">{{ c.summary }}.</p>
+    {% if c.emitted_by or c.consumed_by %}
+    <div class="flowline">
+      <div><small>emitted by</small>{% for e in c.emitted_by %}<span>{{ e }}</span>{% endfor %}</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div><small>consumed by</small>{% for e in c.consumed_by %}<span>{{ e }}</span>{% endfor %}</div>
+    </div>
+    {% endif %}
+    <p class="urn"><code>{{ c.urn }}</code><button class="copy" type="button" data-copy="{{ c.urn }}" aria-label="Copy the URN">Copy</button></p>
+    <p class="files">
+      <a href="{{ base }}{{ c.schema }}">Schema</a>
+      {% if c.example %}<a href="{{ base }}{{ c.example }}">Example</a>{% endif %}
+      {% for x in c.examples %}<a href="{{ base }}{{ x }}">{{ x | split(pat=".") | nth(n=1) }}</a>{% endfor %}
+      {% if c.invalid %}<a href="{{ base }}{{ c.invalid }}">Refused cases</a>{% endif %}
+      {% for d in c.documents %}<span class="doc">also <code>#/$defs/{{ d }}</code></span>{% endfor %}
+    </p>
+    <p class="cmd"><code>uv run contracts/check.py {{ c.label }} your.json</code><button class="copy" type="button" data-copy="uv run contracts/check.py {{ c.label }} your.json" aria-label="Copy the command">Copy</button></p>
+  </article>
+{%- endfor %}
+</div>
+{%- endfor %}
+<h2 id="common">Shared definitions</h2>
+<p>What the profiles share. A profile refers to them by URN; you rarely validate against them alone.</p>
+<div class="contracts common">
+{%- for c in m.contracts.common %}
+  <article class="contract" id="common-{{ c.name }}">
+    <header><h3>{{ c.label }}</h3></header>
+    <p class="sum">{{ c.summary }}.</p>
+    <p class="urn"><code>{{ c.urn }}</code><button class="copy" type="button" data-copy="{{ c.urn }}" aria-label="Copy the URN">Copy</button></p>
+    <p class="files"><a href="{{ base }}{{ c.schema }}">Schema</a></p>
+  </article>
+{%- endfor %}
+</div>
+<script>
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; b.classList.add("done");
+    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1400); });
+});
+</script>

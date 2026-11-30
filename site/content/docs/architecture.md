@@ -12,6 +12,7 @@ group = "The stack"
 <pre>
  ┌─────────────────────────────────── PLATFORMS ────────────────────────────────────┐
  │ mako  imsys  ems  fms  flexpool  │     emob     │   telco   │ esales · fieldlink │
+ │                                  │              │           │       konto        │
  │ ──────────── energy ──────────── │  e-mobility  │   telco   │    cross-domain    │
  └───────┬────────────────┬─────────┴──────┬───────┴────────┬──┴─────────────┬──────┘
          │                │                │                │                │
@@ -28,7 +29,7 @@ group = "The stack"
                      │ Security: utility-pki                     │
                      └───────────────────────────────────────────┘
 </pre>
-<figcaption>Platforms compose protocol crates. The quantities, money and security layers are shared by every domain. esales and fieldlink serve all three.</figcaption>
+<figcaption>Platforms compose protocol crates. The quantities, money and security layers are shared by every domain. esales, fieldlink and konto serve all three.</figcaption>
 </figure>
 
 ## Three kinds of building block
@@ -59,12 +60,14 @@ cases, an MCP surface for governed assistants.
    member without rebuilding the rest.
 2. **Only through documented interfaces at runtime.** Platforms talk to each other through
    documented APIs and events. They never share a database.
-3. **CloudEvents between platforms.** Platforms emit CloudEvents and several publish
-   JSON Schemas for them today: mako, telco, esales and fieldlink. Each platform still
-   builds its own envelope and webhook signing. A shared envelope, one set of
-   stack-level conventions and contracts published on this site are planned for the
-   H0 horizon: meter readings, flexibility limits, closed sessions, issued invoices
-   and sealed postings.
+3. **CloudEvents between platforms.** Platforms emit CloudEvents with published JSON
+   Schemas; the [version matrix](@/docs/matrix.md) shows which. The rules every seam
+   follows (contract ownership, the CloudEvents profile, the client reference and
+   idempotency, autonomy levels) are on [Conventions](@/docs/conventions.md). The role
+   contracts (orders, product lifecycle, rated charges, bills, appointments, erasure,
+   the flexibility market) are data in the umbrella's `contracts/` catalogue. Each
+   platform builds its envelopes in its own services; no published crate knows the
+   stack.
 4. **Drift is visible.** `just check` lists every member that depends on an older minor
    version of another member. See the [version matrix](@/docs/matrix.md).
 
@@ -84,9 +87,12 @@ cases, an MCP surface for governed assistants.
 Several platforms expose their operations as **MCP tools**: mako alone has 212 across
 11 services. They are consumed by assistants running on a durable, replayable,
 policy-governed agent runtime in which the journal is the plan of record.
-The rule is the same everywhere: an assistant can read, check and *propose*, for example
-a reply to a rejected message or a correction to a clearing case. A person with the
-right role reviews the proposal and *decides*. Every step is replayable.
+The rule is the same everywhere: every operation declares its autonomy level, and the
+runtime enforces it. Most tools only read, check and *propose*, for example a reply to
+a rejected message or a correction to a clearing case, and a person with the right role
+*decides*. An assistant acts alone only up to the level an operation declares, a
+business step only inside an envelope a person approved
+([Conventions](@/docs/conventions.md), AUT-1 to AUT-6). Every step is replayable.
 
 ## Security model, in short
 

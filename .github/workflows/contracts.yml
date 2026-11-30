@@ -1,0 +1,21 @@
+name: Contracts
+
+on:
+  push:
+    branches: [main]
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+  pull_request:
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Schemas, examples and invalid cases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m pip install --quiet 'jsonschema[format]>=4.23,<5' 'referencing>=0.35'
+      - run: python3 contracts/check.py
+      - run: python3 contracts/profiles/check-rated-charge.py

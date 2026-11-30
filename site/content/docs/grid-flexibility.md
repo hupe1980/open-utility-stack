@@ -38,7 +38,7 @@ BSI (Federal Office for Information Security):
   │   HEMS, wallbox)                       │            │                                │
   └────────────────────────────────────────┘            └────────────────────────────────┘
 </pre>
-<figcaption>The intelligent metering system (iMSys): meters on the LMN, controllable devices on the HAN, a certified gateway, and an administrator on the WAN side.</figcaption>
+<figcaption>The intelligent metering system (iMSys): meters on the LMN, controllable devices on the HAN, the smart meter gateway, and an administrator on the WAN side.</figcaption>
 </figure>
 
 - The **gateway** (SMGW) collects meter data on the local metrological network (LMN),

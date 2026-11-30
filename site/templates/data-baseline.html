@@ -1,0 +1,10 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+<p>Third-party versions every member shares: {% for k, v in m.baseline.versions %}<code>{{ k }} {{ v }}</code>{% if not loop.last %} · {% endif %}{% endfor %}. {% if m.baseline.enforce %}<code>just check</code> enforces them.{% else %}Reported, not yet enforced: the values wait for confirmation.{% endif %}</p>
+{%- if m.baseline.off | length == 0 %}
+<p class="ok">Every member is on the baseline.</p>
+{%- else %}
+<p class="warn"><strong>{{ m.baseline.off | length }} requirements off the baseline.</strong></p>
+<table><thead><tr><th>Member</th><th>Crate</th><th>Requires</th><th>Baseline</th></tr></thead><tbody>
+{%- for o in m.baseline.off %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ o.member }}">{{ o.member }}</a></td><td>{{ o.crate }}</td><td><code>{{ o.req }}</code></td><td><code>{{ o.baseline }}</code></td></tr>{% endfor %}
+</tbody></table>
+{%- endif %}

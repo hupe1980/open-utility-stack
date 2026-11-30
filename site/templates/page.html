@@ -16,7 +16,10 @@
     {%- set block = page.extra.data | default(value="") %}
     {%- if block == "catalogue" %}{% include "data-catalogue.html" %}
     {%- elif block == "standards" %}{% include "data-stdmap.html" %}
-    {%- elif block == "matrix" %}<h2 id="drift">Drift</h2>{% include "data-drift.html" %}<h2 id="all-members">All members</h2>{% include "data-versions.html" %}
+    {%- elif block == "calendar" %}{% include "data-calendar.html" %}
+    {%- elif block == "quality" %}{% include "data-quality.html" %}
+    {%- elif block == "contracts" %}{% include "data-contracts.html" %}
+    {%- elif block == "matrix" %}<h2 id="drift">Drift</h2>{% include "data-drift.html" %}<h2 id="g9">Sideways dependencies</h2>{% include "data-g9.html" %}<h2 id="baseline">Shared third-party versions</h2>{% include "data-baseline.html" %}<h2 id="all-members">All members</h2>{% include "data-versions.html" %}
     {%- elif block == "platforms" %}
       {%- set m = load_data(path="data/matrix.json") %}
       {%- for p in m.members %}{% if p.kind == "platform" %}

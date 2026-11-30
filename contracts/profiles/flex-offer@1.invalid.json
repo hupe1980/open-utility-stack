@@ -1,0 +1,54 @@
+[
+  {
+    "why": "a solicited offer that names no request",
+    "drop": [
+      "flex_request"
+    ]
+  },
+  {
+    "why": "a baseline that is both a D-Prognosis and a method",
+    "set": {
+      "baseline": {
+        "method": "mbma@1",
+        "d_prognosis": "3f2b8c1e-4d5a-4b6c-9e7f-0a1b2c3d4e5f"
+      }
+    }
+  },
+  {
+    "why": "an activation factor above one",
+    "set": {
+      "options": [
+        {
+          "option_reference": "opt-1",
+          "price": {
+            "currency": "EUR",
+            "value": "180.00",
+            "scale": 2
+          },
+          "min_activation_factor": "1.5",
+          "isps": [
+            {
+              "start": 69,
+              "duration": 5,
+              "power": -2000000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "no options",
+    "set": {
+      "options": []
+    }
+  },
+  {
+    "why": "a method id without a version",
+    "set": {
+      "baseline": {
+        "method": "mbma"
+      }
+    }
+  }
+]

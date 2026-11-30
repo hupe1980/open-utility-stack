@@ -1,0 +1,7 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+<h2 id="where-members-stand">Where each member stands</h2>
+<p><strong>{{ m.totals.bronze }} of {{ m.totals.present }}</strong> members meet every Bronze criterion today. Scored from each member's checkout on {{ m.generated }}; a check that cannot be read from the files (cargo-deny green in CI, a tested MSRV) is scored by presence.</p>
+<table class="quality"><thead><tr><th>Member</th>{% for k, v in m.bronze_criteria %}<th title="{{ v }}">{{ k }}</th>{% endfor %}<th>Bronze</th></tr></thead><tbody>
+{%- for s in m.members %}{% if s.quality %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ s.id }}">{{ s.id }}</a></td>{% for k, v in m.bronze_criteria %}<td>{% if s.quality.checks[k] %}✓{% else %}·{% endif %}</td>{% endfor %}<td>{% if s.quality.bronze %}<strong>Bronze</strong>{% else %}{{ s.quality.passed }}/8{% endif %}</td></tr>{% endif %}{% endfor %}
+</tbody></table>
+<p class="note">{% for k, v in m.bronze_criteria %}<b>{{ k }}</b> {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p>

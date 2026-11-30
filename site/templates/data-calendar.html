@@ -1,0 +1,7 @@
+{%- set m = load_data(path="data/matrix.json") -%}
+<ul class="timeline">
+{%- for e in m.calendar %}
+<li><b>{% if e.since %}since {% endif %}{{ e.date }}</b>{{ e.event }}{% if e.members | length > 0 %}<span class="who">{% for id in e.members %}<a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ id }}">{{ id }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}</li>
+{%- endfor %}
+</ul>
+<p class="note">Generated from the umbrella's <code>calendar.toml</code> on {{ m.generated }}; <code>just check</code> refuses a past date not marked "since". Dates are orientation only: check them against the BNetzA, BDEW and EU originals before relying on them.</p>

@@ -56,18 +56,9 @@ together by file transfers and manual work. The same customer appears in four
 databases. The same meter reading is validated three times. The same invoice
 arithmetic is re-implemented by every vendor.
 
-## Five forces arriving at once
+## Four forces arriving at once
 
-### 1 · A forced re-platforming window
-
-SAP's ECC platform, on which IS-U, the dominant utility system for large German
-utilities, runs, leaves mainstream maintenance at the end of 2027, with paid
-extensions to 2030. Customers must migrate to S/4HANA Utilities or leave. At the same
-time Kraken Technologies, spun out of Octopus Energy in 2026, licenses its platform to
-other utilities, with first German customers. Most utilities will choose their next
-core system within a few years, once in a generation.
-
-### 2 · Regulation every six months
+### 1 · Regulation every six months
 
 The BDEW publishes new *format versions* (Formatversionen) for market communication
 every April and October. A format version is a coordinated set of EDIFACT message
@@ -78,7 +69,7 @@ planned API web services next to EDIFACT. Each release is a project for every
 market participant, and today every vendor implements the same tables
 independently.
 
-### 3 · Flexibility becomes the business
+### 2 · Flexibility becomes the business
 
 Since 2024, §14a EnWG lets grid operators reduce the power of heat pumps, wallboxes and
 batteries in exchange for lower grid charges. Suppliers must offer dynamic tariffs.
@@ -87,7 +78,7 @@ grid. Bidirectional charging is coming. The value in all of these comes from
 coordinating devices behind the meter with the grid and the market, which today
 live in three separate system worlds.
 
-### 4 · Software must be accountable
+### 3 · Software must be accountable
 
 The EU Cyber Resilience Act requires manufacturers to handle vulnerabilities and report
 exploited ones from September 2026, with full obligations from December 2027. NIS2 and
@@ -96,7 +87,7 @@ Eichrecht (MessEG/MessEV) requires that a driver can verify every kilowatt-hour 
 pay for. GoBD requires immutable books. B2B e-invoicing becomes mandatory between
 2025 and 2028. Every one of these asks the same question: *can you prove it?*
 
-### 5 · AI in operations, with a person in charge
+### 4 · AI in operations, with a person in charge
 
 Utilities run large exception queues: rejected messages (APERAK), clearing cases
 (*Klärfälle*), implausible readings, disputed invoices. Language models are good at

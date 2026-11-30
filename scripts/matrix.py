@@ -6,9 +6,15 @@ version and crate name from Cargo.toml, commit count and last commit date
 from git, tracked Rust lines and test attributes, and every dependency on
 another member — with the version requirement, so drift is visible.
 
-Writes site/data/matrix.json and prints a drift report.
-Exit code 1 with --check if any intra-stack requirement lags the member's
-current version (0.x: minor differs; ≥1: major differs).
+It also checks three rules of the umbrella:
+- G9: no platform depends on another platform's crate, and no cross-domain
+  platform on a sector crate (standards crates and listed exceptions aside);
+- the regulatory calendar (calendar.toml): no past date left unmarked;
+- the Bronze quality bar, scored per member from its checkout.
+
+Writes site/data/matrix.json and prints a report.
+Exit code 1 with --check on version drift, a new G9 violation or a calendar
+error (0.x: minor differs; ≥1: major differs).
 
 Python ≥ 3.11, standard library only.
 """
@@ -26,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "stack.toml"
+CALENDAR = ROOT / "calendar.toml"
 OUT = ROOT / "site" / "data" / "matrix.json"
 
 DEP_TABLES = ("dependencies", "dev-dependencies", "build-dependencies")
@@ -106,7 +113,7 @@ def lags(req: str | None, current: str | None) -> bool:
 
 
 def scan(member: dict, crate_of: dict[str, str]) -> dict:
-    repo = (ROOT / member.get("path", f"../{member['id']}")).resolve()
+    repo = member_path(member)
     info = {
         "id": member["id"],
         "name": member.get("name", member["id"]),
@@ -131,14 +138,27 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
     if remote:
         info["repo"] = remote.replace("git@github.com:", "https://github.com/").removesuffix(".git")
     base_url = load_toml(repo / "site" / "config.toml").get("base_url")
-    if isinstance(base_url, str):
+    # A local preview URL (localhost, 127.0.0.1) is not the docs site: keep the default.
+    if isinstance(base_url, str) and base_url.startswith("https://"):
         info["docs"] = base_url.rstrip("/")
 
     cargo = load_toml(repo / "Cargo.toml")
     info["version"] = root_version(cargo)
     info["has_site"] = (repo / "site").is_dir()
-    info["commits"] = int(git(repo, "rev-list", "--count", "HEAD").strip() or 0)
-    info["last"] = git(repo, "log", "-1", "--format=%cs").strip() or None
+    # A crate developed in another member's workspace (`home`): its own folder's
+    # history, the workspace's version, docs.rs; its lines count in the home's totals.
+    if home := member.get("home"):
+        info["home"] = home
+        info["version"] = info["version"] or root_version(load_toml(member_path({"id": home}) / "Cargo.toml"))
+        info["repo"] = f"{info['repo']}/tree/main/{repo.relative_to(member_path({'id': home})).as_posix()}"
+        info["docs"] = f"https://docs.rs/{info['crate']}"
+        info["has_site"] = False
+    # A repository without any tag has never released: its workspace version is a plan,
+    # and the site says "coming soon" instead of showing it.
+    if not git(repo, "tag", "-l").strip():
+        info["unreleased"] = True  # absent, never false: missing data shows the version
+    info["commits"] = int(git(repo, "rev-list", "--count", "HEAD", "--", ".").strip() or 0)
+    info["last"] = git(repo, "log", "-1", "--format=%cs", "--", ".").strip() or None
 
     # Walk the tree, not `git ls-files`: young repos carry uncommitted crates.
     rs = [f for f in repo.rglob("*.rs") if not (SKIP_DIRS & set(f.relative_to(repo).parts))]
@@ -161,7 +181,8 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
             target = crate_of.get(name)
             if not target or target == member["id"] or local:
                 continue
-            entry = found.setdefault(target, {"crate": name, "req": None, "kinds": set()})
+            entry = found.setdefault(target, {"crate": name, "req": None, "kinds": set(), "names": set()})
+            entry["names"].add(name)
             if kind != "workspace":
                 entry["kinds"].add(kind)
             # `{ workspace = true }` carries no version: keep the real one.
@@ -172,7 +193,8 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
     deps: dict[str, dict] = {}
     dev_deps: dict[str, dict] = {}
     for target, e in sorted(found.items()):
-        d = {"crate": e["crate"], "req": e["req"], "exact": bool(e["req"] and e["req"].lstrip().startswith("="))}
+        d = {"crate": e["crate"], "crates": sorted(e["names"]), "req": e["req"],
+             "exact": bool(e["req"] and e["req"].lstrip().startswith("="))}
         # Only declared in [workspace.dependencies] and never used counts as a
         # real dependency: it is there to be used, and nothing says otherwise.
         if e["kinds"] and e["kinds"] <= {"dev"}:
@@ -192,7 +214,22 @@ def member_manifests(repo: Path) -> list[Path]:
 
 
 def member_path(member: dict) -> Path:
-    return (ROOT / member.get("path", f"../{member['id']}")).resolve()
+    """`path` if given; a crate with a `home` lives at ../<home>/crates/<id>; else ../<id>."""
+    if "path" in member:
+        return (ROOT / member["path"]).resolve()
+    if home := member.get("home"):
+        return (ROOT / ".." / home / "crates" / member["id"]).resolve()
+    return (ROOT / ".." / member["id"]).resolve()
+
+
+def is_published(package: dict, repo: Path) -> bool:
+    """`publish = false` (or `[]`), also inherited with `publish.workspace = true`
+    from the repository's `[workspace.package]`, means unpublished."""
+    publish = package.get("publish", True)
+    if isinstance(publish, dict) and publish.get("workspace"):
+        root = load_toml(repo / "Cargo.toml") if (repo / "Cargo.toml").is_file() else {}
+        publish = root.get("workspace", {}).get("package", {}).get("publish", True)
+    return publish is not False and publish != []
 
 
 def derive_crate_map(members: list[dict]) -> dict[str, str]:
@@ -209,7 +246,10 @@ def derive_crate_map(members: list[dict]) -> dict[str, str]:
         if not repo.is_dir():
             continue
         for cargo_path in member_manifests(repo):
-            name = load_toml(cargo_path).get("package", {}).get("name")
+            package = load_toml(cargo_path).get("package", {})
+            name = package.get("name")
+            if not is_published(package, repo):
+                continue  # unpublished: no other member can depend on it
             if isinstance(name, str):
                 owners.setdefault(name, set()).add(m["id"])
     crate_of = {name: next(iter(ids)) for name, ids in owners.items() if len(ids) == 1}
@@ -218,9 +258,314 @@ def derive_crate_map(members: list[dict]) -> dict[str, str]:
     return crate_of
 
 
+# ── Bronze quality bar (ARCHITECTURE "The quality bar", B1–B8) ─────────────
+
+BRONZE = {
+    "B1": "forbid(unsafe_code) in every library crate (deny for a cdylib/staticlib export)",
+    "B2": "cargo-deny configured (deny.toml)",
+    "B3": "MSRV declared (rust-version)",
+    "B4": "MIT OR Apache-2.0 licence files",
+    "B5": "CHANGELOG.md",
+    "B6": "SECURITY.md or THREAT_MODEL.md",
+    "B7": "no intra-stack version drift",
+    "B8": "docs site with a status section",
+}
+FORBID_RE = re.compile(r"#!\[forbid\([^)]*unsafe_code")
+# A WebAssembly or C export needs `#[unsafe(no_mangle)]` (edition 2024), which the lint counts
+# even with no `unsafe` block; such a crate may `deny` instead, with a scoped, audited `allow`.
+DENY_RE = re.compile(r"#!\[deny\([^)]*unsafe_code")
+
+
+def exports_symbols(manifest: dict) -> bool:
+    return bool({"cdylib", "staticlib"} & set(manifest.get("lib", {}).get("crate-type", [])))
+STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-")
+
+
+def forbids_unsafe(manifest: dict, workspace: dict) -> bool:
+    lints = manifest.get("lints", {})
+    if lints.get("workspace") is True:
+        lints = workspace.get("workspace", {}).get("lints", {})
+    rust = lints.get("rust", {})
+    level = rust.get("unsafe_code")
+    if isinstance(level, dict):
+        level = level.get("level")
+    return level == "forbid"
+
+
+def bronze(repo: Path, drifting: bool) -> dict:
+    root = load_toml(repo / "Cargo.toml")
+    libs = []
+    for cargo_path in member_manifests(repo):
+        if {"tests", "fixtures", "examples", "benches"} & set(cargo_path.relative_to(repo).parts):
+            continue  # test fixtures and examples are not library crates
+        manifest = load_toml(cargo_path)
+        if "package" not in manifest:
+            continue
+        lib = cargo_path.parent / manifest.get("lib", {}).get("path", "src/lib.rs")
+        if lib.is_file():
+            libs.append((manifest, lib))
+    def safe(m: dict, lib: Path) -> bool:
+        text = lib.read_text(errors="ignore")
+        return forbids_unsafe(m, root) or bool(FORBID_RE.search(text)) or (exports_symbols(m) and bool(DENY_RE.search(text)))
+
+    b1 = bool(libs) and all(safe(m, lib) for m, lib in libs)
+    pkg = root.get("package", {})
+    wpkg = root.get("workspace", {}).get("package", {})
+    b3 = bool(pkg.get("rust-version") or wpkg.get("rust-version"))
+    names = {f.name.upper() for f in repo.iterdir() if f.is_file()}
+    b4 = any(n.startswith("LICENSE-MIT") for n in names) and any(n.startswith("LICENSE-APACHE") for n in names)
+    # The status may be stated in the README or on the docs site's pages.
+    texts = [repo / "README.md", *sorted((repo / "site" / "content").rglob("*.md"))[:200]]
+    b8 = (repo / "site").is_dir() and any(
+        STATUS_RE.search(f.read_text(errors="ignore")) for f in texts if f.is_file()
+    )
+    results = {
+        "B1": b1,
+        "B2": (repo / "deny.toml").is_file(),
+        "B3": b3,
+        "B4": b4,
+        "B5": (repo / "CHANGELOG.md").is_file(),
+        "B6": (repo / "SECURITY.md").is_file() or (repo / "THREAT_MODEL.md").is_file(),
+        "B7": not drifting,
+        "B8": b8,
+    }
+    return {"bronze": all(results.values()), "passed": sum(results.values()), "checks": results}
+
+
+# ── G9: dependencies point down, never sideways ────────────────────────────
+
+# ── Published crates know no stack ──────────────────────────────────────
+
+PROFILES = sorted(
+    p.name.removesuffix(".schema.json")
+    for p in (ROOT / "contracts" / "profiles").glob("*@*.schema.json")
+)
+STACK_RE = re.compile(
+    r"urn:open-utility-stack|open-utility-stack|\b(?:"
+    + "|".join(re.escape(n) for n in PROFILES) + r")\b"
+)
+
+
+def d018(members: list[dict]) -> list[dict]:
+    """Every published crate whose `src/` names the stack: the umbrella's URN, its
+    name, or a profile such as `rated-charge@1` (report only). Unpublished
+    crates (`publish = false`), the services, may."""
+    found = []
+    for m in members:
+        repo = member_path(m)
+        if not repo.is_dir() or m.get("home"):
+            continue  # a crate with a home is scanned with its home's repository
+        for cargo_path in member_manifests(repo):
+            package = load_toml(cargo_path).get("package", {})
+            if not package or not is_published(package, repo):
+                continue
+            src = cargo_path.parent / "src"
+            hits = []
+            for rs in sorted(src.rglob("*.rs")) if src.is_dir() else []:
+                for n, line in enumerate(rs.read_text(errors="replace").splitlines(), 1):
+                    if hit := STACK_RE.search(line):
+                        hits.append((f"{rs.relative_to(repo)}:{n}", hit.group(0)))
+            if hits:
+                found.append({"member": m["id"], "crate": package.get("name"),
+                              "at": hits[0][0], "names": hits[0][1], "lines": len(hits)})
+    return found
+
+
+def g9(scanned: list[dict], members: list[dict], exceptions: list[dict],
+       standalone: set[str]) -> list[dict]:
+    """G9 judges a crate by what it depends on, not by the workspace it lives in: a
+    crate listed in `[[policy.g9.standalone]]` (checked by `standalone_misfits`) is
+    standalone even inside a platform's repository."""
+    meta = {m["id"]: m for m in members}
+    allowed = {(e["from"], e["to"], e["crate"]): e["until"] for e in exceptions}
+    found = []
+    for s in scanned:
+        if s["kind"] != "platform":
+            continue
+        for target, d in s.get("deps", {}).items():
+            t = meta.get(target, {})
+            internal = [c for c in d.get("crates", [d["crate"]]) if c not in standalone]
+            if t.get("kind") == "platform":
+                if not internal:
+                    continue
+                d = {**d, "crate": internal[0]}
+                rule = "a platform depends on another platform's crate"
+            elif (s.get("tier") == "cross-domain" and t.get("domain") not in (None, "shared")
+                  and not t.get("standards_crate")):
+                rule = "a cross-domain platform depends on a sector crate"
+            else:
+                continue
+            key = (s["id"], target, d["crate"])
+            found.append({"from": s["id"], "to": target, "crate": d["crate"], "rule": rule,
+                          "exception": allowed.get(key)})
+    return found
+
+
+def standalone_misfits(members: list[dict], standalone: dict[str, str],
+                       crate_of: dict[str, str]) -> list[str]:
+    """A crate listed as standalone must depend on no platform crate that is not itself
+    listed: otherwise it carries its platform with it."""
+    kind = {m["id"]: m.get("kind") for m in members}
+    misfits = []
+    for m in members:
+        repo = member_path(m)
+        if not repo.is_dir() or m.get("home"):
+            continue
+        for cargo_path in member_manifests(repo):
+            manifest = load_toml(cargo_path)
+            name = manifest.get("package", {}).get("name")
+            if name not in standalone:
+                continue
+            for dep, _req, _local, dkind in iter_deps(manifest):
+                owner = crate_of.get(dep)
+                if dkind != "dev" and owner and kind.get(owner) == "platform" and dep not in standalone:
+                    misfits.append(f"{name} ({m['id']}) depends on {dep}, a crate of {owner}")
+    return misfits
+
+
+# ── The shared third-party baseline ──────────────────────────────────────
+
+def same_line(req: str, base: str) -> bool:
+    """Whether `req` stays on the baseline's compatible line (≥1: major; 0.x: minor)."""
+    r, b = parse_ver(req), parse_ver(base)
+    if not r or not b:
+        return True
+    return r[0] == b[0] if b[0] >= 1 else (r[0], r[1]) == (b[0], b[1])
+
+
+def baseline(scanned: list[dict], members: list[dict], policy: dict, crate_of: dict[str, str]) -> list[dict]:
+    wanted = {k: v for k, v in policy.items() if k != "enforce" and isinstance(v, str)}
+    off = []
+    for m in members:
+        repo = member_path(m)
+        if not repo.is_dir():
+            continue
+        if m.get("home"):
+            continue
+        seen: dict[str, str] = {}
+        for cargo_path in member_manifests(repo):
+            for name, req, local, kind in iter_deps(load_toml(cargo_path)):
+                if name in wanted and req and not local and name not in crate_of and kind != "dev":
+                    if not same_line(req, wanted[name]):
+                        seen.setdefault(name, req)
+        off += [{"member": m["id"], "crate": n, "req": r, "baseline": wanted[n]} for n, r in sorted(seen.items())]
+    return off
+
+
+# ── The regulatory calendar ────────────────────────────────────────────────
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+
+
+def calendar(ids: set[str], today: date) -> tuple[list[dict], list[str]]:
+    if not CALENDAR.is_file():
+        return [], []
+    events = tomllib.loads(CALENDAR.read_text()).get("event", [])
+    errors = []
+    for i, e in enumerate(events, 1):
+        when = str(e.get("date", ""))
+        label = f"calendar.toml event {i} ({when}: {e.get('event', '')[:50]}…)"
+        if when != "open" and not DATE_RE.match(when):
+            errors.append(f"{label}: date must be YYYY-MM-DD, YYYY-MM or open")
+            continue
+        for m in e.get("members", []):
+            if m not in ids:
+                errors.append(f"{label}: `{m}` is not a stack.toml member")
+        if when != "open" and not e.get("since"):
+            # A month counts as passed once the whole month is over.
+            last = when if len(when) == 10 else f"{when}-31"
+            if last < today.isoformat():
+                errors.append(f"{label}: the date has passed; mark it `since = true` and say what happened")
+    order = lambda e: (e["date"] == "open", e["date"])
+    return sorted(events, key=order), errors
+
+
+
+
+# ── Contracts: the catalogue as the site shows it ──────────────────────────
+
+FAMILIES = [
+    ("customer", "Orders, products and visits", ("order", "product-lifecycle", "appointment")),
+    ("billing", "Charges, bills and collection", ("rated-charge", "bill-section", "bill", "collection-terms")),
+    ("flex", "Grid flexibility", ("flex-request", "flex-offer", "flex-prognosis", "flex-order", "flex-settlement", "flex-register")),
+    ("privacy", "Privacy", ("erasure",)),
+]
+
+
+def first_sentence(desc: str) -> str:
+    return re.split(r"(?<=[a-z)]{3}[.:])\s(?=[A-Z`])", desc, maxsplit=1)[0].rstrip(".:") if desc else ""
+
+
+def contracts() -> dict:
+    catalog = tomllib.loads((ROOT / "contracts" / "catalog.toml").read_text())
+    def entry(e: dict, kind: str) -> dict:
+        try:
+            schema = json.loads((ROOT / "contracts" / e["schema"]).read_text())
+        except (OSError, ValueError):
+            schema = {}
+        c = e.get("classification", {})
+        return {
+            "name": e["name"], "version": e["version"], "kind": kind,
+            "label": f"{e['name']}@{e['version']}" if kind == "profile" else f"common/{e['name']}",
+            "urn": schema.get("$id", ""), "summary": first_sentence(schema.get("description", "")),
+            "standard": ("the stack's own" if str(e.get("standard", "")).startswith("none") else e.get("standard")), "emitted_by": e.get("emitted_by", []),
+            "consumed_by": e.get("consumed_by", []),
+            "classification": " · ".join(v for v in (c.get("dataclassification"), c.get("dataregulation")) if v),
+            "schema": e["schema"], "example": e.get("example"), "examples": e.get("examples", []),
+            "invalid": e.get("invalid"), "documents": [d["defs"] for d in e.get("document", [])],
+        }
+    profiles = {e["name"]: entry(e, "profile") for e in catalog.get("profile", [])}
+    families = []
+    for key, title, names in FAMILIES:
+        families.append({"id": key, "title": title, "items": [profiles.pop(n) for n in names if n in profiles]})
+    if profiles:  # a new profile shows up even before it is given a family
+        families.append({"id": "other", "title": "Other", "items": list(profiles.values())})
+    return {"families": families, "common": [entry(e, "common") for e in catalog.get("common", [])]}
+
+# ── llms.txt: the site's map for language models (https://llmstxt.org) ─────
+
+def llms_txt(manifest: dict, scanned: list[dict]) -> str:
+    """Built from the same sources as the site, so it cannot drift: the docs pages'
+    front matter, the contracts catalogue and the member list."""
+    base = manifest["meta"]["docs"].rstrip("/")
+    out = [f"# {manifest['meta']['name']}", "",
+           f"> {manifest['meta']['tagline']} Ten platforms and the standalone Rust protocol"
+           " and library crates they are built from, for energy, e-mobility and telco."
+           " Experimental, pre-1.0: APIs and contracts can change.", "",
+           "Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate"
+           " knows no stack; only services map onto the contracts. Check a document with"
+           " `uv run contracts/check.py <profile>@1 file.json`.", "", "## Docs", ""]
+    pages = []
+    for md in sorted((ROOT / "site" / "content" / "docs").glob("*.md")):
+        if md.name == "_index.md":
+            continue
+        text = md.read_text(errors="ignore")
+        front = text.split("+++")[1] if text.startswith("+++") else ""
+        meta = tomllib.loads(front) if front else {}
+        pages.append((meta.get("weight", 99), meta.get("title", md.stem), meta.get("description", ""), md.stem))
+    for _, title, desc, stem in sorted(pages):
+        out.append(f"- [{title}]({base}/docs/{stem}/)" + (f": {desc}" if desc else ""))
+    out += ["", "## Contracts", ""]
+    catalog = tomllib.loads((ROOT / "contracts" / "catalog.toml").read_text())
+    out.append(f"- [Contracts overview]({base}/contracts/README.md): every profile, its rules and mappings")
+    for kind in ("profile", "common"):
+        for e in catalog.get(kind, []):
+            name = f"{e['name']}@{e['version']}" if kind == "profile" else f"common/{e['name']}"
+            try:
+                desc = json.loads((ROOT / "contracts" / e["schema"]).read_text()).get("description", "")
+            except (OSError, ValueError):
+                desc = ""
+            first = first_sentence(desc)
+            out.append(f"- [{name}]({base}/contracts/{e['schema']})" + (f": {first}" if first else ""))
+    out += ["", "## Members", ""]
+    for m in scanned:
+        tag = " (not released yet)" if m.get("unreleased") else ""
+        out.append(f"- [{m['name']}]({m['repo']}): {m['kind']}, {m.get('layer')}{tag}. {m['role']}")
+    return "\n".join(out) + "\n"
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 on version drift")
+    ap.add_argument("--check", action="store_true", help="exit 1 on drift, a new G9 violation or a calendar error")
     args = ap.parse_args()
 
     manifest = tomllib.loads(MANIFEST.read_text())
@@ -245,22 +590,47 @@ def main() -> int:
                 if d["exact"]:
                     exact.append((s["id"], target, d["req"]))
 
+    drifting = {a for a, *_ in drift}
+    for s in scanned:
+        if s["present"]:
+            m = next(m for m in members if m["id"] == s["id"])
+            # A crate with a home shares its workspace's files, release and site.
+            s["quality"] = bronze(member_path({"id": m["home"]}) if m.get("home") else member_path(m),
+                                  s["id"] in drifting or m.get("home") in drifting)
+    g9_policy = manifest.get("policy", {}).get("g9", {})
+    standalone = {s["crate"]: s["home"] for s in g9_policy.get("standalone", [])}
+    violations = g9(scanned, members, g9_policy.get("exception", []), set(standalone))
+    misfits = standalone_misfits(members, standalone, crate_of)
+    new_violations = [v for v in violations if not v["exception"]]
+    events, calendar_errors = calendar({m["id"] for m in members}, date.today())
+    base_policy = manifest.get("policy", {}).get("baseline", {})
+    off_baseline = baseline(scanned, members, base_policy, crate_of)
+    enforce_baseline = bool(base_policy.get("enforce"))
+
+    stack_aware = d018(manifest["member"])
     present = [s for s in scanned if s["present"]]
+    counted = [s for s in present if not s.get("home")]  # a home counts its crates' lines
     totals = {
         "members": len(scanned),
         "present": len(present),
-        "rust_loc": sum(s.get("rust_loc", 0) for s in present),
-        "tests": sum(s.get("tests", 0) for s in present),
-        "commits": sum(s.get("commits", 0) for s in present),
+        "rust_loc": sum(s.get("rust_loc", 0) for s in counted),
+        "tests": sum(s.get("tests", 0) for s in counted),
+        "commits": sum(s.get("commits", 0) for s in counted),
         "standards": len({x for s in scanned for x in s["standards"]}),
         "edges": sum(len(s.get("deps", {})) for s in present),
         "platforms": sum(1 for s in scanned if s["kind"] == "platform"),
         "drift": len(drift),
+        "bronze": sum(1 for s in present if s.get("quality", {}).get("bronze")),
+        "g9": len(violations),
+        "g9_new": len(new_violations),
+        "off_baseline": len(off_baseline),
+        "d018": len(stack_aware),
     }
     totals["tests_label"] = f"{round(totals['tests'] / 1000)}k"
     totals["rust_loc_label"] = f"{totals['rust_loc'] / 1e6:.1f}M"
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "site" / "static" / "llms.txt").write_text(llms_txt(manifest, scanned))
     OUT.write_text(json.dumps({
         "generated": date.today().isoformat(),
         "totals": totals,
@@ -269,6 +639,16 @@ def main() -> int:
         "members": scanned,
         "drift": [{"from": a, "to": b, "req": r, "current": c} for a, b, r, c in drift],
         "exact_pins": [{"from": a, "to": b, "req": r} for a, b, r in exact],
+        "g9": violations,
+        "g9_standalone": sorted(standalone),
+        "g9_misfits": misfits,
+        "d018": stack_aware,
+        "baseline": {"enforce": enforce_baseline,
+                     "versions": {k: v for k, v in base_policy.items() if k != "enforce"},
+                     "off": off_baseline},
+        "contracts": contracts(),
+        "calendar": events,
+        "bronze_criteria": BRONZE,
     }, indent=2, ensure_ascii=False) + "\n")
 
     print(f"{totals['present']}/{totals['members']} members present · "
@@ -289,8 +669,40 @@ def main() -> int:
         w = max(len(a) for a, *_ in exact)
         for a, b, r in sorted(exact):
             print(f"  {a:<{w}}  → {b:<16} {r}")
+    print(f"\nG9: {len(violations)} sideways dependenc{'y' if len(violations) == 1 else 'ies'}, "
+          f"{len(new_violations)} not listed as an exception")
+    for v in violations:
+        tag = f"exception until {v['exception']}" if v["exception"] else "NEW: refused"
+        print(f"  {v['from']} → {v['to']} ({v['crate']}): {v['rule']}; {tag}")
+    print(f"G9 standalone crates in platform workspaces: {len(standalone)} "
+          f"({', '.join(sorted(standalone))}), {len(misfits)} misfit(s)")
+    for f in misfits:
+        print(f"  {f}")
+    print(f"\nPublished crates naming the stack: {len(stack_aware)} (report only)")
+    for f in stack_aware:
+        print(f"  {f['member']}/{f['crate']}: {f['lines']} line(s), first {f['at']} ({f['names']})")
+    print(f"\nShared baseline ({'enforced' if enforce_baseline else 'report only'}): "
+          f"{len(off_baseline)} requirement(s) off the baseline")
+    by_crate: dict[str, list[str]] = {}
+    for o in off_baseline:
+        by_crate.setdefault(f"{o['crate']} (baseline {o['baseline']})", []).append(f"{o['member']} {o['req']}")
+    for k, v in sorted(by_crate.items()):
+        print(f"  {k}: {', '.join(v)}")
+    print(f"\ncalendar: {len(events)} events, {len(calendar_errors)} error(s)")
+    for e in calendar_errors:
+        print(f"  {e}")
+    print(f"\nBronze: {totals['bronze']} of {len(present)} members")
+    misses: dict[str, list[str]] = {}
+    for s in present:
+        for k, ok in s.get("quality", {}).get("checks", {}).items():
+            if not ok:
+                misses.setdefault(k, []).append(s["id"])
+    for k in BRONZE:
+        if k in misses:
+            print(f"  {k} {BRONZE[k]}: {len(misses[k])} missing ({', '.join(sorted(misses[k])[:8])}{', …' if len(misses[k]) > 8 else ''})")
     print(f"\nwrote {OUT.relative_to(ROOT)}")
-    return 1 if (args.check and drift) else 0
+    failing = drift or new_violations or calendar_errors or (enforce_baseline and off_baseline)
+    return 1 if (args.check and failing) else 0
 
 
 if __name__ == "__main__":
