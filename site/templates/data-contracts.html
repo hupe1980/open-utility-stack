@@ -1,5 +1,5 @@
 {%- set m = load_data(path="data/matrix.json") -%}
-{%- set base = get_url(path="contracts/") -%}
+{%- set base = config.base_url ~ "/contracts/" -%}
 {%- for f in m.contracts.families %}
 <h2 id="{{ f.id }}">{{ f.title }}</h2>
 <div class="contracts">
