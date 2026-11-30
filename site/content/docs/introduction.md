@@ -28,7 +28,7 @@ protocol and library crates**, and each crate is usable on its own.
 | **telco** | Telco | Fibre and telco billing: contracts, tariffs, usage, sealed invoices, provider switching | Telco-only billing systems |
 | **esales** | Cross-domain | Sales for every product line: tariff comparison against the Grundversorgung, signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout | Sales and partner-commission tools bolted onto the billing system |
 | **fieldlink** | Cross-domain | Contracted field work (meter exchange, fibre repair, commissioning, inspection): who may do the job, whether the visit is complete, what is owed, and a signed Akte per job | E-mail, spreadsheets and the contractor's own portal |
-| **konto** *(early)* | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning and one bill that proves itself; it bills the engines' rated charges and proposes, never decides, a suspension | A separate billing and dunning system per sector |
+| **konto** | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning and one bill that proves itself; it bills the engines' rated charges and proposes, never decides, a suspension | A separate billing and dunning system per sector |
 
 ## The protocol and library crates
 

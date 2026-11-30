@@ -71,7 +71,7 @@ It holds no product code, only the map:
 
 ## 🚀 Use it
 
-Check the members out next to this repository (`../mako`, `../emob`, …), then:
+Clone the members you want beside this repository, each in a folder named after it, then:
 
 ```sh
 just matrix     # rebuild the matrix and print the drift report

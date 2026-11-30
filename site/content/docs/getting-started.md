@@ -9,28 +9,22 @@ short = "Getting started"
 
 ## The umbrella workspace
 
-The umbrella repository holds the manifest (`stack.toml`), a script that reads the
-member checkouts, and this site. It expects the members to be checked out next to
-it:
+The umbrella repository holds the manifest (`stack.toml`), the contracts, a script
+that reads the member checkouts, and this site. Clone the members you
+want beside it, each in a folder named after it; `just matrix` reads whichever are
+there.
 
-```text
-hupe1980/
-├── open-utility-stack/     ← this repository
-├── mako/   ems/   fms/   flexpool/   emob/   telco/   smgw/
-├── eebus/  s2-kit/  ocpp-kit/  iso15118/  edifact/  asx/  …
-└── ../cim-kit/             ← one level up
-```
-
-You need Python 3.11 or later (standard library only), [`just`](https://just.systems)
-and [`zola`](https://www.getzola.org).
+You need Python 3.11 or later, [`just`](https://just.systems),
+[`zola`](https://www.getzola.org) and, for the contracts, [`uv`](https://docs.astral.sh/uv/).
 
 ```sh
 git clone https://github.com/hupe1980/open-utility-stack
 cd open-utility-stack
-just matrix   # read every member, write site/data/matrix.json, print drift
-just check    # the same, exit 1 if a member depends on an outdated version of another
-just status   # branch, dirty state and last commit of every member
-just serve    # this site on http://127.0.0.1:1111
+just matrix     # read every member, write site/data/matrix.json, print drift
+just check      # the same, exit 1 on drift or a passed calendar date
+just contracts  # check every contract schema, example and refused case
+just status     # branch, dirty state and last commit of every member
+just serve      # this site on http://127.0.0.1:1111
 ```
 
 `just matrix` only reads the member repositories: their version, commit count,
@@ -48,20 +42,19 @@ role:
 | E-mobility | emob | `just demo`: seven services, three simulated stations, a local OCPI peer |
 | Energy services, HEMS, buildings | ems | see the [ems docs](https://hupe1980.github.io/ems) |
 | Grid operations (§14a) | fms | see the [fms docs](https://hupe1980.github.io/fms) |
-| Fibre and telco | telco | see the telco repository's `site/` |
+| Fibre and telco | telco | `cargo install telco` for the CLI; see the [telco docs](https://hupe1980.github.io/telco) |
 | Sales, partners, call centre | esales | `just demo`, then sign in as **Innendienst** |
 | Field work and contractors | fieldlink | `cargo install fieldlink` for the CLI; the [repository](https://github.com/hupe1980/fieldlink) has the demo |
 
 ## Use a single crate
 
-Every protocol crate works on its own:
+Every protocol crate works on its own, for example:
 
-```toml
-[dependencies]
-ocpp-kit = "0.8"     # OCPP 1.6J / 2.0.1 / 2.1
-eebus    = "0.14"    # SHIP + SPINE
-edifact  = "0.20"    # ISO 9735
-metering = "0.26"    # exact German metering quantities
+```sh
+cargo add ocpp-kit   # OCPP 1.6J / 2.0.1 / 2.1
+cargo add eebus      # SHIP + SPINE
+cargo add edifact    # ISO 9735
+cargo add metering   # exact German metering quantities
 ```
 
 Check the crate's own documentation for feature flags. Most have a `no_std` core
