@@ -33,18 +33,23 @@ version requirement. The [version matrix](@/docs/matrix.md) page renders the res
 
 ## Try a platform
 
-Each platform ships its own one-command demo. Start with the one closest to your
-role:
+Each platform has its own demo, run from its checkout. Start with the one closest to
+your role:
 
-| You are … | Start with | Command (in the member checkout) |
+| You are … | Platform | Try it |
 |---|---|---|
-| Market communication (supplier, DSO, MSB) | mako | `just dev` starts the seeded estate; the [browser validator](https://hupe1980.github.io/mako/validator/) needs no install |
-| E-mobility | emob | `just demo`: seven services, three simulated stations, a local OCPI peer |
-| Energy services, HEMS, buildings | ems | see the [ems docs](https://hupe1980.github.io/ems) |
-| Grid operations (§14a) | fms | see the [fms docs](https://hupe1980.github.io/fms) |
-| Fibre and telco | telco | `cargo install telco` for the CLI; see the [telco docs](https://hupe1980.github.io/telco) |
-| Sales, partners, call centre | esales | `just demo`, then sign in as **Innendienst** |
-| Field work and contractors | fieldlink | `cargo install fieldlink` for the CLI; the [repository](https://github.com/hupe1980/fieldlink) has the demo |
+| Supplier, grid operator or metering point operator | mako | `just demo`: the released images, seeded, behind the Desk. No install: the [browser validator](https://hupe1980.github.io/mako/validator/) |
+| Smart-meter gateway administrator | imsys | `just demo` reads a simulated 1250 W measurement through the authenticated gateway |
+| Home, building or site energy | ems | `cargo run -p hemsd -- demo` (household), `bemsd` (building) or `cemsd` (industrial); or the [solar simulator](https://hupe1980.github.io/ems/solar-charging/) in the browser |
+| Grid operations (§ 14a) | fms | `cargo run -p fmsd -- serve --demo feeder-trends` opens the operator desk on a synthetic feeder |
+| Aggregator, virtual power plant | flexpool | `docker compose up -d --wait`: a replayed market day with 400 assets, the desk on port 8080 |
+| E-mobility | emob | `just demo`: seven services, three simulated stations and a local OCPI peer |
+| Fibre and telco | telco | `just demo`: a year of bills played, the Desk on port 9400 |
+| Sales, partners, call centre | esales | `just demo`, then sign in as **Innendienst** on port 9090 |
+| Field work and contractors | fieldlink | `just dev`: a Stadtwerk on a simulated clock |
+| Customer accounts and bills | konto | `just portal`: two household bills behind a passkey sign-in |
+
+Each repository's README says what the demo needs (Docker, Rust or both).
 
 ## Use a single crate
 
