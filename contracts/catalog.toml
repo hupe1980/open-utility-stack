@@ -56,6 +56,17 @@ emitted_by = ["the contract system (mako vertragd, telco contractd, emob)"]
 consumed_by = ["the sales system (esales)", "the account system (konto)"]
 
 [[profile]]
+name = "product-notice"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/product-notice@1.schema.json"
+example = "profiles/product-notice@1.example.json"
+invalid = "profiles/product-notice@1.invalid.json"
+standard = "none (stack's own; § 41 and § 41b EnWG)"
+emitted_by = ["the contract system (mako vertragd, telco contractd, emob)"]
+consumed_by = ["the sales system (esales)"]
+
+[[profile]]
 name = "order"
 version = 1
 classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }

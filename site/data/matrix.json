@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "totals": {
     "members": 58,
     "present": 58,
-    "rust_loc": 5038857,
-    "tests": 47682,
-    "commits": 2472,
+    "rust_loc": 5039751,
+    "tests": 47690,
+    "commits": 2474,
     "standards": 122,
-    "edges": 95,
+    "edges": 96,
     "platforms": 10,
     "drift": 10,
     "bronze": 12,
@@ -418,8 +418,8 @@
       "has_site": true,
       "commits": 54,
       "last": "2026-11-30",
-      "rust_loc": 148707,
-      "tests": 1579,
+      "rust_loc": 148853,
+      "tests": 1582,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -459,6 +459,16 @@
           "req": "0.16",
           "exact": false,
           "current": "0.16.0",
+          "lagging": false
+        },
+        "flexibility": {
+          "crate": "flexibility",
+          "crates": [
+            "flexibility"
+          ],
+          "req": "0.3",
+          "exact": false,
+          "current": "0.3.0",
           "lagging": false
         },
         "knx": {
@@ -1083,10 +1093,10 @@
       "version": "0.1.0",
       "has_site": true,
       "unreleased": true,
-      "commits": 164,
-      "last": "2026-11-30",
-      "rust_loc": 192642,
-      "tests": 1894,
+      "commits": 166,
+      "last": "2026-12-01",
+      "rust_loc": 193390,
+      "tests": 1899,
       "deps": {
         "billing": {
           "crate": "billing",
@@ -3675,6 +3685,27 @@
             "documents": []
           },
           {
+            "name": "product-notice",
+            "version": 1,
+            "kind": "profile",
+            "label": "product-notice@1",
+            "urn": "urn:open-utility-stack:product-notice:1",
+            "summary": "A product's terms change or its term ends or renews while its state stays the same: a price change, the end of a fixed term, an automatic renewal, a move",
+            "standard": "the stack's own",
+            "emitted_by": [
+              "the contract system (mako vertragd, telco contractd, emob)"
+            ],
+            "consumed_by": [
+              "the sales system (esales)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/product-notice@1.schema.json",
+            "example": "profiles/product-notice@1.example.json",
+            "examples": [],
+            "invalid": "profiles/product-notice@1.invalid.json",
+            "documents": []
+          },
+          {
             "name": "appointment",
             "version": 1,
             "kind": "profile",
@@ -4247,6 +4278,14 @@
       "members": [
         "en16931",
         "konto"
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "event": "Public TLS certificates carry server authentication only (Chrome Root Program 1.8): mTLS client certificates for market communication come from a private or dedicated CA",
+      "members": [
+        "utility-pki",
+        "asx"
       ]
     },
     {

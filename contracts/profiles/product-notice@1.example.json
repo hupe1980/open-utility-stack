@@ -1,0 +1,12 @@
+{
+  "profile": "product-notice@1",
+  "product": { "id": "4f6d0e2a-6c1b-4f0e-9d8a-2b7c1d9e3a10", "number": "V-100417", "account": "acc-77" },
+  "notice": "price-change",
+  "effective": { "date": "2027-03-01", "zone": "Europe/Berlin" },
+  "pass_through": ["vat-rate"],
+  "sector": "electricity",
+  "extensions": {
+    "energy": { "marktlokation": "51238696781" },
+    "de.mako": { "type": "de.mako.vertrag.preisaenderung" }
+  }
+}

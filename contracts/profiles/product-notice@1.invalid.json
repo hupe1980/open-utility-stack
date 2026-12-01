@@ -1,0 +1,9 @@
+[
+  { "why": "a notice the profile does not have", "set": { "notice": "kuendigung" } },
+  { "why": "no effective day", "drop": ["effective"] },
+  { "why": "a pass-through on something other than a price change", "set": { "notice": "renewed" } },
+  { "why": "an empty pass-through list", "set": { "pass_through": [] } },
+  { "why": "a pass-through reason outside the list", "set": { "pass_through": ["grid-fees"] } },
+  { "why": "no product id", "set": { "product": { "number": "V-100417" } } },
+  { "why": "the wrong profile", "set": { "profile": "product-notice@2" } }
+]

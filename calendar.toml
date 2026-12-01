@@ -152,6 +152,11 @@ event = "E-invoice issuing for companies over €800k turnover"
 members = ["en16931", "konto"]
 
 [[event]]
+date = "2027-03-15"
+event = "Public TLS certificates carry server authentication only (Chrome Root Program 1.8): mTLS client certificates for market communication come from a private or dedicated CA"
+members = ["utility-pki", "asx"]
+
+[[event]]
 date = "2027-04-01"
 event = "No EDIFACT format change (Mitteilung 58); Redispatch ActivationDocument 1.1g and transport rules 1.11 (client certificates for mTLS) apply"
 members = ["asx", "mako", "utility-pki"]

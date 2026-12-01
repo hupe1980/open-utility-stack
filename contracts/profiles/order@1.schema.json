@@ -108,6 +108,10 @@
           "suspension": {
             "description": "Echoed from the request on a suspend item, so the outcome names the earliest date it answers.",
             "$ref": "#/$defs/Suspension"
+          },
+          "effective": {
+            "description": "The business day the item took effect, such as the supply start of a completed `add`. Set it on a completed item whenever the emitter knows it; a consumer must not wait for the product event to learn it.",
+            "$ref": "urn:open-utility-stack:common:time:1#/$defs/ZonedDate"
           }
         }
       }

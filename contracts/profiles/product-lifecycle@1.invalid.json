@@ -7,5 +7,7 @@
   { "why": "a field outside the profile, not under extensions", "set": { "malo_id": "51238696781" } },
   { "why": "an extension namespace in capitals", "set": { "extensions": { "MAKO": {} } } },
   { "why": "created with a previous state", "set": { "state": "created", "previous_state": "active" } },
-  { "why": "the wrong profile", "set": { "profile": "product-lifecycle@2" } }
+  { "why": "the wrong profile", "set": { "profile": "product-lifecycle@2" } },
+  { "why": "a pendingTerminate that does not say who terminated", "set": { "state": "pendingTerminate", "previous_state": "active" } },
+  { "why": "a pendingTerminate with a code outside the profile's list", "set": { "state": "pendingTerminate", "previous_state": "active", "reason": { "code": "kuendigung" } } }
 ]

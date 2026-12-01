@@ -80,7 +80,10 @@ at once, and its outcome arrives later as events.
 | `cancelled` | withdrawn, such as a § 355 BGB Widerruf (needs `reason`) |
 
 `completed`, `partial` and `failed` are end states: while any item is still open, the
-order stays `inProgress` and its items carry their own states.
+order stays `inProgress` and its items carry their own states. A completed item carries
+`effective`, the day it took effect (the supply start of an `add`), whenever the emitter
+knows it: a commission falls due on that day, and the product event that also carries
+it may arrive later.
 
 **The request.** The order itself, the command a party hands over, is
 `order@1`'s `$defs/Request` (`urn:open-utility-stack:order:1#/$defs/Request`). It goes
@@ -126,6 +129,29 @@ created ──► pendingActive ──► active ──► pendingTerminate ─�
 
 `effective` is the business date the state takes effect (a Lieferbeginn, a Lieferende),
 with its zone. `client_reference` is present when an order caused the change.
+
+- **Who terminated.** `pendingTerminate` requires `reason.code`:
+  `terminated-by-customer`, `terminated-by-supplier`, `withdrawn` or `other`. A
+  customer's Kündigung is a win-back moment, a supplier's is not.
+- **A withdrawal says so.** Every product event a Widerruf causes carries `reason.code`
+  `withdrawn`, whatever its state: a `pendingTerminate` without it is a Kündigung.
+- **No personal data in the event (G7).** An Ersatzversorgung names the product, the
+  account and the Marktlokation, never a name or address. A consumer that must reach
+  the household asks the account system for the account's contact, with its own
+  credentials, under its own legal basis; the event carries no link to the data.
+
+### `product-notice@1`: a product's terms change, its term ends or renews
+
+The stack's own profile beside `product-lifecycle@1`, for facts that change no state but
+open or close a sales moment. Usually announced ahead, so `effective` may lie in the
+future.
+
+| `notice` | `effective` | What it means for a sales system |
+|---|---|---|
+| `price-change` | the day the new prices apply | the customer may terminate (§ 41 EnWG), unless `pass_through` says the change only passes on a VAT rate (`vat-rate`) or a relief (`aggregate-relief`) |
+| `term-ends` | the last day of the fixed term | time for a renewal offer |
+| `renewed` | the first day of the renewed term | the term renews; no offer |
+| `move` | the move-out day | the customer takes or ends the contract (§ 41b EnWG) |
 
 ### `appointment@1`: a field visit was agreed, done, failed or called off
 
@@ -370,12 +396,12 @@ REF-2) and the `vertrag_id` on `product-lifecycle@1`, which still carries the or
 | `bestellung.abgelehnt` | order@1 | `rejected` | `reason.code` `order.refused`; `grund` stays in `de.mako` |
 | `bestellung.angenommen` | order@1 and product-lifecycle@1 | order `inProgress`, item `add` with the new `vertrag_id`; product `created` | the Vertragsschluss; `created` has no `previous_state` |
 | the contract's creation without a Bestellung | product-lifecycle@1 | `created` | the creation date; mako names the event |
-| `lieferbeginn.bestaetigt` | product-lifecycle@1, and order@1 if a Bestellung exists | product `pendingActive`; the component's item `completed`; the order `completed` only when every item is, else `inProgress` | `lieferbeginn`; one component per event |
+| `lieferbeginn.bestaetigt` | product-lifecycle@1, and order@1 if a Bestellung exists | product `pendingActive`; the component's item `completed`; the order `completed` only when every item is, else `inProgress` | `lieferbeginn`, also as the item's `effective`; one component per event |
 | `lieferbeginn.abgelehnt` | order@1 | the item `failed`; the order stays `inProgress` while another item is open, then `partial` (some delivered) or `failed` (none) | `reason.code` `market.rejected`; `antwortcode`, `codeliste` stay in `de.mako` |
 | `aktiv` | product-lifecycle@1 | `active` | the supply start |
 | `ersatzversorgung.begonnen` | product-lifecycle@1 | `active` | `lieferbeginn`; `reason.code` `ersatzversorgung`; no `client_reference` |
-| `gekuendigt` | product-lifecycle@1 | `pendingTerminate` | `lieferende` |
-| `kuendigung-widerrufen` | product-lifecycle@1 | `active`, previous `pendingTerminate` | the day of the withdrawal (mako adds it) |
+| `gekuendigt` | product-lifecycle@1 | `pendingTerminate` | `lieferende`; `reason.code` `terminated-by-customer` or `terminated-by-supplier` |
+| `kuendigung-widerrufen` | product-lifecycle@1 | `active`, previous `pendingTerminate` | the day of the withdrawal |
 | `belieferung.beendet` | product-lifecycle@1 | `terminated` | the last component's Lieferende (status `ABGELAUFEN`) |
 | `widerruf.eingegangen`, `wirkung` `STORNIERT` | order@1 and product-lifecycle@1 | order `cancelled`; product `cancelled` | `reason.code` `withdrawn` |
 | `widerruf.eingegangen`, `wirkung` `LIEFERENDE` | product-lifecycle@1 | `pendingTerminate` | the Lieferende the withdrawal set; `reason.code` `withdrawn` |
@@ -383,10 +409,17 @@ REF-2) and the `vertrag_id` on `product-lifecycle@1`, which still carries the or
 
 A late withdrawal (`rechtzeitig: false`, no `wirkung`) changes no state: mako's own
 schema only. `zuordnung.beendet` ends one component, not the product, and keeps mako's
-schema too; the product ends with `belieferung.beendet`. The other `de.mako.vertrag.*`
-events (announcements, tariff and price changes, Kündigung received, the Vorversorger
-and Neulieferant steps) are not state changes and keep mako's own schemas. No mako
-event yet emits `suspended` (a Sperrung).
+schema too; the product ends with `belieferung.beendet`.
+
+| `de.mako.vertrag.*` | Profile | `notice` | `effective` |
+|---|---|---|---|
+| `preisaenderung.ankuendigung` | product-notice@1 | `price-change`, with `pass_through` when the change only passes on a VAT rate or a relief | the day the new prices apply |
+| `ablauf.ankuendigung` | product-notice@1 | `term-ends` | the last day of the term |
+| `autoerneuerung.ankuendigung` | product-notice@1 | `renewed` | the first day of the renewed term |
+| a move (no mako event yet) | product-notice@1 | `move` | the move-out day |
+
+The other `de.mako.vertrag.*` events (tariff changes, Kündigung received, the
+Vorversorger and Neulieferant steps) keep mako's own schemas.
 
 ## esales' field-work events onto `appointment@1`
 

@@ -485,7 +485,7 @@ def calendar(ids: set[str], today: date) -> tuple[list[dict], list[str]]:
 # ── Contracts: the catalogue as the site shows it ──────────────────────────
 
 FAMILIES = [
-    ("customer", "Orders, products and visits", ("order", "product-lifecycle", "appointment")),
+    ("customer", "Orders, products and visits", ("order", "product-lifecycle", "product-notice", "appointment")),
     ("billing", "Charges, bills and collection", ("rated-charge", "bill-section", "bill", "collection-terms")),
     ("flex", "Grid flexibility", ("flex-request", "flex-offer", "flex-prognosis", "flex-order", "flex-settlement", "flex-register")),
     ("privacy", "Privacy", ("erasure",)),

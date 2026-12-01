@@ -34,7 +34,10 @@
       "$ref": "urn:open-utility-stack:common:time:1#/$defs/ZonedDate"
     },
     "sector": { "enum": ["electricity", "gas", "heat", "water", "telco", "charging", "other"] },
-    "reason": { "$ref": "urn:open-utility-stack:common:reference:1#/$defs/Reason" },
+    "reason": {
+      "description": "Why the state was reached. Required on `pendingTerminate`: who terminated, or `withdrawn` for a Widerruf. A withdrawal carries `withdrawn` on every product event it causes, whatever the state.",
+      "$ref": "urn:open-utility-stack:common:reference:1#/$defs/Reason"
+    },
     "extensions": {
       "description": "Sector or emitter detail, one object per namespace: `energy` (BO4E names, such as `marktlokation`), `de.mako` (the emitter's own event data).",
       "type": "object",
@@ -46,6 +49,13 @@
     {
       "if": { "properties": { "state": { "const": "created" } } },
       "then": { "not": { "required": ["previous_state"] } }
+    },
+    {
+      "if": { "properties": { "state": { "const": "pendingTerminate" } }, "required": ["state"] },
+      "then": {
+        "required": ["reason"],
+        "properties": { "reason": { "properties": { "code": { "enum": ["terminated-by-customer", "terminated-by-supplier", "withdrawn", "other"] } } } }
+      }
     }
   ]
 }
