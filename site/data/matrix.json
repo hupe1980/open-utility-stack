@@ -3,18 +3,18 @@
   "totals": {
     "members": 58,
     "present": 58,
-    "rust_loc": 5039751,
-    "tests": 47690,
-    "commits": 2474,
+    "rust_loc": 5041118,
+    "tests": 47704,
+    "commits": 2477,
     "standards": 122,
     "edges": 96,
     "platforms": 10,
-    "drift": 10,
-    "bronze": 12,
+    "drift": 6,
+    "bronze": 13,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 11,
-    "d018": 0,
+    "d018": 1,
     "tests_label": "48k",
     "rust_loc_label": "5.0M"
   },
@@ -418,8 +418,8 @@
       "has_site": true,
       "commits": 54,
       "last": "2026-11-30",
-      "rust_loc": 148853,
-      "tests": 1582,
+      "rust_loc": 148982,
+      "tests": 1584,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -466,9 +466,9 @@
           "crates": [
             "flexibility"
           ],
-          "req": "0.3",
+          "req": "0.4",
           "exact": false,
-          "current": "0.3.0",
+          "current": "0.4.0",
           "lagging": false
         },
         "knx": {
@@ -630,7 +630,7 @@
           ],
           "req": "0.2",
           "exact": false,
-          "current": "0.3.0",
+          "current": "0.4.0",
           "lagging": true
         },
         "iec60870": {
@@ -713,28 +713,27 @@
       "has_site": true,
       "commits": 28,
       "last": "2026-11-30",
-      "rust_loc": 34585,
+      "rust_loc": 34562,
       "tests": 268,
       "deps": {
         "ems": {
           "crate": "ems-drv",
           "crates": [
-            "ems-core",
             "ems-drv"
           ],
-          "req": "0.11",
+          "req": "0.12",
           "exact": false,
           "current": "0.12.0",
-          "lagging": true
+          "lagging": false
         },
         "flexibility": {
           "crate": "flexibility",
           "crates": [
             "flexibility"
           ],
-          "req": "0.3",
+          "req": "0.4",
           "exact": false,
-          "current": "0.3.0",
+          "current": "0.4.0",
           "lagging": false
         },
         "iec60870": {
@@ -742,10 +741,10 @@
           "crates": [
             "iec60870"
           ],
-          "req": "0.2",
+          "req": "0.3",
           "exact": false,
           "current": "0.3.0",
-          "lagging": true
+          "lagging": false
         },
         "metering": {
           "crate": "metering",
@@ -780,8 +779,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -789,7 +788,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -1093,7 +1092,7 @@
       "version": "0.1.0",
       "has_site": true,
       "unreleased": true,
-      "commits": 166,
+      "commits": 168,
       "last": "2026-12-01",
       "rust_loc": 193390,
       "tests": 1899,
@@ -1203,12 +1202,12 @@
       "repo": "https://github.com/hupe1980/fieldlink",
       "docs": "https://hupe1980.github.io/fieldlink",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.2.0",
       "has_site": true,
       "commits": 5,
       "last": "2026-11-30",
-      "rust_loc": 78632,
-      "tests": 641,
+      "rust_loc": 79512,
+      "tests": 644,
       "deps": {
         "metering": {
           "crate": "metering",
@@ -2753,22 +2752,22 @@
       "repo": "https://github.com/hupe1980/flexibility",
       "docs": "https://hupe1980.github.io/flexibility",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "commits": 6,
-      "last": "2026-11-30",
-      "rust_loc": 17839,
-      "tests": 330,
+      "commits": 7,
+      "last": "2026-12-01",
+      "rust_loc": 18220,
+      "tests": 339,
       "deps": {
         "cls-eedi": {
           "crate": "cls-eedi",
           "crates": [
             "cls-eedi"
           ],
-          "req": "0.2",
+          "req": "0.3",
           "exact": false,
           "current": "0.3.0",
-          "lagging": true
+          "lagging": false
         },
         "eebus": {
           "crate": "eebus",
@@ -2815,10 +2814,10 @@
           "crates": [
             "s2-kit"
           ],
-          "req": "0.7",
+          "req": "0.8",
           "exact": false,
           "current": "0.8.0",
-          "lagging": true
+          "lagging": false
         },
         "uftp": {
           "crate": "uftp",
@@ -2834,7 +2833,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2842,7 +2841,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -3489,7 +3488,7 @@
       "from": "fms",
       "to": "flexibility",
       "req": "0.2",
-      "current": "0.3.0"
+      "current": "0.4.0"
     },
     {
       "from": "fms",
@@ -3498,34 +3497,10 @@
       "current": "0.3.0"
     },
     {
-      "from": "flexpool",
-      "to": "ems",
-      "req": "0.11",
-      "current": "0.12.0"
-    },
-    {
-      "from": "flexpool",
-      "to": "iec60870",
-      "req": "0.2",
-      "current": "0.3.0"
-    },
-    {
       "from": "esales",
-      "to": "mako",
+      "to": "mako-fristen (mako)",
       "req": "0.48",
       "current": "0.49.0"
-    },
-    {
-      "from": "flexibility",
-      "to": "cls-eedi",
-      "req": "0.2",
-      "current": "0.3.0"
-    },
-    {
-      "from": "flexibility",
-      "to": "s2-kit",
-      "req": "0.7",
-      "current": "0.8.0"
     },
     {
       "from": "en16931",
@@ -3548,7 +3523,15 @@
     "redispatch-xml"
   ],
   "g9_misfits": [],
-  "d018": [],
+  "d018": [
+    {
+      "member": "fieldlink",
+      "crate": "fieldlink-core",
+      "at": "crates/fieldlink-core/src/explain.rs:1210",
+      "names": "erasure@1",
+      "lines": 4
+    }
+  ],
   "baseline": {
     "enforce": false,
     "versions": {

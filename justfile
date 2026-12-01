@@ -56,6 +56,7 @@ serve: matrix
 site: matrix
     cd site && zola build
     mkdir -p site/public/contracts && cp -R contracts/. site/public/contracts/
+    tar -czf site/public/contracts.tar.gz contracts
 
 # Check every contract schema, example and invalid case in contracts/
 contracts:

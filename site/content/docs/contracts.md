@@ -18,3 +18,7 @@ the platforms, a vendor system behind an adapter, or something you write yoursel
 <div><b>2 · Check your documents</b><p>Run the checker against your output in CI. It validates the schema and the profile's own rules.</p></div>
 <div><b>3 · Read the rules</b><p>Each profile's states, codes and mappings are in the <a href="../../contracts/README.md">contracts README</a>; the envelope rules on <a href="../conventions/">Conventions</a>.</p></div>
 </div>
+
+Vendor the files you use, all at once from
+[`contracts.tar.gz`](../../contracts.tar.gz), and let CI compare your copy with the
+served one.

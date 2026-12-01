@@ -16,6 +16,7 @@ the period. A record from 2026 under the eight-year rule is kept until `2034-12-
 | Accounting vouchers (Buchungsbelege) | `bill@1` and its EN 16931 invoice, `rated-charge@1` lines billed, `flex-order@1` and `flex-settlement@1`, the `flex-offer@1` an order accepted | § 147 Abs. 1 Nr. 4, Abs. 3 AO; § 257 Abs. 1 Nr. 4, Abs. 4 HGB | 8 years |
 | Invoices | the issued invoice | § 14b Abs. 1 UStG | 8 years |
 | Commercial letters (Handelsbriefe) | an order confirmation, a contract's acceptance | § 147 Abs. 1 Nr. 2–3 AO; § 257 Abs. 1 Nr. 2–3 HGB | 6 years |
+| The erasure request and the answer | the `erasure@1` event a role acted on, kept sealed with its `Confirmation`, as proof it answered (Art. 5(2), Art. 17 GDPR) | Art. 5(2) GDPR; limitation of claims, § 195 BGB | 3 years |
 | § 14a control evidence | the measure, its target and receipt (fms, ems) | BK6-22-300 Anlage 1 Ziffer 7.3 | 2 years after each measure |
 
 - **Eight years since 2025.** The Viertes Bürokratieentlastungsgesetz cut the period for

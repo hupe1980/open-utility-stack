@@ -12,6 +12,11 @@ The site serves this folder as is: link a file as
 `https://hupe1980.github.io/open-utility-stack/contracts/<path>` (for example
 `…/contracts/common/energy-sharing.md`), never as a path into a checkout.
 
+**Vendor, don't fetch at build time.** Copy the files you use into your repository
+(all of them: [`contracts.tar.gz`](https://hupe1980.github.io/open-utility-stack/contracts.tar.gz)),
+note the umbrella commit beside them, and let CI compare your copy with the served one
+and flag a difference: your build stays reproducible, and a change here still shows.
+
 ```text
 contracts/
   catalog.toml          every contract here: name, major version, schema, example, probe
@@ -51,9 +56,12 @@ conform, and a consumer's parser should refuse every invalid case.
 |---|---|---|
 | `order@1` | `client_reference` | the order (`order.id`) |
 | `product-lifecycle@1` | `product.id` | `product.id` |
+| `product-notice@1` | `product.id` | `product.id` |
 | `appointment@1` | `client_reference` | `client_reference` |
 | `rated-charge@1` | `client_reference` | `source_reference` |
 | `collection-terms@1` | `contract` | `contract` |
+| `erasure@1` | `client_reference` when set; never the person | not set |
+| `erasure@1#Confirmation` | `erasure` (the erasure event's `id`) | not set |
 
 - **Every document names its profile** (`"profile": "order@1"`), so a payload stored
   without its envelope still says what it is.
@@ -162,8 +170,9 @@ fell on, and whether that is disputed.
 
 | `status` | Allowed |
 |---|---|
-| `confirmed` | `on`, `from`, `until`, `performer`; no `reason`, `responsible` or `disputed` |
-| `completed`, `failed`, `cancelled` | `on`, `performer`, `reason`, `responsible`, `disputed`; no slot |
+| `confirmed` | `on`, `from` and `until` or `half_day`, `performer`; no `reason`, `responsible` or `disputed` |
+| `completed`, `failed` | `on`, `performer`, `reason`, `responsible`, `disputed`; no slot |
+| `cancelled` | as `failed`, plus `cancelled_at` (UTC) and `cancelled_by` (`firm`, `client`, `customer`) when known |
 
 - **`on` per status:** `confirmed` the agreed day; `completed` and `failed` the day of
   the visit; `cancelled` the day it was called off. The day that was called off is the

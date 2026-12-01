@@ -586,7 +586,11 @@ def main() -> int:
                 # Drift is about what a member is built from; a lagging
                 # dev-dependency only affects its tests.
                 if d["lagging"] and table == "deps":
-                    drift.append((s["id"], target, d["req"], cur))
+                    # Name the crate when it is not the member itself (a standalone
+                    # crate in a platform's workspace, such as mako-fristen).
+                    what = target if d["crate"] in (target, by_id.get(target, {}).get("crate")) \
+                        else f'{d["crate"]} ({target})'
+                    drift.append((s["id"], what, d["req"], cur))
                 if d["exact"]:
                     exact.append((s["id"], target, d["req"]))
 
@@ -661,7 +665,7 @@ def main() -> int:
         print(f"\n{len(drift)} lagging requirement(s):")
         w = max(len(a) for a, *_ in drift)
         for a, b, r, c in sorted(drift):
-            print(f"  {a:<{w}}  → {b:<16} wants {r:<10} current {c}")
+            print(f"  {a:<{w}}  → {b:<24} wants {r:<10} current {c}")
     else:
         print("no version drift")
     if exact:
