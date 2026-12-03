@@ -142,5 +142,22 @@
     "set": {
       "corrects": " "
     }
+  },
+  {
+    "why": "a standard-rated line without a rate",
+    "drop": [
+      "tax_rate"
+    ]
+  },
+  {
+    "why": "a not-subject (O) line with a non-zero rate",
+    "set": {
+      "tax_category": "O",
+      "tax_rate": "0.19",
+      "tax_exemption": {
+        "text": "Nicht steuerbar",
+        "code": "VATEX-EU-O"
+      }
+    }
   }
 ]

@@ -23,7 +23,7 @@ Three things are missing:
    independent implementations and real counterparties are the exception.
 3. **Production.** No utility runs the stack in production yet.
 
-## Now: one stack, not 53 repositories
+## Now: one stack, not many repositories
 
 - **The map.** The manifest, the version matrix with its quality scorecard, and this
   site are live.
@@ -37,13 +37,14 @@ Three things are missing:
 - **Bronze for every member.** `forbid(unsafe_code)`, `cargo deny`, a declared MSRV,
   a changelog, a security contact, no drift and an honest status page
   ([Principles](@/docs/principles.md)).
-- **First releases** for the platforms that have none yet.
+- **A first release** for esales, the last platform without one.
 
 ## Next: journeys
 
 A journey is a runnable end-to-end estate in the umbrella repository, green in CI: a
 `compose` file plus a short list of steps and clocks. One at a time, smallest version
-first.
+first. Beside them, the platforms' events land in a governed Iceberg lakehouse, with a
+contract per table and a receipt for every erasure.
 
 | Journey | Path |
 |---|---|
@@ -61,10 +62,12 @@ first.
 ## Then: proof against the outside world
 
 Free test suites that need no hardware (the Matter test harness) and open peers, run
-in compose beside the journeys: EVerest's charger simulator,
-openLEADR's VTN, Shapeshifter's UFTP library, a second independent AS4 counterparty,
-Hubject QA and a live OCPI peer. Differential corpora against EVerest, Josev, exificient, S.A.F.E., Gurux, libIEC61850, lib60870,
-openLEADR and Shapeshifter. A § 14a field trial with a grid operator, in shadow mode.
+in compose beside the journeys: EVerest's charger simulator and CitrineOS against the
+charging platform, openLEADR's VTN and VEN against `openadr` both ways, Shapeshifter's
+UFTP library, a second independent AS4 counterparty, Hubject QA and a live OCPI peer.
+Differential corpora against EVerest, Josev, exificient, S.A.F.E., Gurux, libIEC61850,
+lib60870, openLEADR, Shapeshifter, the S2 reference schemas and PowSyBl for CGMES.
+Power Grid Model and OpenSTEF serve as reference oracles, never as dependencies. A § 14a field trial with a grid operator, in shadow mode.
 Each new EDIFACT format release imported, validated and shipped within four weeks.
 
 ## Later

@@ -181,7 +181,7 @@ digest = "sha256:d562cf9b2746a1e4ce52762045a20b46a865556708f0f0586f5c9972c22ae15
 invalid = "profiles/flex-settlement@1.invalid.json"
 standard = "UFTP 3.1 FlexOrderSettlement (§ 4.2.28), computed as § 2.6"
 emitted_by = ["the DSO role (fms)"]
-consumed_by = ["aggregators (flexpool), the account system (konto)"]
+consumed_by = ["aggregators (flexpool)"]
 
 [[profile]]
 name = "erasure"

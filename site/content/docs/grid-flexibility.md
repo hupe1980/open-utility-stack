@@ -48,7 +48,8 @@ BSI (Federal Office for Information Security):
   tariff profiles and monitors operation. **imsys** implements the GWA side of BSI
   TR-03109-1 v2.0, with gateway and meter simulators.
 - Meters speak **DLMS/COSEM** (IEC 62056), **SML** or **wireless M-Bus** to the gateway.
-  `dlms-cosem-kit` covers DLMS; SML and wM-Bus are on the roadmap.
+  `dlms-cosem-kit` covers DLMS, `sml-kit` SML and `mbus-kit` wired and wireless M-Bus
+  with OMS.
 - Through the CLS channel a grid operator can reach a **control box** or a HEMS. The
   **CLS.EEDI** protocol (`cls-eedi`) and **EEBUS** (`eebus`) carry power limits and
   states across it.
@@ -94,7 +95,7 @@ their own protocols:
 | **IEC 61850** | Substation automation: GOOSE messages for fast protection signals, Sampled Values for digitised current and voltage, MMS for client/server access, SCL for configuration | `iec61850-kit` |
 | **IEC 60870-5-101/104** | Telecontrol between control centres and stations; the dominant SCADA protocol in Europe | `iec60870` |
 | **IEC 61968/61970 CIM, CGMES** | The grid model: topology, equipment and parameters, exchanged between operators | `cim-kit` |
-| **IEC 62351** | Security for all of the above | on the roadmap as a shared crate |
+| **IEC 62351** | Security for all of the above | `utility-pki` (TLS and certificate profiles, early) |
 
 ## Flexibility and markets
 

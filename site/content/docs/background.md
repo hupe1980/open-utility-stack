@@ -65,7 +65,8 @@ every April and October. A format version is a coordinated set of EDIFACT messag
 guides, application handbooks and code lists. On top come BNetzA decisions
 (*Festlegungen*) on processes, balancing (MaBiS), Redispatch, e-mobility and energy
 sharing; the switch to AS4 transport (binding profile 1.2 from 1 October 2026); and
-planned API web services next to EDIFACT. Each release is a project for every
+API web services next to EDIFACT for market-location identification and device
+control only (notice no. 58). Each release is a project for every
 market participant, and today every vendor implements the same tables
 independently.
 

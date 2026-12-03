@@ -22,6 +22,13 @@
     "profile": {
       "const": "bill@1"
     },
+    "kind": {
+      "description": "`invoice` or `statement`. A document whose VAT groups are all not-subject (O) is no invoice under UStG § 14 but a statement of non-taxable amounts (Aufstellung nicht steuerbarer Beträge), numbered in the same series. Emitters set it so portals title the document without reading categories; when absent, it follows from the groups.",
+      "enum": [
+        "invoice",
+        "statement"
+      ]
+    },
     "number": {
       "description": "The invoice number (EN 16931 BT-1; TMF678 billNo): a series and a gap-free sequence within it.",
       "$ref": "#/$defs/Number"
@@ -29,6 +36,27 @@
     "previous": {
       "description": "The number of the previous bill in the series, so a gap is visible.",
       "$ref": "#/$defs/Number"
+    },
+    "preceding": {
+      "description": "The earlier invoices this bill corrects (EN 16931 BG-3: BT-25 number, BT-26 issue date). Part of the bill's digest.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "issue_date"
+        ],
+        "properties": {
+          "number": {
+            "$ref": "#/$defs/Number"
+          },
+          "issue_date": {
+            "$ref": "urn:open-utility-stack:common:time:1#/$defs/Date"
+          }
+        }
+      }
     },
     "account": {
       "description": "The contract account (TMF678 billingAccount).",
@@ -101,6 +129,37 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "vat_groups": {
+            "items": {
+              "properties": {
+                "category": {
+                  "const": "O"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "statement"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "kind": {
+            "const": "invoice"
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "Number": {
       "type": "object",
@@ -175,8 +234,7 @@
         "charge",
         "description",
         "net",
-        "tax_category",
-        "tax_rate"
+        "tax_category"
       ],
       "properties": {
         "charge": {
@@ -232,16 +290,39 @@
           ]
         },
         "tax_rate": {
+          "description": "Absent on a not-subject (O) line (EN 16931 BR-O-05); a `0` there means \"not stated\".",
           "$ref": "urn:open-utility-stack:common:money:1#/$defs/Rate"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tax_category": {
+                "const": "O"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tax_rate": {
+                "pattern": "^0(\\.0+)?$"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "tax_rate"
+            ]
+          }
+        }
+      ]
     },
     "VatGroup": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "category",
-        "rate",
         "base",
         "tax"
       ],
@@ -256,6 +337,7 @@
           ]
         },
         "rate": {
+          "description": "Absent for a not-subject (O) group (EN 16931 BR-O-10); a `0` there means \"not stated\".",
           "$ref": "urn:open-utility-stack:common:money:1#/$defs/Rate"
         },
         "base": {
@@ -282,7 +364,30 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "O"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rate": {
+                "pattern": "^0(\\.0+)?$"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "rate"
+            ]
+          }
+        }
+      ]
     },
     "Payment": {
       "type": "object",

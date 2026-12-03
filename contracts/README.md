@@ -229,10 +229,22 @@ the terms and proposes a suspension; it never knows how a Sperrung works.
   `E`, `AE` and `O`, and absent otherwise (EN 16931 BT-120, BT-121).
 - **A not-subject (`O`) line never shares an invoice with taxed lines** (EN 16931
   BR-O-11, BR-O-12): such an invoice has no other VAT group, no seller VAT id (BR-O-02),
-  and its lines carry no rate (BR-O-05: the EN 16931 mapping drops `tax_rate`, which is
-  `0` in the profile). A dunning fee (`rated-charge@1.not-subject.example.json`; UStAE
+  and its lines carry no rate (BR-O-05, BR-O-10): emitters omit `tax_rate` on an `O`
+  line and `rate` on an `O` group, and a `0` there means "not stated". A dunning fee
+  (`rated-charge@1.not-subject.example.json`; UStAE
   1.3 Abs. 6) goes on its own document, such as the dunning notice, not on the energy
-  bill. `check.py` refuses a `bill@1` that mixes `O` with another group.
+  bill. `check.py` refuses a `bill@1` that mixes `O` with another group. A document
+  whose groups are all `O` is no invoice but a statement of non-taxable amounts
+  (*Aufstellung nicht steuerbarer Beträge*), numbered in the same series: `bill@1`
+  says so with `kind: "statement"`.
+- **`bill@1.preceding`** names the invoices a bill corrects (EN 16931 BG-3: BT-25
+  number, BT-26 issue date), so a consumer verifying the bill sees them; it is part of
+  the digest.
+- **One contract reference.** When a charge was rated under a contract,
+  `source_reference` carries it as `<producer>:<kind>/<id>`, the form of
+  `collection-terms@1.contract` and `bill-section@1.contract`; `product-lifecycle@1`
+  has an optional `contract` in the same form. The account system assesses claims per
+  contract and links a site to its contract through them.
 - **Reverse charge for electricity** (`AE`, VATEX-EU-AE) applies only when both supplier
   and recipient are resellers of electricity (§ 13b Abs. 2 Nr. 5 Buchst. b, Abs. 5 with
   § 3g UStG).
@@ -331,6 +343,10 @@ emitter itself keeps and until when (`retained`, for information). Each consumer
 with a `#/$defs/Confirmation`: `erased`, `anonymised`, `none-held`, or `retained` with
 what it keeps under which norm. Destroying a key (crypto-shredding) is defence in depth,
 not proof of erasure.
+
+- **A reference that outlives the person** (a metering point, a unit, a device) covers
+  only data received up to `erased_at`. After a move the next household is read through
+  the same one; erasing everything filed under it would erase that household too.
 
 - **The confirmation event** carries `dataschema`
   `urn:open-utility-stack:erasure:1#/$defs/Confirmation` (CE-3 allows the fragment).

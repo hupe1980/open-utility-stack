@@ -110,7 +110,8 @@ refs = ["J1", "J9"]
 
 [[event]]
 date = "2026-12-02"
-event = "AI Act Art. 50(2) grace period ends for generative systems placed on the market before 2026-08-02"
+since = true
+event = "AI Act Art. 50(2): generative systems placed on the market before 2026-08-02 mark their output machine-readably from today (the digital omnibus kept this date)"
 members = []
 refs = ["A7"]
 

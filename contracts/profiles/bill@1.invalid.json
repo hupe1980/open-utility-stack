@@ -177,5 +177,24 @@
     "set": {
       "sections": []
     }
+  },
+  {
+    "why": "a statement whose VAT groups are taxable",
+    "set": {
+      "kind": "statement"
+    }
+  },
+  {
+    "why": "a preceding invoice without its issue date (EN 16931 BT-26)",
+    "set": {
+      "preceding": [
+        {
+          "number": {
+            "series": "R-2026",
+            "sequence": 7
+          }
+        }
+      ]
+    }
   }
 ]

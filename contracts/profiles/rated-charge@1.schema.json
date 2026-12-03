@@ -13,7 +13,6 @@
     "service_period",
     "net_amount",
     "tax_category",
-    "tax_rate",
     "description",
     "rating_evidence_digest"
   ],
@@ -28,7 +27,7 @@
     "source_reference": {
       "type": "string",
       "pattern": "\\S",
-      "description": "The contract, supply point or dispatch the line was rated for: the emitter's own id."
+      "description": "When the line was rated under a contract, that contract as `<producer>:<kind>/<id>` (the form of `collection-terms@1.contract` and `bill-section@1.contract`), so the account system can assess claims per contract. Otherwise the supply point or dispatch the line was rated for: the emitter's own id."
     },
     "account": {
       "description": "The customer's contract account (konto's account reference), where the producer knows it. Otherwise the account system resolves it from `source_reference`.",
@@ -103,6 +102,7 @@
       ]
     },
     "tax_rate": {
+      "description": "The VAT rate as a fraction; 0 for Z, E and AE. A not-subject (O) line states no rate (EN 16931 BR-O-05): emitters omit it, and a `0` there means \"not stated\".",
       "$ref": "urn:open-utility-stack:common:money:1#/$defs/Rate"
     },
     "tax_exemption": {
@@ -143,14 +143,12 @@
       "if": {
         "properties": {
           "tax_category": {
-            "enum": [
-              "Z",
-              "AE",
-              "E",
-              "O"
-            ]
+            "const": "O"
           }
-        }
+        },
+        "required": [
+          "tax_category"
+        ]
       },
       "then": {
         "properties": {
@@ -160,10 +158,33 @@
         }
       },
       "else": {
-        "properties": {
-          "tax_rate": {
-            "not": {
+        "required": [
+          "tax_rate"
+        ],
+        "if": {
+          "properties": {
+            "tax_category": {
+              "enum": [
+                "Z",
+                "AE",
+                "E"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "tax_rate": {
               "pattern": "^0(\\.0+)?$"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "tax_rate": {
+              "not": {
+                "pattern": "^0(\\.0+)?$"
+              }
             }
           }
         }

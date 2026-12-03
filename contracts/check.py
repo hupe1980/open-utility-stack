@@ -84,21 +84,22 @@ def bill_arithmetic(bill):
                     yield ValidationError(f"quantity × unit price is {expected}, not {net}",
                                           path=["sections", i, "lines", j, "net"])
             total += net
-            key = (line["tax_category"], Decimal(line["tax_rate"]))
+            key = (line["tax_category"], Decimal(line.get("tax_rate", "0")))  # O states no rate (BR-O-05)
             groups[key] = groups.get(key, Decimal(0)) + net
         if total != d(section["net"]):
             yield ValidationError(f"the lines sum to {total}, not {d(section['net'])}", path=["sections", i, "net"])
     if any(c == "O" for c, _ in groups) and len(groups) > 1:
         yield ValidationError("a not-subject (O) line cannot share a bill with another VAT group (EN 16931 BR-O-11, BR-O-12)", path=["sections"])
-    stated = {(g["category"], Decimal(g["rate"])): g for g in bill["vat_groups"]}
+    rate = lambda g: Decimal(g.get("rate", "0"))  # O states no rate (BR-O-10)
+    stated = {(g["category"], rate(g)): g for g in bill["vat_groups"]}
     if set(stated) != set(groups):
         yield ValidationError(f"VAT groups {sorted(stated)} do not match the lines' {sorted(groups)}", path=["vat_groups"])
     for i, g in enumerate(bill["vat_groups"]):
-        key = (g["category"], Decimal(g["rate"]))
+        key = (g["category"], rate(g))
         if key in groups and groups[key] != d(g["base"]):
             yield ValidationError(f"base is {groups[key]} from the lines, not {d(g['base'])}", path=["vat_groups", i, "base"])
-        if rnd(d(g["base"]) * Decimal(g["rate"])) != d(g["tax"]):
-            yield ValidationError(f"tax is {rnd(d(g['base']) * Decimal(g['rate']))}, not {d(g['tax'])}", path=["vat_groups", i, "tax"])
+        if rnd(d(g["base"]) * rate(g)) != d(g["tax"]):
+            yield ValidationError(f"tax is {rnd(d(g['base']) * rate(g))}, not {d(g['tax'])}", path=["vat_groups", i, "tax"])
     t = bill["totals"]
     want = {
         "net": sum((d(s["net"]) for s in bill["sections"]), Decimal(0)),

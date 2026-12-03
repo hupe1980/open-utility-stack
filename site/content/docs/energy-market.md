@@ -77,8 +77,9 @@ Messages travel over **AS4** (OASIS ebMS 3), mandatory for electricity market
 communication since April 2024. The BDEW **AS4-Profil 1.2** became binding on
 1 October 2026. AS4 brings signed and encrypted messages, receipts, and certificates
 from the energy sector's own PKI. Gas and some older processes still use AS2 or e-mail
-with S/MIME. **API web services** are being specified for some electricity processes
-next to EDIFACT. `asx` implements AS2 and AS4 with the BDEW profile, and `mako`'s
+with S/MIME. **API web services** cover two electricity uses next to EDIFACT, identifying a
+market location and control of smart-meter devices; BNetzA's notice no. 58 keeps UTILTS
+and the other formats in EDIFACT. `asx` implements AS2 and AS4 with the BDEW profile, and `mako`'s
 makod runs the gateway with mutual TLS.
 
 ## Processes

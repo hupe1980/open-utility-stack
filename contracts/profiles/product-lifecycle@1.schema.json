@@ -12,6 +12,12 @@
       "description": "The reference of the order that caused the change, unchanged (REF-2). Absent when no order did, such as an Ersatzversorgung.",
       "$ref": "urn:open-utility-stack:common:reference:1#/$defs/ClientReference"
     },
+    "contract": {
+      "description": "The contract the product is supplied under, as `<producer>:<kind>/<id>` (the form of `collection-terms@1.contract`), so an account system can link a site to its contract.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*/\\S+$",
+      "maxLength": 160
+    },
     "product": {
       "type": "object",
       "additionalProperties": false,

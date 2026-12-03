@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-03",
   "totals": {
     "members": 58,
     "present": 58,
-    "rust_loc": 5041118,
-    "tests": 47704,
-    "commits": 2477,
+    "rust_loc": 5073214,
+    "tests": 47925,
+    "commits": 2501,
     "standards": 122,
     "edges": 96,
     "platforms": 10,
-    "drift": 6,
-    "bronze": 13,
+    "drift": 12,
+    "bronze": 8,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 11,
-    "d018": 1,
+    "d018": 2,
     "tests_label": "48k",
-    "rust_loc_label": "5.0M"
+    "rust_loc_label": "5.1M"
   },
   "domains": [
     {
@@ -133,8 +133,8 @@
       "has_site": true,
       "commits": 343,
       "last": "2026-11-30",
-      "rust_loc": 880253,
-      "tests": 9335,
+      "rust_loc": 896772,
+      "tests": 9408,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -161,10 +161,10 @@
           "crates": [
             "billing"
           ],
-          "req": "0.17.0",
+          "req": "0.18.0",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": false
+          "current": "0.19.1",
+          "lagging": true
         },
         "doubleentry": {
           "crate": "doubleentry",
@@ -173,8 +173,8 @@
           ],
           "req": "0.10.0",
           "exact": false,
-          "current": "0.10.0",
-          "lagging": false
+          "current": "0.11.0",
+          "lagging": true
         },
         "dvgw-edi": {
           "crate": "dvgw-edi",
@@ -224,8 +224,8 @@
           ],
           "req": "0.32.1",
           "exact": false,
-          "current": "0.32.1",
-          "lagging": false
+          "current": "0.33.0",
+          "lagging": true
         },
         "metering": {
           "crate": "metering",
@@ -281,8 +281,8 @@
         }
       },
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -290,7 +290,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -312,11 +312,11 @@
       "repo": "https://github.com/hupe1980/imsys",
       "docs": "https://hupe1980.github.io/imsys",
       "present": true,
-      "version": "0.6.0",
+      "version": "0.7.0",
       "has_site": true,
-      "commits": 16,
-      "last": "2026-11-30",
-      "rust_loc": 28990,
+      "commits": 21,
+      "last": "2026-12-01",
+      "rust_loc": 28997,
       "tests": 213,
       "deps": {
         "cls-eedi": {
@@ -364,10 +364,10 @@
           "crates": [
             "mbus-kit"
           ],
-          "req": "0.3",
+          "req": "0.4",
           "exact": false,
           "current": "0.4.0",
-          "lagging": true
+          "lagging": false
         },
         "sml-kit": {
           "crate": "sml-kit",
@@ -382,8 +382,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -391,7 +391,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -414,12 +414,12 @@
       "repo": "https://github.com/hupe1980/ems",
       "docs": "https://hupe1980.github.io/ems",
       "present": true,
-      "version": "0.12.0",
+      "version": "0.13.0",
       "has_site": true,
-      "commits": 54,
-      "last": "2026-11-30",
-      "rust_loc": 148982,
-      "tests": 1584,
+      "commits": 55,
+      "last": "2026-12-01",
+      "rust_loc": 150150,
+      "tests": 1593,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -596,12 +596,12 @@
       "repo": "https://github.com/hupe1980/fms",
       "docs": "https://hupe1980.github.io/fms",
       "present": true,
-      "version": "0.6.0",
+      "version": "0.7.0",
       "has_site": true,
-      "commits": 15,
-      "last": "2026-11-30",
-      "rust_loc": 21553,
-      "tests": 184,
+      "commits": 16,
+      "last": "2026-12-01",
+      "rust_loc": 21630,
+      "tests": 186,
       "deps": {
         "cim-kit": {
           "crate": "cim-kit",
@@ -618,30 +618,30 @@
           "crates": [
             "energy-api"
           ],
-          "req": "0.48",
+          "req": "0.49",
           "exact": false,
           "current": "0.49.0",
-          "lagging": true
+          "lagging": false
         },
         "flexibility": {
           "crate": "flexibility",
           "crates": [
             "flexibility"
           ],
-          "req": "0.2",
+          "req": "0.4",
           "exact": false,
           "current": "0.4.0",
-          "lagging": true
+          "lagging": false
         },
         "iec60870": {
           "crate": "iec60870",
           "crates": [
             "iec60870"
           ],
-          "req": "0.2",
+          "req": "0.3",
           "exact": false,
           "current": "0.3.0",
-          "lagging": true
+          "lagging": false
         },
         "openadr": {
           "crate": "openadr",
@@ -670,15 +670,15 @@
           "crates": [
             "cls-eedi"
           ],
-          "req": "0.2",
+          "req": "0.3",
           "exact": false,
           "current": "0.3.0",
-          "lagging": true
+          "lagging": false
         }
       },
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -686,7 +686,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -709,21 +709,21 @@
       "repo": "https://github.com/hupe1980/flexpool",
       "docs": "https://hupe1980.github.io/flexpool",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.6.0",
       "has_site": true,
-      "commits": 28,
-      "last": "2026-11-30",
-      "rust_loc": 34562,
-      "tests": 268,
+      "commits": 30,
+      "last": "2026-12-01",
+      "rust_loc": 37270,
+      "tests": 290,
       "deps": {
         "ems": {
           "crate": "ems-drv",
           "crates": [
             "ems-drv"
           ],
-          "req": "0.12",
+          "req": "0.13",
           "exact": false,
-          "current": "0.12.0",
+          "current": "0.13.0",
           "lagging": false
         },
         "flexibility": {
@@ -847,8 +847,8 @@
           ],
           "req": "0.10",
           "exact": false,
-          "current": "0.10.0",
-          "lagging": false
+          "current": "0.11.0",
+          "lagging": true
         },
         "eebus": {
           "crate": "eebus",
@@ -935,7 +935,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 7,
+        "passed": 6,
         "checks": {
           "B1": false,
           "B2": true,
@@ -943,7 +943,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -969,8 +969,8 @@
       "has_site": true,
       "commits": 5,
       "last": "2026-11-30",
-      "rust_loc": 75373,
-      "tests": 450,
+      "rust_loc": 75494,
+      "tests": 452,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -987,19 +987,19 @@
           "crates": [
             "billing"
           ],
-          "req": "0.17",
+          "req": "0.18",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": false
+          "current": "0.19.1",
+          "lagging": true
         },
         "doubleentry": {
           "crate": "doubleentry",
           "crates": [
             "doubleentry"
           ],
-          "req": "0.10",
+          "req": "0.11",
           "exact": false,
-          "current": "0.10.0",
+          "current": "0.11.0",
           "lagging": false
         },
         "en16931": {
@@ -1057,7 +1057,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 7,
+        "passed": 6,
         "checks": {
           "B1": false,
           "B2": true,
@@ -1065,7 +1065,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -1104,8 +1104,8 @@
           ],
           "req": "0.17",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": false
+          "current": "0.19.1",
+          "lagging": true
         },
         "doubleentry": {
           "crate": "doubleentry",
@@ -1114,8 +1114,8 @@
           ],
           "req": "0.10",
           "exact": false,
-          "current": "0.10.0",
-          "lagging": false
+          "current": "0.11.0",
+          "lagging": true
         },
         "en16931": {
           "crate": "en16931",
@@ -1204,9 +1204,9 @@
       "present": true,
       "version": "0.2.0",
       "has_site": true,
-      "commits": 5,
-      "last": "2026-11-30",
-      "rust_loc": 79512,
+      "commits": 6,
+      "last": "2026-12-01",
+      "rust_loc": 79519,
       "tests": 644,
       "deps": {
         "metering": {
@@ -1256,12 +1256,12 @@
       "repo": "https://github.com/hupe1980/konto",
       "docs": "https://hupe1980.github.io/konto",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "commits": 8,
-      "last": "2026-11-30",
-      "rust_loc": 26681,
-      "tests": 219,
+      "commits": 10,
+      "last": "2026-12-01",
+      "rust_loc": 32257,
+      "tests": 251,
       "deps": {
         "billing": {
           "crate": "billing",
@@ -1270,17 +1270,17 @@
           ],
           "req": "0.17",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": false
+          "current": "0.19.1",
+          "lagging": true
         },
         "doubleentry": {
           "crate": "doubleentry",
           "crates": [
             "doubleentry"
           ],
-          "req": "0.10",
+          "req": "0.11",
           "exact": false,
-          "current": "0.10.0",
+          "current": "0.11.0",
           "lagging": false
         },
         "en16931": {
@@ -1307,8 +1307,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1316,7 +1316,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -1445,7 +1445,7 @@
           ],
           "req": "0.5",
           "exact": false,
-          "current": "0.6.0",
+          "current": "0.7.0",
           "lagging": true
         }
       },
@@ -2340,7 +2340,7 @@
       "home": "mako",
       "commits": 107,
       "last": "2026-11-30",
-      "rust_loc": 47862,
+      "rust_loc": 48027,
       "tests": 479,
       "deps": {
         "edifact": {
@@ -2366,8 +2366,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2375,7 +2375,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -2417,8 +2417,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2426,7 +2426,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -2457,8 +2457,8 @@
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2466,7 +2466,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -2508,8 +2508,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2517,7 +2517,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -2559,8 +2559,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2568,7 +2568,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -2912,19 +2912,19 @@
       "repo": "https://github.com/hupe1980/billing",
       "docs": "https://hupe1980.github.io/billing",
       "present": true,
-      "version": "0.17.0",
+      "version": "0.19.1",
       "has_site": true,
-      "commits": 28,
-      "last": "2026-11-29",
-      "rust_loc": 18874,
-      "tests": 348,
+      "commits": 34,
+      "last": "2026-12-03",
+      "rust_loc": 20232,
+      "tests": 382,
       "deps": {},
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 5,
         "checks": {
-          "B1": true,
+          "B1": false,
           "B2": true,
           "B3": true,
           "B4": true,
@@ -2955,19 +2955,19 @@
       "present": true,
       "version": "0.11.0",
       "has_site": true,
-      "commits": 58,
-      "last": "2026-11-29",
-      "rust_loc": 73789,
-      "tests": 739,
+      "commits": 59,
+      "last": "2026-12-03",
+      "rust_loc": 76675,
+      "tests": 770,
       "deps": {
         "billing": {
           "crate": "billing",
           "crates": [
             "billing"
           ],
-          "req": "0.17",
+          "req": "0.19",
           "exact": false,
-          "current": "0.17.0",
+          "current": "0.19.1",
           "lagging": false
         },
         "sepa": {
@@ -3055,12 +3055,12 @@
       "repo": "https://github.com/hupe1980/doubleentry",
       "docs": "https://hupe1980.github.io/doubleentry",
       "present": true,
-      "version": "0.10.0",
+      "version": "0.11.0",
       "has_site": true,
-      "commits": 20,
-      "last": "2026-11-29",
-      "rust_loc": 75777,
-      "tests": 661,
+      "commits": 22,
+      "last": "2026-12-02",
+      "rust_loc": 77152,
+      "tests": 675,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3178,12 +3178,12 @@
       "repo": "https://github.com/hupe1980/krafka",
       "docs": "https://hupe1980.github.io/krafka",
       "present": true,
-      "version": "0.32.1",
+      "version": "0.33.0",
       "has_site": true,
-      "commits": 443,
-      "last": "2026-11-25",
-      "rust_loc": 147813,
-      "tests": 2188,
+      "commits": 446,
+      "last": "2026-12-03",
+      "rust_loc": 148107,
+      "tests": 2190,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3229,14 +3229,14 @@
           ],
           "req": "0.32.1",
           "exact": false,
-          "current": "0.32.1",
-          "lagging": false
+          "current": "0.33.0",
+          "lagging": true
         }
       },
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 5,
         "checks": {
           "B1": false,
           "B2": true,
@@ -3244,7 +3244,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -3440,8 +3440,8 @@
           ],
           "req": "0.32.0",
           "exact": false,
-          "current": "0.32.1",
-          "lagging": false
+          "current": "0.33.0",
+          "lagging": true
         },
         "schemreg": {
           "crate": "schemreg",
@@ -3457,7 +3457,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 5,
         "checks": {
           "B1": false,
           "B2": true,
@@ -3465,7 +3465,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -3473,28 +3473,46 @@
   ],
   "drift": [
     {
-      "from": "smgw",
-      "to": "mbus-kit",
-      "req": "0.3",
-      "current": "0.4.0"
+      "from": "mako",
+      "to": "billing",
+      "req": "0.18.0",
+      "current": "0.19.1"
     },
     {
-      "from": "fms",
-      "to": "energy-api",
-      "req": "0.48",
-      "current": "0.49.0"
+      "from": "mako",
+      "to": "doubleentry",
+      "req": "0.10.0",
+      "current": "0.11.0"
     },
     {
-      "from": "fms",
-      "to": "flexibility",
-      "req": "0.2",
-      "current": "0.4.0"
+      "from": "mako",
+      "to": "krafka",
+      "req": "0.32.1",
+      "current": "0.33.0"
     },
     {
-      "from": "fms",
-      "to": "iec60870",
-      "req": "0.2",
-      "current": "0.3.0"
+      "from": "emob",
+      "to": "doubleentry",
+      "req": "0.10",
+      "current": "0.11.0"
+    },
+    {
+      "from": "telco",
+      "to": "billing",
+      "req": "0.18",
+      "current": "0.19.1"
+    },
+    {
+      "from": "esales",
+      "to": "billing",
+      "req": "0.17",
+      "current": "0.19.1"
+    },
+    {
+      "from": "esales",
+      "to": "doubleentry",
+      "req": "0.10",
+      "current": "0.11.0"
     },
     {
       "from": "esales",
@@ -3503,10 +3521,28 @@
       "current": "0.49.0"
     },
     {
+      "from": "konto",
+      "to": "billing",
+      "req": "0.17",
+      "current": "0.19.1"
+    },
+    {
       "from": "en16931",
       "to": "sepa",
       "req": "0.5",
       "current": "0.10.0"
+    },
+    {
+      "from": "chronix",
+      "to": "krafka",
+      "req": "0.32.1",
+      "current": "0.33.0"
+    },
+    {
+      "from": "rustcdc",
+      "to": "krafka",
+      "req": "0.32.0",
+      "current": "0.33.0"
     }
   ],
   "exact_pins": [],
@@ -3530,6 +3566,13 @@
       "at": "crates/fieldlink-core/src/explain.rs:1210",
       "names": "erasure@1",
       "lines": 4
+    },
+    {
+      "member": "konto",
+      "crate": "konto-core",
+      "at": "crates/konto-core/src/id.rs:98",
+      "names": "product-lifecycle@1",
+      "lines": 1
     }
   ],
   "baseline": {
@@ -3908,7 +3951,7 @@
               "the DSO role (fms)"
             ],
             "consumed_by": [
-              "aggregators (flexpool), the account system (konto)"
+              "aggregators (flexpool)"
             ],
             "classification": "confidential",
             "schema": "profiles/flex-settlement@1.schema.json",
@@ -4212,7 +4255,8 @@
     },
     {
       "date": "2026-12-02",
-      "event": "AI Act Art. 50(2) grace period ends for generative systems placed on the market before 2026-08-02",
+      "since": true,
+      "event": "AI Act Art. 50(2): generative systems placed on the market before 2026-08-02 mark their output machine-readably from today (the digital omnibus kept this date)",
       "members": [],
       "refs": [
         "A7"
