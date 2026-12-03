@@ -665,6 +665,15 @@ status = "experimental"
 role = "Async schema-registry client for Kafka: Confluent framing (schema ID, GUID, header), Apicurio v3 and AWS Glue — the compatibility check behind every event schema on the wire."
 standards = ["Confluent Schema Registry API", "Apicurio Registry v3"]
 
+[[member]]
+id = "factlog"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "experimental"
+role = "A hash-chained journal of decided facts: verifiable with sha256sum, signed, crash-safe, with a spool that lets personal data be erased, owed deliveries, and failover on an object store or a Raft group."
+standards = ["SHA-256", "Ed25519", "Raft"]
+
 # ── Lakehouse (experimental) ─────────────────────────────────────────────
 
 [[member]]
@@ -693,6 +702,24 @@ domain = "shared"
 status = "experimental"
 role = "Change data capture behind one Source trait (PostgreSQL, MySQL, MariaDB, SQL Server, Snowflake), one envelope and one checkpoint model; the server lands changes in Kafka or Iceberg."
 standards = ["PostgreSQL logical replication", "MySQL binlog", "Apache Iceberg"]
+
+[[member]]
+id = "berglens"
+kind = "library"
+layer = "data"
+domain = "shared"
+status = "experimental"
+role = "A read-only lens onto Iceberg: governed SQL, Ossie metrics, data-contract quality with a write-audit-publish verdict, data products and MCP over any Iceberg REST catalog, honouring its row filters and column masks."
+standards = ["Apache Iceberg REST", "Apache Ossie", "ODCS 3.2", "ODPS 1.1", "MCP", "Arrow Flight SQL", "OpenLineage"]
+
+[[member]]
+id = "rustlineage"
+kind = "library"
+layer = "data"
+domain = "shared"
+status = "experimental"
+role = "OpenLineage for Rust: the typed model of all core facets, an async client that never blocks the job, and an embeddable lineage server with a web console."
+standards = ["OpenLineage 1.55"]
 
 # ─────────────────────────────────────────────────────────── policies ──
 # G9: dependencies point down, never sideways. `just check` refuses a platform

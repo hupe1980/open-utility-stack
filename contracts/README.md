@@ -33,7 +33,9 @@ uv run contracts/check.py order@1 my-event-data.json    # your documents against
 ```
 
 A probe is the example plus its `.invalid.json` cases. A producer's documents must
-conform, and a consumer's parser should refuse every invalid case.
+conform, and a consumer's parser should refuse every invalid case except those marked
+`"for": "producer"`: a field the profile does not know, which a producer must not send
+and a tolerant consumer ignores (Conventions, Contract versions).
 
 ## Identity and versions
 
@@ -99,8 +101,9 @@ over REST with `Idempotency-Key` equal to its `client_reference` (REF-3); the an
 an acknowledgement, and the outcome arrives as the events above.
 
 **Suspend and resume.** The account system (konto) asks an engine to suspend a supply
-with a `suspend` item: the product, and a `suspension` with the earliest date, the
-reviewer's id, the decision date and the evidence digest. A person decided it (D2);
+with a `suspend` item: the product, the `site` when the product covers more than one
+(the account system's `component` and the `contract`), and a `suspension` with the
+earliest date, the reviewer's id, the decision date and the evidence digest. A person decided it (D2);
 their reasons stay in konto. The engine performs the stop under its own law and answers
 with order@1: `completed` once the supply is suspended (with product-lifecycle@1
 `suspended`), or `rejected` with one of these reason codes:
@@ -114,7 +117,8 @@ with order@1: `completed` once the supply is suspended (with product-lifecycle@1
 | `suspension.not-active` | the product is not active |
 | `suspension.unknown-product` | the engine does not hold the product |
 
-`resume` lifts it the same way, with only the product. `suspend` and `resume` are the
+`resume` lifts it the same way, with the product and its `site`: the engine withdraws a
+suspension it has not carried out yet and restores one it has. `suspend` and `resume` are the
 profile's own item actions: TMF622's `ItemActionType` has only `add`, `modify`, `delete`
 and `noChange`, and TMF does a suspension as `modify`.
 

@@ -3,5 +3,5 @@
   { "why": "a key with capitals", "set": { "key": "Strom" } },
   { "why": "a fact without a value", "set": { "facts": [ { "id": "malo", "label": "Marktlokation" } ] } },
   { "why": "a contract without the producer prefix", "set": { "contract": "V-77" } },
-  { "why": "an amount in the section: money belongs to rated charges", "set": { "net": "97.47" } }
+  { "for": "producer", "why": "an amount in the section: money belongs to rated charges", "set": { "net": "97.47" } }
 ]

@@ -1,21 +1,21 @@
 {
   "generated": "2026-12-03",
   "totals": {
-    "members": 58,
-    "present": 58,
-    "rust_loc": 5073214,
-    "tests": 47925,
-    "commits": 2501,
-    "standards": 122,
-    "edges": 96,
+    "members": 61,
+    "present": 61,
+    "rust_loc": 5146828,
+    "tests": 48682,
+    "commits": 2552,
+    "standards": 132,
+    "edges": 99,
     "platforms": 10,
-    "drift": 12,
-    "bronze": 8,
+    "drift": 19,
+    "bronze": 6,
     "g9": 0,
     "g9_new": 0,
-    "off_baseline": 11,
-    "d018": 2,
-    "tests_label": "48k",
+    "off_baseline": 12,
+    "d018": 1,
+    "tests_label": "49k",
     "rust_loc_label": "5.1M"
   },
   "domains": [
@@ -133,8 +133,8 @@
       "has_site": true,
       "commits": 343,
       "last": "2026-11-30",
-      "rust_loc": 896772,
-      "tests": 9408,
+      "rust_loc": 903704,
+      "tests": 9471,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -201,9 +201,9 @@
           "crates": [
             "edifact"
           ],
-          "req": "~0.20",
+          "req": "~0.22",
           "exact": false,
-          "current": "0.20.0",
+          "current": "0.22.0",
           "lagging": false
         },
         "en16931": {
@@ -214,8 +214,8 @@
           ],
           "req": "0.11.0",
           "exact": false,
-          "current": "0.11.0",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "krafka": {
           "crate": "krafka",
@@ -548,8 +548,8 @@
           ],
           "req": "0.11",
           "exact": false,
-          "current": "0.11.1",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "s2-kit": {
           "crate": "s2-kit",
@@ -564,8 +564,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -573,7 +573,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -600,8 +600,8 @@
       "has_site": true,
       "commits": 16,
       "last": "2026-12-01",
-      "rust_loc": 21630,
-      "tests": 186,
+      "rust_loc": 22510,
+      "tests": 195,
       "deps": {
         "cim-kit": {
           "crate": "cim-kit",
@@ -650,8 +650,8 @@
           ],
           "req": "0.11.1",
           "exact": false,
-          "current": "0.11.1",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "uftp": {
           "crate": "uftp",
@@ -677,8 +677,8 @@
         }
       },
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -686,7 +686,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -868,8 +868,8 @@
           ],
           "req": "0.11",
           "exact": false,
-          "current": "0.11.0",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "iso15118": {
           "crate": "iso15118",
@@ -1010,8 +1010,8 @@
           ],
           "req": "0.11",
           "exact": false,
-          "current": "0.11.0",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "mediation": {
           "crate": "mediation",
@@ -1125,8 +1125,8 @@
           ],
           "req": "0.11",
           "exact": false,
-          "current": "0.11.0",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "mako": {
           "crate": "mako-fristen",
@@ -1256,12 +1256,12 @@
       "repo": "https://github.com/hupe1980/konto",
       "docs": "https://hupe1980.github.io/konto",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.5.0",
       "has_site": true,
       "commits": 10,
       "last": "2026-12-01",
-      "rust_loc": 32257,
-      "tests": 251,
+      "rust_loc": 33869,
+      "tests": 260,
       "deps": {
         "billing": {
           "crate": "billing",
@@ -1291,8 +1291,8 @@
           ],
           "req": "0.11",
           "exact": false,
-          "current": "0.11.0",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "sepa": {
           "crate": "sepa",
@@ -1854,12 +1854,12 @@
       "repo": "https://github.com/hupe1980/openadr",
       "docs": "https://hupe1980.github.io/openadr",
       "present": true,
-      "version": "0.11.1",
+      "version": "0.12.0",
       "has_site": true,
-      "commits": 19,
-      "last": "2026-11-29",
-      "rust_loc": 58784,
-      "tests": 599,
+      "commits": 20,
+      "last": "2026-12-03",
+      "rust_loc": 65315,
+      "tests": 655,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2216,12 +2216,12 @@
       "repo": "https://github.com/hupe1980/edifact",
       "docs": "https://hupe1980.github.io/edifact",
       "present": true,
-      "version": "0.20.0",
+      "version": "0.22.0",
       "has_site": true,
-      "commits": 100,
-      "last": "2026-11-15",
-      "rust_loc": 59506,
-      "tests": 919,
+      "commits": 102,
+      "last": "2026-12-03",
+      "rust_loc": 61234,
+      "tests": 946,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2340,8 +2340,8 @@
       "home": "mako",
       "commits": 107,
       "last": "2026-11-30",
-      "rust_loc": 48027,
-      "tests": 479,
+      "rust_loc": 49878,
+      "tests": 508,
       "deps": {
         "edifact": {
           "crate": "edifact",
@@ -2350,7 +2350,7 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.20.0",
+          "current": "0.22.0",
           "lagging": false
         },
         "rubo4e": {
@@ -2411,7 +2411,7 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.20.0",
+          "current": "0.22.0",
           "lagging": false
         }
       },
@@ -2806,8 +2806,8 @@
           ],
           "req": "0.11",
           "exact": false,
-          "current": "0.11.1",
-          "lagging": false
+          "current": "0.12.0",
+          "lagging": true
         },
         "s2-kit": {
           "crate": "s2-kit",
@@ -2833,7 +2833,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 7,
+        "passed": 6,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2841,7 +2841,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -2914,7 +2914,7 @@
       "present": true,
       "version": "0.19.1",
       "has_site": true,
-      "commits": 34,
+      "commits": 36,
       "last": "2026-12-03",
       "rust_loc": 20232,
       "tests": 382,
@@ -2953,12 +2953,12 @@
       "repo": "https://github.com/hupe1980/en16931",
       "docs": "https://hupe1980.github.io/en16931",
       "present": true,
-      "version": "0.11.0",
+      "version": "0.12.0",
       "has_site": true,
-      "commits": 59,
+      "commits": 60,
       "last": "2026-12-03",
-      "rust_loc": 76675,
-      "tests": 770,
+      "rust_loc": 76691,
+      "tests": 771,
       "deps": {
         "billing": {
           "crate": "billing",
@@ -3305,13 +3305,24 @@
       "repo": "https://github.com/hupe1980/schemreg",
       "docs": "https://hupe1980.github.io/schemreg",
       "present": true,
-      "version": "0.7.0",
+      "version": "0.8.0",
       "has_site": true,
-      "commits": 16,
-      "last": "2026-11-09",
-      "rust_loc": 28216,
-      "tests": 565,
-      "deps": {},
+      "commits": 18,
+      "last": "2026-12-03",
+      "rust_loc": 30080,
+      "tests": 590,
+      "deps": {
+        "krafka": {
+          "crate": "krafka",
+          "crates": [
+            "krafka"
+          ],
+          "req": "0.33",
+          "exact": false,
+          "current": "0.33.0",
+          "lagging": false
+        }
+      },
       "dev_deps": {},
       "quality": {
         "bronze": false,
@@ -3323,6 +3334,47 @@
           "B4": true,
           "B5": true,
           "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "factlog",
+      "name": "factlog",
+      "kind": "library",
+      "tier": null,
+      "layer": "runtime",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "A hash-chained journal of decided facts: verifiable with sha256sum, signed, crash-safe, with a spool that lets personal data be erased, owed deliveries, and failover on an object store or a Raft group.",
+      "standards": [
+        "SHA-256",
+        "Ed25519",
+        "Raft"
+      ],
+      "crate": "factlog",
+      "repo": "https://github.com/hupe1980/factlog",
+      "docs": "https://hupe1980.github.io/factlog",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 6,
+      "last": "2026-12-03",
+      "rust_loc": 11291,
+      "tests": 126,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
           "B7": true,
           "B8": false
         }
@@ -3428,36 +3480,46 @@
       "present": true,
       "version": "0.24.0",
       "has_site": true,
-      "commits": 302,
-      "last": "2026-11-30",
-      "rust_loc": 194029,
-      "tests": 2388,
+      "commits": 304,
+      "last": "2026-12-03",
+      "rust_loc": 197589,
+      "tests": 2445,
       "deps": {
         "krafka": {
           "crate": "krafka",
           "crates": [
             "krafka"
           ],
-          "req": "0.32.0",
+          "req": "0.33.0",
           "exact": false,
           "current": "0.33.0",
-          "lagging": true
+          "lagging": false
+        },
+        "rustlineage": {
+          "crate": "rustlineage",
+          "crates": [
+            "rustlineage"
+          ],
+          "req": "0.2.0",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
         },
         "schemreg": {
           "crate": "schemreg",
           "crates": [
             "schemreg"
           ],
-          "req": "0.7.0",
+          "req": "0.8.0",
           "exact": false,
-          "current": "0.7.0",
+          "current": "0.8.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 5,
+        "passed": 6,
         "checks": {
           "B1": false,
           "B2": true,
@@ -3465,8 +3527,103 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": false,
+          "B7": true,
           "B8": true
+        }
+      }
+    },
+    {
+      "id": "berglens",
+      "name": "berglens",
+      "kind": "library",
+      "tier": null,
+      "layer": "data",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "A read-only lens onto Iceberg: governed SQL, Ossie metrics, data-contract quality with a write-audit-publish verdict, data products and MCP over any Iceberg REST catalog, honouring its row filters and column masks.",
+      "standards": [
+        "Apache Iceberg REST",
+        "Apache Ossie",
+        "ODCS 3.2",
+        "ODPS 1.1",
+        "MCP",
+        "Arrow Flight SQL",
+        "OpenLineage"
+      ],
+      "crate": "berglens",
+      "repo": "https://github.com/hupe1980/berglens",
+      "docs": "https://hupe1980.github.io/berglens",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "commits": 26,
+      "last": "2026-12-03",
+      "rust_loc": 23102,
+      "tests": 167,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "rustlineage",
+      "name": "rustlineage",
+      "kind": "library",
+      "tier": null,
+      "layer": "data",
+      "domain": "shared",
+      "status": "experimental",
+      "role": "OpenLineage for Rust: the typed model of all core facets, an async client that never blocks the job, and an embeddable lineage server with a web console.",
+      "standards": [
+        "OpenLineage 1.55"
+      ],
+      "crate": "rustlineage",
+      "repo": "https://github.com/hupe1980/rustlineage",
+      "docs": "https://hupe1980.github.io/rustlineage",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "commits": 9,
+      "last": "2026-12-03",
+      "rust_loc": 16098,
+      "tests": 217,
+      "deps": {
+        "krafka": {
+          "crate": "krafka",
+          "crates": [
+            "krafka"
+          ],
+          "req": "0.33",
+          "exact": false,
+          "current": "0.33.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": false,
+          "B7": true,
+          "B8": false
         }
       }
     }
@@ -3486,9 +3643,27 @@
     },
     {
       "from": "mako",
+      "to": "en16931",
+      "req": "0.11.0",
+      "current": "0.12.0"
+    },
+    {
+      "from": "mako",
       "to": "krafka",
       "req": "0.32.1",
       "current": "0.33.0"
+    },
+    {
+      "from": "ems",
+      "to": "openadr",
+      "req": "0.11",
+      "current": "0.12.0"
+    },
+    {
+      "from": "fms",
+      "to": "openadr",
+      "req": "0.11.1",
+      "current": "0.12.0"
     },
     {
       "from": "emob",
@@ -3497,10 +3672,22 @@
       "current": "0.11.0"
     },
     {
+      "from": "emob",
+      "to": "en16931",
+      "req": "0.11",
+      "current": "0.12.0"
+    },
+    {
       "from": "telco",
       "to": "billing",
       "req": "0.18",
       "current": "0.19.1"
+    },
+    {
+      "from": "telco",
+      "to": "en16931",
+      "req": "0.11",
+      "current": "0.12.0"
     },
     {
       "from": "esales",
@@ -3513,6 +3700,12 @@
       "to": "doubleentry",
       "req": "0.10",
       "current": "0.11.0"
+    },
+    {
+      "from": "esales",
+      "to": "en16931",
+      "req": "0.11",
+      "current": "0.12.0"
     },
     {
       "from": "esales",
@@ -3527,6 +3720,18 @@
       "current": "0.19.1"
     },
     {
+      "from": "konto",
+      "to": "en16931",
+      "req": "0.11",
+      "current": "0.12.0"
+    },
+    {
+      "from": "flexibility",
+      "to": "openadr",
+      "req": "0.11",
+      "current": "0.12.0"
+    },
+    {
       "from": "en16931",
       "to": "sepa",
       "req": "0.5",
@@ -3536,12 +3741,6 @@
       "from": "chronix",
       "to": "krafka",
       "req": "0.32.1",
-      "current": "0.33.0"
-    },
-    {
-      "from": "rustcdc",
-      "to": "krafka",
-      "req": "0.32.0",
       "current": "0.33.0"
     }
   ],
@@ -3566,13 +3765,6 @@
       "at": "crates/fieldlink-core/src/explain.rs:1210",
       "names": "erasure@1",
       "lines": 4
-    },
-    {
-      "member": "konto",
-      "crate": "konto-core",
-      "at": "crates/konto-core/src/id.rs:98",
-      "names": "product-lifecycle@1",
-      "lines": 1
     }
   ],
   "baseline": {
@@ -3655,6 +3847,12 @@
         "crate": "reqwest",
         "req": "0.12",
         "baseline": "0.13"
+      },
+      {
+        "member": "berglens",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
       }
     ]
   },
@@ -4147,6 +4345,12 @@
       ]
     },
     {
+      "date": "2026-03-17",
+      "since": true,
+      "event": "KRITIS-Dachgesetz in force (BGBl. I Nr. 66): operators of critical facilities register within three months of qualifying, risk analysis after nine, resilience measures after ten; thresholds come by ordinance",
+      "members": []
+    },
+    {
       "date": "2026-06-01",
       "since": true,
       "event": "§ 42c energy sharing within a balancing area; Dienstleistungsmodell per Mitteilung 73 (2026-07-07)",
@@ -4305,6 +4509,13 @@
       "members": [
         "en16931",
         "konto"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "event": "AFIR: existing chargers of 50 kW or more on the TEN-T network, built before 2024-04-13, offer ad-hoc card payment (Art. 5(1) Regulation (EU) 2023/1804)",
+      "members": [
+        "emob"
       ]
     },
     {

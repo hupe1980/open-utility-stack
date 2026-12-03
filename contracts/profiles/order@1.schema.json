@@ -281,6 +281,7 @@
                 "maxLength": 64
               },
               "action": {
+                "description": "What the item asks. `resume` lifts a suspension: the engine withdraws one it has not carried out yet and restores one it has; `order@1` has no separate withdraw.",
                 "enum": [
                   "add",
                   "modify",
@@ -301,6 +302,28 @@
                     "type": "string",
                     "pattern": "\\S",
                     "maxLength": 128
+                  }
+                }
+              },
+              "site": {
+                "description": "The site the item concerns, when a product covers more than one (a suspension names the site it stops).",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "component"
+                ],
+                "properties": {
+                  "component": {
+                    "description": "The account system's id for the site.",
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 128
+                  },
+                  "contract": {
+                    "description": "The contract the site is supplied under, as `<producer>:<kind>/<id>`.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*/\\S+$",
+                    "maxLength": 160
                   }
                 }
               },

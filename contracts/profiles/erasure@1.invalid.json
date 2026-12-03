@@ -1,5 +1,6 @@
 [
   {
+    "for": "producer",
     "why": "a name in the erasure: the event names the person only by reference",
     "set": {
       "name": "Erika Mustermann"

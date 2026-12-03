@@ -39,9 +39,11 @@ Below the platforms sit the crates they are built from, grouped into layers:
 *telecom interfaces* (WBCI, S/PRI, TM Forum, mediation), *quantities* (metering
 quantities, hot/cold meter storage, flexibility arithmetic) and *money & ledger* (invoice arithmetic, EN 16931,
 SEPA, a double-entry ledger), *security* (shared TLS and certificate profiles) and
-*runtime* (the agent runtime agentplane, Kafka, a schema registry client, time-series
-storage, raw Ethernet) and, experimental, a *lakehouse* (an Iceberg catalog that
-enforces row and column policy, table maintenance, change data capture).
+*runtime* (the agent runtime agentplane, a hash-chained journal with failover, Kafka, a
+schema registry client, time-series storage, raw Ethernet) and, experimental, a
+*lakehouse* (an Iceberg catalog that enforces row and column policy, table maintenance,
+change data capture, a read-only query face with metrics and data-contract checks,
+OpenLineage).
 
 Each crate is published on crates.io, documented on its own site, and useful
 without the rest. An OEM can embed `eebus` in a heat pump without ever running
