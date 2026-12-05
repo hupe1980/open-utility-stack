@@ -112,7 +112,7 @@ schema = "profiles/bill-section@1.schema.json"
 example = "profiles/bill-section@1.example.json"
 invalid = "profiles/bill-section@1.invalid.json"
 standard = "none (stack's own; carries § 40 EnWG, § 62 TKG, AVBWasserV, AVBFernwärmeV and FFVAV content)"
-emitted_by = ["every contract system (mako, telco, emob)"]
+emitted_by = ["every contract system (mako, telco; emob planned)"]
 consumed_by = ["the account system (konto)"]
 
 [[profile]]

@@ -116,7 +116,7 @@ refs = ["J1", "J9"]
 
 [[event]]
 date = "2026-12"
-event = "AgNes framework determination expected (GBK-25-01-1#3; draft 2026-08-06); the new grid-charge system applies from 2029, when StromNEV expires"
+event = "AgNes framework determination expected (GBK-25-01-1#3; draft 2026-08-06), with further changes announced and proclamation not before week 52; the new grid-charge system applies from 2029, when StromNEV expires"
 members = ["billing", "metering"]
 
 [[event]]
@@ -130,6 +130,11 @@ since = true
 event = "AI Act Art. 50(2): generative systems placed on the market before 2026-08-02 mark their output machine-readably from today (the digital omnibus kept this date)"
 members = []
 refs = ["A7"]
+
+[[event]]
+date = "2026-12-09"
+event = "New Produkthaftungsgesetz in force (BGBl. 2026 I Nr. 321, Directive (EU) 2024/2853): software and its updates are products; free software is exempt only when supplied outside a commercial activity, so whoever ships the stack commercially carries the liability"
+members = []
 
 [[event]]
 date = "2026-12-09"
@@ -248,3 +253,34 @@ refs = ["E9"]
 date = "open"
 event = "Gas package (Drs. 21/5440): distribution-grid development plans, decommissioning with about ten years' notice; the EU transposition deadline passed in August 2026"
 members = ["mako", "konto", "esales"]
+
+[[event]]
+date = "2026-11-15"
+since = true
+event = "EPC 2025 rulebooks v1.1: unstructured debtor and creditor addresses refused in SCT and SDD; only structured or hybrid (town and country at least). One bank reports a postponement, not confirmed by the EPC"
+members = ["sepa"]
+
+[[event]]
+date = "2026-12-31"
+event = "End of the non-objection period for the third BMF letter on e-invoices (2026-10-15): gross-amount invoices with tax-rate totals, the correction invoice type, format errors told apart from business-rule errors"
+members = ["en16931", "konto"]
+
+[[event]]
+date = "2027-01-01"
+event = "AFIR, Delegated Regulation (EU) 2025/656: ISO 15118-20 at newly installed or renovated public charge points; Plug & Charge over -2 and -20"
+members = ["emob", "iso15118"]
+
+[[event]]
+date = "2027-04-09"
+event = "Instant Payments Regulation (EU) 2024/886: payment and e-money institutions receive and send SEPA instant credit transfers"
+members = ["sepa", "konto"]
+
+[[event]]
+date = "2027-07-09"
+event = "Instant Payments Regulation: senders outside the euro area send instant transfers and offer Verification of Payee"
+members = ["sepa"]
+
+[[event]]
+date = "open"
+event = "Redispatch 2.0 processes under BK6-23-241: the industry's proposals were consulted from November 2026 and go to the BNetzA in February 2027, which may amend and then publishes them (no date); automated clearing by default, an EIV for every plant, battery storage in Redispatch. BK8-26-001 (cost reimbursement for unbalanced Redispatch at distribution-grid plants, § 14 Abs. 1b EnWG; draft of 2026-10-01): final decision aimed for end of 2026"
+members = ["mako", "flexpool"]

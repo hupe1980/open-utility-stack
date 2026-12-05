@@ -176,12 +176,12 @@ fell on, and whether that is disputed.
 |---|---|
 | `confirmed` | `on`, `from` and `until` or `half_day`, `performer`; no `reason`, `responsible` or `disputed` |
 | `completed`, `failed` | `on`, `performer`, `reason`, `responsible`, `disputed`; no slot |
-| `cancelled` | as `failed`, plus `cancelled_at` (UTC) and `cancelled_by` (`firm`, `client`, `customer`) when known |
+| `cancelled` | `on`, `performer`, `reason`, the slot again if wanted, `cancelled_at` (UTC) and `cancelled_by` (`firm`, `client`, `customer`) when known; no `responsible` or `disputed` |
 
 - **`on` per status:** `confirmed` the agreed day; `completed` and `failed` the day of
-  the visit; `cancelled` the day it was called off. The day that was called off is the
-  latest `confirmed`'s `on`, so a consumer can tell a cancellation on the day itself
-  from one a week before (§ 58 TKG).
+  the visit; `cancelled` the agreed day that is called off, and `cancelled_at` when it
+  was called off. The profile sets no deadline: a consumer that awards for a late
+  call-off (§ 58 TKG) applies its own rule to the two.
 - **The latest `confirmed` holds.** A move to another day is a new `confirmed` with the
   same `client_reference`. Consumers order the events of one reference by `sequence`
   (CE-9; `partitionkey` is the reference), never by `time`; an emitter that can send

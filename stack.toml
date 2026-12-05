@@ -85,8 +85,8 @@ blurb = "From the car to the charger to the backend to the roaming hub, with sig
 [[layer]]
 id    = "market"
 order = 5
-name  = "Market communication"
-blurb = "Business-to-business messaging between market roles: EDIFACT over AS4, the BO4E object model, and the German message formats — EDI@Energy, DVGW gas nominations, Redispatch 2.0, the BDEW API web services and the TSOs' ESS schedules."
+name  = "Market communication and master data"
+blurb = "Business-to-business messaging between market roles and the master data it relies on: EDIFACT over AS4, the BO4E object model, the German message formats — EDI@Energy, DVGW gas nominations, Redispatch 2.0, the BDEW API web services, the TSOs' ESS schedules — and the Marktstammdatenregister."
 
 [[layer]]
 id    = "telecom"
@@ -98,13 +98,13 @@ blurb = "Carrier processes, TM Forum APIs and network-to-billing mediation."
 id    = "evidence"
 order = 7
 name  = "Quantities"
-blurb = "Exact energy quantities in Europe/Berlin time and hot/cold storage for metering time series."
+blurb = "Exact energy quantities in Europe/Berlin time, the regulated computations built on them (flexibility, Redispatch lost energy), the physics of PV and wind, and hot/cold storage for metering time series."
 
 [[layer]]
 id    = "money"
 order = 8
 name  = "Money & ledger"
-blurb = "Integer-exact invoice arithmetic, EN 16931 e-invoices, SEPA and a tamper-evident double-entry ledger."
+blurb = "Integer-exact invoice arithmetic, EN 16931 e-invoices, SEPA, the EBICS bank channel and a tamper-evident double-entry ledger."
 
 [[layer]]
 id    = "security"
@@ -321,6 +321,15 @@ status = "early"
 role = "OPC UA client with encrypted sessions and subscriptions, read-only server, UADP PubSub codec — aimed at industrial energy management."
 standards = ["OPC UA Parts 4/6/7/14"]
 
+[[member]]
+id = "modbus-kit"
+kind = "protocol"
+layer = "device"
+domain = "shared"
+status = "early"
+role = "Modbus TCP, RTU and RTU over TCP, client and server: sans-I/O, no_std, no allocation, no dependencies; blocking shells for simulators. The register path to inverters, batteries and meters."
+standards = ["Modbus Application Protocol V1.1b3", "Modbus over Serial Line V1.02"]
+
 # ── Grid & field ──────────────────────────────────────────────────────────
 
 [[member]]
@@ -424,7 +433,7 @@ status = "early"
 role = "DATEX II v3.7 in XML and JSON, including the AFIR recharging profile: emob's static and dynamic charge-point feed to the national access point."
 standards = ["DATEX II 3.7", "AFIR"]
 
-# ── Market communication ──────────────────────────────────────────────────
+# ── Market communication and master data ──────────────────────────────────
 
 [[member]]
 id = "edifact"
@@ -510,6 +519,15 @@ status = "early"
 role = "ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO."
 standards = ["ENTSO-E ESS 2.3"]
 
+[[member]]
+id = "mastr"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "early"
+role = "The Marktstammdatenregister: a typed, streaming reader for the Bundesnetzagentur's public full export of every unit, plant and market actor; the web services later, read-only."
+standards = ["MaStR Gesamtdatenexport", "MaStR Webdienste"]
+
 # ── Telecom interfaces ────────────────────────────────────────────────────
 
 [[member]]
@@ -569,6 +587,24 @@ status = "core"
 role = "Hot/cold metering storage: PostgreSQL for the recent window, Iceberg for history, one SQL statement across both. Sized for 1M measuring points."
 standards = ["Apache Iceberg"]
 
+[[member]]
+id = "renewables"
+kind = "library"
+layer = "evidence"
+domain = "energy"
+status = "early"
+role = "What a PV or wind plant can produce from the weather: sun position, irradiance on the module plane, PV systems, power curves and hub-height wind; no_std, checked against pvlib, windpowerlib, OpenOA, bsrn and pvanalytics."
+standards = ["NREL SPA", "IEC 61724-1", "IEC 61400-12-1"]
+
+[[member]]
+id = "bilarem"
+kind = "library"
+layer = "evidence"
+domain = "energy"
+status = "early"
+role = "Redispatch 2.0 settlement after BilAReM: the energy a curtailed plant lost, comparison windows, Wind-Bin, the balancing models and deadlines, exact and cited, with a command and a browser calculator."
+standards = ["BNetzA BK6-23-241 (BilAReM)", "Redispatch 2.0"]
+
 # ── Money & ledger ────────────────────────────────────────────────────────
 
 [[member]]
@@ -606,6 +642,15 @@ domain = "shared"
 status = "core"
 role = "Immutable, tamper-evident double-entry bookkeeping on an RFC 6962 Merkle log."
 standards = ["GoBD", "HGB", "§§ 146/147 AO"]
+
+[[member]]
+id = "ebics-kit"
+kind = "protocol"
+layer = "money"
+domain = "shared"
+status = "early"
+role = "The bank channel, EBICS 3.0 (H005), customer side: onboarding with the initialisation letter, key changes, upload and download of payment files and statements; a sans-I/O core and the ebics command."
+standards = ["EBICS 3.0 (H005)", "DK BTF"]
 
 # ── Security ──────────────────────────────────────────────────────────────
 

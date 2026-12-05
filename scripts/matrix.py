@@ -157,6 +157,12 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
     # and the site says "coming soon" instead of showing it.
     if not git(repo, "tag", "-l").strip():
         info["unreleased"] = True  # absent, never false: missing data shows the version
+    # Drift is measured against the newest release tag: a version bumped on `main`
+    # but not yet tagged is not something a dependant can require.
+    for tag in git(repo, "tag", "-l", "--sort=-v:refname").split():
+        if re.fullmatch(r"v?\d+\.\d+\.\d+", tag):
+            info["released"] = tag.lstrip("v")
+            break
     info["commits"] = int(git(repo, "rev-list", "--count", "HEAD", "--", ".").strip() or 0)
     info["last"] = git(repo, "log", "-1", "--format=%cs", "--", ".").strip() or None
 
@@ -281,7 +287,7 @@ def exports_symbols(manifest: dict) -> bool:
 STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-")
 
 
-def forbids_unsafe(manifest: dict, workspace: dict) -> bool:
+def unsafe_level(manifest: dict, workspace: dict) -> str | None:
     lints = manifest.get("lints", {})
     if lints.get("workspace") is True:
         lints = workspace.get("workspace", {}).get("lints", {})
@@ -289,7 +295,11 @@ def forbids_unsafe(manifest: dict, workspace: dict) -> bool:
     level = rust.get("unsafe_code")
     if isinstance(level, dict):
         level = level.get("level")
-    return level == "forbid"
+    return level
+
+
+def forbids_unsafe(manifest: dict, workspace: dict) -> bool:
+    return unsafe_level(manifest, workspace) == "forbid"
 
 
 def bronze(repo: Path, drifting: bool) -> dict:
@@ -306,7 +316,10 @@ def bronze(repo: Path, drifting: bool) -> dict:
             libs.append((manifest, lib))
     def safe(m: dict, lib: Path) -> bool:
         text = lib.read_text(errors="ignore")
-        return forbids_unsafe(m, root) or bool(FORBID_RE.search(text)) or (exports_symbols(m) and bool(DENY_RE.search(text)))
+        if forbids_unsafe(m, root) or FORBID_RE.search(text):
+            return True
+        # An export crate may deny instead, in its source or its manifest.
+        return exports_symbols(m) and (bool(DENY_RE.search(text)) or unsafe_level(m, root) == "deny")
 
     b1 = bool(libs) and all(safe(m, lib) for m, lib in libs)
     pkg = root.get("package", {})
@@ -580,7 +593,7 @@ def main() -> int:
     for s in scanned:
         for table in ("deps", "dev_deps"):
             for target, d in s.get(table, {}).items():
-                cur = by_id.get(target, {}).get("version")
+                cur = by_id.get(target, {}).get("released") or by_id.get(target, {}).get("version")
                 d["current"] = cur
                 d["lagging"] = lags(d["req"], cur)
                 # Drift is about what a member is built from; a lagging

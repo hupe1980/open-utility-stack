@@ -8,7 +8,7 @@ full reference tuple, never by a MaLo, a MeLo or a document number alone.**
 | Part | Where it comes from | Why it is needed |
 |---|---|---|
 | `document` | the BGM document number of the original message | identifies the message being answered |
-| `transaction` | the transaction number of the original (the CNI or IDE segment, as the message type puts it); absent for ORDERS and ORDRSP (check ids 17xxx, 19xxx), which have no such segment: an ORDRSP answers the ORDERS document number in `SG1 RFF+ON` (ORDERS MIG 1.4c; ORDRSP AHB 1.1b § 4.3.1). Never put the UNH number there: it changes on retransmission (rule 3) | one interchange carries several transactions |
+| `transaction` | the transaction number of the original (the CNI or IDE segment, as the message type puts it); absent for REQOTE, QUOTES, ORDERS and ORDRSP (check ids 35xxx, 15xxx, 17xxx, 19xxx), which have no such segment: an ORDRSP answers the ORDERS document number in `SG1 RFF+ON` (ORDERS MIG 1.4c; ORDRSP AHB 1.1b § 4.3.1), a QUOTES the REQOTE document number in `SG1 RFF+AAV` (REQOTE 1.2 and QUOTES 1.1a, ch. 4.3). Never put the UNH number there: it changes on retransmission (rule 3) | one interchange carries several transactions |
 | `sender`, `receiver` | the market partner ids (13 digits) and their roles | numbers are unique per sender only; the same number arrives from different partners |
 | `direction` | `inbound` or `outbound`, seen from the system that stores it | a party is both sender and receiver of the same transaction kind |
 | `pruefidentifikator` | the EDI@Energy check id, where the type has one | the same reference can be reused across process steps |
