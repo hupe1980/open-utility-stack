@@ -2,7 +2,7 @@
 
 > The open, verifiable operating system for the multi-utility. 11 platforms and the standalone Rust protocol and library crates they are built from, for energy, e-mobility and telco. Experimental, pre-1.0: APIs and contracts can change.
 
-Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate knows no stack; only services map onto the contracts. Check a document with `uv run contracts/check.py <profile>@1 file.json`.
+The platforms are reference implementations: run their services, or build your own on the same published crates (each platform's domain crates, `-events` and `-service`). Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate knows no stack; only services map onto the contracts. Check a document with `uv run contracts/check.py <profile>@1 file.json`.
 
 ## Docs
 
@@ -14,7 +14,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [E-mobility](https://hupe1980.github.io/open-utility-stack/docs/emobility/): From the car to the charger to the backend to the roaming hub and the invoice: the chain emob runs, and the rules that shape it.
 - [Telco and fibre](https://hupe1980.github.io/open-utility-stack/docs/telco/): Why a utility stack includes telecommunications, and how German fibre operators switch customers, order lines and bill usage.
 - [Architecture](https://hupe1980.github.io/open-utility-stack/docs/architecture/): Platforms on top, protocol and library crates below, coupled only through published versions and documented events.
-- [Platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/): The eleven deployable platforms: what each runs, for whom, and which crates it is built from.
+- [Platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/): The eleven platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts.
 - [Catalogue](https://hupe1980.github.io/open-utility-stack/docs/catalogue/): Every member of the stack, layer by layer: what it does, which standards it implements, and how mature it is.
 - [Standards map](https://hupe1980.github.io/open-utility-stack/docs/standards/): Which standard, specification or regulation is implemented where.
 - [Principles & quality bar](https://hupe1980.github.io/open-utility-stack/docs/principles/): The engineering rules every member follows, and the tiers that say how far each member is proven.
@@ -43,6 +43,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [flex-settlement@1](https://hupe1980.github.io/open-utility-stack/contracts/profiles/flex-settlement@1.schema.json): The settlement of one flex-order@1 for one day: per ISP, baseline, ordered, actual and delivered power and the deficiency, and the price less the penalty
 - [erasure@1](https://hupe1980.github.io/open-utility-stack/contracts/profiles/erasure@1.schema.json): A person's data was erased by the emitter, and every consumer that received data about them must erase or anonymise its copies (G7; Art. 17(2) and Art. 19 GDPR). The event names the person only by references consumers already hold
 - [flex-register@1](https://hupe1980.github.io/open-utility-stack/contracts/profiles/flex-register@1.schema.json): A grid operator's registers of flexibility service providers and controllable units, as one data file it serves read-only (fms)
+- [work-request@1](https://hupe1980.github.io/open-utility-stack/contracts/profiles/work-request@1.schema.json): The state of work on installed devices that the asset register requested
 - [common/money](https://hupe1980.github.io/open-utility-stack/contracts/common/money.schema.json): An exact amount of money
 - [common/time](https://hupe1980.github.io/open-utility-stack/contracts/common/time.schema.json): Instants are UTC; business dates are civil dates in a named zone
 - [common/reference](https://hupe1980.github.io/open-utility-stack/contracts/common/reference.schema.json): The client reference of a command (conventions REF-1 to REF-6) and the reference tuple of a market message (REF-7)
@@ -51,7 +52,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 ## Members
 
 - [mako](https://github.com/hupe1980/mako): platform, platforms. Market communication and settlement for German electricity and gas: 83 workflows over 499 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents.
-- [imsys](https://github.com/hupe1980/imsys): platform, platforms. Smart-meter gateway administration (GWA) for the intelligent metering system, on PostgreSQL, with gateway and meter simulators.
+- [imsys](https://github.com/hupe1980/imsys): platform, platforms. Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and profiles from the gateways and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators.
 - [ems](https://github.com/hupe1980/ems): platform, platforms. Energy management behind the meter: hemsd for homes, bemsd for buildings, industrial sites, a fleet desk and a household portal.
 - [fms](https://github.com/hupe1980/fms): platform, platforms. DSO flexibility management: estimate low-voltage feeder loading from the CIM model, compute §14a limits, record every decision as evidence.
 - [flexpool](https://github.com/hupe1980/flexpool): platform, platforms. Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first.

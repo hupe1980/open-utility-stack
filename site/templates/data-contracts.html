@@ -24,7 +24,7 @@
       {% if c.example %}<a href="{{ base }}{{ c.example }}">Example</a>{% endif %}
       {% for x in c.examples %}<a href="{{ base }}{{ x }}">{{ x | split(pat=".") | nth(n=1) }}</a>{% endfor %}
       {% if c.invalid %}<a href="{{ base }}{{ c.invalid }}">Refused cases</a>{% endif %}
-      {% for d in c.documents %}<span class="doc">also <code>#/$defs/{{ d }}</code></span>{% endfor %}
+      {% for d in c.documents %}<span class="doc">also <code>{{ d }}</code></span>{% endfor %}
     </p>
     <p class="cmd"><code>uv run contracts/check.py {{ c.label }} your.json</code><button class="copy" type="button" data-copy="uv run contracts/check.py {{ c.label }} your.json" aria-label="Copy the command">Copy</button></p>
   </article>

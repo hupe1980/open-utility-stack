@@ -14,7 +14,7 @@
 date = "2024-01-01"
 since = true
 event = "§ 14a EnWG controllable consumers (BK6-22-300)"
-members = ["fms", "ems", "smgw", "eebus", "cls-eedi"]
+members = ["fms", "ems", "imsys", "eebus", "cls-eedi"]
 
 [[event]]
 date = "2024-04-01"
@@ -156,7 +156,7 @@ refs = ["J10"]
 [[event]]
 date = "2026-12-31"
 event = "MsbG rollout quota (§ 45 Abs. 1 Nr. 4 b): 90 % of the mandatory installations due since 2025-02-25"
-members = ["smgw"]
+members = ["imsys"]
 
 [[event]]
 date = "2027-01-01"

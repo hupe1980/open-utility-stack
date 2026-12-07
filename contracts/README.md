@@ -96,7 +96,7 @@ knows it: a commission falls due on that day, and the product event that also ca
 it may arrive later.
 
 **The request.** The order itself, the command a party hands over, is
-`order@1`'s `$defs/Request` (`urn:open-utility-stack:order:1#/$defs/Request`). It goes
+`order@1`'s `$defs/Request`, with its own URI `urn:open-utility-stack:order:1:request`. It goes
 over REST with `Idempotency-Key` equal to its `client_reference` (REF-3); the answer is
 an acknowledgement, and the outcome arrives as the events above.
 
@@ -189,6 +189,36 @@ fell on, and whether that is disputed.
 - **`client_reference` links the statuses, `appointment.id` does not.** The id is the
   sender's own and may change from the job (`confirmed`, `cancelled`) to the visit
   (`completed`, `failed`).
+
+### `work-request@1`: work on installed devices was requested, done or refused
+
+TMF697 Work Order (v4; v5 was withdrawn), built like `order@1`. The asset register
+(nameplate) sends a request; any field-service system (fieldlink, or an SAP FSM adapter)
+carries it out and emits the outcome, so a replacement does not have to imitate fieldlink
+(G2).
+
+- **The request** is `$defs/Request`, with its own URI
+  `urn:open-utility-stack:work-request:1:request`, over REST with `Idempotency-Key` equal
+  to its `client_reference` (REF-3). One request is one visit: a site, up to 20 lines
+  across media (a "Hausbündel"), the `cause` (`eichfrist`, `lot-sample`, `rollout`, …),
+  `earliest_date` (MsbG § 37 Abs. 2 for an iMSys), `due_date`, `priority` and the market
+  precondition. Each line is one device task (`exchange`, `install`, `remove`, `inspect`,
+  `sample-removal`), which the field-service system may run as its own job. A building
+  visited across media is one site (`id` the building's key) whose lines name their own
+  metering point. A line installs a class, a model (the same type again) or both. A
+  device carries its plate serial and, where it has one, its DIN 43863-5
+  identification number. The address is optional and travels only in the request, never
+  in an event (G7): whoever holds it adds it, so a register without addresses sends none.
+- **The outcome** carries the TMF697 state of the whole (`partial` when some lines
+  failed) and of each line. A completed line says what was removed and installed (plate,
+  readings as exact decimals, whether the seals were intact, an installed device's type
+  approval), the day, evidence
+  references with their digests (never the photo), and a `metrology_concern` code when a
+  broken seal or an intervention may end the verification period early (MessEG § 37
+  Abs. 2). The firm is named by its id, never a person.
+- **`appointment@1` stays the household's date.** The notice to the customer (MsbG
+  § 38) and the visit's slot are `appointment@1`; `work-request@1` is the register's
+  view of the work.
 
 ### `rated-charge@1`: one rated line before invoice rounding
 
@@ -344,7 +374,7 @@ Every role that holds personal data emits it, and every consumer of that role's 
 acts on it (G7; Art. 17(2) and Art. 19 GDPR). It names the person only by references the
 consumers already hold (`subject`, `also_known_as`), says why (`basis`) and what the
 emitter itself keeps and until when (`retained`, for information). Each consumer answers
-with a `#/$defs/Confirmation`: `erased`, `anonymised`, `none-held`, or `retained` with
+with a Confirmation: `erased`, `anonymised`, `none-held`, or `retained` with
 what it keeps under which norm. Destroying a key (crypto-shredding) is defence in depth,
 not proof of erasure.
 
@@ -353,7 +383,8 @@ not proof of erasure.
   the same one; erasing everything filed under it would erase that household too.
 
 - **The confirmation event** carries `dataschema`
-  `urn:open-utility-stack:erasure:1#/$defs/Confirmation` (CE-3 allows the fragment).
+  `urn:open-utility-stack:erasure:1:confirmation`, the `$id` of `$defs/Confirmation`
+  (CE-3: no fragment).
 - **References** name what the consumer holds: a person or account, and for grid and
   device roles a `metering-point` (Marktlokation, Messlokation), a `unit` (an EMS
   target, a market resource such as a TR-ID) or a `device` (a smart meter gateway, a

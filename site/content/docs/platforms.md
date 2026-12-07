@@ -1,6 +1,6 @@
 +++
 title = "Platforms"
-description = "The eleven deployable platforms: what each runs, for whom, and which crates it is built from."
+description = "The eleven platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts."
 weight = 21
 [extra]
 data = "platforms"
@@ -27,15 +27,16 @@ customer portal complete the estate.
 - **Try it:** the [browser validator](https://hupe1980.github.io/mako/validator/)
   checks an EDIFACT message locally, and nothing leaves the tab
 """
-smgw = """
+imsys = """
 **Smart-meter gateway administration under BSI TR-03109-1.**
 
 
 The gateway administrator (GWA) side of the intelligent metering system: gateway
-inventory and configuration, certificates, tariff and communication profiles, and the
-CLS channel to control boxes and energy managers. It ships with simulators for the
-gateway and meters so the whole chain can run without hardware. imsys is what makes the
-§14a control path and meter data delivery work for a metering point operator.
+inventory and configuration, certificates, tariff and communication profiles, delivery
+orders, and the CLS channel to control boxes and energy managers. The administrator
+never sees a reading: the gateway seals the values and sends them to the metering data
+system, which receives them with the published `smgw-wan` crate. Simulators for the
+gateway and meters let the whole chain run without hardware.
 """
 ems = """
 **Energy management behind the meter: homes, buildings, industrial sites.**
@@ -120,6 +121,20 @@ is published, so a customer, an auditor or a probe can check it. Dunning ends in
 proposed suspension that the engine carries out under its own law; konto never decides
 it.
 """
+nameplate = """
+**The installed base, with every Eichfrist and its Herleitung.**
+
+
+The register of devices, where they are installed and when their legal verification
+period ends (MessEG § 37, MessEV § 34 and Anlage 7). Each date names the provision that
+produces it, and the independent `metering` crate recomputes it. The ERP's device list
+comes in through an import with a preview; findings, visit plans under a capacity and
+the lots a sample test could save follow from the register.
+"""
 +++
 
-Each platform is a deployable estate for one or more market roles. Each is built from the protocol and library crates listed under it, and each runs on its own. The cross-platform journeys are described on the [roadmap](@/docs/roadmap.md).
+Each platform is a reference implementation for one or more market roles: deployable services built from the published crates listed under it. Each runs on its own.
+
+**Run it, or build your own.** The services are one way to compose the crates, not the only one. Every platform publishes what its services are made of: the domain and protocol crates, a `-events` crate with its event types and schemas, and a `-service` crate with the runtime its own services use (configuration, health probes, telemetry). A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. What keeps the pieces interchangeable is the [contracts](@/docs/contracts.md): a system that speaks them can take a platform's place.
+
+The cross-platform journeys are described on the [roadmap](@/docs/roadmap.md).

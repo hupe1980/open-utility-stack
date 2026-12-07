@@ -37,8 +37,10 @@ without any platform, and meet only through published contracts.
 | 🤝 | [konto](https://github.com/hupe1980/konto) | One customer account for every sector: ledger, payments, dunning, one bill |
 | 🤝 | [nameplate](https://github.com/hupe1980/nameplate) | The installed base: devices, where they are installed, Eichfrist and due dates |
 
-⚡ energy · 🔌 e-mobility · 📡 telco · 🤝 cross-domain. Every platform is an optional
-reference implementation; replace any of them.
+⚡ energy · 🔌 e-mobility · 📡 telco · 🤝 cross-domain. Every platform is a reference
+implementation: run its services as they are, or build your own on the same published
+crates (domain and protocol crates, `<platform>-events`, `<platform>-service`) and
+contracts.
 
 ## 🧱 The crates
 

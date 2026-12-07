@@ -138,8 +138,7 @@ role = "Market communication and settlement for German electricity and gas: 83 w
 standards = ["EDI@Energy", "GPKE", "WiM", "GeLi Gas", "MaBiS", "Redispatch 2.0", "§14a EnWG"]
 
 [[member]]
-id = "smgw"
-path = "../imsys"
+id = "imsys"
 name = "imsys"
 crate = "imsys"
 kind = "platform"
@@ -147,7 +146,7 @@ tier = "specialist"
 layer = "platforms"
 domain = "energy"
 status = "active"
-role = "Smart-meter gateway administration (GWA) for the intelligent metering system, on PostgreSQL, with gateway and meter simulators."
+role = "Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and profiles from the gateways and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators."
 standards = ["BSI TR-03109-1 v2.0", "MsbG"]
 
 [[member]]

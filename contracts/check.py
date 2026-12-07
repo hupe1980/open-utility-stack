@@ -7,7 +7,7 @@
     uv run contracts/check.py                         # every schema, example and invalid case
     uv run contracts/check.py order@1 a.json b.json   # your documents against order@1
     uv run contracts/check.py order@1#Request r.json  # against a document the profile defines
-    uv run contracts/check.py 'urn:open-utility-stack:erasure:1#/$defs/Confirmation' c.json
+    uv run contracts/check.py urn:open-utility-stack:erasure:1:confirmation c.json
                                                       # the same, by the event's dataschema
     uv run contracts/check.py --digest bill.json      # the common/digest.md digest of a document
 
@@ -42,13 +42,14 @@ for entry in catalog.get("common", []) + catalog.get("profile", []):
     schemas[f"{entry['name']}@{entry['version']}"] = schema
 registry = Registry().with_resources(
     (s["$id"], Resource.from_contents(s)) for s in schemas.values()
-)
+).crawl()  # also the documents' own `$id`s, such as urn:open-utility-stack:erasure:1:confirmation
 
 
 def validator(key):
-    """`order@1` is the profile; `order@1#Request` is its `$defs/Request` document."""
+    """`order@1` is the profile; `order@1#Request` is its `$defs/Request` document, whose
+    own `$id` is `urn:open-utility-stack:order:1:request` (a `dataschema` has no fragment)."""
     name, _, part = key.partition("#")
-    schema = schemas[name] if not part else {"$ref": f"{schemas[name]['$id']}#/$defs/{part}"}
+    schema = schemas[name] if not part else {"$ref": schemas[name]["$defs"][part]["$id"]}
     return Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
 
 
@@ -279,10 +280,14 @@ if __name__ == "__main__":
         sys.exit(0)
     if len(sys.argv) > 2:
         key, paths = sys.argv[1], sys.argv[2:]
-        # a dataschema URN works too: urn:open-utility-stack:erasure:1#/$defs/Confirmation
-        m = re.fullmatch(r"urn:open-utility-stack:([a-z0-9-]+):(\d+)(?:#/\$defs/(\w+))?", key)
+        # a dataschema URN works too: urn:open-utility-stack:erasure:1:confirmation
+        m = re.fullmatch(r"urn:open-utility-stack:([a-z0-9-]+):(\d+)(?::([a-z0-9-]+))?", key)
         if m:
-            key = f"{m[1]}@{m[2]}" + (f"#{m[3]}" if m[3] else "")
+            part = ""
+            if m[3]:
+                defs = schemas[f"{m[1]}@{m[2]}"].get("$defs", {})
+                part = next(k for k, v in defs.items() if v.get("$id", "").endswith(":" + m[3]))
+            key = f"{m[1]}@{m[2]}" + (f"#{part}" if part else "")
         bad = 0
         for p in paths:
             found = errors(key, json.loads(Path(p).read_text()))

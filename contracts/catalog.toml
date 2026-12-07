@@ -3,6 +3,8 @@
 # common definitions they share (conventions G1).
 #
 # A profile's `dataschema` URI is its schema's `$id`: `urn:open-utility-stack:<name>:<major>`.
+# A `[[profile.document]]` has its own `$id` (`urn:open-utility-stack:erasure:1:confirmation`):
+# a `dataschema` is an absolute URI and carries no fragment.
 # An additive change keeps the URI (producer schemas are closed, so the change is
 # checked compatible in CI); a breaking change is a new major and a new URI.
 #
@@ -209,3 +211,19 @@ invalid = "profiles/flex-register@1.invalid.json"
 standard = "none yet (the shapes the EU network code on demand response will require)"
 emitted_by = ["the DSO role (fms), served read-only"]
 consumed_by = ["service providers (flexpool)", "the DSO's own flex-request@1 and flex-order@1"]
+
+[[profile]]
+name = "work-request"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/work-request@1.schema.json"
+example = "profiles/work-request@1.example.json"
+invalid = "profiles/work-request@1.invalid.json"
+standard = "TMF697 Work Order Management v4"
+emitted_by = ["the field-service role (fieldlink)"]
+consumed_by = ["the asset register (nameplate)"]
+
+[[profile.document]]
+defs = "Request"
+example = "profiles/work-request@1.request.example.json"
+invalid = "profiles/work-request@1.request.invalid.json"

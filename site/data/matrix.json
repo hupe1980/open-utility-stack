@@ -3,20 +3,20 @@
   "totals": {
     "members": 70,
     "present": 70,
-    "rust_loc": 5331955,
-    "tests": 50384,
-    "commits": 2686,
+    "rust_loc": 5366467,
+    "tests": 50635,
+    "commits": 2721,
     "standards": 154,
-    "edges": 106,
+    "edges": 111,
     "platforms": 11,
-    "drift": 28,
-    "bronze": 11,
+    "drift": 31,
+    "bronze": 13,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 13,
     "d018": 2,
-    "tests_label": "50k",
-    "rust_loc_label": "5.3M"
+    "tests_label": "51k",
+    "rust_loc_label": "5.4M"
   },
   "domains": [
     {
@@ -129,13 +129,13 @@
       "repo": "https://github.com/hupe1980/mako",
       "docs": "https://hupe1980.github.io/mako",
       "present": true,
-      "version": "0.52.0",
+      "version": "0.53.0",
       "has_site": true,
       "released": "0.52.0",
-      "commits": 353,
-      "last": "2026-12-06",
-      "rust_loc": 927806,
-      "tests": 9525,
+      "commits": 357,
+      "last": "2026-12-07",
+      "rust_loc": 928645,
+      "tests": 9535,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -217,6 +217,16 @@
           "current": "0.22.0",
           "lagging": false
         },
+        "eeg": {
+          "crate": "eeg",
+          "crates": [
+            "eeg"
+          ],
+          "req": "0.1",
+          "exact": false,
+          "current": "0.1.0",
+          "lagging": false
+        },
         "en16931": {
           "crate": "en16931",
           "crates": [
@@ -245,7 +255,7 @@
           ],
           "req": "0.29",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         },
         "meterstore": {
@@ -307,14 +317,14 @@
       }
     },
     {
-      "id": "smgw",
+      "id": "imsys",
       "name": "imsys",
       "kind": "platform",
       "tier": "specialist",
       "layer": "platforms",
       "domain": "energy",
       "status": "active",
-      "role": "Smart-meter gateway administration (GWA) for the intelligent metering system, on PostgreSQL, with gateway and meter simulators.",
+      "role": "Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and profiles from the gateways and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators.",
       "standards": [
         "BSI TR-03109-1 v2.0",
         "MsbG"
@@ -323,14 +333,24 @@
       "repo": "https://github.com/hupe1980/imsys",
       "docs": "https://hupe1980.github.io/imsys",
       "present": true,
-      "version": "0.7.0",
+      "version": "0.8.0",
       "has_site": true,
-      "released": "0.7.0",
-      "commits": 21,
-      "last": "2026-12-01",
-      "rust_loc": 28997,
-      "tests": 213,
+      "released": "0.8.0",
+      "commits": 28,
+      "last": "2026-12-07",
+      "rust_loc": 35510,
+      "tests": 250,
       "deps": {
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.1",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": true
+        },
         "cls-eedi": {
           "crate": "cls-eedi",
           "crates": [
@@ -366,10 +386,10 @@
           "crates": [
             "iec61850-kit"
           ],
-          "req": "0.8",
+          "req": "0.9",
           "exact": false,
           "current": "0.9.0",
-          "lagging": true
+          "lagging": false
         },
         "mbus-kit": {
           "crate": "mbus-kit",
@@ -379,6 +399,16 @@
           "req": "0.4",
           "exact": false,
           "current": "0.4.0",
+          "lagging": false
+        },
+        "metering": {
+          "crate": "metering",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.34",
+          "exact": false,
+          "current": "0.34.0",
           "lagging": false
         },
         "sml-kit": {
@@ -429,8 +459,8 @@
       "version": "0.15.0",
       "has_site": true,
       "released": "0.15.0",
-      "commits": 58,
-      "last": "2026-12-06",
+      "commits": 59,
+      "last": "2026-12-07",
       "rust_loc": 150758,
       "tests": 1600,
       "deps": {
@@ -521,7 +551,7 @@
           ],
           "req": "0.29",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         },
         "meterstore": {
@@ -632,8 +662,8 @@
       "version": "0.8.0",
       "has_site": true,
       "released": "0.8.0",
-      "commits": 18,
-      "last": "2026-12-04",
+      "commits": 20,
+      "last": "2026-12-07",
       "rust_loc": 22882,
       "tests": 201,
       "deps": {
@@ -746,8 +776,8 @@
       "version": "0.8.0",
       "has_site": true,
       "released": "0.8.0",
-      "commits": 33,
-      "last": "2026-12-05",
+      "commits": 35,
+      "last": "2026-12-07",
       "rust_loc": 58285,
       "tests": 406,
       "deps": {
@@ -798,7 +828,7 @@
           ],
           "req": "0.29",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         },
         "rubo4e": {
@@ -861,8 +891,8 @@
       "version": "0.13.0",
       "has_site": true,
       "released": "0.13.0",
-      "commits": 42,
-      "last": "2026-12-06",
+      "commits": 43,
+      "last": "2026-12-07",
       "rust_loc": 191790,
       "tests": 1543,
       "deps": {
@@ -1024,8 +1054,8 @@
       "version": "0.2.0",
       "has_site": true,
       "released": "0.2.0",
-      "commits": 6,
-      "last": "2026-12-04",
+      "commits": 7,
+      "last": "2026-12-07",
       "rust_loc": 79726,
       "tests": 482,
       "deps": {
@@ -1087,8 +1117,8 @@
           ],
           "req": "0.3.0",
           "exact": false,
-          "current": "0.3.0",
-          "lagging": false
+          "current": "0.4.0",
+          "lagging": true
         },
         "sepa": {
           "crate": "sepa",
@@ -1149,8 +1179,8 @@
       "version": "0.1.0",
       "has_site": true,
       "unreleased": true,
-      "commits": 168,
-      "last": "2026-12-01",
+      "commits": 169,
+      "last": "2026-12-07",
       "rust_loc": 193390,
       "tests": 1899,
       "deps": {
@@ -1202,7 +1232,7 @@
           ],
           "req": "0.29",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         },
         "rubo4e": {
@@ -1259,22 +1289,32 @@
       "repo": "https://github.com/hupe1980/fieldlink",
       "docs": "https://hupe1980.github.io/fieldlink",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 7,
-      "last": "2026-12-04",
-      "rust_loc": 82219,
-      "tests": 663,
+      "released": "0.4.0",
+      "commits": 10,
+      "last": "2026-12-07",
+      "rust_loc": 85029,
+      "tests": 687,
       "deps": {
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.1",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": true
+        },
         "metering": {
           "crate": "metering",
           "crates": [
             "metering"
           ],
-          "req": "0.29",
+          "req": "0.32",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         }
       },
@@ -1317,8 +1357,8 @@
       "version": "0.5.0",
       "has_site": true,
       "released": "0.5.0",
-      "commits": 11,
-      "last": "2026-12-03",
+      "commits": 12,
+      "last": "2026-12-07",
       "rust_loc": 33869,
       "tests": 260,
       "deps": {
@@ -1399,14 +1439,24 @@
       "repo": "https://github.com/hupe1980/nameplate",
       "docs": "https://hupe1980.github.io/nameplate",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.3.0",
       "has_site": true,
-      "released": "0.1.0",
-      "commits": 4,
+      "released": "0.3.0",
+      "commits": 7,
       "last": "2026-12-07",
-      "rust_loc": 13495,
-      "tests": 83,
+      "rust_loc": 31079,
+      "tests": 200,
       "deps": {
+        "agentplane": {
+          "crate": "agentplane",
+          "crates": [
+            "agentplane"
+          ],
+          "req": "0.62",
+          "exact": false,
+          "current": "0.62.0",
+          "lagging": false
+        },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
           "crates": [
@@ -1414,17 +1464,17 @@
           ],
           "req": "0.1",
           "exact": false,
-          "current": "0.1.0",
-          "lagging": false
+          "current": "0.2.0",
+          "lagging": true
         },
         "metering": {
           "crate": "metering",
           "crates": [
             "metering"
           ],
-          "req": "0.32",
+          "req": "0.34",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": false
         }
       },
@@ -1439,8 +1489,8 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
-          "B8": false
+          "B7": false,
+          "B8": true
         }
       }
     },
@@ -1564,14 +1614,14 @@
         }
       },
       "dev_deps": {
-        "smgw": {
+        "imsys": {
           "crate": "smgw-cls",
           "crates": [
             "smgw-cls"
           ],
           "req": "0.5",
           "exact": false,
-          "current": "0.7.0",
+          "current": "0.8.0",
           "lagging": true
         }
       },
@@ -2523,7 +2573,7 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/edi-energy",
       "docs": "https://docs.rs/edi-energy",
       "present": true,
-      "version": "0.52.0",
+      "version": "0.53.0",
       "has_site": false,
       "home": "mako",
       "released": "0.52.0",
@@ -2585,7 +2635,7 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/dvgw-edi",
       "docs": "https://docs.rs/dvgw-edi",
       "present": true,
-      "version": "0.52.0",
+      "version": "0.53.0",
       "has_site": false,
       "home": "mako",
       "released": "0.52.0",
@@ -2637,7 +2687,7 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/redispatch-xml",
       "docs": "https://docs.rs/redispatch-xml",
       "present": true,
-      "version": "0.52.0",
+      "version": "0.53.0",
       "has_site": false,
       "home": "mako",
       "released": "0.52.0",
@@ -2678,7 +2728,7 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/energy-api",
       "docs": "https://docs.rs/energy-api",
       "present": true,
-      "version": "0.52.0",
+      "version": "0.53.0",
       "has_site": false,
       "home": "mako",
       "released": "0.52.0",
@@ -2730,7 +2780,7 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/entsoe-edi",
       "docs": "https://docs.rs/entsoe-edi",
       "present": true,
-      "version": "0.52.0",
+      "version": "0.53.0",
       "has_site": false,
       "home": "mako",
       "released": "0.52.0",
@@ -2908,13 +2958,13 @@
       "repo": "https://github.com/hupe1980/tmforum",
       "docs": "https://hupe1980.github.io/rutmf",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 8,
-      "last": "2026-11-23",
-      "rust_loc": 38147,
-      "tests": 433,
+      "released": "0.4.0",
+      "commits": 9,
+      "last": "2026-12-07",
+      "rust_loc": 40055,
+      "tests": 441,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2992,13 +3042,13 @@
       "repo": "https://github.com/hupe1980/metering",
       "docs": "https://hupe1980.github.io/metering",
       "present": true,
-      "version": "0.32.0",
+      "version": "0.34.0",
       "has_site": true,
-      "released": "0.32.0",
-      "commits": 25,
-      "last": "2026-12-06",
-      "rust_loc": 38238,
-      "tests": 688,
+      "released": "0.34.0",
+      "commits": 27,
+      "last": "2026-12-07",
+      "rust_loc": 38487,
+      "tests": 693,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3078,7 +3128,7 @@
           ],
           "req": "0.29",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         },
         "openadr": {
@@ -3159,7 +3209,7 @@
           ],
           "req": "0.29.1",
           "exact": false,
-          "current": "0.32.0",
+          "current": "0.34.0",
           "lagging": true
         }
       },
@@ -3647,20 +3697,20 @@
       "repo": "https://github.com/hupe1980/cloudevents-kit",
       "docs": "https://hupe1980.github.io/cloudevents-kit",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.2.0",
       "has_site": true,
-      "released": "0.1.0",
-      "commits": 3,
-      "last": "2026-12-06",
-      "rust_loc": 10195,
-      "tests": 199,
+      "released": "0.2.0",
+      "commits": 5,
+      "last": "2026-12-07",
+      "rust_loc": 10617,
+      "tests": 206,
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
-          "B1": false,
+          "B1": true,
           "B2": true,
           "B3": true,
           "B4": true,
@@ -3912,27 +3962,27 @@
       "repo": "https://github.com/hupe1980/rustberg",
       "docs": "https://hupe1980.github.io/rustberg",
       "present": true,
-      "version": "0.5.0",
+      "version": "0.7.0",
       "has_site": true,
-      "released": "0.5.0",
-      "commits": 46,
-      "last": "2026-11-20",
-      "rust_loc": 72419,
-      "tests": 1213,
+      "released": "0.7.0",
+      "commits": 50,
+      "last": "2026-12-07",
+      "rust_loc": 76606,
+      "tests": 1256,
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 6,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
           "B3": true,
           "B4": true,
           "B5": true,
-          "B6": false,
+          "B6": true,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -4152,19 +4202,19 @@
       "from": "mako",
       "to": "metering",
       "req": "0.29",
-      "current": "0.32.0"
+      "current": "0.34.0"
     },
     {
-      "from": "smgw",
-      "to": "iec61850-kit",
-      "req": "0.8",
-      "current": "0.9.0"
+      "from": "imsys",
+      "to": "cloudevents-kit",
+      "req": "0.1",
+      "current": "0.2.0"
     },
     {
       "from": "ems",
       "to": "metering",
       "req": "0.29",
-      "current": "0.32.0"
+      "current": "0.34.0"
     },
     {
       "from": "fms",
@@ -4212,7 +4262,7 @@
       "from": "flexpool",
       "to": "metering",
       "req": "0.29",
-      "current": "0.32.0"
+      "current": "0.34.0"
     },
     {
       "from": "flexpool",
@@ -4237,6 +4287,12 @@
       "to": "en16931",
       "req": "0.12",
       "current": "0.13.0"
+    },
+    {
+      "from": "telco",
+      "to": "rutmf",
+      "req": "0.3.0",
+      "current": "0.4.0"
     },
     {
       "from": "esales",
@@ -4266,13 +4322,19 @@
       "from": "esales",
       "to": "metering",
       "req": "0.29",
-      "current": "0.32.0"
+      "current": "0.34.0"
+    },
+    {
+      "from": "fieldlink",
+      "to": "cloudevents-kit",
+      "req": "0.1",
+      "current": "0.2.0"
     },
     {
       "from": "fieldlink",
       "to": "metering",
-      "req": "0.29",
-      "current": "0.32.0"
+      "req": "0.32",
+      "current": "0.34.0"
     },
     {
       "from": "konto",
@@ -4287,6 +4349,12 @@
       "current": "0.13.0"
     },
     {
+      "from": "nameplate",
+      "to": "cloudevents-kit",
+      "req": "0.1",
+      "current": "0.2.0"
+    },
+    {
       "from": "flexibility",
       "to": "iec60870",
       "req": "0.3",
@@ -4296,13 +4364,13 @@
       "from": "flexibility",
       "to": "metering",
       "req": "0.29",
-      "current": "0.32.0"
+      "current": "0.34.0"
     },
     {
       "from": "meterstore",
       "to": "metering",
       "req": "0.29.1",
-      "current": "0.32.0"
+      "current": "0.34.0"
     },
     {
       "from": "en16931",
@@ -4469,7 +4537,7 @@
             "examples": [],
             "invalid": "profiles/order@1.invalid.json",
             "documents": [
-              "Request"
+              "urn:open-utility-stack:order:1:request"
             ]
           },
           {
@@ -4769,6 +4837,35 @@
         ]
       },
       {
+        "id": "assets",
+        "title": "Installed devices and field work",
+        "items": [
+          {
+            "name": "work-request",
+            "version": 1,
+            "kind": "profile",
+            "label": "work-request@1",
+            "urn": "urn:open-utility-stack:work-request:1",
+            "summary": "The state of work on installed devices that the asset register requested",
+            "standard": "TMF697 Work Order Management v4",
+            "emitted_by": [
+              "the field-service role (fieldlink)"
+            ],
+            "consumed_by": [
+              "the asset register (nameplate)"
+            ],
+            "classification": "confidential · GDPR",
+            "schema": "profiles/work-request@1.schema.json",
+            "example": "profiles/work-request@1.example.json",
+            "examples": [],
+            "invalid": "profiles/work-request@1.invalid.json",
+            "documents": [
+              "urn:open-utility-stack:work-request:1:request"
+            ]
+          }
+        ]
+      },
+      {
         "id": "privacy",
         "title": "Privacy",
         "items": [
@@ -4792,7 +4889,7 @@
             "examples": [],
             "invalid": "profiles/erasure@1.invalid.json",
             "documents": [
-              "Confirmation"
+              "urn:open-utility-stack:erasure:1:confirmation"
             ]
           }
         ]
@@ -4877,7 +4974,7 @@
       "members": [
         "fms",
         "ems",
-        "smgw",
+        "imsys",
         "eebus",
         "cls-eedi"
       ]
@@ -5102,7 +5199,7 @@
       "date": "2026-12-31",
       "event": "MsbG rollout quota (§ 45 Abs. 1 Nr. 4 b): 90 % of the mandatory installations due since 2025-02-25",
       "members": [
-        "smgw"
+        "imsys"
       ]
     },
     {

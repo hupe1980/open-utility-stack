@@ -506,6 +506,7 @@ FAMILIES = [
     ("customer", "Orders, products and visits", ("order", "product-lifecycle", "product-notice", "appointment")),
     ("billing", "Charges, bills and collection", ("rated-charge", "bill-section", "bill", "collection-terms")),
     ("flex", "Grid flexibility", ("flex-request", "flex-offer", "flex-prognosis", "flex-order", "flex-settlement", "flex-register")),
+    ("assets", "Installed devices and field work", ("work-request",)),
     ("privacy", "Privacy", ("erasure",)),
 ]
 
@@ -530,7 +531,8 @@ def contracts() -> dict:
             "consumed_by": e.get("consumed_by", []),
             "classification": " · ".join(v for v in (c.get("dataclassification"), c.get("dataregulation")) if v),
             "schema": e["schema"], "example": e.get("example"), "examples": e.get("examples", []),
-            "invalid": e.get("invalid"), "documents": [d["defs"] for d in e.get("document", [])],
+            "invalid": e.get("invalid"),
+            "documents": [schema.get("$defs", {}).get(d["defs"], {}).get("$id", d["defs"]) for d in e.get("document", [])],
         }
     profiles = {e["name"]: entry(e, "profile") for e in catalog.get("profile", [])}
     families = []
@@ -550,7 +552,9 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
            f"> {manifest['meta']['tagline']} {sum(1 for m in manifest['member'] if m.get('kind') == 'platform')} platforms and the standalone Rust protocol"
            " and library crates they are built from, for energy, e-mobility and telco."
            " Experimental, pre-1.0: APIs and contracts can change.", "",
-           "Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate"
+           "The platforms are reference implementations: run their services, or build your own"
+           " on the same published crates (each platform's domain crates, `-events` and `-service`)."
+           " Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate"
            " knows no stack; only services map onto the contracts. Check a document with"
            " `uv run contracts/check.py <profile>@1 file.json`.", "", "## Docs", ""]
     pages = []

@@ -49,11 +49,11 @@
 <section id="stack" class="stack-section">
   <div class="wrap">
     <h2 class="kicker">The stack</h2>
-    <p class="section-lead">Eleven platforms at the top: three verticals, four cross-domain platforms and four specialists, each an optional reference implementation. Below them, the protocol, library and runtime crates, grouped by layer. Every crate is a standalone product; the platforms are compositions of them.</p>
+    <p class="section-lead">Eleven platforms at the top: three verticals, four cross-domain platforms and four specialists. Each is a reference implementation: run its services, or build your own on the same published crates. Below them, the protocol, library and runtime crates, grouped by layer. Every crate is a standalone product; the platforms are compositions of them.</p>
 
     <div class="stack">
       <div class="layer platforms-row">
-        <div class="layer-label"><strong>Platforms</strong><span>Optional reference implementations, each replaceable</span></div>
+        <div class="layer-label"><strong>Platforms</strong><span>Reference implementations: run them or build your own</span></div>
         <div class="tiles">
         {%- for p in m.members %}{% if p.kind == "platform" %}
           <a class="tile {{ p.domain }}" href="{{ get_url(path='@/docs/platforms.md') }}#{{ p.id }}">

@@ -56,9 +56,10 @@ The stack is the list in the umbrella repository's `stack.toml`, maintained by h
 the eleven platforms and the protocol, library and runtime crates. Every crate is a
 standalone product, useful without any platform. A crate belongs to the stack because
 it serves the multi-utility, not because a platform happens to depend on it today, so
-some crates have no platform user yet. The platforms are optional reference
-implementations, compositions of the crates, and each can be replaced by any system
-that speaks the same contracts.
+some crates have no platform user yet. The platforms are reference implementations,
+compositions of the crates: run their services as they are, build your own services on
+the same crates (each platform publishes its `-events` and `-service` crates for that),
+or replace a platform with any system that speaks the same contracts.
 
 ## What it is not
 

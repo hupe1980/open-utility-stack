@@ -100,5 +100,5 @@ business step only inside an envelope a person approved
 - Decoders of untrusted input are fuzzed and bounded against hostile input.
 - TLS via rustls by default; sector-specific PKI where required (BDEW AS4
   certificates, BSI TR-03109 Brainpool, Plug & Charge).
-- Threat models per member (`THREAT_MODEL.md`), and SBOMs per release on the
-  roadmap.
+- Threat models per member (`THREAT_MODEL.md`); SBOMs per release in CycloneDX ≥ 1.6 or
+  SPDX ≥ 3.0.1 (BSI TR-03183-2).
