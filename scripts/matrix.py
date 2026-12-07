@@ -43,7 +43,7 @@ TEST_RE = re.compile(r"#\[(tokio::)?test\b|#\[test_case|proptest!")
 # repo) and local-only concept notes (which can contain copies of other
 # members). Counting them inflated lines and tests and invented edges.
 SKIP_DIRS = {"target", "node_modules", ".git", ".venv", ".claude", "concepts"}
-SKIP_MANIFEST_DIRS = SKIP_DIRS | {"fuzz"}
+SKIP_MANIFEST_DIRS = SKIP_DIRS | {"fuzz", "fixtures"}  # a test fixture crate is never published
 
 
 def git(repo: Path, *args: str) -> str:

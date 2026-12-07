@@ -3,18 +3,18 @@
   "totals": {
     "members": 70,
     "present": 70,
-    "rust_loc": 5366467,
-    "tests": 50635,
-    "commits": 2721,
+    "rust_loc": 5377613,
+    "tests": 50707,
+    "commits": 2728,
     "standards": 154,
-    "edges": 111,
+    "edges": 113,
     "platforms": 11,
-    "drift": 31,
-    "bronze": 13,
+    "drift": 25,
+    "bronze": 15,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 13,
-    "d018": 2,
+    "d018": 1,
     "tests_label": "51k",
     "rust_loc_label": "5.4M"
   },
@@ -131,7 +131,7 @@
       "present": true,
       "version": "0.53.0",
       "has_site": true,
-      "released": "0.52.0",
+      "released": "0.53.0",
       "commits": 357,
       "last": "2026-12-07",
       "rust_loc": 928645,
@@ -194,7 +194,7 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.52.0",
+          "current": "0.53.0",
           "lagging": false
         },
         "edi-energy": {
@@ -204,7 +204,7 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.52.0",
+          "current": "0.53.0",
           "lagging": false
         },
         "edifact": {
@@ -297,7 +297,7 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.52.0",
+          "current": "0.53.0",
           "lagging": false
         }
       },
@@ -459,7 +459,7 @@
       "version": "0.15.0",
       "has_site": true,
       "released": "0.15.0",
-      "commits": 59,
+      "commits": 61,
       "last": "2026-12-07",
       "rust_loc": 150758,
       "tests": 1600,
@@ -684,7 +684,7 @@
           ],
           "req": "0.49",
           "exact": false,
-          "current": "0.52.0",
+          "current": "0.53.0",
           "lagging": true
         },
         "flexibility": {
@@ -891,7 +891,7 @@
       "version": "0.13.0",
       "has_site": true,
       "released": "0.13.0",
-      "commits": 43,
+      "commits": 44,
       "last": "2026-12-07",
       "rust_loc": 191790,
       "tests": 1543,
@@ -1051,33 +1051,43 @@
       "repo": "https://github.com/hupe1980/telco",
       "docs": "https://hupe1980.github.io/telco",
       "present": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "has_site": true,
-      "released": "0.2.0",
-      "commits": 7,
+      "released": "0.3.0",
+      "commits": 10,
       "last": "2026-12-07",
-      "rust_loc": 79726,
-      "tests": 482,
+      "rust_loc": 81579,
+      "tests": 503,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
           "crates": [
             "agentplane"
           ],
-          "req": "0.61",
+          "req": "0.62",
           "exact": false,
           "current": "0.62.0",
-          "lagging": true
+          "lagging": false
         },
         "billing": {
           "crate": "billing",
           "crates": [
             "billing"
           ],
-          "req": "0.19",
+          "req": "0.20",
           "exact": false,
           "current": "0.20.0",
-          "lagging": true
+          "lagging": false
+        },
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
         },
         "doubleentry": {
           "crate": "doubleentry",
@@ -1095,10 +1105,10 @@
             "en16931",
             "en16931-formats"
           ],
-          "req": "0.12",
+          "req": "0.13",
           "exact": false,
           "current": "0.13.0",
-          "lagging": true
+          "lagging": false
         },
         "mediation": {
           "crate": "mediation",
@@ -1222,7 +1232,7 @@
           ],
           "req": "0.48",
           "exact": false,
-          "current": "0.52.0",
+          "current": "0.53.0",
           "lagging": true
         },
         "metering": {
@@ -1354,23 +1364,33 @@
       "repo": "https://github.com/hupe1980/konto",
       "docs": "https://hupe1980.github.io/konto",
       "present": true,
-      "version": "0.5.0",
+      "version": "0.7.0",
       "has_site": true,
-      "released": "0.5.0",
-      "commits": 12,
+      "released": "0.6.0",
+      "commits": 13,
       "last": "2026-12-07",
-      "rust_loc": 33869,
-      "tests": 260,
+      "rust_loc": 40983,
+      "tests": 293,
       "deps": {
         "billing": {
           "crate": "billing",
           "crates": [
             "billing"
           ],
-          "req": "0.17",
+          "req": "0.20",
           "exact": false,
           "current": "0.20.0",
-          "lagging": true
+          "lagging": false
+        },
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
         },
         "doubleentry": {
           "crate": "doubleentry",
@@ -1388,10 +1408,10 @@
             "en16931",
             "en16931-formats"
           ],
-          "req": "0.11",
+          "req": "0.13",
           "exact": false,
           "current": "0.13.0",
-          "lagging": true
+          "lagging": false
         },
         "sepa": {
           "crate": "sepa",
@@ -1406,8 +1426,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1415,7 +1435,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -1444,8 +1464,8 @@
       "released": "0.3.0",
       "commits": 7,
       "last": "2026-12-07",
-      "rust_loc": 31079,
-      "tests": 200,
+      "rust_loc": 33258,
+      "tests": 218,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -1462,10 +1482,10 @@
           "crates": [
             "cloudevents-kit"
           ],
-          "req": "0.1",
+          "req": "0.2",
           "exact": false,
           "current": "0.2.0",
-          "lagging": true
+          "lagging": false
         },
         "metering": {
           "crate": "metering",
@@ -1480,8 +1500,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1489,7 +1509,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -2576,7 +2596,7 @@
       "version": "0.53.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.52.0",
+      "released": "0.53.0",
       "commits": 110,
       "last": "2026-12-05",
       "rust_loc": 51028,
@@ -2638,7 +2658,7 @@
       "version": "0.53.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.52.0",
+      "released": "0.53.0",
       "commits": 25,
       "last": "2026-12-05",
       "rust_loc": 5807,
@@ -2690,7 +2710,7 @@
       "version": "0.53.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.52.0",
+      "released": "0.53.0",
       "commits": 24,
       "last": "2026-12-05",
       "rust_loc": 6871,
@@ -2731,7 +2751,7 @@
       "version": "0.53.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.52.0",
+      "released": "0.53.0",
       "commits": 28,
       "last": "2026-11-30",
       "rust_loc": 4619,
@@ -2783,7 +2803,7 @@
       "version": "0.53.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.52.0",
+      "released": "0.53.0",
       "commits": 1,
       "last": "2026-11-30",
       "rust_loc": 681,
@@ -4220,7 +4240,7 @@
       "from": "fms",
       "to": "energy-api",
       "req": "0.49",
-      "current": "0.52.0"
+      "current": "0.53.0"
     },
     {
       "from": "fms",
@@ -4272,24 +4292,6 @@
     },
     {
       "from": "telco",
-      "to": "agentplane",
-      "req": "0.61",
-      "current": "0.62.0"
-    },
-    {
-      "from": "telco",
-      "to": "billing",
-      "req": "0.19",
-      "current": "0.20.0"
-    },
-    {
-      "from": "telco",
-      "to": "en16931",
-      "req": "0.12",
-      "current": "0.13.0"
-    },
-    {
-      "from": "telco",
       "to": "rutmf",
       "req": "0.3.0",
       "current": "0.4.0"
@@ -4316,7 +4318,7 @@
       "from": "esales",
       "to": "mako-fristen (mako)",
       "req": "0.48",
-      "current": "0.52.0"
+      "current": "0.53.0"
     },
     {
       "from": "esales",
@@ -4335,24 +4337,6 @@
       "to": "metering",
       "req": "0.32",
       "current": "0.34.0"
-    },
-    {
-      "from": "konto",
-      "to": "billing",
-      "req": "0.17",
-      "current": "0.20.0"
-    },
-    {
-      "from": "konto",
-      "to": "en16931",
-      "req": "0.11",
-      "current": "0.13.0"
-    },
-    {
-      "from": "nameplate",
-      "to": "cloudevents-kit",
-      "req": "0.1",
-      "current": "0.2.0"
     },
     {
       "from": "flexibility",
@@ -4401,18 +4385,11 @@
   "g9_misfits": [],
   "d018": [
     {
-      "member": "telco",
-      "crate": "telco",
-      "at": "crates/telco/src/events.rs:46",
-      "names": "urn:open-utility-stack",
-      "lines": 8
-    },
-    {
-      "member": "telco",
-      "crate": "telco-events",
-      "at": "crates/telco-events/src/lib.rs:1025",
-      "names": "erasure@1",
-      "lines": 3
+      "member": "nameplate",
+      "crate": "nameplate-core",
+      "at": "crates/nameplate-core/src/work.rs:1",
+      "names": "work-request@1",
+      "lines": 10
     }
   ],
   "baseline": {

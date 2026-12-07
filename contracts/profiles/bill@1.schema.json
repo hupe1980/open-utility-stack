@@ -23,9 +23,10 @@
       "const": "bill@1"
     },
     "kind": {
-      "description": "`invoice` or `statement`. A document whose VAT groups are all not-subject (O) is no invoice under UStG § 14 but a statement of non-taxable amounts (Aufstellung nicht steuerbarer Beträge), numbered in the same series. Emitters set it so portals title the document without reading categories; when absent, it follows from the groups.",
+      "description": "`invoice`, `self-billed` or `statement`. A `self-billed` bill is a Gutschrift: the recipient issues it in the supplier's name under a prior agreement (UStG § 14 Abs. 2 Satz 5), marked \"Gutschrift\" (§ 14 Abs. 4 Satz 1 Nr. 10; EN 16931 BT-3 389), as for feed-in remuneration. A document whose VAT groups are all not-subject (O) is no invoice under UStG § 14 but a statement of non-taxable amounts (Aufstellung nicht steuerbarer Beträge), numbered in the same series. Emitters set it so portals title the document without reading categories; when absent, it follows from the groups.",
       "enum": [
         "invoice",
+        "self-billed",
         "statement"
       ]
     },

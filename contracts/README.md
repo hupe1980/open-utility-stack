@@ -117,8 +117,9 @@ with order@1: `completed` once the supply is suspended (with product-lifecycle@1
 | `suspension.not-active` | the product is not active |
 | `suspension.unknown-product` | the engine does not hold the product |
 
-`resume` lifts it the same way, with the product and its `site`: the engine withdraws a
-suspension it has not carried out yet and restores one it has. `suspend` and `resume` are the
+`resume` lifts it the same way, with the product, its `site` and `lifts` (the suspend
+item it ends, by `client_reference` and item `id`): the engine withdraws a suspension it
+has not carried out yet and restores one it has. `suspend` and `resume` are the
 profile's own item actions: TMF622's `ItemActionType` has only `add`, `modify`, `delete`
 and `noChange`, and TMF does a suspension as `modify`.
 
@@ -271,6 +272,10 @@ the terms and proposes a suspension; it never knows how a Sperrung works.
   whose groups are all `O` is no invoice but a statement of non-taxable amounts
   (*Aufstellung nicht steuerbarer Beträge*), numbered in the same series: `bill@1`
   says so with `kind: "statement"`.
+- **A Gutschrift is `kind: "self-billed"`** (EN 16931 BT-3 389): the recipient issues
+  it in the supplier's name under a prior agreement (UStG § 14 Abs. 2 Satz 5), as konto
+  does for feed-in remuneration, so a reader knows who the seller is without an
+  extension.
 - **`bill@1.preceding`** names the invoices a bill corrects (EN 16931 BG-3: BT-25
   number, BT-26 issue date), so a consumer verifying the bill sees them; it is part of
   the digest.
