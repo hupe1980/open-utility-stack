@@ -1,6 +1,6 @@
 +++
 title = "Platforms"
-description = "The ten deployable estates: what each runs, for whom, and which crates it is built from."
+description = "The eleven deployable platforms: what each runs, for whom, and which crates it is built from."
 weight = 21
 [extra]
 data = "platforms"

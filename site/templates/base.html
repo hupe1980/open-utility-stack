@@ -26,6 +26,11 @@
 <meta property="og:description" content="{{ meta_desc }}">
 <meta property="og:url" content="{{ meta_url }}">
 <meta name="twitter:card" content="summary">
+{%- if page is defined and page.title %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | json_encode() | safe }},"description":{{ meta_desc | json_encode() | safe }},"url":{{ meta_url | json_encode() | safe }},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }}}}</script>
+{%- elif section is defined and section.relative_path == "_index.md" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }},"description":{{ config.description | json_encode() | safe }},"inLanguage":"en"},{"@type":"SoftwareSourceCode","name":{{ config.title | json_encode() | safe }},"description":{{ config.description | json_encode() | safe }},"codeRepository":{{ config.extra.repository | json_encode() | safe }},"programmingLanguage":"Rust","license":["https://opensource.org/licenses/MIT","https://opensource.org/licenses/Apache-2.0"]}]}</script>
+{%- endif %}
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
 </head>

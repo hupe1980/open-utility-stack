@@ -11,11 +11,11 @@ group = "Start"
 Open Utility Stack is an open-source operating system for a **multi-utility**: the
 kind of company, typically a German *Stadtwerk*, that is at once an electricity and gas
 supplier, a distribution grid operator, a metering point operator, a charge point
-operator and often a fibre provider. It consists of **ten platforms**, which are
+operator and often a fibre provider. It consists of **eleven platforms**, which are
 deployable sets of services, one per market role or cross-domain function. They are built from **open Rust
 protocol and library crates**, and each crate is usable on its own.
 
-## The ten platforms
+## The eleven platforms
 
 | Platform | Domain | Runs | Replaces or complements |
 |---|---|---|---|
@@ -29,6 +29,7 @@ protocol and library crates**, and each crate is usable on its own.
 | **esales** | Cross-domain | Sales for every product line: tariff comparison against the Grundversorgung, signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout | Sales and partner-commission tools bolted onto the billing system |
 | **fieldlink** | Cross-domain | Contracted field work (meter exchange, fibre repair, commissioning, inspection): who may do the job, whether the visit is complete, what is owed, and a signed Akte per job | E-mail, spreadsheets and the contractor's own portal |
 | **konto** | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning and one bill that proves itself; it bills the engines' rated charges and proposes, never decides, a suspension | A separate billing and dunning system per sector |
+| **nameplate** | Cross-domain | The installed base: which device is installed where, its Eichfrist and due dates, replacement rounds and rollout waves, and the work requests that carry them out; meters first | The equipment and device management of SAP PM or IS-U, Maximo, spreadsheets of meter lots |
 
 ## The protocol and library crates
 
@@ -52,7 +53,7 @@ without the rest. An OEM can embed `eebus` in a heat pump without ever running
 ## How membership is decided
 
 The stack is the list in the umbrella repository's `stack.toml`, maintained by hand:
-the ten platforms and the protocol, library and runtime crates. Every crate is a
+the eleven platforms and the protocol, library and runtime crates. Every crate is a
 standalone product, useful without any platform. A crate belongs to the stack because
 it serves the multi-utility, not because a platform happens to depend on it today, so
 some crates have no platform user yet. The platforms are optional reference

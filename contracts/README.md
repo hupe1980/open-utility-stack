@@ -397,6 +397,16 @@ Every catalogue entry states the `classification` its events carry in the envelo
 person's contract or account is personal data, so everything about a customer is
 `confidential`, `dataregulation: GDPR`, `datacategory: standard`; the flexibility
 profiles carry no person and are `internal` (a request) or `confidential` (prices).
+`dataregulation` is a comma-separated list; `check.py` asks for a `datacategory`
+whenever it names any regulation.
+
+### Subscriptions
+
+A subscription is a CloudEvents Subscriptions API filter (conventions CE-2). The reference
+cases are `cloudevents-kit`'s published vectors, not copied here:
+[`tests/vectors/filters/`](https://github.com/hupe1980/cloudevents-kit/tree/main/tests/vectors/filters)
+(its own cases, Knative's tables with the cases where it differs, and the CESQL TCK). A
+platform's matcher passes them before it replaces its own.
 
 ### `flex-register@1`: who may sell flexibility, and with which units
 

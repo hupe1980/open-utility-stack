@@ -284,7 +284,7 @@ DENY_RE = re.compile(r"#!\[deny\([^)]*unsafe_code")
 
 def exports_symbols(manifest: dict) -> bool:
     return bool({"cdylib", "staticlib"} & set(manifest.get("lib", {}).get("crate-type", [])))
-STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-")
+STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-|<h[1-6][^>]*>\s*(project\s+)?status\b")
 
 
 def unsafe_level(manifest: dict, workspace: dict) -> str | None:
@@ -327,8 +327,13 @@ def bronze(repo: Path, drifting: bool) -> dict:
     b3 = bool(pkg.get("rust-version") or wpkg.get("rust-version"))
     names = {f.name.upper() for f in repo.iterdir() if f.is_file()}
     b4 = any(n.startswith("LICENSE-MIT") for n in names) and any(n.startswith("LICENSE-APACHE") for n in names)
-    # The status may be stated in the README or on the docs site's pages.
-    texts = [repo / "README.md", *sorted((repo / "site" / "content").rglob("*.md"))[:200]]
+    # The status may be stated in the README, on the docs site's pages, or in its
+    # templates (a landing page written in HTML).
+    texts = [
+        repo / "README.md",
+        *sorted((repo / "site" / "content").rglob("*.md"))[:200],
+        *sorted((repo / "site" / "templates").rglob("*.html"))[:50],
+    ]
     b8 = (repo / "site").is_dir() and any(
         STATUS_RE.search(f.read_text(errors="ignore")) for f in texts if f.is_file()
     )
@@ -542,7 +547,7 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
     front matter, the contracts catalogue and the member list."""
     base = manifest["meta"]["docs"].rstrip("/")
     out = [f"# {manifest['meta']['name']}", "",
-           f"> {manifest['meta']['tagline']} Ten platforms and the standalone Rust protocol"
+           f"> {manifest['meta']['tagline']} {sum(1 for m in manifest['member'] if m.get('kind') == 'platform')} platforms and the standalone Rust protocol"
            " and library crates they are built from, for energy, e-mobility and telco."
            " Experimental, pre-1.0: APIs and contracts can change.", "",
            "Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate"

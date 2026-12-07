@@ -13,7 +13,7 @@ platforms end to end, and proving them against implementations the stack has nev
 
 ## Where we start
 
-Ten platforms and the crates in the [catalogue](@/docs/catalogue.md) exist and are
+Eleven platforms and the crates in the [catalogue](@/docs/catalogue.md) exist and are
 tested, and the stack covers an unusual share of a European utility's protocol and process surface.
 Three things are missing:
 

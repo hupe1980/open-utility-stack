@@ -1,6 +1,6 @@
 # Open Utility Stack
 
-> The open, verifiable operating system for the multi-utility. Ten platforms and the standalone Rust protocol and library crates they are built from, for energy, e-mobility and telco. Experimental, pre-1.0: APIs and contracts can change.
+> The open, verifiable operating system for the multi-utility. 11 platforms and the standalone Rust protocol and library crates they are built from, for energy, e-mobility and telco. Experimental, pre-1.0: APIs and contracts can change.
 
 Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate knows no stack; only services map onto the contracts. Check a document with `uv run contracts/check.py <profile>@1 file.json`.
 
@@ -14,7 +14,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [E-mobility](https://hupe1980.github.io/open-utility-stack/docs/emobility/): From the car to the charger to the backend to the roaming hub and the invoice: the chain emob runs, and the rules that shape it.
 - [Telco and fibre](https://hupe1980.github.io/open-utility-stack/docs/telco/): Why a utility stack includes telecommunications, and how German fibre operators switch customers, order lines and bill usage.
 - [Architecture](https://hupe1980.github.io/open-utility-stack/docs/architecture/): Platforms on top, protocol and library crates below, coupled only through published versions and documented events.
-- [Platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/): The ten deployable estates: what each runs, for whom, and which crates it is built from.
+- [Platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/): The eleven deployable platforms: what each runs, for whom, and which crates it is built from.
 - [Catalogue](https://hupe1980.github.io/open-utility-stack/docs/catalogue/): Every member of the stack, layer by layer: what it does, which standards it implements, and how mature it is.
 - [Standards map](https://hupe1980.github.io/open-utility-stack/docs/standards/): Which standard, specification or regulation is implemented where.
 - [Principles & quality bar](https://hupe1980.github.io/open-utility-stack/docs/principles/): The engineering rules every member follows, and the tiers that say how far each member is proven.
@@ -60,6 +60,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [esales](https://github.com/hupe1980/esales): platform, platforms (not released yet). Sales across energy, telco and mobility: offers with signed, recomputable prices, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout — 6 services, MCP agents.
 - [fieldlink](https://github.com/hupe1980/fieldlink): platform, platforms. Contracted field work: whether a firm and its Monteur may do the job, whether the visit's evidence is complete, and what the week's statement owes — with a signed Akte per job.
 - [konto](https://github.com/hupe1980/konto): platform, platforms. One customer account for every sector: party, contract account, ledger, payments, dunning and the bill that proves itself. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges and proposes, never decides, a suspension.
+- [nameplate](https://github.com/hupe1980/nameplate): platform, platforms. The installed base: which device is installed where, its Eichfrist and due dates, lots, replacement rounds and rollout waves, and the work requests that carry them out. Meters first; the work is fieldlink's, the market messages mako's.
 - [eebus](https://github.com/hupe1980/eebus): protocol, device. SHIP + SPINE, both actors, 28 use cases (LPC, LPP, MPC, CEVC …) — the §14a control path into the home.
 - [s2-kit](https://github.com/hupe1980/s2-kit): protocol, device. S2 JSON (36 messages) and S2 Connect — device-agnostic flexibility between a CEM and an appliance.
 - [cls-eedi](https://github.com/hupe1980/cls-eedi): protocol, device. KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel.
@@ -89,8 +90,9 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [dvgw-edi](https://github.com/hupe1980/mako/tree/main/crates/dvgw-edi): protocol, market. DVGW EDIFACT for the gas transport market: ALOCAT, NOMINT, NOMRES and SSQNOT.
 - [redispatch-xml](https://github.com/hupe1980/mako/tree/main/crates/redispatch-xml): protocol, market. Redispatch 2.0 XML parser and validator: the nine document types of the BDEW specification.
 - [energy-api](https://github.com/hupe1980/mako/tree/main/crates/energy-api): protocol, market. BDEW API web services for electricity: typed REST and WebSocket clients and an Axum server.
-- [entsoe-edi](https://github.com/hupe1980/mako/tree/main/crates/entsoe-edi): protocol, market. ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO.
+- [entsoe-edi](https://github.com/hupe1980/mako/tree/main/crates/entsoe-edi): protocol, market. ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO. Superseded by `entsoe::schedule`; mako switches next.
 - [mastr](https://github.com/hupe1980/mastr): protocol, market. The Marktstammdatenregister: a typed, streaming reader for the Bundesnetzagentur's public full export of every unit, plant and market actor; the web services later, read-only.
+- [entsoe](https://github.com/hupe1980/entsoe): protocol, market. ENTSO-E documents: a query per data item and a streaming reader for the Transparency Platform (day-ahead prices, load, generation per type), checked against entsoe-py, and the ESS 2.3 schedule a balancing-group manager sends its TSO. Not affiliated with ENTSO-E.
 - [telco-interop](https://github.com/hupe1980/telco-interop): protocol, telecom. German carrier interfaces: WBCI for the §59 TKG provider switch, S/PRI for open-access fibre orders.
 - [rutmf](https://github.com/hupe1980/tmforum): protocol, telecom. Rust types and clients for TM Forum Open APIs, v5 first.
 - [mediation](https://github.com/hupe1980/mediation): protocol, telecom. Zero-I/O arithmetic between a telecom network and billing: dedup, correlation, reconciliation that must balance.
@@ -98,6 +100,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [flexibility](https://github.com/hupe1980/flexibility): library, evidence. Grid flexibility as exact, replayable arithmetic: limits, schedules and envelopes in one sign convention, versioned baseline methods, and the settlement of delivered flexibility that DSO and aggregator both recompute.
 - [meterstore](https://github.com/hupe1980/meterstore): protocol, evidence. Hot/cold metering storage: PostgreSQL for the recent window, Iceberg for history, one SQL statement across both. Sized for 1M measuring points.
 - [renewables](https://github.com/hupe1980/renewables): library, evidence. What a PV or wind plant can produce from the weather: sun position, irradiance on the module plane, PV systems, power curves and hub-height wind; no_std, checked against pvlib, windpowerlib, OpenOA, bsrn and pvanalytics.
+- [eeg](https://github.com/hupe1980/eeg): library, evidence. What the EEG pays a renewable plant: the negative-price rule (§ 51) in every version first, then the anzulegender Wert, degression and deductions, cited by paragraph and checked against the TSOs' per-slot tables and the Bundesnetzagentur's published rates.
 - [bilarem](https://github.com/hupe1980/bilarem): library, evidence. Redispatch 2.0 settlement after BilAReM: the energy a curtailed plant lost, comparison windows, Wind-Bin, the balancing models and deadlines, exact and cited, with a command and a browser calculator.
 - [billing](https://github.com/hupe1980/billing): protocol, money. Integer-exact invoice arithmetic: tariffs, tiers, VAT breakdown, Skonto, Abschlag, credits.
 - [en16931](https://github.com/hupe1980/en16931): protocol, money. The European e-invoice: semantic model, 334 business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung.
@@ -106,6 +109,7 @@ Platforms meet only through contracts (JSON Schema, CloudEvents). A published cr
 - [ebics-kit](https://github.com/hupe1980/ebics-kit): protocol, money. The bank channel, EBICS 3.0 (H005), customer side: onboarding with the initialisation letter, key changes, upload and download of payment files and statements; a sans-I/O core and the ebics command.
 - [utility-pki](https://github.com/hupe1980/utility-pki): protocol, security. TLS and certificate profiles as checkable data: EEBUS SHIP, IEC 62351-3, IEEE 2030.5, BSI TR-03116-3, BDEW AS4, OCPP, OpenADR; transcribed from the protocol crates, verification next.
 - [agentplane](https://github.com/hupe1980/agentplane): library, runtime. Durable, replayable, policy-governed runtime for AI agents: a hash-chained journal as the plan of record, human oversight on the exact call, per-case erasure keys, MCP and A2A on both sides.
+- [cloudevents-kit](https://github.com/hupe1980/cloudevents-kit): library, runtime. Strict, sans-I/O CloudEvents: the envelope with typed documented extensions, receiver profiles that refuse with a reason, the JSON format, HTTP and Kafka bindings as pure functions, the Subscriptions API filters and CloudEvents SQL; no_std, checked against cloudevents-sdk.
 - [krafka](https://github.com/hupe1980/krafka): library, runtime. Async Apache Kafka client for Tokio: produce, transactions, consumer and share groups, cluster administration.
 - [chronix](https://github.com/hupe1980/chronix): library, runtime. Embedded-first time-series database with analytics built in: a Cargo dependency inside a gateway binary, or a server behind Grafana.
 - [rawether](https://github.com/hupe1980/rawether): library, runtime. Raw layer-2 Ethernet I/O: whole frames on a named interface, with a TPACKET_V3 receive ring — the transport under GOOSE and Sampled Values.

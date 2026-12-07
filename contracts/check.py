@@ -237,8 +237,10 @@ def check_classification(key, entry):
     if not isinstance(c, dict) or c.get("dataclassification") not in LABELS:
         return [f"{key}: catalogue entry needs classification.dataclassification, one of {sorted(LABELS)}"]
     problems = []
-    if c.get("dataregulation") == "GDPR" and c.get("datacategory") not in CATEGORIES:
-        problems.append(f"{key}: a GDPR profile needs datacategory, one of {sorted(CATEGORIES)}")
+    # dataregulation is a comma-separated list (data-classification extension).
+    regulations = {r.strip() for r in str(c.get("dataregulation") or "").split(",") if r.strip()}
+    if regulations and c.get("datacategory") not in CATEGORIES:
+        problems.append(f"{key}: a regulated profile needs datacategory, one of {sorted(CATEGORIES)}")
     if c.get("dataclassification") == "public" and c.get("dataregulation"):
         problems.append(f"{key}: regulated personal data cannot be public")
     return problems

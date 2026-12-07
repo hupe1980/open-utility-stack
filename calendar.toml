@@ -121,8 +121,8 @@ members = ["billing", "metering"]
 
 [[event]]
 date = "2026-12"
-event = "EEG reform and Netzanschlusspaket: committee 9 Dec, Bundestag 10/11 Dec, Bundesrat 18 Dec planned; fixed feed-in tariffs for new plants end from 2027 in the draft; mandatory flexible connection agreements for stand-alone batteries (not law yet)"
-members = ["mako", "esales", "flexpool", "fms"]
+event = "EEG reform and Netzanschlusspaket (BT-Drs. 21/7867): the coalition agreed on 30 Nov (by press reports: a fixed feed-in tariff kept for small rooftop plants, contracts for difference from 200 kW instead of 100 kW), but the Bundestag does not pass it in the week of 7 Dec and has set no new date, so the Bundesrat's last session on 18 Dec is unlikely. The EEG 2023 state-aid approval ends 2026-12-31; an extension is requested but open. Without either there is no support framework for plants commissioned from 2027-01-01 (existing claims are unaffected). Flexible connection agreements for stand-alone batteries are in the draft (not law yet)"
+members = ["eeg", "mako", "esales", "ems", "flexpool", "fms"]
 
 [[event]]
 date = "2026-12-02"
@@ -149,8 +149,8 @@ refs = ["J1"]
 
 [[event]]
 date = "2026-12-31"
-event = "Heat meters remotely readable (FFVAV, supplier) and heat cost allocators (HeizkostenV, landlord); monthly consumption information from 2027"
-members = ["mbus-kit", "meterstore"]
+event = "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV, landlord); monthly consumption information from 2027"
+members = ["mbus-kit", "meterstore", "nameplate"]
 refs = ["J10"]
 
 [[event]]
@@ -175,8 +175,13 @@ members = ["utility-pki", "asx"]
 
 [[event]]
 date = "2027-04-01"
-event = "No EDIFACT format change (Mitteilung 58); Redispatch ActivationDocument 1.1g and transport rules 1.11 (client certificates for mTLS) apply"
+event = "No EDIFACT format change (Mitteilung 58); Redispatch ActivationDocument 1.1g and transport rules 1.11 (client certificates for mTLS) apply. The same Mitteilung stops the API expansion: the APIs consulted in July 2026 are withdrawn and stay in UTILMD/UTILTS; MaBiS hub cases come in EDIFACT"
 members = ["asx", "mako", "utility-pki"]
+
+[[event]]
+date = "2027-04-01"
+event = "MaStR: grid operators enter the ZEREZ-ID for units commissioned from 2026-01-01, with a backfill (third MaStRV amendment, BGBl. 2026-10-14; plug-in PV exempt); the export's April version likely adds the field"
+members = ["mastr", "mako"]
 
 [[event]]
 date = "2027-04-01"

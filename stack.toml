@@ -1,7 +1,8 @@
 # Open Utility Stack — the canonical manifest.
 #
-# The stack is ten platforms — mako, imsys, ems, fms, flexpool (energy),
-# emob (e-mobility), telco (telco), esales, fieldlink and konto (cross-domain) —
+# The stack is eleven platforms — mako, imsys, ems, fms, flexpool (energy),
+# emob (e-mobility), telco (telco), esales, fieldlink, konto and nameplate
+# (cross-domain) —
 # and the protocol, library, runtime and (experimental) lakehouse crates
 # they are built from. Membership is this list, maintained by hand: a crate
 # is a member because it is listed here, and nothing derives it.
@@ -228,6 +229,16 @@ domain = "shared"
 status = "early"
 role = "One customer account for every sector: party, contract account, ledger, payments, dunning and the bill that proves itself. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges and proposes, never decides, a suspension."
 standards = ["EN 16931", "SEPA", "TMF666", "§ 19 StromGVV", "§ 61 TKG"]
+
+[[member]]
+id = "nameplate"
+kind = "platform"
+tier = "cross-domain"
+layer = "platforms"
+domain = "shared"
+status = "experimental"
+role = "The installed base: which device is installed where, its Eichfrist and due dates, lots, replacement rounds and rollout waves, and the work requests that carry them out. Meters first; the work is fieldlink's, the market messages mako's."
+standards = ["MessEG § 37", "MessEV § 34", "GM-VA SPV", "CloudEvents 1.0"]
 
 # ── Device & building ─────────────────────────────────────────────────────
 
@@ -516,7 +527,7 @@ kind = "protocol"
 layer = "market"
 domain = "energy"
 status = "early"
-role = "ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO."
+role = "ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO. Superseded by `entsoe::schedule`; mako switches next."
 standards = ["ENTSO-E ESS 2.3"]
 
 [[member]]
@@ -527,6 +538,15 @@ domain = "energy"
 status = "early"
 role = "The Marktstammdatenregister: a typed, streaming reader for the Bundesnetzagentur's public full export of every unit, plant and market actor; the web services later, read-only."
 standards = ["MaStR Gesamtdatenexport", "MaStR Webdienste"]
+
+[[member]]
+id = "entsoe"
+kind = "protocol"
+layer = "market"
+domain = "energy"
+status = "early"
+role = "ENTSO-E documents: a query per data item and a streaming reader for the Transparency Platform (day-ahead prices, load, generation per type), checked against entsoe-py, and the ESS 2.3 schedule a balancing-group manager sends its TSO. Not affiliated with ENTSO-E."
+standards = ["ENTSO-E Transparency Platform", "IEC 62325-451-3", "IEC 62325-451-6", "ENTSO-E ESS 2.3"]
 
 # ── Telecom interfaces ────────────────────────────────────────────────────
 
@@ -595,6 +615,15 @@ domain = "energy"
 status = "early"
 role = "What a PV or wind plant can produce from the weather: sun position, irradiance on the module plane, PV systems, power curves and hub-height wind; no_std, checked against pvlib, windpowerlib, OpenOA, bsrn and pvanalytics."
 standards = ["NREL SPA", "IEC 61724-1", "IEC 61400-12-1"]
+
+[[member]]
+id = "eeg"
+kind = "library"
+layer = "evidence"
+domain = "energy"
+status = "early"
+role = "What the EEG pays a renewable plant: the negative-price rule (§ 51) in every version first, then the anzulegender Wert, degression and deductions, cited by paragraph and checked against the TSOs' per-slot tables and the Bundesnetzagentur's published rates."
+standards = ["EEG 2023", "EEG 2021", "EEG 2017", "EEG 2014"]
 
 [[member]]
 id = "bilarem"
@@ -673,6 +702,15 @@ domain = "shared"
 status = "active"
 role = "Durable, replayable, policy-governed runtime for AI agents: a hash-chained journal as the plan of record, human oversight on the exact call, per-case erasure keys, MCP and A2A on both sides."
 standards = ["MCP", "A2A", "EU AI Act Art. 12/14 (technical means)"]
+
+[[member]]
+id = "cloudevents-kit"
+kind = "library"
+layer = "runtime"
+domain = "shared"
+status = "early"
+role = "Strict, sans-I/O CloudEvents: the envelope with typed documented extensions, receiver profiles that refuse with a reason, the JSON format, HTTP and Kafka bindings as pure functions, the Subscriptions API filters and CloudEvents SQL; no_std, checked against cloudevents-sdk."
+standards = ["CloudEvents 1.0", "CloudEvents Subscriptions API", "CloudEvents SQL 1.0"]
 
 [[member]]
 id = "krafka"

@@ -17,7 +17,7 @@
 > 🧪 **Experimental.** Every member is pre-1.0 and none runs in production yet. APIs and
 > contracts can change. Test with your counterparties before production use.
 
-Ten platforms run what a European Stadtwerk does across **energy, e-mobility and
+Eleven platforms run what a European Stadtwerk does across **energy, e-mobility and
 telco**. They are built from standalone Rust protocol and library crates, each useful
 without any platform, and meet only through published contracts.
 
@@ -35,6 +35,7 @@ without any platform, and meet only through published contracts.
 | 🤝 | [esales](https://github.com/hupe1980/esales) | Sales, CRM, checkout and partner commission · 🚧 *coming soon* |
 | 🤝 | [fieldlink](https://github.com/hupe1980/fieldlink) | Contracted field work: visits, evidence, acceptance, statements |
 | 🤝 | [konto](https://github.com/hupe1980/konto) | One customer account for every sector: ledger, payments, dunning, one bill |
+| 🤝 | [nameplate](https://github.com/hupe1980/nameplate) | The installed base: devices, where they are installed, Eichfrist and due dates |
 
 ⚡ energy · 🔌 e-mobility · 📡 telco · 🤝 cross-domain. Every platform is an optional
 reference implementation; replace any of them.
