@@ -12,7 +12,7 @@ group = "The stack"
 <pre>
  ┌─────────────────────────────────── PLATFORMS ────────────────────────────────────┐
  │ mako  imsys  ems  fms  flexpool  │     emob     │   telco   │ esales · fieldlink │
- │                                  │              │           │       konto        │
+ │ quartier                         │              │           │       konto        │
  │ ──────────── energy ──────────── │  e-mobility  │   telco   │    cross-domain    │
  └───────┬────────────────┬─────────┴──────┬───────┴────────┬──┴─────────────┬──────┘
          │                │                │                │                │

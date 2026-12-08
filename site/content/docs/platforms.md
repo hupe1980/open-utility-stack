@@ -1,6 +1,6 @@
 +++
 title = "Platforms"
-description = "The eleven platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts."
+description = "The twelve platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts."
 weight = 21
 [extra]
 data = "platforms"
@@ -65,6 +65,16 @@ flexpool pools homes and buildings run by ems and larger plants reached over IEC
 and SunSpec. It forecasts prices with quantiles and plans bids for day-ahead,
 intraday, balancing (aFRR/mFRR) and Redispatch. Today it runs against a market replay
 sandbox. Connecting to real markets is a later horizon.
+"""
+quartier = """
+**The rented building and the Quartier, for landlords, property managers and tenants.**
+
+
+The Betriebskostenabrechnung under the BetrKV, HeizkostenV and CO2KostAufG, every amount
+derived down to the receipt or the meter reading; a tenant portal with the statement,
+the receipts and the monthly consumption information; rooftop PV shared among tenants
+under § 42b EnWG, as Mieterstrom or through energy sharing. Meter values arrive through
+the market processes and the smart-meter gateway instead of a reading round.
 """
 emob = """
 **A self-hosted CPO and eMSP platform.**

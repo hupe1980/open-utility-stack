@@ -1,6 +1,6 @@
 base_url = "https://hupe1980.github.io/open-utility-stack"
 title = "Open Utility Stack"
-description = "Open-source operating system for the multi-utility: eleven platforms for energy, e-mobility and telco, built from standalone Rust crates for German and European market protocols."
+description = "Open-source operating system for the multi-utility: twelve platforms for energy, e-mobility and telco, built from standalone Rust crates for German and European market protocols."
 default_language = "en"
 compile_sass = false
 build_search_index = false

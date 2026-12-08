@@ -1,0 +1,96 @@
+# The 24-hour supplier switch (§ 20a EnWG): GPKE's Lieferbeginn, from the customer's
+# order to the end of the old supplier's assignment. GPKE meets the 24 hours with
+# wall-clock deadlines on the first Werktag after the Übertragungstag of the
+# Anmeldung, not with a duration.
+#
+# Steps name roles, never systems; a scenario says which system plays each role.
+
+id = "supplier-switch"
+version = 1
+title = "24-hour supplier switch"
+source = "BK6-24-174, GPKE Teil 2 Kap. 2.1.2, SD Lieferbeginn"
+
+[[role]]
+id = "sales"
+description = "Takes the customer's order and hands it to the new supplier"
+contracts = ["order@1", "product-lifecycle@1"]
+
+[[role]]
+id = "new-supplier"
+market_role = "LF"
+description = "The supplier the customer switches to (LFN)"
+contracts = ["order@1", "product-lifecycle@1"]
+
+[[role]]
+id = "grid-operator"
+market_role = "NB"
+description = "The grid operator of the market location"
+
+[[role]]
+id = "old-supplier"
+market_role = "LF"
+description = "The supplier the customer leaves (LFA)"
+
+[[step]]
+id = "order"
+by = "sales"
+to = "new-supplier"
+expect = { dataschema = "urn:open-utility-stack:order:1:request" }
+
+[[step]]
+id = "anmeldung"
+by = "new-supplier"
+to = "grid-operator"
+expect = { message = "UTILMD", check_id = 55001 }
+source = "Nr. 1"
+
+[[step]]
+id = "existing-assignment"
+by = "grid-operator"
+to = "new-supplier"
+expect = { message = "UTILMD", check_id = 55036 }
+deadline = { after = "anmeldung", werktag = 1, at = "07:00" }
+source = "Nr. 2"
+
+[[step]]
+id = "end-request"
+by = "grid-operator"
+to = "old-supplier"
+expect = { message = "UTILMD", check_id = 55010 }
+source = "Nr. 3"
+
+[[step]]
+id = "end-answer"
+by = "old-supplier"
+to = "grid-operator"
+expect = { message = "UTILMD", check_id = 55011 }
+deadline = { after = "anmeldung", werktag = 1, at = "09:00" }
+source = "Nr. 4"
+
+[[step]]
+id = "confirmation"
+by = "grid-operator"
+to = "new-supplier"
+expect = { message = "UTILMD", check_id = 55002 }
+deadline = { after = "anmeldung", werktag = 1, at = "11:00" }
+source = "Nr. 5"
+
+[[step]]
+id = "assignment-ended"
+by = "grid-operator"
+to = "old-supplier"
+expect = { message = "UTILMD", check_id = 55037 }
+deadline = { after = "anmeldung", werktag = 1, at = "12:00" }
+source = "Nr. 10"
+
+[[step]]
+id = "confirmed"
+by = "new-supplier"
+to = "sales"
+expect = { dataschema = "urn:open-utility-stack:product-lifecycle:1", state = "pendingActive" }
+
+# The end state, checked from the recording, not from prose.
+[outcome]
+supplier = "new-supplier"
+old_assignment_ended = true
+deadlines_met = true

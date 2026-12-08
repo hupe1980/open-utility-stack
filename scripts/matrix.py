@@ -284,7 +284,8 @@ DENY_RE = re.compile(r"#!\[deny\([^)]*unsafe_code")
 
 def exports_symbols(manifest: dict) -> bool:
     return bool({"cdylib", "staticlib"} & set(manifest.get("lib", {}).get("crate-type", [])))
-STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-|<h[1-6][^>]*>\s*(project\s+)?status\b")
+# A heading, a bold label, a badge, or a docs page titled "Status" in its front matter.
+STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|^title\s*=\s*\x22(project\s+)?status\x22|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-|<h[1-6][^>]*>\s*(project\s+)?status\b")
 
 
 def unsafe_level(manifest: dict, workspace: dict) -> str | None:

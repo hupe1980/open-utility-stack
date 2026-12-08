@@ -1,6 +1,6 @@
 # Open Utility Stack
 
-> The open, verifiable operating system for the multi-utility. 11 platforms and the standalone Rust protocol and library crates they are built from, for energy, e-mobility and telco. Experimental, pre-1.0: APIs and contracts can change.
+> The open, verifiable operating system for the multi-utility. 12 platforms and the standalone Rust protocol and library crates they are built from, for energy, e-mobility and telco. Experimental, pre-1.0: APIs and contracts can change.
 
 The platforms are reference implementations: run their services, or build your own on the same published crates (each platform's domain crates, `-events` and `-service`). Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate knows no stack; only services map onto the contracts. Check a document with `uv run contracts/check.py <profile>@1 file.json`.
 
@@ -14,14 +14,14 @@ The platforms are reference implementations: run their services, or build your o
 - [E-mobility](https://hupe1980.github.io/open-utility-stack/docs/emobility/): From the car to the charger to the backend to the roaming hub and the invoice: the chain emob runs, and the rules that shape it.
 - [Telco and fibre](https://hupe1980.github.io/open-utility-stack/docs/telco/): Why a utility stack includes telecommunications, and how German fibre operators switch customers, order lines and bill usage.
 - [Architecture](https://hupe1980.github.io/open-utility-stack/docs/architecture/): Platforms on top, protocol and library crates below, coupled only through published versions and documented events.
-- [Platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/): The eleven platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts.
+- [Platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/): The twelve platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts.
 - [Catalogue](https://hupe1980.github.io/open-utility-stack/docs/catalogue/): Every member of the stack, layer by layer: what it does, which standards it implements, and how mature it is.
 - [Standards map](https://hupe1980.github.io/open-utility-stack/docs/standards/): Which standard, specification or regulation is implemented where.
 - [Principles & quality bar](https://hupe1980.github.io/open-utility-stack/docs/principles/): The engineering rules every member follows, and the tiers that say how far each member is proven.
 - [Version matrix](https://hupe1980.github.io/open-utility-stack/docs/matrix/): Current versions, activity and intra-stack version drift, generated from the member repositories.
 - [Conventions](https://hupe1980.github.io/open-utility-stack/docs/conventions/): The rules for every seam between platforms: contracts, the CloudEvents profile, the client reference and idempotency, and how much an AI may do on its own.
 - [Contracts](https://hupe1980.github.io/open-utility-stack/docs/contracts/): Every role contract the platforms exchange: what it says, who emits and consumes it, the standard it profiles, and how to check a document against it.
-- [Roadmap](https://hupe1980.github.io/open-utility-stack/docs/roadmap/): Now, next, later: make the seams real, prove them in journeys, then against the outside world.
+- [Roadmap](https://hupe1980.github.io/open-utility-stack/docs/roadmap/): The 2027 roadmap: three journeys end to end in CI — German market communication, § 14a on the grid operator's side, and energy sharing — with their data and the stack's agents evaluated on it.
 - [Market landscape](https://hupe1980.github.io/open-utility-stack/docs/landscape/): Incumbent suites, closed SaaS, and the open-source projects the stack complements.
 - [Glossary](https://hupe1980.github.io/open-utility-stack/docs/glossary/): German and international terms used across the stack, from AHB to Zählpunkt.
 
@@ -56,6 +56,7 @@ The platforms are reference implementations: run their services, or build your o
 - [ems](https://github.com/hupe1980/ems): platform, platforms. Energy management behind the meter: hemsd for homes, bemsd for buildings, industrial sites, a fleet desk and a household portal.
 - [fms](https://github.com/hupe1980/fms): platform, platforms. DSO flexibility management: estimate low-voltage feeder loading from the CIM model, compute §14a limits, record every decision as evidence.
 - [flexpool](https://github.com/hupe1980/flexpool): platform, platforms. Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first.
+- [quartier](https://github.com/hupe1980/quartier): platform, platforms (not released yet). The rented building: the Betriebskostenabrechnung derived down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) and meter values ordered as Energieserviceanbieter.
 - [emob](https://github.com/hupe1980/emob): platform, platforms. Self-hosted CPO + eMSP platform: stations, driver cards, prices, Eichrecht-verified billing, roaming settlement, AFIR compliance as code.
 - [telco](https://github.com/hupe1980/telco): platform, platforms. Fibre and telco billing: contract, tariff and usage become a sealed invoice with a plain-German explanation per charge.
 - [esales](https://github.com/hupe1980/esales): platform, platforms (not released yet). Sales across energy, telco and mobility: offers with signed, recomputable prices, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout — 6 services, MCP agents.
@@ -78,6 +79,7 @@ The platforms are reference implementations: run their services, or build your o
 - [openadr](https://github.com/hupe1980/openadr): protocol, grid. OpenADR 3.1 VTN server, VEN runtime, typed client and an open conformance suite.
 - [cim-kit](https://github.com/hupe1980/cim-kit): protocol, grid. IEC Common Information Model and CGMES 3 for power systems — the grid model fms reads its feeders from.
 - [uftp](https://github.com/hupe1980/uftp): protocol, grid. UFTP 3.1 (USEF Flex Trading Protocol, LF Energy Shapeshifter), sans I/O: all 26 messages, CS1 (Ed25519) signing and a receive pipeline — the wire between a DSO that buys flexibility (fms) and an aggregator that sells it (flexpool).
+- [gridflow](https://github.com/hupe1980/gridflow): library, grid. Power flow for distribution grids in pure Rust: symmetric and three-phase unbalanced, four-wire with earthing, radial and meshed; reads the Power Grid Model input format; batch time series; builds for WebAssembly; Python package on PyPI. Checked against Power Grid Model and OpenDSS.
 - [iso15118](https://github.com/hupe1980/iso15118): protocol, charging. Vehicle ↔ charger: ISO 15118-2 and -20 incl. bidirectional, AC_DER, MCS; generated EXI codec round-trips all 166 messages; Plug & Charge PKI.
 - [ocpp-kit](https://github.com/hupe1980/ocpp-kit): protocol, charging. Charger ↔ backend: OCPP 1.6J, 2.0.1 and 2.1, generated from OCA schemas; no_std engine; V2X/DER smart charging.
 - [ocpi-kit](https://github.com/hupe1980/ocpi-kit): protocol, charging. Roaming between CPOs, eMSPs and hubs: OCPI 2.3.0 with edge translation to 2.2.1/2.1.1 and loss reports; exact-decimal tariffs.
@@ -119,5 +121,6 @@ The platforms are reference implementations: run their services, or build your o
 - [rustberg](https://github.com/hupe1980/rustberg): library, data. Policy-first Iceberg REST catalog: Cedar on every request, row and column restrictions with scan plans that name only permitted files, scoped storage credentials, and an audit trail of every grant.
 - [bergman](https://github.com/hupe1980/bergman): library, data. Rust-native Iceberg maintenance: compaction, delete-file and deletion-vector retirement, snapshot expiry, manifest re-packing, orphan cleanup — the steps that turn a logical erasure into a physical one.
 - [rustcdc](https://github.com/hupe1980/rustcdc): library, data. Change data capture behind one Source trait (PostgreSQL, MySQL, MariaDB, SQL Server, Snowflake), one envelope and one checkpoint model; the server lands changes in Kafka or Iceberg.
+- [dataspace](https://github.com/hupe1980/dataspace): protocol, data. The Eclipse Dataspace Protocol 2025-1, sans-I/O and no_std: catalog, contract negotiation and transfer process for provider and consumer, DCAT 3 catalogs and ODRL 2.2 policies with three-valued evaluation; 65 of 65 DSP TCK tests pass.
 - [berglens](https://github.com/hupe1980/berglens): library, data. A read-only lens onto Iceberg: governed SQL, Ossie metrics, data-contract quality with a write-audit-publish verdict, data products and MCP over any Iceberg REST catalog, honouring its row filters and column masks.
 - [rustlineage](https://github.com/hupe1980/rustlineage): library, data. OpenLineage for Rust: the typed model of all core facets, an async client that never blocks the job, and an embeddable lineage server with a web console.

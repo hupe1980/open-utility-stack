@@ -17,7 +17,7 @@
 > 🧪 **Experimental.** Every member is pre-1.0 and none runs in production yet. APIs and
 > contracts can change. Test with your counterparties before production use.
 
-Eleven platforms run what a European Stadtwerk does across **energy, e-mobility and
+Twelve platforms run what a European Stadtwerk does across **energy, e-mobility and
 telco**. They are built from standalone Rust protocol and library crates, each useful
 without any platform, and meet only through published contracts.
 
@@ -30,6 +30,7 @@ without any platform, and meet only through published contracts.
 | ⚡ | [ems](https://github.com/hupe1980/ems) | Home, building and site energy management (§ 14a, dynamic tariffs) |
 | ⚡ | [fms](https://github.com/hupe1980/fms) | DSO flexibility management for the low-voltage grid |
 | ⚡ | [flexpool](https://github.com/hupe1980/flexpool) | Virtual power plant for wholesale, balancing and Redispatch |
+| ⚡ | [quartier](https://github.com/hupe1980/quartier) | The rented building: Betriebskostenabrechnung, tenant portal, tenant PV · 🚧 *coming soon* |
 | 🔌 | [emob](https://github.com/hupe1980/emob) | CPO and eMSP back office with Eichrecht and roaming |
 | 📡 | [telco](https://github.com/hupe1980/telco) | Fibre and telco billing |
 | 🤝 | [esales](https://github.com/hupe1980/esales) | Sales, CRM, checkout and partner commission · 🚧 *coming soon* |
@@ -68,6 +69,7 @@ It holds no product code, only the map:
 |---|---|
 | [`stack.toml`](stack.toml) | Every member: layer, status, role and standards. Membership is this list |
 | [`contracts/`](contracts/) | The role contracts and their checker |
+| [`journeys/`](journeys/) | End-to-end journeys as data (roles, steps, deadlines, outcome) and their checker; the runnable town is [musterstadt](https://github.com/hupe1980/musterstadt) |
 | [`calendar.toml`](calendar.toml) | The regulatory dates the roadmap follows |
 | [`scripts/matrix.py`](scripts/matrix.py) | Builds the live matrix from the member checkouts: versions, drift, Bronze checks, `llms.txt` |
 | [`site/`](site/) | The website and documentation |

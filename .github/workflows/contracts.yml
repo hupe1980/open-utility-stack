@@ -3,16 +3,16 @@ name: Contracts
 on:
   push:
     branches: [main]
-    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+    paths: ["contracts/**", "journeys/**", ".github/workflows/contracts.yml"]
   pull_request:
-    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+    paths: ["contracts/**", "journeys/**", ".github/workflows/contracts.yml"]
 
 permissions:
   contents: read
 
 jobs:
   check:
-    name: Schemas, examples and invalid cases
+    name: Schemas, examples, invalid cases and journeys
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,3 +20,4 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv run -q contracts/check.py
       - run: uv run -q contracts/profiles/check-rated-charge.py
+      - run: uv run -q journeys/check.py

@@ -1,6 +1,6 @@
 # Open Utility Stack — the canonical manifest.
 #
-# The stack is eleven platforms — mako, imsys, ems, fms, flexpool (energy),
+# The stack is twelve platforms — mako, imsys, ems, fms, flexpool, quartier (energy),
 # emob (e-mobility), telco (telco), esales, fieldlink, konto and nameplate
 # (cross-domain) —
 # and the protocol, library, runtime and (experimental) lakehouse crates
@@ -123,7 +123,7 @@ blurb = "General-purpose infrastructure the platforms run on: the agent runtime,
 id    = "data"
 order = 11
 name  = "Lakehouse"
-blurb = "Experimental. An Apache Iceberg lakehouse over the platforms' events and history: a policy-enforcing catalog, table maintenance that makes erasure physical, change data capture. Derived and read-only — never a shared operational database."
+blurb = "Experimental. An Apache Iceberg lakehouse over the platforms' events and history: a policy-enforcing catalog, table maintenance that makes erasure physical, change data capture. Derived and read-only — never a shared operational database. Beside it, the Dataspace Protocol for offering data to other organisations under agreed terms."
 
 # ──────────────────────────────────────────────────────────── platforms ──
 
@@ -178,6 +178,16 @@ domain = "energy"
 status = "early"
 role = "Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first."
 standards = ["aFRR / mFRR", "MaBiS", "Redispatch 2.0"]
+
+[[member]]
+id = "quartier"
+kind = "platform"
+tier = "specialist"
+layer = "platforms"
+domain = "energy"
+status = "active"
+role = "The rented building: the Betriebskostenabrechnung derived down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) and meter values ordered as Energieserviceanbieter."
+standards = ["BetrKV", "HeizkostenV", "CO2KostAufG", "BGB § 556", "EnWG §§ 42a–42c", "MsbG § 6"]
 
 [[member]]
 id = "emob"
@@ -386,6 +396,15 @@ domain = "energy"
 status = "experimental"
 role = "UFTP 3.1 (USEF Flex Trading Protocol, LF Energy Shapeshifter), sans I/O: all 26 messages, CS1 (Ed25519) signing and a receive pipeline — the wire between a DSO that buys flexibility (fms) and an aggregator that sells it (flexpool)."
 standards = ["UFTP 3.1", "Shapeshifter"]
+
+[[member]]
+id = "gridflow"
+kind = "library"
+layer = "grid"
+domain = "energy"
+status = "active"
+role = "Power flow for distribution grids in pure Rust: symmetric and three-phase unbalanced, four-wire with earthing, radial and meshed; reads the Power Grid Model input format; batch time series; builds for WebAssembly; Python package on PyPI. Checked against Power Grid Model and OpenDSS."
+standards = ["Power Grid Model input format", "IEC 60076-1 (rated quantities)", "IEC 60909-0 (source model)"]
 
 # ── Charging & roaming ────────────────────────────────────────────────────
 
@@ -784,6 +803,15 @@ domain = "shared"
 status = "experimental"
 role = "Change data capture behind one Source trait (PostgreSQL, MySQL, MariaDB, SQL Server, Snowflake), one envelope and one checkpoint model; the server lands changes in Kafka or Iceberg."
 standards = ["PostgreSQL logical replication", "MySQL binlog", "Apache Iceberg"]
+
+[[member]]
+id = "dataspace"
+kind = "protocol"
+layer = "data"
+domain = "shared"
+status = "active"
+role = "The Eclipse Dataspace Protocol 2025-1, sans-I/O and no_std: catalog, contract negotiation and transfer process for provider and consumer, DCAT 3 catalogs and ODRL 2.2 policies with three-valued evaluation; 65 of 65 DSP TCK tests pass."
+standards = ["Dataspace Protocol 2025-1", "DCAT 3", "ODRL 2.2", "DSP TCK 1.0.3"]
 
 [[member]]
 id = "berglens"

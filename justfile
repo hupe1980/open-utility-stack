@@ -62,3 +62,7 @@ site: matrix
 contracts:
     uv run -q contracts/check.py
     uv run -q contracts/profiles/check-rated-charge.py
+
+# Check every journey definition in journeys/ against the contracts
+journeys:
+    uv run -q journeys/check.py

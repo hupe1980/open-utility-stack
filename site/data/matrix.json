@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "totals": {
-    "members": 70,
-    "present": 70,
-    "rust_loc": 5377613,
-    "tests": 50707,
-    "commits": 2728,
-    "standards": 154,
-    "edges": 113,
-    "platforms": 11,
-    "drift": 25,
-    "bronze": 15,
+    "members": 73,
+    "present": 73,
+    "rust_loc": 5413437,
+    "tests": 51037,
+    "commits": 2746,
+    "standards": 166,
+    "edges": 116,
+    "platforms": 12,
+    "drift": 21,
+    "bronze": 20,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 13,
@@ -103,7 +103,7 @@
       "id": "data",
       "order": 11,
       "name": "Lakehouse",
-      "blurb": "Experimental. An Apache Iceberg lakehouse over the platforms' events and history: a policy-enforcing catalog, table maintenance that makes erasure physical, change data capture. Derived and read-only — never a shared operational database."
+      "blurb": "Experimental. An Apache Iceberg lakehouse over the platforms' events and history: a policy-enforcing catalog, table maintenance that makes erasure physical, change data capture. Derived and read-only — never a shared operational database. Beside it, the Dataspace Protocol for offering data to other organisations under agreed terms."
     }
   ],
   "members": [
@@ -245,7 +245,7 @@
           ],
           "req": "0.33.0",
           "exact": false,
-          "current": "0.33.0",
+          "current": "0.33.1",
           "lagging": false
         },
         "metering": {
@@ -773,23 +773,43 @@
       "repo": "https://github.com/hupe1980/flexpool",
       "docs": "https://hupe1980.github.io/flexpool",
       "present": true,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "has_site": true,
-      "released": "0.8.0",
-      "commits": 35,
-      "last": "2026-12-07",
-      "rust_loc": 58285,
-      "tests": 406,
+      "released": "0.9.0",
+      "commits": 36,
+      "last": "2026-12-08",
+      "rust_loc": 61214,
+      "tests": 434,
       "deps": {
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
         "ems": {
           "crate": "ems-drv",
           "crates": [
             "ems-drv"
           ],
-          "req": "0.14",
+          "req": "0.15",
           "exact": false,
           "current": "0.15.0",
-          "lagging": true
+          "lagging": false
+        },
+        "entsoe": {
+          "crate": "entsoe",
+          "crates": [
+            "entsoe"
+          ],
+          "req": "0.1",
+          "exact": false,
+          "current": "0.1.0",
+          "lagging": false
         },
         "factlog": {
           "crate": "factlog",
@@ -806,10 +826,10 @@
           "crates": [
             "flexibility"
           ],
-          "req": "0.5",
+          "req": "0.6",
           "exact": false,
           "current": "0.6.0",
-          "lagging": true
+          "lagging": false
         },
         "iec60870": {
           "crate": "iec60870",
@@ -826,10 +846,10 @@
           "crates": [
             "metering"
           ],
-          "req": "0.29",
+          "req": "0.34",
           "exact": false,
           "current": "0.34.0",
-          "lagging": true
+          "lagging": false
         },
         "rubo4e": {
           "crate": "rubo4e",
@@ -846,12 +866,57 @@
           "crates": [
             "uftp"
           ],
-          "req": "0.3",
+          "req": "0.4",
           "exact": false,
           "current": "0.4.0",
-          "lagging": true
+          "lagging": false
         }
       },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "quartier",
+      "name": "quartier",
+      "kind": "platform",
+      "tier": "specialist",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "active",
+      "role": "The rented building: the Betriebskostenabrechnung derived down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) and meter values ordered as Energieserviceanbieter.",
+      "standards": [
+        "BetrKV",
+        "HeizkostenV",
+        "CO2KostAufG",
+        "BGB § 556",
+        "EnWG §§ 42a–42c",
+        "MsbG § 6"
+      ],
+      "crate": "quartier",
+      "repo": "https://github.com/hupe1980/quartier",
+      "docs": "https://hupe1980.github.io/quartier",
+      "present": true,
+      "version": "0.0.1",
+      "has_site": false,
+      "unreleased": true,
+      "commits": 3,
+      "last": "2026-12-08",
+      "rust_loc": 6,
+      "tests": 0,
+      "deps": {},
       "dev_deps": {},
       "quality": {
         "bronze": false,
@@ -863,8 +928,8 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
-          "B8": true
+          "B7": true,
+          "B8": false
         }
       }
     },
@@ -888,13 +953,13 @@
       "repo": "https://github.com/hupe1980/emob",
       "docs": "https://hupe1980.github.io/emob",
       "present": true,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "has_site": true,
-      "released": "0.13.0",
-      "commits": 44,
-      "last": "2026-12-07",
-      "rust_loc": 191790,
-      "tests": 1543,
+      "released": "0.14.0",
+      "commits": 45,
+      "last": "2026-12-08",
+      "rust_loc": 192500,
+      "tests": 1553,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -965,6 +1030,16 @@
           "req": "0.10",
           "exact": false,
           "current": "0.10.0",
+          "lagging": false
+        },
+        "metering": {
+          "crate": "metering",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.34",
+          "exact": false,
+          "current": "0.34.0",
           "lagging": false
         },
         "ocmf": {
@@ -1366,11 +1441,11 @@
       "present": true,
       "version": "0.7.0",
       "has_site": true,
-      "released": "0.6.0",
-      "commits": 13,
-      "last": "2026-12-07",
-      "rust_loc": 40983,
-      "tests": 293,
+      "released": "0.7.0",
+      "commits": 15,
+      "last": "2026-12-08",
+      "rust_loc": 41098,
+      "tests": 295,
       "deps": {
         "billing": {
           "crate": "billing",
@@ -1459,13 +1534,13 @@
       "repo": "https://github.com/hupe1980/nameplate",
       "docs": "https://hupe1980.github.io/nameplate",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 7,
-      "last": "2026-12-07",
-      "rust_loc": 33258,
-      "tests": 218,
+      "released": "0.4.0",
+      "commits": 8,
+      "last": "2026-12-08",
+      "rust_loc": 36477,
+      "tests": 239,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -1729,8 +1804,8 @@
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1739,7 +1814,7 @@
           "B5": true,
           "B6": true,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -1812,8 +1887,8 @@
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1822,7 +1897,7 @@
           "B5": true,
           "B6": true,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -2204,6 +2279,48 @@
           "B6": false,
           "B7": true,
           "B8": true
+        }
+      }
+    },
+    {
+      "id": "gridflow",
+      "name": "gridflow",
+      "kind": "library",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "active",
+      "role": "Power flow for distribution grids in pure Rust: symmetric and three-phase unbalanced, four-wire with earthing, radial and meshed; reads the Power Grid Model input format; batch time series; builds for WebAssembly; Python package on PyPI. Checked against Power Grid Model and OpenDSS.",
+      "standards": [
+        "Power Grid Model input format",
+        "IEC 60076-1 (rated quantities)",
+        "IEC 60909-0 (source model)"
+      ],
+      "crate": "gridflow",
+      "repo": "https://github.com/hupe1980/gridflow",
+      "docs": "https://hupe1980.github.io/gridflow",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "released": "0.1.0",
+      "commits": 2,
+      "last": "2026-12-08",
+      "rust_loc": 8236,
+      "tests": 36,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
         }
       }
     },
@@ -3757,13 +3874,13 @@
       "repo": "https://github.com/hupe1980/krafka",
       "docs": "https://hupe1980.github.io/krafka",
       "present": true,
-      "version": "0.33.0",
+      "version": "0.33.1",
       "has_site": true,
-      "released": "0.33.0",
-      "commits": 447,
-      "last": "2026-12-04",
-      "rust_loc": 148136,
-      "tests": 2190,
+      "released": "0.33.1",
+      "commits": 450,
+      "last": "2026-12-08",
+      "rust_loc": 148310,
+      "tests": 2192,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3810,7 +3927,7 @@
           ],
           "req": "0.32.1",
           "exact": false,
-          "current": "0.33.0",
+          "current": "0.33.1",
           "lagging": true
         }
       },
@@ -3902,7 +4019,7 @@
           ],
           "req": "0.33",
           "exact": false,
-          "current": "0.33.0",
+          "current": "0.33.1",
           "lagging": false
         }
       },
@@ -4033,7 +4150,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -4042,7 +4159,7 @@
           "B5": true,
           "B6": false,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -4064,13 +4181,13 @@
       "repo": "https://github.com/hupe1980/rustcdc",
       "docs": "https://hupe1980.github.io/rustcdc",
       "present": true,
-      "version": "0.25.0",
+      "version": "0.26.0",
       "has_site": true,
-      "released": "0.25.0",
-      "commits": 307,
-      "last": "2026-12-04",
-      "rust_loc": 201299,
-      "tests": 2498,
+      "released": "0.26.0",
+      "commits": 309,
+      "last": "2026-12-08",
+      "rust_loc": 206414,
+      "tests": 2560,
       "deps": {
         "krafka": {
           "crate": "krafka",
@@ -4079,7 +4196,7 @@
           ],
           "req": "0.33.0",
           "exact": false,
-          "current": "0.33.0",
+          "current": "0.33.1",
           "lagging": false
         },
         "rustlineage": {
@@ -4105,15 +4222,58 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 6,
+        "bronze": true,
+        "passed": 8,
         "checks": {
-          "B1": false,
+          "B1": true,
           "B2": true,
           "B3": true,
           "B4": true,
           "B5": true,
-          "B6": false,
+          "B6": true,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "dataspace",
+      "name": "dataspace",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "data",
+      "domain": "shared",
+      "status": "active",
+      "role": "The Eclipse Dataspace Protocol 2025-1, sans-I/O and no_std: catalog, contract negotiation and transfer process for provider and consumer, DCAT 3 catalogs and ODRL 2.2 policies with three-valued evaluation; 65 of 65 DSP TCK tests pass.",
+      "standards": [
+        "Dataspace Protocol 2025-1",
+        "DCAT 3",
+        "ODRL 2.2",
+        "DSP TCK 1.0.3"
+      ],
+      "crate": "dataspace",
+      "repo": "https://github.com/hupe1980/dataspace",
+      "docs": "https://hupe1980.github.io/dataspace",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "released": "0.1.0",
+      "commits": 3,
+      "last": "2026-12-08",
+      "rust_loc": 15320,
+      "tests": 169,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
           "B7": true,
           "B8": true
         }
@@ -4196,7 +4356,7 @@
           ],
           "req": "0.33",
           "exact": false,
-          "current": "0.33.0",
+          "current": "0.33.1",
           "lagging": false
         }
       },
@@ -4262,30 +4422,6 @@
     },
     {
       "from": "fms",
-      "to": "uftp",
-      "req": "0.3",
-      "current": "0.4.0"
-    },
-    {
-      "from": "flexpool",
-      "to": "ems-drv (ems)",
-      "req": "0.14",
-      "current": "0.15.0"
-    },
-    {
-      "from": "flexpool",
-      "to": "flexibility",
-      "req": "0.5",
-      "current": "0.6.0"
-    },
-    {
-      "from": "flexpool",
-      "to": "metering",
-      "req": "0.29",
-      "current": "0.34.0"
-    },
-    {
-      "from": "flexpool",
       "to": "uftp",
       "req": "0.3",
       "current": "0.4.0"
@@ -4366,7 +4502,7 @@
       "from": "chronix",
       "to": "krafka",
       "req": "0.32.1",
-      "current": "0.33.0"
+      "current": "0.33.1"
     }
   ],
   "exact_pins": [],
@@ -4387,9 +4523,9 @@
     {
       "member": "nameplate",
       "crate": "nameplate-core",
-      "at": "crates/nameplate-core/src/work.rs:1",
+      "at": "crates/nameplate-core/src/lib.rs:16",
       "names": "work-request@1",
-      "lines": 10
+      "lines": 11
     }
   ],
   "baseline": {
@@ -5031,23 +5167,23 @@
       ]
     },
     {
-      "date": "2026-07-14",
-      "since": true,
-      "event": "Gebäudemodernisierungsgesetz replaces the GEG's 65 % renewable-heating rule; gas and oil heating climate-neutral by 2045",
-      "members": [
-        "esales"
-      ],
-      "refs": [
-        "J10"
-      ]
-    },
-    {
       "date": "2026-07-27",
       "since": true,
       "event": "AI Act amended by the Digital Omnibus, Regulation (EU) 2026/1744",
       "members": [],
       "refs": [
         "A8"
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "since": true,
+      "event": "Gebäudemodernisierungsgesetz (BGBl. 2026 I Nr. 226) replaces the GEG's 65 % renewable-heating rule, gas and oil heating climate-neutral by 2045; Art. 1 in force, further articles on 2027-01-01, 2028-01-01 and 2030-01-01",
+      "members": [
+        "esales"
+      ],
+      "refs": [
+        "J10"
       ]
     },
     {
@@ -5102,7 +5238,7 @@
     {
       "date": "2026-11-15",
       "since": true,
-      "event": "EPC 2025 rulebooks v1.1: unstructured debtor and creditor addresses refused in SCT and SDD; only structured or hybrid (town and country at least). One bank reports a postponement, not confirmed by the EPC",
+      "event": "EPC 2025 rulebooks: the end of unstructured debtor and creditor addresses, planned for this day, was postponed by the EPC (SCT rulebook v1.2, 2026-09-30); unstructured addresses are still accepted, and no new end date is published",
       "members": [
         "sepa"
       ]
@@ -5117,7 +5253,7 @@
     },
     {
       "date": "2026-12",
-      "event": "EEG reform and Netzanschlusspaket (BT-Drs. 21/7867): the coalition agreed on 30 Nov (by press reports: a fixed feed-in tariff kept for small rooftop plants, contracts for difference from 200 kW instead of 100 kW), but the Bundestag does not pass it in the week of 7 Dec and has set no new date, so the Bundesrat's last session on 18 Dec is unlikely. The EEG 2023 state-aid approval ends 2026-12-31; an extension is requested but open. Without either there is no support framework for plants commissioned from 2027-01-01 (existing claims are unaffected). Flexible connection agreements for stand-alone batteries are in the draft (not law yet)",
+      "event": "EEG reform and Netzanschlusspaket (BT-Drs. 21/7867), a bill: a compromise was announced on 30 Nov, but the Union group sees no majority for it yet, the Bundestag does not pass it in the week of 7 Dec and has set no new date, so the Bundesrat's last session on 18 Dec is unlikely. The EEG 2023 state-aid approval ends 2026-12-31; an extension is requested but open. Without either there is no support framework for plants commissioned from 2027-01-01 (existing claims are unaffected).",
       "members": [
         "eeg",
         "mako",
@@ -5142,8 +5278,8 @@
       "members": []
     },
     {
-      "date": "2026-12-09",
-      "event": "KWKG amendment in cabinet (moved to this date)",
+      "date": "2026-12-16",
+      "event": "KWKG amendment expected in cabinet (Referentenentwurf of 2026-12-03, hearing until 2026-12-09; support for plants commissioned by the end of 2033). Under current law, plants must start operating by 2026-12-31",
       "members": [
         "mako",
         "flexpool"
@@ -5162,7 +5298,7 @@
     },
     {
       "date": "2026-12-31",
-      "event": "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV, landlord); monthly consumption information from 2027",
+      "event": "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV § 5 Abs. 3, the landlord, unless technically impossible or unreasonably costly); monthly consumption information from 2027",
       "members": [
         "mbus-kit",
         "meterstore",
@@ -5174,7 +5310,7 @@
     },
     {
       "date": "2026-12-31",
-      "event": "MsbG rollout quota (§ 45 Abs. 1 Nr. 4 b): 90 % of the mandatory installations due since 2025-02-25",
+      "event": "MsbG rollout quotas: 90 % of the mandatory installations due since 2025-02-25 (§ 45 Abs. 1 Nr. 4 b), and smart meters for 90 % of the generation capacity commissioned 2025-02-25 to 2026-09-30 (Nr. 2 a)",
       "members": [
         "imsys"
       ]
@@ -5204,7 +5340,7 @@
     },
     {
       "date": "2027-01-01",
-      "event": "AFIR, Delegated Regulation (EU) 2025/656: ISO 15118-20 at newly installed or renovated public charge points; Plug & Charge over -2 and -20",
+      "event": "AFIR, Delegated Regulation (EU) 2025/656: ISO 15118-20 at newly installed or renovated public charge points (sources differ on whether private points are covered); Plug & Charge over -2 and -20",
       "members": [
         "emob",
         "iso15118"
@@ -5212,7 +5348,7 @@
     },
     {
       "date": "2027-03-15",
-      "event": "Public TLS certificates carry server authentication only (Chrome Root Program 1.8): mTLS client certificates for market communication come from a private or dedicated CA",
+      "event": "Public TLS certificates carry server authentication only (Chrome Root Program): mTLS client certificates for market communication come from a private or dedicated CA",
       "members": [
         "utility-pki",
         "asx"
@@ -5255,10 +5391,25 @@
       ]
     },
     {
+      "date": "2027-07-01",
+      "event": "Member States report on electricity supplier switching to the Commission (Implementing Regulation (EU) 2026/855, Art. 9(4))",
+      "members": [
+        "mako"
+      ]
+    },
+    {
       "date": "2027-07-09",
       "event": "Instant Payments Regulation: senders outside the euro area send instant transfers and offer Verification of Payee",
       "members": [
         "sepa"
+      ]
+    },
+    {
+      "date": "2027-09-12",
+      "event": "Data Act: the unfair-terms rules for data sharing (Art. 13) extend to contracts concluded before 2025-09-12; connected products placed on the market since 2026-09-12 make their data accessible by design (Art. 3)",
+      "members": [
+        "ems",
+        "imsys"
       ]
     },
     {
@@ -5326,11 +5477,43 @@
       "members": []
     },
     {
+      "date": "2028-12-31",
+      "event": "MsbG rollout quotas: the next 90 % steps, and 50 % of the generation capacity commissioned 2018–2025 (§ 45); rollout for consumers over 100,000 kWh starts in 2028",
+      "members": [
+        "imsys"
+      ]
+    },
+    {
       "date": "2029-01-01",
       "event": "AgNes grid charges",
       "members": [
         "metering",
         "billing"
+      ]
+    },
+    {
+      "date": "2029-01-01",
+      "event": "Legacy controllable devices (night-storage heating and others) move into § 14a EnWG (BNetzA determination)",
+      "members": [
+        "fms",
+        "ems",
+        "imsys"
+      ]
+    },
+    {
+      "date": "2030-01-01",
+      "event": "KRITIS-Dachgesetz § 14 Abs. 3–5 apply; registration itself is due three months after the KRITIS-Verordnung takes effect (still a draft)",
+      "members": []
+    },
+    {
+      "date": "2031-12-31",
+      "event": "Remote-readable heat cost allocators and meters installed before 2022-12-01 must be interoperable and connectable to a smart-meter gateway after this date (HeizkostenV § 5 Abs. 4)",
+      "members": [
+        "mbus-kit",
+        "nameplate"
+      ],
+      "refs": [
+        "J10"
       ]
     },
     {
@@ -5346,7 +5529,7 @@
     },
     {
       "date": "open",
-      "event": "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided, go-live expected H2 2028",
+      "event": "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided; no official go-live date (industry estimates range from 2028 to late 2029)",
       "members": [
         "asx",
         "mako"
@@ -5376,7 +5559,7 @@
     },
     {
       "date": "open",
-      "event": "Redispatch 2.0 processes under BK6-23-241: the industry's proposals were consulted from November 2026 and go to the BNetzA in February 2027, which may amend and then publishes them (no date); automated clearing by default, an EIV for every plant, battery storage in Redispatch. BK8-26-001 (cost reimbursement for unbalanced Redispatch at distribution-grid plants, § 14 Abs. 1b EnWG; draft of 2026-10-01): final decision aimed for end of 2026",
+      "event": "Redispatch 2.0 processes under BK6-23-241: the TSOs submit the industry's final processes to the BNetzA in early 2027, which may amend and then publishes them (no date); automated clearing by default, an EIV for every plant, battery storage in Redispatch. BK8-26-001 (cost reimbursement for unbalanced Redispatch at distribution-grid plants, § 14 Abs. 1b EnWG; draft of 2026-10-01): final decision aimed for end of 2026",
       "members": [
         "mako",
         "flexpool"

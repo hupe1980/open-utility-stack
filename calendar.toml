@@ -68,9 +68,9 @@ event = "Redispatch 2.0: TSOs take over balancing compensation (BK6-23-241); Bil
 members = ["mako", "flexpool"]
 
 [[event]]
-date = "2026-07-14"
+date = "2026-07-29"
 since = true
-event = "Gebäudemodernisierungsgesetz replaces the GEG's 65 % renewable-heating rule; gas and oil heating climate-neutral by 2045"
+event = "Gebäudemodernisierungsgesetz (BGBl. 2026 I Nr. 226) replaces the GEG's 65 % renewable-heating rule, gas and oil heating climate-neutral by 2045; Art. 1 in force, further articles on 2027-01-01, 2028-01-01 and 2030-01-01"
 members = ["esales"]
 refs = ["J10"]
 
@@ -121,7 +121,7 @@ members = ["billing", "metering"]
 
 [[event]]
 date = "2026-12"
-event = "EEG reform and Netzanschlusspaket (BT-Drs. 21/7867): the coalition agreed on 30 Nov (by press reports: a fixed feed-in tariff kept for small rooftop plants, contracts for difference from 200 kW instead of 100 kW), but the Bundestag does not pass it in the week of 7 Dec and has set no new date, so the Bundesrat's last session on 18 Dec is unlikely. The EEG 2023 state-aid approval ends 2026-12-31; an extension is requested but open. Without either there is no support framework for plants commissioned from 2027-01-01 (existing claims are unaffected). Flexible connection agreements for stand-alone batteries are in the draft (not law yet)"
+event = "EEG reform and Netzanschlusspaket (BT-Drs. 21/7867), a bill: a compromise was announced on 30 Nov, but the Union group sees no majority for it yet, the Bundestag does not pass it in the week of 7 Dec and has set no new date, so the Bundesrat's last session on 18 Dec is unlikely. The EEG 2023 state-aid approval ends 2026-12-31; an extension is requested but open. Without either there is no support framework for plants commissioned from 2027-01-01 (existing claims are unaffected)."
 members = ["eeg", "mako", "esales", "ems", "flexpool", "fms"]
 
 [[event]]
@@ -137,8 +137,8 @@ event = "New Produkthaftungsgesetz in force (BGBl. 2026 I Nr. 321, Directive (EU
 members = []
 
 [[event]]
-date = "2026-12-09"
-event = "KWKG amendment in cabinet (moved to this date)"
+date = "2026-12-16"
+event = "KWKG amendment expected in cabinet (Referentenentwurf of 2026-12-03, hearing until 2026-12-09; support for plants commissioned by the end of 2033). Under current law, plants must start operating by 2026-12-31"
 members = ["mako", "flexpool"]
 
 [[event]]
@@ -149,13 +149,13 @@ refs = ["J1"]
 
 [[event]]
 date = "2026-12-31"
-event = "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV, landlord); monthly consumption information from 2027"
+event = "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV § 5 Abs. 3, the landlord, unless technically impossible or unreasonably costly); monthly consumption information from 2027"
 members = ["mbus-kit", "meterstore", "nameplate"]
 refs = ["J10"]
 
 [[event]]
 date = "2026-12-31"
-event = "MsbG rollout quota (§ 45 Abs. 1 Nr. 4 b): 90 % of the mandatory installations due since 2025-02-25"
+event = "MsbG rollout quotas: 90 % of the mandatory installations due since 2025-02-25 (§ 45 Abs. 1 Nr. 4 b), and smart meters for 90 % of the generation capacity commissioned 2025-02-25 to 2026-09-30 (Nr. 2 a)"
 members = ["imsys"]
 
 [[event]]
@@ -170,7 +170,7 @@ members = ["emob"]
 
 [[event]]
 date = "2027-03-15"
-event = "Public TLS certificates carry server authentication only (Chrome Root Program 1.8): mTLS client certificates for market communication come from a private or dedicated CA"
+event = "Public TLS certificates carry server authentication only (Chrome Root Program): mTLS client certificates for market communication come from a private or dedicated CA"
 members = ["utility-pki", "asx"]
 
 [[event]]
@@ -245,7 +245,7 @@ refs = ["J10"]
 
 [[event]]
 date = "open"
-event = "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided, go-live expected H2 2028"
+event = "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided; no official go-live date (industry estimates range from 2028 to late 2029)"
 members = ["asx", "mako"]
 
 [[event]]
@@ -262,7 +262,7 @@ members = ["mako", "konto", "esales"]
 [[event]]
 date = "2026-11-15"
 since = true
-event = "EPC 2025 rulebooks v1.1: unstructured debtor and creditor addresses refused in SCT and SDD; only structured or hybrid (town and country at least). One bank reports a postponement, not confirmed by the EPC"
+event = "EPC 2025 rulebooks: the end of unstructured debtor and creditor addresses, planned for this day, was postponed by the EPC (SCT rulebook v1.2, 2026-09-30); unstructured addresses are still accepted, and no new end date is published"
 members = ["sepa"]
 
 [[event]]
@@ -272,7 +272,7 @@ members = ["en16931", "konto"]
 
 [[event]]
 date = "2027-01-01"
-event = "AFIR, Delegated Regulation (EU) 2025/656: ISO 15118-20 at newly installed or renovated public charge points; Plug & Charge over -2 and -20"
+event = "AFIR, Delegated Regulation (EU) 2025/656: ISO 15118-20 at newly installed or renovated public charge points (sources differ on whether private points are covered); Plug & Charge over -2 and -20"
 members = ["emob", "iso15118"]
 
 [[event]]
@@ -287,5 +287,36 @@ members = ["sepa"]
 
 [[event]]
 date = "open"
-event = "Redispatch 2.0 processes under BK6-23-241: the industry's proposals were consulted from November 2026 and go to the BNetzA in February 2027, which may amend and then publishes them (no date); automated clearing by default, an EIV for every plant, battery storage in Redispatch. BK8-26-001 (cost reimbursement for unbalanced Redispatch at distribution-grid plants, § 14 Abs. 1b EnWG; draft of 2026-10-01): final decision aimed for end of 2026"
+event = "Redispatch 2.0 processes under BK6-23-241: the TSOs submit the industry's final processes to the BNetzA in early 2027, which may amend and then publishes them (no date); automated clearing by default, an EIV for every plant, battery storage in Redispatch. BK8-26-001 (cost reimbursement for unbalanced Redispatch at distribution-grid plants, § 14 Abs. 1b EnWG; draft of 2026-10-01): final decision aimed for end of 2026"
 members = ["mako", "flexpool"]
+
+[[event]]
+date = "2027-07-01"
+event = "Member States report on electricity supplier switching to the Commission (Implementing Regulation (EU) 2026/855, Art. 9(4))"
+members = ["mako"]
+
+[[event]]
+date = "2027-09-12"
+event = "Data Act: the unfair-terms rules for data sharing (Art. 13) extend to contracts concluded before 2025-09-12; connected products placed on the market since 2026-09-12 make their data accessible by design (Art. 3)"
+members = ["ems", "imsys"]
+
+[[event]]
+date = "2028-12-31"
+event = "MsbG rollout quotas: the next 90 % steps, and 50 % of the generation capacity commissioned 2018–2025 (§ 45); rollout for consumers over 100,000 kWh starts in 2028"
+members = ["imsys"]
+
+[[event]]
+date = "2029-01-01"
+event = "Legacy controllable devices (night-storage heating and others) move into § 14a EnWG (BNetzA determination)"
+members = ["fms", "ems", "imsys"]
+
+[[event]]
+date = "2030-01-01"
+event = "KRITIS-Dachgesetz § 14 Abs. 3–5 apply; registration itself is due three months after the KRITIS-Verordnung takes effect (still a draft)"
+members = []
+
+[[event]]
+date = "2031-12-31"
+event = "Remote-readable heat cost allocators and meters installed before 2022-12-01 must be interoperable and connectable to a smart-meter gateway after this date (HeizkostenV § 5 Abs. 4)"
+members = ["mbus-kit", "nameplate"]
+refs = ["J10"]
