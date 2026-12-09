@@ -347,8 +347,17 @@ kind = "protocol"
 layer = "device"
 domain = "shared"
 status = "early"
-role = "Modbus TCP, RTU and RTU over TCP, client and server: sans-I/O, no_std, no allocation, no dependencies; blocking shells for simulators. The register path to inverters, batteries and meters."
-standards = ["Modbus Application Protocol V1.1b3", "Modbus over Serial Line V1.02"]
+role = "Modbus TCP, RTU and RTU over TCP, client and server, with Modbus/TCP Security (TLS on port 802): sans-I/O, no_std, no allocation, no dependencies. The register path to inverters, batteries and meters."
+standards = ["Modbus Application Protocol V1.1b3", "Modbus over Serial Line V1.02", "Modbus/TCP Security"]
+
+[[member]]
+id = "sunspec-kit"
+kind = "protocol"
+layer = "device"
+domain = "energy"
+status = "active"
+role = "SunSpec information models, sans-I/O and no_std: discovery, all 112 models decoded exactly with scale factors, checked control writes verified by re-read, secure SunSpec Modbus through modbus-kit; agrees with pysunspec2."
+standards = ["SunSpec Modbus", "SunSpec information models"]
 
 # ── Grid & field ──────────────────────────────────────────────────────────
 
@@ -403,8 +412,8 @@ kind = "library"
 layer = "grid"
 domain = "energy"
 status = "active"
-role = "Power flow and state estimation for distribution grids in pure Rust: three-phase unbalanced, four-wire, radial and meshed, with tap changers; reads Power Grid Model input; Python and WebAssembly."
-standards = ["Power Grid Model input format", "IEC 60076-1 (rated quantities)", "IEC 60909-0 (source model)"]
+role = "Power flow, state estimation, IEC 60909 short circuit and hosting capacity for distribution grids in pure Rust: unbalanced four-wire, radial and meshed, tap changers; Power Grid Model input; Python, CLI, WebAssembly."
+standards = ["Power Grid Model input format", "IEC 60909-0", "IEC 60076-1", "VDE-AR-N 4105", "VDE-AR-N 4110"]
 
 [[member]]
 id = "pipegrid"
@@ -412,7 +421,7 @@ kind = "library"
 layer = "grid"
 domain = "energy"
 status = "active"
-role = "Steady-state hydraulics and temperatures of district-heating networks in pure Rust, radial and meshed; reads pandapipes networks; verified on 43 pandapipes examples."
+role = "Steady-state flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures, methane and hydrogen, time series; reads pandapipes networks; Python wheels."
 standards = ["pandapipes network format"]
 
 # ── Charging & roaming ────────────────────────────────────────────────────
@@ -667,7 +676,7 @@ kind = "library"
 layer = "evidence"
 domain = "energy"
 status = "active"
-role = "Probabilistic energy forecasting: quantile forecasts, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels."
+role = "Probabilistic energy forecasting: quantile forecasts, conformal calibration, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels."
 standards = []
 
 # ── Money & ledger ────────────────────────────────────────────────────────

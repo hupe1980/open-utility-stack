@@ -1,22 +1,22 @@
 {
   "generated": "2026-12-09",
   "totals": {
-    "members": 75,
-    "present": 75,
-    "rust_loc": 5434010,
-    "tests": 51229,
-    "commits": 2757,
-    "standards": 167,
-    "edges": 120,
+    "members": 76,
+    "present": 76,
+    "rust_loc": 5453530,
+    "tests": 51408,
+    "commits": 2767,
+    "standards": 172,
+    "edges": 121,
     "platforms": 12,
-    "drift": 17,
+    "drift": 18,
     "bronze": 20,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 13,
     "d018": 1,
     "tests_label": "51k",
-    "rust_loc_label": "5.4M"
+    "rust_loc_label": "5.5M"
   },
   "domains": [
     {
@@ -571,8 +571,8 @@
           ],
           "req": "0.2",
           "exact": false,
-          "current": "0.2.0",
-          "lagging": false
+          "current": "0.3.1",
+          "lagging": true
         },
         "ocpp-kit": {
           "crate": "ocpp-kit",
@@ -714,7 +714,7 @@
           ],
           "req": "0.2",
           "exact": false,
-          "current": "0.4.0",
+          "current": "0.5.0",
           "lagging": true
         },
         "iec60870": {
@@ -2071,22 +2071,23 @@
       "layer": "device",
       "domain": "shared",
       "status": "early",
-      "role": "Modbus TCP, RTU and RTU over TCP, client and server: sans-I/O, no_std, no allocation, no dependencies; blocking shells for simulators. The register path to inverters, batteries and meters.",
+      "role": "Modbus TCP, RTU and RTU over TCP, client and server, with Modbus/TCP Security (TLS on port 802): sans-I/O, no_std, no allocation, no dependencies. The register path to inverters, batteries and meters.",
       "standards": [
         "Modbus Application Protocol V1.1b3",
-        "Modbus over Serial Line V1.02"
+        "Modbus over Serial Line V1.02",
+        "Modbus/TCP Security"
       ],
       "crate": "modbus-kit",
       "repo": "https://github.com/hupe1980/modbus-kit",
       "docs": "https://hupe1980.github.io/modbus-kit",
       "present": true,
-      "version": "0.2.0",
+      "version": "0.3.1",
       "has_site": true,
-      "released": "0.2.0",
-      "commits": 4,
-      "last": "2026-12-05",
-      "rust_loc": 8933,
-      "tests": 153,
+      "released": "0.3.1",
+      "commits": 6,
+      "last": "2026-12-09",
+      "rust_loc": 9581,
+      "tests": 164,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2101,6 +2102,58 @@
           "B6": true,
           "B7": true,
           "B8": true
+        }
+      }
+    },
+    {
+      "id": "sunspec-kit",
+      "name": "sunspec-kit",
+      "kind": "protocol",
+      "tier": null,
+      "layer": "device",
+      "domain": "energy",
+      "status": "active",
+      "role": "SunSpec information models, sans-I/O and no_std: discovery, all 112 models decoded exactly with scale factors, checked control writes verified by re-read, secure SunSpec Modbus through modbus-kit; agrees with pysunspec2.",
+      "standards": [
+        "SunSpec Modbus",
+        "SunSpec information models"
+      ],
+      "crate": "sunspec-kit",
+      "repo": "https://github.com/hupe1980/sunspec-kit",
+      "docs": "https://hupe1980.github.io/sunspec-kit",
+      "present": true,
+      "version": "0.1.1",
+      "has_site": true,
+      "released": "0.1.1",
+      "commits": 3,
+      "last": "2026-12-09",
+      "rust_loc": 10098,
+      "tests": 77,
+      "deps": {
+        "modbus-kit": {
+          "crate": "modbus-kit",
+          "crates": [
+            "modbus-kit"
+          ],
+          "req": "0.3.1",
+          "exact": false,
+          "current": "0.3.1",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
         }
       }
     },
@@ -2330,23 +2383,25 @@
       "layer": "grid",
       "domain": "energy",
       "status": "active",
-      "role": "Power flow and state estimation for distribution grids in pure Rust: three-phase unbalanced, four-wire, radial and meshed, with tap changers; reads Power Grid Model input; Python and WebAssembly.",
+      "role": "Power flow, state estimation, IEC 60909 short circuit and hosting capacity for distribution grids in pure Rust: unbalanced four-wire, radial and meshed, tap changers; Power Grid Model input; Python, CLI, WebAssembly.",
       "standards": [
         "Power Grid Model input format",
-        "IEC 60076-1 (rated quantities)",
-        "IEC 60909-0 (source model)"
+        "IEC 60909-0",
+        "IEC 60076-1",
+        "VDE-AR-N 4105",
+        "VDE-AR-N 4110"
       ],
       "crate": "gridflow",
       "repo": "https://github.com/hupe1980/gridflow",
       "docs": "https://hupe1980.github.io/gridflow",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.5.0",
       "has_site": true,
-      "released": "0.4.0",
-      "commits": 5,
+      "released": "0.5.0",
+      "commits": 6,
       "last": "2026-12-09",
-      "rust_loc": 14995,
-      "tests": 93,
+      "rust_loc": 20289,
+      "tests": 142,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2372,7 +2427,7 @@
       "layer": "grid",
       "domain": "energy",
       "status": "active",
-      "role": "Steady-state hydraulics and temperatures of district-heating networks in pure Rust, radial and meshed; reads pandapipes networks; verified on 43 pandapipes examples.",
+      "role": "Steady-state flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures, methane and hydrogen, time series; reads pandapipes networks; Python wheels.",
       "standards": [
         "pandapipes network format"
       ],
@@ -2380,13 +2435,13 @@
       "repo": "https://github.com/hupe1980/pipegrid",
       "docs": "https://hupe1980.github.io/pipegrid",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.2.0",
       "has_site": true,
-      "released": "0.1.0",
-      "commits": 2,
+      "released": "0.2.0",
+      "commits": 5,
       "last": "2026-12-09",
-      "rust_loc": 6950,
-      "tests": 45,
+      "rust_loc": 9359,
+      "tests": 68,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3591,19 +3646,19 @@
       "layer": "evidence",
       "domain": "energy",
       "status": "active",
-      "role": "Probabilistic energy forecasting: quantile forecasts, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels.",
+      "role": "Probabilistic energy forecasting: quantile forecasts, conformal calibration, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels.",
       "standards": [],
       "crate": "probcast",
       "repo": "https://github.com/hupe1980/probcast",
       "docs": "https://hupe1980.github.io/probcast",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.2.0",
       "has_site": true,
-      "released": "0.1.0",
-      "commits": 3,
+      "released": "0.2.0",
+      "commits": 4,
       "last": "2026-12-09",
-      "rust_loc": 4842,
-      "tests": 67,
+      "rust_loc": 5913,
+      "tests": 86,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4515,10 +4570,16 @@
       "current": "0.34.0"
     },
     {
+      "from": "ems",
+      "to": "modbus-kit",
+      "req": "0.2",
+      "current": "0.3.1"
+    },
+    {
       "from": "fms",
       "to": "gridflow",
       "req": "0.2",
-      "current": "0.4.0"
+      "current": "0.5.0"
     },
     {
       "from": "telco",
