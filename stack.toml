@@ -75,7 +75,7 @@ blurb = "Behind the meter: heat pumps, wallboxes, batteries, PV, building automa
 id    = "grid"
 order = 3
 name  = "Grid & field"
-blurb = "Substations, telecontrol, demand response and the grid model — what a DSO's control room speaks."
+blurb = "Substations, telecontrol, demand response and the grid model a DSO's control room speaks, and the calculations on it: power flow, state estimation, flow in heat and gas networks."
 
 [[layer]]
 id    = "charging"
@@ -99,7 +99,7 @@ blurb = "Carrier processes, TM Forum APIs and network-to-billing mediation."
 id    = "evidence"
 order = 7
 name  = "Quantities"
-blurb = "Exact energy quantities in Europe/Berlin time, the regulated computations built on them (flexibility, Redispatch lost energy), the physics of PV and wind, and hot/cold storage for metering time series."
+blurb = "Exact energy quantities in Europe/Berlin time, the regulated computations built on them (flexibility, Redispatch lost energy), the physics of PV and wind, probabilistic forecasts and their scoring, and hot/cold storage for metering time series."
 
 [[layer]]
 id    = "money"
@@ -403,8 +403,17 @@ kind = "library"
 layer = "grid"
 domain = "energy"
 status = "active"
-role = "Power flow for distribution grids in pure Rust: symmetric and three-phase unbalanced, four-wire with earthing, radial and meshed; reads the Power Grid Model input format; batch time series; builds for WebAssembly; Python package on PyPI. Checked against Power Grid Model and OpenDSS."
+role = "Power flow and state estimation for distribution grids in pure Rust: three-phase unbalanced, four-wire, radial and meshed, with tap changers; reads Power Grid Model input; Python and WebAssembly."
 standards = ["Power Grid Model input format", "IEC 60076-1 (rated quantities)", "IEC 60909-0 (source model)"]
+
+[[member]]
+id = "pipegrid"
+kind = "library"
+layer = "grid"
+domain = "energy"
+status = "active"
+role = "Steady-state hydraulics and temperatures of district-heating networks in pure Rust, radial and meshed; reads pandapipes networks; verified on 43 pandapipes examples."
+standards = ["pandapipes network format"]
 
 # ── Charging & roaming ────────────────────────────────────────────────────
 
@@ -651,6 +660,15 @@ domain = "energy"
 status = "early"
 role = "Redispatch 2.0 settlement after BilAReM: the energy a curtailed plant lost, comparison windows, Wind-Bin, the balancing models and deadlines, exact and cited, with a command and a browser calculator."
 standards = ["BNetzA BK6-23-241 (BilAReM)", "Redispatch 2.0"]
+
+[[member]]
+id = "probcast"
+kind = "library"
+layer = "evidence"
+domain = "energy"
+status = "active"
+role = "Probabilistic energy forecasting: quantile forecasts, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels."
+standards = []
 
 # ── Money & ledger ────────────────────────────────────────────────────────
 

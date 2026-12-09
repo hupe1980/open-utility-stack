@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "totals": {
-    "members": 73,
-    "present": 73,
-    "rust_loc": 5413437,
-    "tests": 51037,
-    "commits": 2746,
-    "standards": 166,
-    "edges": 116,
+    "members": 75,
+    "present": 75,
+    "rust_loc": 5434010,
+    "tests": 51229,
+    "commits": 2757,
+    "standards": 167,
+    "edges": 120,
     "platforms": 12,
-    "drift": 21,
+    "drift": 17,
     "bronze": 20,
     "g9": 0,
     "g9_new": 0,
@@ -55,7 +55,7 @@
       "id": "grid",
       "order": 3,
       "name": "Grid & field",
-      "blurb": "Substations, telecontrol, demand response and the grid model — what a DSO's control room speaks."
+      "blurb": "Substations, telecontrol, demand response and the grid model a DSO's control room speaks, and the calculations on it: power flow, state estimation, flow in heat and gas networks."
     },
     {
       "id": "charging",
@@ -79,7 +79,7 @@
       "id": "evidence",
       "order": 7,
       "name": "Quantities",
-      "blurb": "Exact energy quantities in Europe/Berlin time, the regulated computations built on them (flexibility, Redispatch lost energy), the physics of PV and wind, and hot/cold storage for metering time series."
+      "blurb": "Exact energy quantities in Europe/Berlin time, the regulated computations built on them (flexibility, Redispatch lost energy), the physics of PV and wind, probabilistic forecasts and their scoring, and hot/cold storage for metering time series."
     },
     {
       "id": "money",
@@ -659,13 +659,13 @@
       "repo": "https://github.com/hupe1980/fms",
       "docs": "https://hupe1980.github.io/fms",
       "present": true,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "has_site": true,
-      "released": "0.8.0",
-      "commits": 20,
-      "last": "2026-12-07",
-      "rust_loc": 22882,
-      "tests": 201,
+      "released": "0.9.0",
+      "commits": 23,
+      "last": "2026-12-09",
+      "rust_loc": 24904,
+      "tests": 224,
       "deps": {
         "cim-kit": {
           "crate": "cim-kit",
@@ -677,24 +677,44 @@
           "current": "0.6.0",
           "lagging": false
         },
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
         "energy-api": {
           "crate": "energy-api",
           "crates": [
             "energy-api"
           ],
-          "req": "0.49",
+          "req": "0.53",
           "exact": false,
           "current": "0.53.0",
-          "lagging": true
+          "lagging": false
         },
         "flexibility": {
           "crate": "flexibility",
           "crates": [
             "flexibility"
           ],
-          "req": "0.5",
+          "req": "0.6",
           "exact": false,
           "current": "0.6.0",
+          "lagging": false
+        },
+        "gridflow": {
+          "crate": "gridflow",
+          "crates": [
+            "gridflow"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.4.0",
           "lagging": true
         },
         "iec60870": {
@@ -702,30 +722,50 @@
           "crates": [
             "iec60870"
           ],
-          "req": "0.5",
+          "req": "0.6",
           "exact": false,
           "current": "0.6.0",
-          "lagging": true
+          "lagging": false
+        },
+        "metering": {
+          "crate": "metering",
+          "crates": [
+            "metering"
+          ],
+          "req": "0.34",
+          "exact": false,
+          "current": "0.34.0",
+          "lagging": false
         },
         "openadr": {
           "crate": "openadr",
           "crates": [
             "openadr"
           ],
-          "req": "0.13",
+          "req": "0.14",
           "exact": false,
           "current": "0.14.1",
-          "lagging": true
+          "lagging": false
+        },
+        "rubo4e": {
+          "crate": "rubo4e",
+          "crates": [
+            "rubo4e"
+          ],
+          "req": "0.15",
+          "exact": false,
+          "current": "0.15.0",
+          "lagging": false
         },
         "uftp": {
           "crate": "uftp",
           "crates": [
             "uftp"
           ],
-          "req": "0.3",
+          "req": "0.4",
           "exact": false,
           "current": "0.4.0",
-          "lagging": true
+          "lagging": false
         }
       },
       "dev_deps": {
@@ -2290,7 +2330,7 @@
       "layer": "grid",
       "domain": "energy",
       "status": "active",
-      "role": "Power flow for distribution grids in pure Rust: symmetric and three-phase unbalanced, four-wire with earthing, radial and meshed; reads the Power Grid Model input format; batch time series; builds for WebAssembly; Python package on PyPI. Checked against Power Grid Model and OpenDSS.",
+      "role": "Power flow and state estimation for distribution grids in pure Rust: three-phase unbalanced, four-wire, radial and meshed, with tap changers; reads Power Grid Model input; Python and WebAssembly.",
       "standards": [
         "Power Grid Model input format",
         "IEC 60076-1 (rated quantities)",
@@ -2300,13 +2340,53 @@
       "repo": "https://github.com/hupe1980/gridflow",
       "docs": "https://hupe1980.github.io/gridflow",
       "present": true,
+      "version": "0.4.0",
+      "has_site": true,
+      "released": "0.4.0",
+      "commits": 5,
+      "last": "2026-12-09",
+      "rust_loc": 14995,
+      "tests": 93,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "pipegrid",
+      "name": "pipegrid",
+      "kind": "library",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "active",
+      "role": "Steady-state hydraulics and temperatures of district-heating networks in pure Rust, radial and meshed; reads pandapipes networks; verified on 43 pandapipes examples.",
+      "standards": [
+        "pandapipes network format"
+      ],
+      "crate": "pipegrid",
+      "repo": "https://github.com/hupe1980/pipegrid",
+      "docs": "https://hupe1980.github.io/pipegrid",
+      "present": true,
       "version": "0.1.0",
       "has_site": true,
       "released": "0.1.0",
       "commits": 2,
-      "last": "2026-12-08",
-      "rust_loc": 8236,
-      "tests": 36,
+      "last": "2026-12-09",
+      "rust_loc": 6950,
+      "tests": 45,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3504,6 +3584,44 @@
       }
     },
     {
+      "id": "probcast",
+      "name": "probcast",
+      "kind": "library",
+      "tier": null,
+      "layer": "evidence",
+      "domain": "energy",
+      "status": "active",
+      "role": "Probabilistic energy forecasting: quantile forecasts, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels.",
+      "standards": [],
+      "crate": "probcast",
+      "repo": "https://github.com/hupe1980/probcast",
+      "docs": "https://hupe1980.github.io/probcast",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "released": "0.1.0",
+      "commits": 3,
+      "last": "2026-12-09",
+      "rust_loc": 4842,
+      "tests": 67,
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
       "id": "billing",
       "name": "billing",
       "kind": "protocol",
@@ -4398,32 +4516,8 @@
     },
     {
       "from": "fms",
-      "to": "energy-api",
-      "req": "0.49",
-      "current": "0.53.0"
-    },
-    {
-      "from": "fms",
-      "to": "flexibility",
-      "req": "0.5",
-      "current": "0.6.0"
-    },
-    {
-      "from": "fms",
-      "to": "iec60870",
-      "req": "0.5",
-      "current": "0.6.0"
-    },
-    {
-      "from": "fms",
-      "to": "openadr",
-      "req": "0.13",
-      "current": "0.14.1"
-    },
-    {
-      "from": "fms",
-      "to": "uftp",
-      "req": "0.3",
+      "to": "gridflow",
+      "req": "0.2",
       "current": "0.4.0"
     },
     {
