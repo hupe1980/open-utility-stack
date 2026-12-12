@@ -1,22 +1,22 @@
 {
   "generated": "2026-12-12",
   "totals": {
-    "members": 81,
-    "present": 81,
-    "rust_loc": 5534352,
-    "tests": 52334,
-    "commits": 2835,
+    "members": 82,
+    "present": 82,
+    "rust_loc": 5567563,
+    "tests": 52688,
+    "commits": 2861,
     "standards": 188,
-    "edges": 132,
-    "platforms": 12,
-    "drift": 16,
+    "edges": 135,
+    "platforms": 14,
+    "drift": 15,
     "bronze": 27,
     "g9": 0,
     "g9_new": 0,
     "off_baseline": 13,
-    "d018": 1,
-    "tests_label": "52k",
-    "rust_loc_label": "5.5M"
+    "d018": 0,
+    "tests_label": "53k",
+    "rust_loc_label": "5.6M"
   },
   "domains": [
     {
@@ -134,8 +134,8 @@
       "released": "0.54.0",
       "commits": 360,
       "last": "2026-12-11",
-      "rust_loc": 930848,
-      "tests": 9571,
+      "rust_loc": 940840,
+      "tests": 9668,
       "deps": {
         "abgaben": {
           "crate": "abgaben",
@@ -242,9 +242,9 @@
           "crates": [
             "eeg"
           ],
-          "req": "0.3",
+          "req": "0.4",
           "exact": false,
-          "current": "0.3.0",
+          "current": "0.4.0",
           "lagging": false
         },
         "en16931": {
@@ -409,8 +409,8 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.16.0",
-          "lagging": false
+          "current": "0.17.0",
+          "lagging": true
         },
         "iec61850-kit": {
           "crate": "iec61850-kit",
@@ -455,8 +455,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -464,7 +464,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -487,14 +487,24 @@
       "repo": "https://github.com/hupe1980/ems",
       "docs": "https://hupe1980.github.io/ems",
       "present": true,
-      "version": "0.16.0",
+      "version": "0.17.0",
       "has_site": true,
-      "released": "0.16.0",
-      "commits": 64,
-      "last": "2026-12-11",
-      "rust_loc": 157010,
-      "tests": 1698,
+      "released": "0.17.0",
+      "commits": 66,
+      "last": "2026-12-12",
+      "rust_loc": 159192,
+      "tests": 1708,
       "deps": {
+        "abgaben": {
+          "crate": "abgaben",
+          "crates": [
+            "abgaben"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
         "agentplane": {
           "crate": "agentplane",
           "crates": [
@@ -520,10 +530,10 @@
           "crates": [
             "chronix"
           ],
-          "req": "0.12",
+          "req": "0.13",
           "exact": false,
           "current": "0.13.0",
-          "lagging": true
+          "lagging": false
         },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -542,18 +552,18 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.16.0",
-          "lagging": false
+          "current": "0.17.0",
+          "lagging": true
         },
         "eeg": {
           "crate": "eeg",
           "crates": [
             "eeg"
           ],
-          "req": "0.1",
+          "req": "0.4",
           "exact": false,
-          "current": "0.3.0",
-          "lagging": true
+          "current": "0.4.0",
+          "lagging": false
         },
         "entsoe": {
           "crate": "entsoe",
@@ -699,9 +709,9 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 7,
+        "passed": 6,
         "checks": {
-          "B1": true,
+          "B1": false,
           "B2": true,
           "B3": true,
           "B4": true,
@@ -730,13 +740,13 @@
       "repo": "https://github.com/hupe1980/fms",
       "docs": "https://hupe1980.github.io/fms",
       "present": true,
-      "version": "0.9.0",
+      "version": "0.10.0",
       "has_site": true,
-      "released": "0.9.0",
-      "commits": 23,
-      "last": "2026-12-09",
-      "rust_loc": 24904,
-      "tests": 224,
+      "released": "0.10.0",
+      "commits": 24,
+      "last": "2026-12-12",
+      "rust_loc": 28111,
+      "tests": 254,
       "deps": {
         "cim-kit": {
           "crate": "cim-kit",
@@ -763,10 +773,10 @@
           "crates": [
             "energy-api"
           ],
-          "req": "0.53",
+          "req": "0.54",
           "exact": false,
           "current": "0.54.0",
-          "lagging": true
+          "lagging": false
         },
         "flexibility": {
           "crate": "flexibility",
@@ -783,10 +793,10 @@
           "crates": [
             "gridflow"
           ],
-          "req": "0.2",
+          "req": "0.13",
           "exact": false,
-          "current": "0.11.0",
-          "lagging": true
+          "current": "0.13.1",
+          "lagging": false
         },
         "iec60870": {
           "crate": "iec60870",
@@ -803,10 +813,10 @@
           "crates": [
             "metering"
           ],
-          "req": "0.34",
+          "req": "0.36",
           "exact": false,
           "current": "0.36.0",
-          "lagging": true
+          "lagging": false
         },
         "openadr": {
           "crate": "openadr",
@@ -852,8 +862,8 @@
         }
       },
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -861,7 +871,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -909,8 +919,8 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.16.0",
-          "lagging": false
+          "current": "0.17.0",
+          "lagging": true
         },
         "entsoe": {
           "crate": "entsoe",
@@ -995,8 +1005,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1004,7 +1014,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -1038,6 +1048,70 @@
       "rust_loc": 6,
       "tests": 0,
       "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "gridplan",
+      "name": "gridplan",
+      "kind": "platform",
+      "tier": "specialist",
+      "layer": "platforms",
+      "domain": "energy",
+      "status": "active",
+      "role": "Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts; command line, a report in the browser, and a service for many streets.",
+      "standards": [
+        "DIN EN 50160",
+        "VDE-AR-N 4100",
+        "VDE-AR-N 4105",
+        "§14a EnWG"
+      ],
+      "crate": "gridplan",
+      "repo": "https://github.com/hupe1980/gridplan",
+      "docs": "https://hupe1980.github.io/gridplan",
+      "present": true,
+      "version": "0.2.0",
+      "has_site": true,
+      "released": "0.2.0",
+      "commits": 3,
+      "last": "2026-12-12",
+      "rust_loc": 11115,
+      "tests": 105,
+      "deps": {
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
+        "gridflow": {
+          "crate": "gridflow",
+          "crates": [
+            "gridflow"
+          ],
+          "req": "0.13",
+          "exact": false,
+          "current": "0.13.1",
+          "lagging": false
+        }
+      },
       "dev_deps": {},
       "quality": {
         "bronze": false,
@@ -1129,8 +1203,8 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.16.0",
-          "lagging": false
+          "current": "0.17.0",
+          "lagging": true
         },
         "en16931": {
           "crate": "en16931",
@@ -1226,8 +1300,8 @@
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1235,7 +1309,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -1250,7 +1324,7 @@
       "status": "active",
       "role": "Fibre and telco billing: contract, tariff and usage become a sealed invoice with a plain-German explanation per charge.",
       "standards": [
-        "TKG §§ 59/65",
+        "TKG §§ 62/65",
         "XRechnung"
       ],
       "crate": "telco",
@@ -1505,13 +1579,13 @@
       "repo": "https://github.com/hupe1980/fieldlink",
       "docs": "https://hupe1980.github.io/fieldlink",
       "present": true,
-      "version": "0.5.0",
+      "version": "0.6.0",
       "has_site": true,
-      "released": "0.5.0",
-      "commits": 11,
-      "last": "2026-12-11",
-      "rust_loc": 87651,
-      "tests": 704,
+      "released": "0.6.0",
+      "commits": 12,
+      "last": "2026-12-12",
+      "rust_loc": 87993,
+      "tests": 708,
       "deps": {
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1570,13 +1644,13 @@
       "repo": "https://github.com/hupe1980/konto",
       "docs": "https://hupe1980.github.io/konto",
       "present": true,
-      "version": "0.9.0",
+      "version": "0.10.0",
       "has_site": true,
-      "released": "0.9.0",
-      "commits": 18,
+      "released": "0.10.0",
+      "commits": 20,
       "last": "2026-12-12",
-      "rust_loc": 49984,
-      "tests": 373,
+      "rust_loc": 51691,
+      "tests": 388,
       "deps": {
         "billing": {
           "crate": "billing",
@@ -1603,9 +1677,9 @@
           "crates": [
             "datev"
           ],
-          "req": "0.1",
+          "req": "0.2",
           "exact": false,
-          "current": "0.1.0",
+          "current": "0.2.0",
           "lagging": false
         },
         "doubleentry": {
@@ -1675,13 +1749,13 @@
       "repo": "https://github.com/hupe1980/nameplate",
       "docs": "https://hupe1980.github.io/nameplate",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.5.0",
       "has_site": true,
-      "released": "0.4.0",
-      "commits": 8,
-      "last": "2026-12-08",
-      "rust_loc": 36477,
-      "tests": 239,
+      "released": "0.5.0",
+      "commits": 11,
+      "last": "2026-12-12",
+      "rust_loc": 38894,
+      "tests": 267,
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -1708,16 +1782,16 @@
           "crates": [
             "metering"
           ],
-          "req": "0.34",
+          "req": "0.36",
           "exact": false,
           "current": "0.36.0",
-          "lagging": true
+          "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1725,7 +1799,70 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
+          "B8": true
+        }
+      }
+    },
+    {
+      "id": "trasse",
+      "name": "trasse",
+      "kind": "platform",
+      "tier": "cross-domain",
+      "layer": "platforms",
+      "domain": "shared",
+      "status": "active",
+      "role": "An open GIS for utility networks, electricity and fibre first: where a line lies, what it connects, since when, and how we know. Every change is a proposal with its evidence. It checks the network plan of a funded fibre build-out: which homes reach the PoP, and which paths rest on the drawing alone.",
+      "standards": [
+        "GIS-Nebenbestimmungen 5.1",
+        "GIS-Nebenbestimmungen 6.0",
+        "GeoJSON"
+      ],
+      "crate": "trasse",
+      "repo": "https://github.com/hupe1980/trasse",
+      "docs": "https://hupe1980.github.io/trasse",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "unreleased": true,
+      "commits": 2,
+      "last": "2026-12-11",
+      "rust_loc": 7256,
+      "tests": 56,
+      "deps": {
+        "fibreplan": {
+          "crate": "fibreplan",
+          "crates": [
+            "fibreplan"
+          ],
+          "req": "0.4",
+          "exact": false,
+          "current": "0.4.0",
+          "lagging": false
+        },
+        "utilnet": {
+          "crate": "utilnet",
+          "crates": [
+            "utilnet"
+          ],
+          "req": "0.6",
+          "exact": false,
+          "current": "0.6.0",
+          "lagging": false
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": true,
+        "passed": 8,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
           "B8": true
         }
       }
@@ -1748,13 +1885,13 @@
       "repo": "https://github.com/hupe1980/eebus",
       "docs": "https://hupe1980.github.io/eebus",
       "present": true,
-      "version": "0.16.0",
+      "version": "0.17.0",
       "has_site": true,
-      "released": "0.16.0",
-      "commits": 51,
-      "last": "2026-11-29",
-      "rust_loc": 102851,
-      "tests": 928,
+      "released": "0.17.0",
+      "commits": 53,
+      "last": "2026-12-12",
+      "rust_loc": 103951,
+      "tests": 941,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -1845,8 +1982,8 @@
           ],
           "req": "0.16.0",
           "exact": false,
-          "current": "0.16.0",
-          "lagging": false
+          "current": "0.17.0",
+          "lagging": true
         }
       },
       "dev_deps": {
@@ -1863,7 +2000,7 @@
       },
       "quality": {
         "bronze": false,
-        "passed": 5,
+        "passed": 4,
         "checks": {
           "B1": true,
           "B2": false,
@@ -1871,7 +2008,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": true,
+          "B7": false,
           "B8": false
         }
       }
@@ -2496,13 +2633,13 @@
       "repo": "https://github.com/hupe1980/gridflow",
       "docs": "https://hupe1980.github.io/gridflow",
       "present": true,
-      "version": "0.11.0",
+      "version": "0.13.1",
       "has_site": true,
-      "released": "0.11.0",
-      "commits": 15,
-      "last": "2026-12-11",
-      "rust_loc": 32393,
-      "tests": 259,
+      "released": "0.13.1",
+      "commits": 20,
+      "last": "2026-12-12",
+      "rust_loc": 33127,
+      "tests": 267,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2561,70 +2698,6 @@
       }
     },
     {
-      "id": "gridplan",
-      "name": "gridplan",
-      "kind": "library",
-      "tier": null,
-      "layer": "grid",
-      "domain": "energy",
-      "status": "active",
-      "role": "Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts; command line, a report in the browser, and a service for many streets.",
-      "standards": [
-        "DIN EN 50160",
-        "VDE-AR-N 4100",
-        "VDE-AR-N 4105",
-        "§14a EnWG"
-      ],
-      "crate": "gridplan",
-      "repo": "https://github.com/hupe1980/gridplan",
-      "docs": "https://hupe1980.github.io/gridplan",
-      "present": true,
-      "version": "0.1.1",
-      "has_site": true,
-      "released": "0.1.1",
-      "commits": 2,
-      "last": "2026-12-12",
-      "rust_loc": 10396,
-      "tests": 95,
-      "deps": {
-        "cloudevents-kit": {
-          "crate": "cloudevents-kit",
-          "crates": [
-            "cloudevents-kit"
-          ],
-          "req": "0.2",
-          "exact": false,
-          "current": "0.2.0",
-          "lagging": false
-        },
-        "gridflow": {
-          "crate": "gridflow",
-          "crates": [
-            "gridflow"
-          ],
-          "req": "0.10",
-          "exact": false,
-          "current": "0.11.0",
-          "lagging": true
-        }
-      },
-      "dev_deps": {},
-      "quality": {
-        "bronze": false,
-        "passed": 6,
-        "checks": {
-          "B1": true,
-          "B2": true,
-          "B3": true,
-          "B4": true,
-          "B5": true,
-          "B6": true,
-          "B7": false,
-          "B8": false
-        }
-      }
-    },
-    {
       "id": "geoinfodok",
       "name": "geoinfodok",
       "kind": "protocol",
@@ -2674,19 +2747,19 @@
       "layer": "grid",
       "domain": "shared",
       "status": "active",
-      "role": "One network model for electricity, fibre, gas, water and heat: connections that say how they are known, inferred from the drawing by reach per kind of object, open points, cable in duct in trench; tracing, feeders for power flow, and questions with stable ids, ordered by the consumers they leave in doubt, whose answers survive a re-import.",
+      "role": "One network model for electricity, fibre, gas, water and heat: connections that say how they are known, cable in duct in trench, open points, tracing, feeders for power flow, and questions with stable ids whose answers survive a re-import.",
       "standards": [],
       "crate": "utilnet",
       "repo": "https://github.com/hupe1980/utilnet",
       "docs": "https://hupe1980.github.io/utilnet",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.6.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 3,
+      "released": "0.6.0",
+      "commits": 6,
       "last": "2026-12-12",
-      "rust_loc": 3937,
-      "tests": 75,
+      "rust_loc": 6597,
+      "tests": 134,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3096,8 +3169,8 @@
       "released": "0.54.0",
       "commits": 111,
       "last": "2026-12-11",
-      "rust_loc": 51134,
-      "tests": 519,
+      "rust_loc": 53213,
+      "tests": 537,
       "deps": {
         "edifact": {
           "crate": "edifact",
@@ -3251,8 +3324,8 @@
       "released": "0.54.0",
       "commits": 28,
       "last": "2026-11-30",
-      "rust_loc": 4619,
-      "tests": 25,
+      "rust_loc": 5412,
+      "tests": 29,
       "deps": {
         "rubo4e": {
           "crate": "rubo4e",
@@ -3507,13 +3580,13 @@
       "repo": "https://github.com/hupe1980/fibreplan",
       "docs": "https://hupe1980.github.io/fibreplan",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 3,
+      "released": "0.4.0",
+      "commits": 4,
       "last": "2026-12-12",
-      "rust_loc": 6370,
-      "tests": 110,
+      "rust_loc": 6616,
+      "tests": 115,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3616,8 +3689,8 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.16.0",
-          "lagging": false
+          "current": "0.17.0",
+          "lagging": true
         },
         "iec60870": {
           "crate": "iec60870",
@@ -3809,13 +3882,13 @@
       "repo": "https://github.com/hupe1980/eeg",
       "docs": "https://hupe1980.github.io/eeg",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 8,
-      "last": "2026-12-11",
-      "rust_loc": 5700,
-      "tests": 95,
+      "released": "0.4.0",
+      "commits": 10,
+      "last": "2026-12-12",
+      "rust_loc": 6055,
+      "tests": 105,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4202,13 +4275,13 @@
       "repo": "https://github.com/hupe1980/datev",
       "docs": "https://hupe1980.github.io/datev",
       "present": true,
-      "version": "0.1.0",
+      "version": "0.2.0",
       "has_site": true,
-      "released": "0.1.0",
-      "commits": 2,
-      "last": "2026-12-11",
-      "rust_loc": 4028,
-      "tests": 68,
+      "released": "0.2.0",
+      "commits": 3,
+      "last": "2026-12-12",
+      "rust_loc": 4322,
+      "tests": 77,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4875,34 +4948,28 @@
   ],
   "drift": [
     {
-      "from": "ems",
-      "to": "chronix",
-      "req": "0.12",
-      "current": "0.13.0"
+      "from": "imsys",
+      "to": "eebus",
+      "req": "0.16",
+      "current": "0.17.0"
     },
     {
       "from": "ems",
-      "to": "eeg",
-      "req": "0.1",
-      "current": "0.3.0"
+      "to": "eebus",
+      "req": "0.16",
+      "current": "0.17.0"
     },
     {
-      "from": "fms",
-      "to": "energy-api",
-      "req": "0.53",
-      "current": "0.54.0"
+      "from": "flexpool",
+      "to": "ems-drv (ems)",
+      "req": "0.16",
+      "current": "0.17.0"
     },
     {
-      "from": "fms",
-      "to": "gridflow",
-      "req": "0.2",
-      "current": "0.11.0"
-    },
-    {
-      "from": "fms",
-      "to": "metering",
-      "req": "0.34",
-      "current": "0.36.0"
+      "from": "emob",
+      "to": "eebus",
+      "req": "0.16",
+      "current": "0.17.0"
     },
     {
       "from": "telco",
@@ -4941,16 +5008,16 @@
       "current": "0.36.0"
     },
     {
-      "from": "nameplate",
-      "to": "metering",
-      "req": "0.34",
-      "current": "0.36.0"
+      "from": "cls-eedi",
+      "to": "eebus",
+      "req": "0.16.0",
+      "current": "0.17.0"
     },
     {
-      "from": "gridplan",
-      "to": "gridflow",
-      "req": "0.10",
-      "current": "0.11.0"
+      "from": "flexibility",
+      "to": "eebus",
+      "req": "0.16",
+      "current": "0.17.0"
     },
     {
       "from": "flexibility",
@@ -4992,15 +5059,7 @@
     "smgw-wan"
   ],
   "g9_misfits": [],
-  "d018": [
-    {
-      "member": "nameplate",
-      "crate": "nameplate-core",
-      "at": "crates/nameplate-core/src/lib.rs:16",
-      "names": "work-request@1",
-      "lines": 11
-    }
-  ],
+  "d018": [],
   "baseline": {
     "enforce": false,
     "versions": {
@@ -5016,6 +5075,12 @@
       "standardwebhooks": "1"
     },
     "off": [
+      {
+        "member": "gridplan",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
+      },
       {
         "member": "eebus",
         "crate": "sha2",
@@ -5036,12 +5101,6 @@
       },
       {
         "member": "opcua-kit",
-        "crate": "sha2",
-        "req": "0.10",
-        "baseline": "0.11"
-      },
-      {
-        "member": "gridplan",
         "crate": "sha2",
         "req": "0.10",
         "baseline": "0.11"
@@ -5601,19 +5660,13 @@
       "event": "24-hour supplier switch, electricity (gas: no date; GeLi Gas 2.0 since 2026-04-01 has none)",
       "members": [
         "mako"
-      ],
-      "refs": [
-        "J2"
       ]
     },
     {
       "date": "2025-12-06",
       "since": true,
       "event": "NIS2UmsuCG: Stadtwerke are „wichtige“ entities from 50 staff, with a 24-hour first incident report",
-      "members": [],
-      "refs": [
-        "every platform a Stadtwerk runs"
-      ]
+      "members": []
     },
     {
       "date": "2026-03-17",
@@ -5627,9 +5680,6 @@
       "event": "§ 42c energy sharing within a balancing area; Dienstleistungsmodell per Mitteilung 73 (2026-07-07)",
       "members": [
         "mako"
-      ],
-      "refs": [
-        "J3"
       ]
     },
     {
@@ -5645,10 +5695,7 @@
       "date": "2026-07-27",
       "since": true,
       "event": "AI Act amended by the Digital Omnibus, Regulation (EU) 2026/1744",
-      "members": [],
-      "refs": [
-        "A8"
-      ]
+      "members": []
     },
     {
       "date": "2026-07-29",
@@ -5656,19 +5703,13 @@
       "event": "Gebäudemodernisierungsgesetz (BGBl. 2026 I Nr. 226) replaces the GEG's 65 % renewable-heating rule, gas and oil heating climate-neutral by 2045; Art. 1 in force, further articles on 2027-01-01, 2028-01-01 and 2030-01-01",
       "members": [
         "esales"
-      ],
-      "refs": [
-        "J10"
       ]
     },
     {
       "date": "2026-08-02",
       "since": true,
       "event": "AI Act Art. 50 transparency for every customer-facing agent",
-      "members": [],
-      "refs": [
-        "A7"
-      ]
+      "members": []
     },
     {
       "date": "2026-09-11",
@@ -5682,9 +5723,6 @@
       "event": "§ 13k EnWG (Nutzen statt Abregeln): daily TSO tenders in relief regions",
       "members": [
         "flexpool"
-      ],
-      "refs": [
-        "J10"
       ]
     },
     {
@@ -5704,10 +5742,6 @@
         "ems",
         "emob",
         "mako"
-      ],
-      "refs": [
-        "J1",
-        "J9"
       ]
     },
     {
@@ -5730,10 +5764,7 @@
       "date": "2026-12-02",
       "since": true,
       "event": "AI Act Art. 50(2): generative systems placed on the market before 2026-08-02 mark their output machine-readably from today (the digital omnibus kept this date)",
-      "members": [],
-      "refs": [
-        "A7"
-      ]
+      "members": []
     },
     {
       "date": "2026-12-09",
@@ -5768,9 +5799,6 @@
       "members": [
         "mako",
         "esales"
-      ],
-      "refs": [
-        "J1"
       ]
     },
     {
@@ -5780,9 +5808,6 @@
         "mbus-kit",
         "meterstore",
         "nameplate"
-      ],
-      "refs": [
-        "J10"
       ]
     },
     {
@@ -5854,9 +5879,6 @@
       "members": [
         "mako",
         "flexpool"
-      ],
-      "refs": [
-        "FX6"
       ]
     },
     {
@@ -5865,6 +5887,13 @@
       "members": [
         "sepa",
         "konto"
+      ]
+    },
+    {
+      "date": "2027-06-30",
+      "event": "Default metering operators fined by the BNetzA in November 2026 for missed smart-meter quotas (about 72, € 1.4 M) must close the gap, or the fines rise fivefold",
+      "members": [
+        "imsys"
       ]
     },
     {
@@ -5905,18 +5934,28 @@
         "mako",
         "flexpool",
         "asx"
-      ],
-      "refs": [
-        "FX6"
+      ]
+    },
+    {
+      "date": "2027-10-01",
+      "event": "EN 16931-1:2026 (Implementing Decision (EU) 2026/2692): public buyers accept it beside the 2017 edition until 2028-09-30; the old reference ends on 2028-10-01",
+      "members": [
+        "en16931",
+        "konto",
+        "esales"
+      ]
+    },
+    {
+      "date": "2027-10-01",
+      "event": "EEG and grid-connection package: the second batch of changes takes effect (as passed by the Bundestag on 2026-12-10; subject to promulgation)",
+      "members": [
+        "eeg"
       ]
     },
     {
       "date": "2027-12-02",
       "event": "AI Act Annex III high-risk obligations, including safety components in electricity, gas, heat and water supply",
-      "members": [],
-      "refs": [
-        "A8"
-      ]
+      "members": []
     },
     {
       "date": "2027-12-11",
@@ -5943,9 +5982,6 @@
       "event": "Municipal heat plans due for towns up to 100,000 inhabitants (large cities: 2026-06-30)",
       "members": [
         "mako"
-      ],
-      "refs": [
-        "J10"
       ]
     },
     {
@@ -5997,9 +6033,6 @@
       "members": [
         "mbus-kit",
         "nameplate"
-      ],
-      "refs": [
-        "J10"
       ]
     },
     {
@@ -6008,9 +6041,6 @@
       "members": [
         "mako",
         "konto"
-      ],
-      "refs": [
-        "J10"
       ]
     },
     {
@@ -6029,9 +6059,6 @@
         "flexpool",
         "uftp",
         "flexibility"
-      ],
-      "refs": [
-        "E9"
       ]
     },
     {

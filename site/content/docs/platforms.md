@@ -1,7 +1,8 @@
 +++
 title = "Platforms"
-description = "The twelve platforms are reference implementations: run their services as they are, or build your own on the same published crates and contracts."
+description = "The fourteen Open Utility Stack platforms: what each one runs, for which market role, and how to deploy it as is or build your own on the same crates."
 weight = 21
+updated = 2026-12-12
 [extra]
 data = "platforms"
 group = "The stack"
@@ -63,8 +64,9 @@ flexpool = """
 
 flexpool pools homes and buildings run by ems and larger plants reached over IEC 104
 and SunSpec. It forecasts prices with quantiles and plans bids for day-ahead,
-intraday, balancing (aFRR/mFRR) and Redispatch. Today it runs against a market replay
-sandbox. Connecting to real markets is a later horizon.
+intraday, balancing (aFRR/mFRR) and Redispatch. It runs against a market replay
+sandbox: market days are replayed on a test clock, orders are paper orders, and no
+exchange is connected.
 """
 quartier = """
 **The rented building and the Quartier, for landlords, property managers and tenants.**
@@ -75,6 +77,18 @@ derived down to the receipt or the meter reading; a tenant portal with the state
 the receipts and the monthly consumption information; rooftop PV shared among tenants
 under § 42b EnWG, as Mieterstrom or through energy sharing. Meter values arrive through
 the market processes and the smart-meter gateway instead of a reading round.
+"""
+gridplan = """
+**Until when a street's grid holds, and the cheapest fix that lasts.**
+
+
+Which home gets a heat pump, a car or solar, and when, is uncertain. gridplan draws
+hundreds of possible futures of a street, calculates each with three-phase, unbalanced
+power flows on `gridflow`, and counts those in which a limit breaks: too low a voltage,
+an overloaded cable or transformer. It names the year, the place and the hour, and
+compares fixes by cost and by how long they hold. It reads pandapower and SimBench
+exports as they are, and says what an import had to assume. The report recalculates in
+the browser as a planner moves a slider; a service shows many streets to a team.
 """
 emob = """
 **A self-hosted CPO and eMSP platform.**
@@ -105,7 +119,7 @@ can recompute to the cent. The same price reaches every channel: an embeddable
 checkout, field sales, partners, the telephone and AI agents over MCP. A CRM built for
 the seller shows one page per customer with what to sell next and the channels the law
 leaves open. Commission, statements, Gutschrift and SEPA payout run on their own.
-Signed contracts go to the billing system: SAP IS-U, Schleupen, powercloud or mako.
+Signed contracts go to the billing system in use, or to mako.
 """
 fieldlink = """
 **Contracted field work with an answer for every job.**
@@ -141,10 +155,31 @@ produces it, and the independent `metering` crate recomputes it. The ERP's devic
 comes in through an import with a preview; findings, visit plans under a capacity and
 the lots a sample test could save follow from the register.
 """
+trasse = """
+**The network in the ground, and how we know where it is.**
+
+
+An open GIS for utility networks, electricity and fibre first: where each cable, duct
+and joint lies, what it is connected to, since when, and on what evidence. Every change
+is a proposal with its evidence, whoever makes it: a drafter, an import, a measurement
+or an assistant. A person accepts it.
+
+Its first function reviews the network plan of a funded fibre build-out: it checks the
+plan against the GIS-Nebenbestimmungen 5.1 and 6.0 with `fibreplan` and traces every
+home to the PoP with `utilnet`. The review says how many homes have a path and how many
+of those paths rest on the drawing alone. It runs in the browser without uploading the
+plan.
+"""
 +++
 
-Each platform is a reference implementation for one or more market roles: deployable services built from the published crates listed under it. Each runs on its own.
+A **platform** is a reference implementation for one or more market roles: a set of deployable services built from the published crates listed under it. Each platform runs on its own.
 
-**Run it, or build your own.** The services are one way to compose the crates, not the only one. Every platform publishes what its services are made of: the domain and protocol crates, a `-events` crate with its event types and schemas, and a `-service` crate with the runtime its own services use (configuration, health probes, telemetry). A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. What keeps the pieces interchangeable is the [contracts](@/docs/contracts.md): a system that speaks them can take a platform's place.
+## Run a platform or build your own
 
-The cross-platform journeys are described on the [roadmap](@/docs/roadmap.md).
+Every platform publishes what its services are made of:
+
+- the domain and protocol crates;
+- a `-events` crate with its event types and schemas;
+- a `-service` crate with the runtime its own services use (configuration, health probes, telemetry).
+
+A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. The [contracts](@/docs/contracts.md) keep the pieces interchangeable: a system that speaks them can take a platform's place. The journeys across platforms are described on the [roadmap](@/docs/roadmap.md).

@@ -1,14 +1,19 @@
 +++
 title = "Principles & quality bar"
-description = "The engineering rules every member follows, and the tiers that say how far each member is proven."
+description = "The six engineering principles every Open Utility Stack member follows, and the Bronze, Silver and Gold tiers that show how far each member is proven."
 weight = 24
+updated = 2026-12-12
 [extra]
 group = "The stack"
 data = "quality"
 short = "Principles & quality"
 +++
 
-## Six principles
+Every member of the stack follows six engineering principles. Three quality tiers,
+Bronze, Silver and Gold, say how far a member is proven; the table at the end of this
+page shows where each member stands.
+
+## Engineering principles
 
 ### Exact by construction
 Energy and money are never floating-point values. Quantities are exact decimals or
@@ -43,13 +48,14 @@ decision record for every control action.
 ### People decide
 Assistants run on a governed runtime with policies, durable journals and replay. They
 prepare, check and propose; a person with the right role decides. An assistant acts
-alone only up to the level an operation declares, and a business step only inside an envelope a person approved
-(AUT-1 to AUT-6), and every calculation of record is recomputed before it takes effect.
+alone only up to the level an operation declares, and takes a business step only inside
+an envelope a person approved ([Conventions](@/docs/conventions.md), AUT-1 to AUT-6).
+Every calculation of record is recomputed before it takes effect.
 
-## Quality bar
+## Quality tiers: Bronze, Silver, Gold
 
-Each criterion can be checked from a member's repository, and the umbrella will score
-every member automatically.
+Each criterion can be checked from a member's repository. `just check` scores Bronze for
+every member; the table at the end of this page shows the result.
 
 | Tier | Meaning | Criteria |
 |---|---|---|
@@ -57,10 +63,10 @@ every member automatically.
 | **Silver** | Proven by more than itself | Fuzzing of every untrusted decoder · exact arithmetic gate · conformance suite or PICS · differential tests against an independent implementation · SBOM (CycloneDX ≥ 1.6 or SPDX ≥ 3.0.1, as BSI TR-03183-2 asks) and provenance on every release · clause citations for regulatory rules |
 | **Gold** | Proven in the world | Interop report signed by a counterparty · published mutation score · production use by another organisation · 1.0 with a stability policy · two or more maintainers |
 
-## House conventions
+## Repository layout
 
-The rules between platforms are on [Conventions](@/docs/conventions.md). Inside, every
-member repository has the same layout, so moving between them is cheap:
+Every member repository has the same layout, so moving between them is easy. The rules
+between platforms are on [Conventions](@/docs/conventions.md).
 
 | Path | Holds |
 |---|---|

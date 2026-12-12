@@ -1,41 +1,47 @@
 +++
 title = "Architecture"
-description = "Platforms on top, protocol and library crates below, coupled only through published versions and documented events."
+description = "How Open Utility Stack is built: platforms on top of protocol and library crates, sans-I/O cores, coupling through published versions and CloudEvents."
 weight = 20
+updated = 2026-12-12
 [extra]
 group = "The stack"
 +++
 
-## The shape
+## How is the stack structured?
+
+Platforms sit on top and compose protocol crates, grouped by domain. Below them,
+shared layers for quantities, money and security serve every domain. Members depend on
+each other only through published versions and documented events.
 
 <figure class="diagram">
 <pre>
- ┌─────────────────────────────────── PLATFORMS ────────────────────────────────────┐
- │ mako  imsys  ems  fms  flexpool  │     emob     │   telco   │ esales · fieldlink │
- │ quartier                         │              │           │       konto        │
- │ ──────────── energy ──────────── │  e-mobility  │   telco   │    cross-domain    │
- └───────┬────────────────┬─────────┴──────┬───────┴────────┬──┴─────────────┬──────┘
+ ┌──────────────────────────────────── PLATFORMS ──────────────────────────────────────┐
+ │ mako  imsys  ems  fms           │              │             │ esales     fieldlink │
+ │ flexpool  quartier  gridplan    │     emob     │    telco    │ konto      nameplate │
+ │                                 │              │             │ trasse               │
+ │ ──────── energy ────────        │  e-mobility  │    telco    │ ── cross-domain ──   │
+ └───────┬────────────────┬────────┴───────┬──────┴─────────┬───┴────────────┬─────────┘
          │                │                │                │                │
  ┌───────▼──────┐ ┌───────▼──────┐ ┌───────▼──────┐ ┌───────▼──────┐ ┌───────▼──────┐
  │ Market comm. │ │ Device &     │ │ Grid & field │ │ Charging &   │ │ Telecom      │
  │ edifact asx  │ │ building     │ │ iec61850     │ │ roaming      │ │ wbci spri    │
- │ rubo4e       │ │ eebus s2 …   │ │ iec104 …     │ │ iso15118 …   │ │ tmf mediation│
+ │ rubo4e       │ │ eebus s2 …   │ │ gridflow …   │ │ iso15118 …   │ │ tmf mediation│
  └───────┬──────┘ └───────┬──────┘ └───────┬──────┘ └───────┬──────┘ └───────┬──────┘
          └────────────────┴────────────────┼────────────────┴────────────────┘
-                     ┌─────────────────────▼─────────────────────┐
-                     │ Quantities: metering · meterstore         │
-                     │ Money & ledger: billing · en16931 · sepa  │
-                     │                 · doubleentry             │
-                     │ Security: utility-pki                     │
-                     └───────────────────────────────────────────┘
+                    ┌──────────────────────▼──────────────────────┐
+                    │ Quantities: metering · meterstore           │
+                    │ Money & ledger: billing · en16931 · sepa    │
+                    │                 · doubleentry · datev       │
+                    │ Security: utility-pki                       │
+                    └─────────────────────────────────────────────┘
 </pre>
-<figcaption>Platforms compose protocol crates. The quantities, money and security layers are shared by every domain. esales, fieldlink and konto serve all three.</figcaption>
+<figcaption>Platforms compose protocol crates. The quantities, money and security layers are shared by every domain. esales, fieldlink, konto, nameplate and trasse serve all three.</figcaption>
 </figure>
 
-## Three kinds of building block
+## Building blocks: protocol crates, domain libraries, platforms
 
 **Protocol crates** implement one standard each: one wire format, one state machine,
-one conformance story. They have **sans-I/O cores**: the protocol logic consumes
+one conformance suite. They have **sans-I/O cores**: the protocol logic consumes
 bytes and events and produces bytes and events, with no sockets, threads or clocks
 inside. The same core runs:
 
@@ -53,7 +59,7 @@ files (`sepa`), the ledger (`doubleentry`). They are pure functions over exact t
 with a database, an operator desk, a customer portal, an evidence trail and, in most
 cases, an MCP surface for governed assistants.
 
-## Coupling rules
+## How do the parts depend on each other?
 
 1. **Only through published versions.** Members depend on each other via crates.io
    versions, never via git or path dependencies on main. A utility can upgrade one
@@ -71,7 +77,7 @@ cases, an MCP surface for governed assistants.
 4. **Drift is visible.** `just check` lists every member that depends on an older minor
    version of another member. See the [version matrix](@/docs/matrix.md).
 
-## How the requirements are met
+## How the architecture meets the requirements
 
 | Requirement ([background](@/docs/background.md)) | How the architecture answers |
 |---|---|
@@ -82,19 +88,18 @@ cases, an MCP surface for governed assistants.
 | Evidence everywhere | Signed journals, OCMF receipts, Merkle-log ledger, decision records for every control action |
 | Open and verifiable | Everything MIT OR Apache-2.0, conformance suites in the open, unproven items labelled |
 
-## Governed agents
+## How AI assistants are governed
 
-Several platforms expose their operations as **MCP tools**: mako alone has 212 across
-11 services. They are consumed by assistants running on a durable, replayable,
-policy-governed agent runtime in which the journal is the plan of record.
-The rule is the same everywhere: every operation declares its autonomy level, and the
-runtime enforces it. Most tools only read, check and *propose*, for example a reply to
+Several platforms expose their operations as **MCP tools** (Model Context Protocol);
+mako alone has more than 200 across 11 services. Assistants use them on a durable,
+replayable, policy-governed agent runtime in which the journal is the plan of record.
+Every operation declares its **autonomy level**, and the runtime enforces it. Most tools only read, check and *propose*, for example a reply to
 a rejected message or a correction to a clearing case, and a person with the right role
-*decides*. An assistant acts alone only up to the level an operation declares, a
-business step only inside an envelope a person approved
+*decides*. An assistant acts alone only up to the level an operation declares, and
+takes a business step only inside an envelope a person approved
 ([Conventions](@/docs/conventions.md), AUT-1 to AUT-6). Every step is replayable.
 
-## Security model, in short
+## Security model
 
 - `#![forbid(unsafe_code)]` in library crates; where one needs `unsafe`, it is denied by
   default and allowed in scoped places with a written reason. Dependencies audited with `cargo deny`.

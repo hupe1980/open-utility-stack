@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:open-utility-stack:bill-section:1",
   "title": "bill-section@1",
-  "description": "What a contract engine contributes to a convergent bill: its section's heading and the texts and facts its sector's law requires on every bill (§ 40 EnWG for electricity and gas, § 62 TKG and the TK-Transparenzverordnung for telecoms, AVBWasserV, AVBFernwärmeV and FFVAV for water and heat). The account system (konto) places the section and never edits it; it knows no sector law (D-015, G9).",
+  "description": "What a contract engine contributes to a convergent bill: its section's heading and the texts and facts its sector's law requires on every bill (§ 40 EnWG for electricity and gas, § 62 TKG and the TK-Transparenzverordnung for telecoms, AVBWasserV, AVBFernwärmeV and FFVAV for water and heat). The account system (konto) places the section and never edits it; it knows no sector law (G9).",
   "type": "object",
   "additionalProperties": false,
   "required": [

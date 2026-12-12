@@ -200,7 +200,10 @@ carries it out and emits the outcome, so a replacement does not have to imitate 
 
 - **The request** is `$defs/Request`, with its own URI
   `urn:open-utility-stack:work-request:1:request`, over REST with `Idempotency-Key` equal
-  to its `client_reference` (REF-3). One request is one visit: a site, up to 20 lines
+  to its `client_reference` (REF-3). Answers follow REF-4: a repeat gets `200` with the
+  work order as it is now, another body under the same reference `422`. A sender MUST
+  resend its first bytes; a receiver MAY compare content instead (canonical JSON).
+  One request is one visit: a site, up to 20 lines
   across media (a "Hausbündel"), the `cause` (`eichfrist`, `lot-sample`, `rollout`, …),
   `earliest_date` (MsbG § 37 Abs. 2 for an iMSys), `due_date`, `priority` and the market
   precondition. Each line is one device task (`exchange`, `install`, `remove`, `inspect`,
@@ -246,7 +249,12 @@ the terms and proposes a suspension; it never knows how a Sperrung works.
   the difference, so the line and its corrections add up to the right amount
   (`rated-charge@1.correction.example.json`: 6.543211 kWh more shared, 0.78518532 EUR
   more credit). It keeps the corrected line's tax category and rate, also across a VAT
-  rate change. On the invoice, the account system resolves `corrects` to the invoice
+  rate change. **A changed price is corrected by reversal and new rating**, never by a
+  difference: the corrected line's exact negation and the whole quantity at the new
+  price, both naming it in `corrects`, in one delivery. A correction at the same price
+  carries the difference. A line outside the bill's period puts its service period in
+  the line note (BT-127), since PEPPOL-EN16931-R110/R111 forbid a line period (BG-26)
+  outside the invoice period. On the invoice, the account system resolves `corrects` to the invoice
   that billed the corrected line and names it as the preceding invoice (EN 16931 BG-3:
   BT-25 number, BT-26 date; XRechnung BR-DE-26 for a corrected invoice, type 384), which
   § 31 Abs. 5 UStDV asks for ("spezifisch und eindeutig"). Call a credit a credit:

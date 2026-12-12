@@ -1,9 +1,12 @@
 {%- set m = load_data(path="data/matrix.json") -%}
+{%- set de = lang == "de" -%}
+{%- if de %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif -%}
+{%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
 {%- if m.drift | length == 0 %}
-<p class="ok">No version drift: every intra-stack dependency uses the current minor version.</p>
+<p class="ok">{% if de %}Keine Versionsdrift: Jede Abhängigkeit innerhalb des Stacks nutzt die aktuelle Minor-Version.{% else %}No version drift: every intra-stack dependency uses the current minor version.{% endif %}</p>
 {%- else %}
-<p class="warn"><strong>{{ m.drift | length }} lagging requirements</strong> on {{ m.generated }}. Each row is a member that depends on an older minor version of another member.</p>
-<table><thead><tr><th>Member</th><th>Depends on</th><th>Requires</th><th>Current</th></tr></thead><tbody>
-{%- for d in m.drift %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ d.from }}">{{ d.from }}</a></td><td>{{ d.to }}</td><td><code>{{ d.req }}</code></td><td><code>{{ d.current }}</code></td></tr>{% endfor %}
+<p class="warn">{% if de %}<strong>{{ m.drift | length }} veraltete Anforderungen</strong> am {{ m.generated }}. Jede Zeile ist ein Mitglied, das eine ältere Minor-Version eines anderen Mitglieds verlangt.{% else %}<strong>{{ m.drift | length }} lagging requirements</strong> on {{ m.generated }}. Each row is a member that depends on an older minor version of another member.{% endif %}</p>
+<table><thead><tr><th>{{ trans(key="member", lang=lang) }}</th><th>{{ trans(key="depends_on", lang=lang) }}</th><th>{{ trans(key="requires", lang=lang) }}</th><th>{{ trans(key="current", lang=lang) }}</th></tr></thead><tbody>
+{%- for d in m.drift %}<tr><td><a href="{{ cat }}#{{ d.from }}">{{ d.from }}</a></td><td>{{ d.to }}</td><td><code>{{ d.req }}</code></td><td><code>{{ d.current }}</code></td></tr>{% endfor %}
 </tbody></table>
 {%- endif %}

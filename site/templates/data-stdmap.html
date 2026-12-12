@@ -1,7 +1,10 @@
 {%- set m = load_data(path="data/matrix.json") -%}
+{%- set de = lang == "de" -%}
+{%- if de %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif -%}
+{%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
 {%- for l in m.layers %}
-<h3>{{ l.name }}</h3>
-<table><thead><tr><th>Member</th><th>Standards, specifications and rules</th></tr></thead><tbody>
-{%- for p in m.members %}{% if p.layer == l.id and p.standards %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ p.id }}">{{ p.name }}</a></td><td class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}{% endfor %}
+<h3>{% if de %}{{ tx.layers[l.id].name | default(value=l.name) }}{% else %}{{ l.name }}{% endif %}</h3>
+<table><thead><tr><th>{{ trans(key="member", lang=lang) }}</th><th>{{ trans(key="standards_col", lang=lang) }}</th></tr></thead><tbody>
+{%- for p in m.members %}{% if p.layer == l.id and p.standards %}<tr><td><a href="{{ cat }}#{{ p.id }}">{{ p.name }}</a></td><td class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}{% endfor %}
 </tbody></table>
 {%- endfor %}

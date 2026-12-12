@@ -1,7 +1,10 @@
 {%- set m = load_data(path="data/matrix.json") -%}
-<h2 id="where-members-stand">Where each member stands</h2>
-<p><strong>{{ m.totals.bronze }} of {{ m.totals.present }}</strong> members meet every Bronze criterion today. Scored from each member's checkout on {{ m.generated }}; a check that cannot be read from the files (cargo-deny green in CI, a tested MSRV) is scored by presence.</p>
-<table class="quality"><thead><tr><th>Member</th>{% for k, v in m.bronze_criteria %}<th title="{{ v }}">{{ k }}</th>{% endfor %}<th>Bronze</th></tr></thead><tbody>
-{%- for s in m.members %}{% if s.quality %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ s.id }}">{{ s.id }}</a></td>{% for k, v in m.bronze_criteria %}<td>{% if s.quality.checks[k] %}✓{% else %}·{% endif %}</td>{% endfor %}<td>{% if s.quality.bronze %}<strong>Bronze</strong>{% else %}{{ s.quality.passed }}/8{% endif %}</td></tr>{% endif %}{% endfor %}
+{%- set de = lang == "de" -%}
+{%- if de %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif -%}
+{%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
+<h2 id="where-members-stand">{{ trans(key="h_quality", lang=lang) }}</h2>
+<p>{% if de %}<strong>{{ m.totals.bronze }} von {{ m.totals.present }}</strong> Mitgliedern erfüllen heute jedes Bronze-Kriterium. Bewertet aus dem Checkout jedes Mitglieds am {{ m.generated }}; was sich nicht aus den Dateien lesen lässt (cargo-deny grün in der CI, eine getestete MSRV), zählt bei Vorhandensein.{% else %}<strong>{{ m.totals.bronze }} of {{ m.totals.present }}</strong> members meet every Bronze criterion today. Scored from each member's checkout on {{ m.generated }}; a check that cannot be read from the files (cargo-deny green in CI, a tested MSRV) is scored by presence.{% endif %}</p>
+<table class="quality"><thead><tr><th>{{ trans(key="member", lang=lang) }}</th>{% for k, v in m.bronze_criteria %}<th title="{% if de %}{{ tx.bronze[k] | default(value=v) }}{% else %}{{ v }}{% endif %}">{{ k }}</th>{% endfor %}<th>Bronze</th></tr></thead><tbody>
+{%- for s in m.members %}{% if s.quality %}<tr><td><a href="{{ cat }}#{{ s.id }}">{{ s.id }}</a></td>{% for k, v in m.bronze_criteria %}<td>{% if s.quality.checks[k] %}✓{% else %}·{% endif %}</td>{% endfor %}<td>{% if s.quality.bronze %}<strong>Bronze</strong>{% else %}{{ s.quality.passed }}/8{% endif %}</td></tr>{% endif %}{% endfor %}
 </tbody></table>
-<p class="note">{% for k, v in m.bronze_criteria %}<b>{{ k }}</b> {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p class="note">{% for k, v in m.bronze_criteria %}<b>{{ k }}</b> {% if de %}{{ tx.bronze[k] | default(value=v) }}{% else %}{{ v }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>

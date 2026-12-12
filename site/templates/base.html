@@ -1,53 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+{%- set de = lang == "de" %}
+{%- set ltitle = config.title %}{% set ldesc = config.description %}
+{%- set home = get_url(path="@/_index.md", lang=lang) %}
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if page is defined and page.title %}
-  {%- set meta_title = page.title ~ " · " ~ config.title %}
-  {%- set meta_desc = page.description | default(value=config.description) %}
+  {%- set meta_title = page.title ~ " · " ~ ltitle %}
+  {%- set meta_desc = page.description | default(value=ldesc) %}
   {%- set meta_url = page.permalink %}
-{%- elif section is defined and section.relative_path != "_index.md" and section.title %}
-  {%- set meta_title = section.title ~ " · " ~ config.title %}
-  {%- set meta_desc = section.description | default(value=config.description) %}
+  {%- set tr = page.translations %}
+{%- elif section is defined and section.path != "/" and section.path != "/de/" and section.title %}
+  {%- set meta_title = section.title ~ " · " ~ ltitle %}
+  {%- set meta_desc = section.description | default(value=ldesc) %}
   {%- set meta_url = section.permalink %}
+  {%- set tr = section.translations %}
 {%- else %}
-  {%- set meta_title = config.title ~ " — " ~ config.extra.tagline %}
-  {%- set meta_desc = config.description %}
-  {%- set meta_url = config.base_url %}
+  {%- set meta_title = ltitle ~ " — " ~ trans(key="tagline", lang=lang) %}
+  {%- set meta_desc = ldesc %}
+  {%- set meta_url = home %}
+  {%- set tr = section.translations | default(value=[]) %}
 {%- endif %}
 <title>{{ meta_title }}</title>
 <meta name="description" content="{{ meta_desc }}">
 <link rel="canonical" href="{{ meta_url }}">
+{%- for t in tr %}
+<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}">
+{%- if t.lang == "en" %}<link rel="alternate" hreflang="x-default" href="{{ t.permalink }}">{% endif %}
+{%- endfor %}
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="{{ config.title }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page is defined and page.title %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="{% if de %}de_DE{% else %}en_GB{% endif %}">
+<meta property="og:locale:alternate" content="{% if de %}en_GB{% else %}de_DE{% endif %}">
 <meta property="og:title" content="{{ meta_title }}">
 <meta property="og:description" content="{{ meta_desc }}">
 <meta property="og:url" content="{{ meta_url }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ get_url(path='og-' ~ lang ~ '.jpg') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ ltitle }}: {{ trans(key='tagline', lang=lang) }}">
+<meta name="twitter:card" content="summary_large_image">
 {%- if page is defined and page.title %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | json_encode() | safe }},"description":{{ meta_desc | json_encode() | safe }},"url":{{ meta_url | json_encode() | safe }},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }}}}</script>
-{%- elif section is defined and section.relative_path == "_index.md" %}
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }},"description":{{ config.description | json_encode() | safe }},"inLanguage":"en"},{"@type":"SoftwareSourceCode","name":{{ config.title | json_encode() | safe }},"description":{{ config.description | json_encode() | safe }},"codeRepository":{{ config.extra.repository | json_encode() | safe }},"programmingLanguage":"Rust","license":["https://opensource.org/licenses/MIT","https://opensource.org/licenses/Apache-2.0"]}]}</script>
+{%- set docs_sec = get_section(path="docs/_index.md", lang=lang, metadata_only=true) %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":{{ page.title | json_encode() | safe }},"description":{{ meta_desc | json_encode() | safe }},"url":{{ meta_url | json_encode() | safe }},"inLanguage":"{{ lang }}",{% if page.updated %}"dateModified":"{{ page.updated }}",{% endif %}"author":{"@type":"Person","name":"hupe1980","url":"https://github.com/hupe1980"},"isPartOf":{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ home | json_encode() | safe }}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ ltitle | json_encode() | safe }},"item":{{ home | json_encode() | safe }}},{"@type":"ListItem","position":2,"name":{{ docs_sec.title | json_encode() | safe }},"item":{{ docs_sec.permalink | json_encode() | safe }}},{"@type":"ListItem","position":3,"name":{{ page.title | json_encode() | safe }},"item":{{ meta_url | json_encode() | safe }}}]}]}</script>
 {%- endif %}
+{% block head %}{% endblock %}
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ trans(key="skip", lang=lang) }}</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="{{ config.base_url }}/">
+    <a class="brand" href="{{ home }}">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="1,21.5 16,29 16,32 1,24.5" fill="#6d4bd1"/><polygon points="16,29 31,21.5 31,24.5 16,32" fill="#553aa8"/><polygon points="16,14 31,21.5 16,29 1,21.5" fill="#a78bfa"/><polygon points="1,15 16,22.5 16,25.5 1,18" fill="#14897f"/><polygon points="16,22.5 31,15 31,18 16,25.5" fill="#0e6a62"/><polygon points="16,7.5 31,15 16,22.5 1,15" fill="#3cc9bb"/><polygon points="1,8.5 16,16 16,19 1,11.5" fill="#d0661c"/><polygon points="16,16 31,8.5 31,11.5 16,19" fill="#a94f12"/><polygon points="16,1 31,8.5 16,16 1,8.5" fill="#f6a25b"/></svg>
       <span>Open Utility Stack</span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="{{ get_url(path='@/docs/_index.md') }}">Docs</a>
-      <a href="{{ get_url(path='@/docs/platforms.md') }}">Platforms</a>
-      <a href="{{ get_url(path='@/docs/catalogue.md') }}">Catalogue</a>
-      <a href="{{ get_url(path='@/docs/contracts.md') }}">Contracts</a>
-      <a href="{{ get_url(path='@/docs/roadmap.md') }}">Roadmap</a>
+    <nav class="nav" aria-label="{% if de %}Hauptnavigation{% else %}Primary{% endif %}">
+      <a href="{{ get_url(path='@/docs/_index.md', lang=lang) }}">{{ trans(key="nav_docs", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/platforms.md', lang=lang) }}">{{ trans(key="nav_platforms", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/catalogue.md', lang=lang) }}">{{ trans(key="nav_catalogue", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/contracts.md', lang=lang) }}">{{ trans(key="nav_contracts", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/roadmap.md', lang=lang) }}">{{ trans(key="nav_roadmap", lang=lang) }}</a>
+      {%- for t in tr %}{% if t.lang != lang %}
+      <a class="lang" href="{{ t.permalink }}" hreflang="{{ t.lang }}" lang="{{ t.lang }}" title="{{ trans(key='other_lang', lang=lang) }}">{{ t.lang | upper }}</a>
+      {%- endif %}{% endfor %}
       <a href="{{ config.extra.repository }}" class="gh">GitHub</a>
     </nav>
   </div>
@@ -59,16 +80,17 @@
   <div class="wrap foot-inner">
     <div>
       <strong>Open Utility Stack</strong><br>
-      <span class="muted">Energy · E-mobility · Telco. Open source, MIT OR Apache-2.0.</span>
+      <span class="muted">{{ trans(key="foot_sectors", lang=lang) }}</span>
     </div>
     <div class="foot-links">
-      <a href="{{ get_url(path='@/docs/introduction.md') }}">Introduction</a>
-      <a href="{{ get_url(path='@/docs/background.md') }}">Background</a>
-      <a href="{{ get_url(path='@/docs/architecture.md') }}">Architecture</a>
-      <a href="{{ get_url(path='@/docs/matrix.md') }}">Version matrix</a>
-      <a href="{{ get_url(path='@/docs/glossary.md') }}">Glossary</a>
+      <a href="{{ get_url(path='@/docs/introduction.md', lang=lang) }}">{{ trans(key="foot_intro", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/background.md', lang=lang) }}">{{ trans(key="foot_background", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/architecture.md', lang=lang) }}">{{ trans(key="foot_architecture", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/matrix.md', lang=lang) }}">{{ trans(key="foot_matrix", lang=lang) }}</a>
+      <a href="{{ get_url(path='@/docs/glossary.md', lang=lang) }}">{{ trans(key="foot_glossary", lang=lang) }}</a>
+      {%- for t in tr %}{% if t.lang != lang %}<a href="{{ t.permalink }}" hreflang="{{ t.lang }}" lang="{{ t.lang }}">{{ trans(key="other_lang", lang=lang) }}</a>{% endif %}{% endfor %}
     </div>
-    <p class="muted small">Independent open-source work. Not affiliated with or endorsed by any standards body, regulator or vendor named on this site. Regulatory summaries are orientation, not legal advice.</p>
+    <p class="muted small">{{ trans(key="foot_disclaimer", lang=lang) }}</p>
   </div>
 </footer>
 </body>

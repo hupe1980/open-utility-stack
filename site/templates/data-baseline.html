@@ -1,10 +1,13 @@
 {%- set m = load_data(path="data/matrix.json") -%}
-<p>Third-party versions every member shares: {% for k, v in m.baseline.versions %}<code>{{ k }} {{ v }}</code>{% if not loop.last %} · {% endif %}{% endfor %}. {% if m.baseline.enforce %}<code>just check</code> enforces them.{% else %}Reported, not yet enforced: the values wait for confirmation.{% endif %}</p>
+{%- set de = lang == "de" -%}
+{%- if de %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif -%}
+{%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
+<p>{% if de %}Fremdversionen, die alle Mitglieder teilen:{% else %}Third-party versions every member shares:{% endif %} {% for k, v in m.baseline.versions %}<code>{{ k }} {{ v }}</code>{% if not loop.last %} · {% endif %}{% endfor %}. {% if m.baseline.enforce %}{% if de %}<code>just check</code> erzwingt sie.{% else %}<code>just check</code> enforces them.{% endif %}{% else %}{% if de %}Gemeldet, noch nicht erzwungen.{% else %}Reported, not yet enforced.{% endif %}{% endif %}</p>
 {%- if m.baseline.off | length == 0 %}
-<p class="ok">Every member is on the baseline.</p>
+<p class="ok">{% if de %}Jedes Mitglied ist auf der Basis.{% else %}Every member is on the baseline.{% endif %}</p>
 {%- else %}
-<p class="warn"><strong>{{ m.baseline.off | length }} requirements off the baseline.</strong></p>
-<table><thead><tr><th>Member</th><th>Crate</th><th>Requires</th><th>Baseline</th></tr></thead><tbody>
-{%- for o in m.baseline.off %}<tr><td><a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ o.member }}">{{ o.member }}</a></td><td>{{ o.crate }}</td><td><code>{{ o.req }}</code></td><td><code>{{ o.baseline }}</code></td></tr>{% endfor %}
+<p class="warn"><strong>{% if de %}{{ m.baseline.off | length }} Anforderungen weichen von der Basis ab.{% else %}{{ m.baseline.off | length }} requirements off the baseline.{% endif %}</strong></p>
+<table><thead><tr><th>{{ trans(key="member", lang=lang) }}</th><th>{{ trans(key="crate", lang=lang) }}</th><th>{{ trans(key="requires", lang=lang) }}</th><th>{{ trans(key="baseline", lang=lang) }}</th></tr></thead><tbody>
+{%- for o in m.baseline.off %}<tr><td><a href="{{ cat }}#{{ o.member }}">{{ o.member }}</a></td><td>{{ o.crate }}</td><td><code>{{ o.req }}</code></td><td><code>{{ o.baseline }}</code></td></tr>{% endfor %}
 </tbody></table>
 {%- endif %}

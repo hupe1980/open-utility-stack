@@ -1,15 +1,20 @@
 {%- set m = load_data(path="data/matrix.json") -%}
+{%- set de = lang == "de" -%}
+{%- if de %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif -%}
+{%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
 {%- for l in m.layers %}
-<h2 id="layer-{{ l.id }}">{{ l.name }}</h2>
-<p>{{ l.blurb }}</p>
+{%- if de %}{% set lname = tx.layers[l.id].name | default(value=l.name) %}{% set lblurb = tx.layers[l.id].blurb | default(value=l.blurb) %}{% else %}{% set lname = l.name %}{% set lblurb = l.blurb %}{% endif %}
+<h2 id="layer-{{ l.id }}">{{ lname }}</h2>
+<p>{{ lblurb }}</p>
 <div class="cat">
 {%- for p in m.members %}{% if p.layer == l.id %}
+  {%- if de %}{% set role = tx.roles[p.id] | default(value=p.role) %}{% else %}{% set role = p.role %}{% endif %}
   <article class="cat-item {{ p.domain }}" id="{{ p.id }}">
-    <header><h3>{{ p.name }}</h3><span class="badge {{ p.status }}">{{ p.status }}</span><span class="ver">{% if p.unreleased %}coming soon{% else %}v{{ p.version }}{% endif %}</span></header>
-    <p>{{ p.role }}</p>
+    <header><h3>{{ p.name }}</h3><span class="badge {{ p.status }}">{{ trans(key="st_" ~ p.status, lang=lang) }}</span><span class="ver">{% if p.unreleased %}{{ trans(key="coming_soon", lang=lang) }}{% else %}v{{ p.version }}{% endif %}</span></header>
+    <p>{{ role }}</p>
     {% if p.standards %}<p class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</p>{% endif %}
-    <p class="meta">crate <code>{{ p.crate }}</code> · {{ p.tests }} tests · {{ p.commits }} commits · last change {{ p.last }}</p>
-    <p class="links"><a href="{{ p.docs }}">Docs</a> <a href="{{ p.repo }}">Source</a>{% if p.deps %} · uses {% for d, v in p.deps %}<a href="#{{ d }}">{{ d }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+    <p class="meta">{{ trans(key="crate", lang=lang) }} <code>{{ p.crate }}</code> · {{ p.tests }} {{ trans(key="tests", lang=lang) }} · {{ p.commits }} {{ trans(key="commits", lang=lang) }} · {{ trans(key="last_change", lang=lang) }} {{ p.last }}</p>
+    <p class="links"><a href="{{ p.docs }}">{{ trans(key="nav_docs", lang=lang) }}</a> <a href="{{ p.repo }}">{{ trans(key="source", lang=lang) }}</a>{% if p.deps %} · {{ trans(key="uses", lang=lang) }} {% for d, v in p.deps %}<a href="#{{ d }}">{{ d }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
   </article>
 {%- endif %}{% endfor %}
 </div>

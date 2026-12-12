@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% block body_class %}docs{% endblock %}
 {% block content %}
+{%- set docs_url = get_url(path='@/docs/_index.md', lang=lang) %}
 <div class="wrap docs-grid">
   {% include "docs-nav.html" %}
   <article class="prose">
-    <p class="crumb"><a href="{{ get_url(path='@/docs/_index.md') }}">Docs</a> / {{ page.extra.group }}</p>
+    <p class="crumb"><a href="{{ docs_url }}">{{ trans(key="nav_docs", lang=lang) }}</a> / {{ trans(key="group_" ~ page.extra.group, lang=lang) }}</p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
     {% if page.toc and page.extra.toc | default(value=true) %}
-    <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul>
+    <nav class="toc" aria-label="{{ trans(key='on_this_page', lang=lang) }}"><strong>{{ trans(key="on_this_page", lang=lang) }}</strong><ul>
       {% for h in page.toc %}<li><a href="{{ h.permalink | safe }}">{{ h.title }}</a></li>{% endfor %}
     </ul></nav>
     {% endif %}
@@ -19,14 +20,17 @@
     {%- elif block == "calendar" %}{% include "data-calendar.html" %}
     {%- elif block == "quality" %}{% include "data-quality.html" %}
     {%- elif block == "contracts" %}{% include "data-contracts.html" %}
-    {%- elif block == "matrix" %}<h2 id="drift">Drift</h2>{% include "data-drift.html" %}<h2 id="g9">Sideways dependencies</h2>{% include "data-g9.html" %}<h2 id="baseline">Shared third-party versions</h2>{% include "data-baseline.html" %}<h2 id="all-members">All members</h2>{% include "data-versions.html" %}
+    {%- elif block == "matrix" %}<h2 id="drift">{{ trans(key="h_drift", lang=lang) }}</h2>{% include "data-drift.html" %}<h2 id="g9">{{ trans(key="h_g9", lang=lang) }}</h2>{% include "data-g9.html" %}<h2 id="baseline">{{ trans(key="h_baseline", lang=lang) }}</h2>{% include "data-baseline.html" %}<h2 id="all-members">{{ trans(key="h_members", lang=lang) }}</h2>{% include "data-versions.html" %}
     {%- elif block == "platforms" %}
       {%- set m = load_data(path="data/matrix.json") %}
       {%- for p in m.members %}{% if p.kind == "platform" %}
       <h2 id="{{ p.id }}">{{ p.name }}</h2>
       {% include "data-platform.html" %}
+      {%- set shot = config.extra.shots[p.id] | default(value="") %}
+      {%- if shot %}{% set alt = trans(key="shot_" ~ p.id, lang=lang) %}{% set eager = false %}{% include "shot.html" %}{% endif %}
       {{ page.extra.prose[p.id] | default(value="") | markdown | safe }}
       {%- endif %}{% endfor %}
+      <p class="note">{{ trans(key="invented_data", lang=lang) }}</p>
     {%- endif %}
     <nav class="pager">
       {% if page.lower %}<a href="{{ page.lower.permalink }}">← {{ page.lower.title }}</a>{% else %}<span></span>{% endif %}

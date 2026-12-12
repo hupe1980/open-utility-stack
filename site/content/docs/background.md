@@ -1,11 +1,17 @@
 +++
 title = "Why utilities need a new stack"
-description = "The energy transition turned a slow, annual-reading business into a real-time, regulated, multi-sided market. The software has not caught up."
+description = "Why German utilities need new software: liberalisation, decentralisation and new laws turned annual meter reading into a regulated real-time market."
 weight = 10
+updated = 2026-12-12
 [extra]
 group = "Background"
 short = "Why a new stack"
 +++
+
+Utility software was built for reading a meter once a year and sending one invoice.
+Liberalisation, decentralised generation and a steady stream of new laws have turned
+that business into a regulated, real-time market with many roles. This page explains
+what changed and which requirements follow for the software.
 
 ## From annual readings to quarter hours
 
@@ -15,7 +21,7 @@ large plants through the transmission grid to passive consumers. The software ma
 monolithic billing systems, batch jobs, and integrations built once and left alone for
 a decade.
 
-Three changes ended that world.
+Three changes ended that model.
 
 **Liberalisation (from 1998 in Germany).** One company became several roles.
 EU unbundling separated the *supplier* (Lieferant), who sells energy, from the *grid
@@ -64,11 +70,10 @@ The BDEW publishes new *format versions* (Formatversionen) for market communicat
 every April and October. A format version is a coordinated set of EDIFACT message
 guides, application handbooks and code lists. On top come BNetzA decisions
 (*Festlegungen*) on processes, balancing (MaBiS), Redispatch, e-mobility and energy
-sharing; the switch to AS4 transport (binding profile 1.2 from 1 October 2026); and
-API web services next to EDIFACT for market-location identification and device
-control only (notice no. 58). Each release is a project for every
-market participant, and today every vendor implements the same tables
-independently.
+sharing; AS4 as transport (BDEW profile 1.2, binding since 1 October 2026); and
+API web services next to EDIFACT, for market-location identification and device
+control only (notice no. 58). Each release is a project for every market participant,
+and every vendor implements the same tables independently.
 
 ### 2 · Flexibility becomes the business
 
@@ -81,8 +86,8 @@ live in three separate system worlds.
 
 ### 3 · Software must be accountable
 
-The EU Cyber Resilience Act requires manufacturers to handle vulnerabilities and report
-exploited ones from September 2026, with full obligations from December 2027. NIS2 and
+The EU Cyber Resilience Act requires manufacturers to handle vulnerabilities and, since
+September 2026, to report exploited ones; its full obligations apply from December 2027. NIS2 and
 the German KRITIS rules extend security duties across the energy sector.
 Eichrecht (MessEG/MessEV) requires that a driver can verify every kilowatt-hour they
 pay for. GoBD requires immutable books. B2B e-invoicing becomes mandatory between
@@ -96,9 +101,9 @@ preparing these cases. Regulators and auditors will not accept "the model decide
 The workable pattern is an assistant that *proposes* inside a governed, replayable
 runtime, and a person who *decides*.
 
-## What a next-generation stack must do
+## What utility software must do
 
-From these forces follow the requirements the stack is built on:
+From these forces follow the six requirements the stack is built on:
 
 1. **Composable, not monolithic.** A utility must be able to adopt one part, such as the
    market communication engine, §14a control or the charging back office, next to its

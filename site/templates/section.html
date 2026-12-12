@@ -6,9 +6,8 @@
   <article class="prose">
     <h1>{{ section.title }}</h1>
     {{ section.content | safe }}
-    {%- set groups = ["Start", "Background", "The stack", "Direction"] %}
-    {%- for g in groups %}
-    <h2>{{ g }}</h2>
+    {%- for g in ["Start", "Background", "The stack", "Direction"] %}
+    <h2>{{ trans(key="group_" ~ g, lang=lang) }}</h2>
     <div class="doc-cards">
     {%- for p in section.pages %}{% if p.extra.group == g %}
       <a class="doc-card" href="{{ p.permalink }}"><strong>{{ p.title }}</strong><span>{{ p.description }}</span></a>

@@ -1,0 +1,7 @@
+{#- expects p.id, shot ("light" or "dark"), alt, eager -#}
+<figure class="shot">
+  <picture>
+    {%- if shot == "dark" %}<source media="(prefers-color-scheme: dark)" srcset="{{ get_url(path='shots/' ~ p.id ~ '-dark.webp') }}">{% endif %}
+    <img src="{{ get_url(path='shots/' ~ p.id ~ '-light.webp') }}" alt="{{ alt }}" width="1600" height="1000" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  </picture>
+</figure>

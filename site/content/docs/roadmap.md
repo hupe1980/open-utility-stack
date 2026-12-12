@@ -2,15 +2,17 @@
 title = "Roadmap"
 description = "The 2027 roadmap of Open Utility Stack: five steps from a supplier switch run end to end to the § 14a control chain, each with a public, repeatable proof."
 weight = 30
+updated = 2026-12-12
 [extra]
 group = "Direction"
 data = "calendar"
 +++
 
-## 2027, one step at a time
+In 2027 the platforms, each built and tested on its own, run business processes
+together, and AI and data are added where they help someone at work. The roadmap has
+five steps; each is done when its run is public and anyone can repeat it.
 
-The platforms are built and tested on their own. In 2027 they run processes together, and AI and data are added
-where they help someone at work. Each step is done when its run is public and anyone can repeat it.
+## The 2027 steps
 
 | Window | Step | Done when |
 |---|---|---|
@@ -24,4 +26,4 @@ Every demo uses invented people and places. AI proposes; a person decides.
 [Journey definition](https://github.com/hupe1980/open-utility-stack/blob/main/journeys/supplier-switch.toml) ·
 [Musterstadt](https://github.com/hupe1980/musterstadt)
 
-## The regulatory calendar behind the trains
+## Which regulatory dates does the stack follow?

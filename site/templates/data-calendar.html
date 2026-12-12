@@ -1,7 +1,10 @@
 {%- set m = load_data(path="data/matrix.json") -%}
+{%- set de = lang == "de" -%}
+{%- if de %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif -%}
+{%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
 <ul class="timeline">
 {%- for e in m.calendar %}
-<li><b>{% if e.since %}since {% endif %}{{ e.date }}</b>{{ e.event }}{% if e.members | length > 0 %}<span class="who">{% for id in e.members %}<a href="{{ get_url(path='@/docs/catalogue.md') }}#{{ id }}">{{ id }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}</li>
+<li><b>{% if e.since %}{{ trans(key="since", lang=lang) }} {% endif %}{{ e.date }}</b>{% if de %}{{ tx.calendar[e.event] | default(value=e.event) }}{% else %}{{ e.event }}{% endif %}{% if e.members | length > 0 %}<span class="who">{% for id in e.members %}<a href="{{ cat }}#{{ id }}">{{ id }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}</li>
 {%- endfor %}
 </ul>
-<p class="note">Generated from the umbrella's <code>calendar.toml</code> on {{ m.generated }}; <code>just check</code> refuses a past date not marked "since". Dates are orientation only: check them against the BNetzA, BDEW and EU originals before relying on them.</p>
+<p class="note">{% if de %}Erzeugt aus der <code>calendar.toml</code> des Dach-Repositorys am {{ m.generated }}; <code>just check</code> lehnt ein vergangenes Datum ab, das nicht als „seit“ markiert ist. Die Daten dienen der Orientierung: Prüfen Sie sie an den Originalen von BNetzA, BDEW und EU, bevor Sie sich darauf verlassen.{% else %}Generated from the umbrella's <code>calendar.toml</code> on {{ m.generated }}; <code>just check</code> refuses a past date not marked "since". Dates are orientation only: check them against the BNetzA, BDEW and EU originals before relying on them.{% endif %}</p>

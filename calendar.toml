@@ -4,9 +4,7 @@
 #   - a row whose date has passed and that is not marked `since = true` (the stack
 #     must notice when a date arrives, and say what happened);
 #   - a member id that is not in stack.toml.
-# `date` is YYYY-MM-DD, YYYY-MM or "open". `members` are stack.toml ids; `refs` are
-# journeys, roadmap items or architecture sections (J2, M9, A8, E9). They point into the
-# private concepts/ and are never rendered on the site.
+# `date` is YYYY-MM-DD, YYYY-MM or "open". `members` are stack.toml ids.
 #
 # Check every date against the BNetzA, BDEW or EU original before relying on it.
 
@@ -39,14 +37,12 @@ date = "2025-06-06"
 since = true
 event = "24-hour supplier switch, electricity (gas: no date; GeLi Gas 2.0 since 2026-04-01 has none)"
 members = ["mako"]
-refs = ["J2"]
 
 [[event]]
 date = "2025-12-06"
 since = true
 event = "NIS2UmsuCG: Stadtwerke are „wichtige“ entities from 50 staff, with a 24-hour first incident report"
 members = []
-refs = ["every platform a Stadtwerk runs"]
 
 [[event]]
 date = "2026-03-17"
@@ -59,7 +55,6 @@ date = "2026-06-01"
 since = true
 event = "§ 42c energy sharing within a balancing area; Dienstleistungsmodell per Mitteilung 73 (2026-07-07)"
 members = ["mako"]
-refs = ["J3"]
 
 [[event]]
 date = "2026-07-01"
@@ -72,21 +67,18 @@ date = "2026-07-29"
 since = true
 event = "Gebäudemodernisierungsgesetz (BGBl. 2026 I Nr. 226) replaces the GEG's 65 % renewable-heating rule, gas and oil heating climate-neutral by 2045; Art. 1 in force, further articles on 2027-01-01, 2028-01-01 and 2030-01-01"
 members = ["esales"]
-refs = ["J10"]
 
 [[event]]
 date = "2026-07-27"
 since = true
 event = "AI Act amended by the Digital Omnibus, Regulation (EU) 2026/1744"
 members = []
-refs = ["A8"]
 
 [[event]]
 date = "2026-08-02"
 since = true
 event = "AI Act Art. 50 transparency for every customer-facing agent"
 members = []
-refs = ["A7"]
 
 [[event]]
 date = "2026-09-11"
@@ -99,7 +91,6 @@ date = "2026-10-01"
 since = true
 event = "§ 13k EnWG (Nutzen statt Abregeln): daily TSO tenders in relief regions"
 members = ["flexpool"]
-refs = ["J10"]
 
 [[event]]
 date = "2026-10-01"
@@ -112,7 +103,6 @@ date = "2026-10-01"
 since = true
 event = "MiSpeL decided (BNetzA 618-25-02); before 2027-09-30 only with the grid and metering operators' consent; the Pauschaloption waits for state-aid clearance"
 members = ["ems", "emob", "mako"]
-refs = ["J1", "J9"]
 
 [[event]]
 date = "2026-12"
@@ -130,7 +120,6 @@ date = "2026-12-02"
 since = true
 event = "AI Act Art. 50(2): generative systems placed on the market before 2026-08-02 mark their output machine-readably from today (the digital omnibus kept this date)"
 members = []
-refs = ["A7"]
 
 [[event]]
 date = "2026-12-09"
@@ -148,13 +137,11 @@ members = ["mako", "flexpool"]
 date = "2026-12-31"
 event = "EU supplier-switching reference model (Implementing Regulation (EU) 2026/855, Art. 3): electricity retailers apply its process steps, information objects and roles"
 members = ["mako", "esales"]
-refs = ["J1"]
 
 [[event]]
 date = "2026-12-31"
 event = "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV § 5 Abs. 3, the landlord, unless technically impossible or unreasonably costly); monthly consumption information from 2027"
 members = ["mbus-kit", "meterstore", "nameplate"]
-refs = ["J10"]
 
 [[event]]
 date = "2026-12-31"
@@ -190,7 +177,6 @@ members = ["mastr", "mako"]
 date = "2027-04-01"
 event = "Prozessbeschreibung Fahrplananmeldung v4.7 (BK6-18-061, Mitteilung 17): schedules to the TSOs in the ENTSO-E Scheduling System format"
 members = ["mako", "flexpool"]
-refs = ["FX6"]
 
 [[event]]
 date = "2027-09-30"
@@ -201,13 +187,17 @@ members = ["ems", "emob", "mako"]
 date = "2027-10-01"
 event = "Regelungen zum sicheren Austausch im Fahrplanprozess v2.4 (BK6-18-061, Mitteilung 17)"
 members = ["mako", "flexpool", "asx"]
-refs = ["FX6"]
+
+[[event]]
+date = "2027-10-01"
+# https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202602692
+event = "EN 16931-1:2026 (Implementing Decision (EU) 2026/2692): public buyers accept it beside the 2017 edition until 2028-09-30; the old reference ends on 2028-10-01"
+members = ["en16931", "konto", "esales"]
 
 [[event]]
 date = "2027-12-02"
 event = "AI Act Annex III high-risk obligations, including safety components in electricity, gas, heat and water supply"
 members = []
-refs = ["A8"]
 
 [[event]]
 date = "2027-12-11"
@@ -228,7 +218,6 @@ members = ["mako"]
 date = "2028-06-30"
 event = "Municipal heat plans due for towns up to 100,000 inhabitants (large cities: 2026-06-30)"
 members = ["mako"]
-refs = ["J10"]
 
 [[event]]
 date = "2028-08-02"
@@ -244,7 +233,6 @@ members = ["metering", "billing"]
 date = "open"
 event = "Wärmenetzpaket: AVBFernwärmeV and FFVAV merge into a Wärmenetzgesetz with a price transparency platform; cabinet outline 2026-08-26, no draft bill yet"
 members = ["mako", "konto"]
-refs = ["J10"]
 
 [[event]]
 date = "open"
@@ -255,7 +243,6 @@ members = ["asx", "mako"]
 date = "open"
 event = "EU Network Code on Demand Response: comitology pending, then 12 months for national terms; § 14c EnWG stays suspended until BNetzA sets specifications"
 members = ["fms", "flexpool", "uftp", "flexibility"]
-refs = ["E9"]
 
 [[event]]
 date = "open"
@@ -328,4 +315,14 @@ members = []
 date = "2031-12-31"
 event = "Remote-readable heat cost allocators and meters installed before 2022-12-01 must be interoperable and connectable to a smart-meter gateway after this date (HeizkostenV § 5 Abs. 4)"
 members = ["mbus-kit", "nameplate"]
-refs = ["J10"]
+
+[[event]]
+date = "2027-06-30"
+# https://www.zfk.de/digitalisierung/it/netzagentur-smart-meter-messstellenbetreiber-zwangsgelder (2026-11-16)
+event = "Default metering operators fined by the BNetzA in November 2026 for missed smart-meter quotas (about 72, € 1.4 M) must close the gap, or the fines rise fivefold"
+members = ["imsys"]
+
+[[event]]
+date = "2027-10-01"
+event = "EEG and grid-connection package: the second batch of changes takes effect (as passed by the Bundestag on 2026-12-10; subject to promulgation)"
+members = ["eeg"]

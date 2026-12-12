@@ -1,11 +1,10 @@
-{%- set docs = get_section(path="docs/_index.md") -%}
-<aside class="side" aria-label="Documentation">
+{%- set docs = get_section(path="docs/_index.md", lang=lang) -%}
+<aside class="side" aria-label="{{ trans(key='documentation', lang=lang) }}">
  <details class="side-menu" open>
-  <summary>Docs menu{% if page %}<span>{{ page.extra.short | default(value=page.title) }}</span>{% endif %}</summary>
-  <a class="side-home{% if current_path == docs.path %} on{% endif %}" href="{{ docs.permalink }}">Documentation</a>
-  {%- set groups = ["Start", "Background", "The stack", "Direction"] %}
-  {%- for g in groups %}
-  <p class="side-group">{{ g }}</p>
+  <summary>{{ trans(key="docs_menu", lang=lang) }}{% if page %}<span>{{ page.extra.short | default(value=page.title) }}</span>{% endif %}</summary>
+  <a class="side-home{% if current_path == docs.path %} on{% endif %}" href="{{ docs.permalink }}">{{ trans(key="documentation", lang=lang) }}</a>
+  {%- for g in ["Start", "Background", "The stack", "Direction"] %}
+  <p class="side-group">{{ trans(key="group_" ~ g, lang=lang) }}</p>
   <ul>
   {%- for p in docs.pages %}{% if p.extra.group == g %}
     <li><a href="{{ p.permalink }}"{% if current_path == p.path %} class="on" aria-current="page"{% endif %}>{{ p.extra.short | default(value=p.title) }}</a></li>

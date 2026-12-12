@@ -86,7 +86,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; }
 .foot-links a { color: var(--ink-2); }
 .foot p.small { grid-column: 1 / -1; margin: 0; }
 .brand span { white-space: nowrap; }
-@media (max-width: 760px) { .foot-inner { grid-template-columns: 1fr; } .nav { flex-wrap: nowrap; gap: .9rem; } .nav a:not(.gh):not(:first-child) { display: none; } }
+@media (max-width: 760px) { .foot-inner { grid-template-columns: 1fr; } .nav { flex-wrap: nowrap; gap: .9rem; } .nav a:not(.gh):not(.lang):not(:first-child) { display: none; } }
 
 /* ── landing ─────────────────────────────────────────────────────── */
 section { padding: 4.5rem 0; }
@@ -181,13 +181,6 @@ section { padding: 4.5rem 0; }
 .flow li small { display: block; font: 400 .76rem var(--font); color: var(--muted); }
 
 /* compare / horizons */
-.compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-@media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
-.compare .col { padding: 1.4rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
-.compare h3 { margin: 0; font-size: 1.5rem; }
-.compare .who { margin: .1rem 0 .7rem; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
-.compare p:last-child { margin: 0; color: var(--ink-2); }
-.compare .ours { border: 2px solid var(--accent); }
 .horizons { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 @media (max-width: 900px) { .horizons { grid-template-columns: 1fr 1fr; } }
 .horizons li { padding: 1.2rem 1.2rem 1rem 0; border-top: 3px solid var(--line); margin-right: 1rem; }
@@ -356,3 +349,38 @@ button.copy:hover { border-color: var(--accent); color: var(--accent); }
 button.copy.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .contracts.common { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 760px) { .contracts.common { grid-template-columns: 1fr; } }
+
+/* screenshots */
+.shot { margin: 1.25rem 0 1.5rem; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
+.screens { padding-bottom: 1rem; }
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 520px); gap: 1.25rem; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding: .25rem .25rem 1.25rem; margin: 0 -.25rem 1rem; scrollbar-width: thin; }
+.gallery-item { scroll-snap-align: start; display: flex; flex-direction: column; gap: .6rem; text-decoration: none; color: var(--ink); }
+.gallery-item .shot { margin: 0; }
+.gallery-item .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: transform .2s ease, box-shadow .2s ease; }
+.gallery-item:hover .shot img, .gallery-item:focus-visible .shot img { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 18px 36px -18px rgb(0 0 0 / .35); }
+.gallery-cap { font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+.gallery-cap strong { color: var(--ink); margin-right: .25rem; }
+.gallery-item.energy .gallery-cap strong { color: var(--energy); }
+.gallery-item.emobility .gallery-cap strong { color: var(--emobility); }
+.gallery-item.telco .gallery-cap strong { color: var(--telco); }
+.gallery-item.shared .gallery-cap strong { color: var(--market); }
+@media (prefers-reduced-motion: reduce) { .gallery-item .shot img { transition: none; } }
+
+/* adopt */
+.card.adopt { display: flex; flex-direction: column; }
+.card.adopt .num { font: 700 .8rem var(--mono); color: var(--accent); }
+.card .more { margin-top: auto; padding-top: .8rem; }
+
+/* faq */
+.faq { display: grid; gap: .6rem; max-width: 860px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.15rem; }
+.faq summary { cursor: pointer; font-weight: 620; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: .6rem 0 0; color: var(--ink-2); }
+
+/* language switch */
+.nav a.lang { font: 600 .78rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: .1rem .4rem; }

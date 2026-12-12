@@ -11,15 +11,22 @@
   📚 <a href="https://hupe1980.github.io/open-utility-stack/docs/">Docs</a> ·
   📜 <a href="https://hupe1980.github.io/open-utility-stack/docs/contracts/">Contracts</a> ·
   🗺️ <a href="https://hupe1980.github.io/open-utility-stack/docs/roadmap/">Roadmap</a> ·
+  🇩🇪 <a href="https://hupe1980.github.io/open-utility-stack/de/">Deutsch</a> ·
   🤖 <a href="https://hupe1980.github.io/open-utility-stack/llms.txt">llms.txt</a>
 </p>
 
 > 🧪 **Experimental.** Every member is pre-1.0 and none runs in production yet. APIs and
 > contracts can change. Test with your counterparties before production use.
 
-Twelve platforms run what a European Stadtwerk does across **energy, e-mobility and
+Fourteen platforms run what a European Stadtwerk does across **energy, e-mobility and
 telco**. They are built from standalone Rust protocol and library crates, each useful
-without any platform, and meet only through published contracts.
+without any platform, and meet only through published contracts. A utility adopts one
+piece at a time next to the systems it runs; a startup builds a new product on tested
+market communication, device protocols and exact billing instead of writing them first.
+
+<a href="https://hupe1980.github.io/open-utility-stack/docs/platforms/"><picture><source media="(prefers-color-scheme: dark)" srcset="site/static/shots/mako-dark.webp"><img src="site/static/shots/mako-light.webp" alt="mako Desk: an approval with its deadline, the assistant's proposed answer code and the button that sends the market message"></picture></a>
+
+<sub>The mako Desk on invented data. Every platform ships its own desk or portal: see the <a href="https://hupe1980.github.io/open-utility-stack/#screens">screens on the website</a>.</sub>
 
 ## 🧩 The platforms
 
@@ -31,12 +38,14 @@ without any platform, and meet only through published contracts.
 | ⚡ | [fms](https://github.com/hupe1980/fms) | DSO flexibility management for the low-voltage grid |
 | ⚡ | [flexpool](https://github.com/hupe1980/flexpool) | Virtual power plant for wholesale, balancing and Redispatch |
 | ⚡ | [quartier](https://github.com/hupe1980/quartier) | The rented building: Betriebskostenabrechnung, tenant portal, tenant PV · 🚧 *coming soon* |
+| ⚡ | [gridplan](https://github.com/hupe1980/gridplan) | Low-voltage grid planning: until when a street's grid holds, and the cheapest fix that lasts |
 | 🔌 | [emob](https://github.com/hupe1980/emob) | CPO and eMSP back office with Eichrecht and roaming |
 | 📡 | [telco](https://github.com/hupe1980/telco) | Fibre and telco billing |
 | 🤝 | [esales](https://github.com/hupe1980/esales) | Sales, CRM, checkout and partner commission · 🚧 *coming soon* |
 | 🤝 | [fieldlink](https://github.com/hupe1980/fieldlink) | Contracted field work: visits, evidence, acceptance, statements |
 | 🤝 | [konto](https://github.com/hupe1980/konto) | One customer account for every sector: ledger, payments, dunning, one bill |
 | 🤝 | [nameplate](https://github.com/hupe1980/nameplate) | The installed base: devices, where they are installed, Eichfrist and due dates |
+| 🤝 | [trasse](https://github.com/hupe1980/trasse) | GIS for utility networks, electricity and fibre first: where a line lies and how we know · 🚧 *coming soon* |
 
 ⚡ energy · 🔌 e-mobility · 📡 telco · 🤝 cross-domain. Every platform is a reference
 implementation: run its services as they are, or build your own on the same published
@@ -82,6 +91,7 @@ Clone the members you want beside this repository, each in a folder named after 
 just matrix     # rebuild the matrix and print the drift report
 just check      # the same, failing on drift, a sideways dependency or a passed calendar date
 just contracts  # check every contract schema, example and refused case
+just journeys   # check every journey definition against the contracts
 just status     # branch, dirty state and last commit of every member
 just serve      # the site on http://127.0.0.1:1111
 ```

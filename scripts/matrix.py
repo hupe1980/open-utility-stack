@@ -572,16 +572,20 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
            " Platforms meet only through contracts (JSON Schema, CloudEvents). A published crate"
            " knows no stack; only services map onto the contracts. Check a document with"
            " `uv run contracts/check.py <profile>@1 file.json`.", "", "## Docs", ""]
-    pages = []
-    for md in sorted((ROOT / "site" / "content" / "docs").glob("*.md")):
-        if md.name == "_index.md":
-            continue
-        text = md.read_text(errors="ignore")
-        front = text.split("+++")[1] if text.startswith("+++") else ""
-        meta = tomllib.loads(front) if front else {}
-        pages.append((meta.get("weight", 99), meta.get("title", md.stem), meta.get("description", ""), md.stem))
-    for _, title, desc, stem in sorted(pages):
-        out.append(f"- [{title}]({base}/docs/{stem}/)" + (f": {desc}" if desc else ""))
+    def docs(suffix: str, prefix: str) -> list[str]:
+        pages = []
+        for md in sorted((ROOT / "site" / "content" / "docs").glob(f"*{suffix}.md")):
+            stem = md.name[: -len(f"{suffix}.md")]
+            if stem == "_index" or (not suffix and "." in stem):
+                continue
+            text = md.read_text(errors="ignore")
+            front = text.split("+++")[1] if text.startswith("+++") else ""
+            meta = tomllib.loads(front) if front else {}
+            pages.append((meta.get("weight", 99), meta.get("title", stem), meta.get("description", ""), stem))
+        return [f"- [{title}]({base}{prefix}/docs/{stem}/)" + (f": {desc}" if desc else "")
+                for _, title, desc, stem in sorted(pages)]
+    out += docs("", "")
+    out += ["", "## Docs in German (Deutsch)", ""] + docs(".de", "/de")
     out += ["", "## Contracts", ""]
     catalog = tomllib.loads((ROOT / "contracts" / "catalog.toml").read_text())
     out.append(f"- [Contracts overview]({base}/contracts/README.md): every profile, its rules and mappings")
