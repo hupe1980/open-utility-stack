@@ -425,6 +425,15 @@ role = "Steady-state flow in district-heating and gas networks in pure Rust: pre
 standards = ["pandapipes network format"]
 
 [[member]]
+id = "gridplan"
+kind = "library"
+layer = "grid"
+domain = "energy"
+status = "active"
+role = "Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts; command line, a report in the browser, and a service for many streets."
+standards = ["DIN EN 50160", "VDE-AR-N 4100", "VDE-AR-N 4105", "§14a EnWG"]
+
+[[member]]
 id = "geoinfodok"
 kind = "protocol"
 layer = "grid"

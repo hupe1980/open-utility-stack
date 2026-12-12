@@ -1,19 +1,19 @@
 {
   "generated": "2026-12-12",
   "totals": {
-    "members": 80,
-    "present": 80,
-    "rust_loc": 5523943,
-    "tests": 52238,
-    "commits": 2831,
-    "standards": 187,
-    "edges": 130,
+    "members": 81,
+    "present": 81,
+    "rust_loc": 5534352,
+    "tests": 52334,
+    "commits": 2835,
+    "standards": 188,
+    "edges": 132,
     "platforms": 12,
-    "drift": 15,
+    "drift": 16,
     "bronze": 27,
     "g9": 0,
     "g9_new": 0,
-    "off_baseline": 12,
+    "off_baseline": 13,
     "d018": 1,
     "tests_label": "52k",
     "rust_loc_label": "5.5M"
@@ -1074,10 +1074,10 @@
       "repo": "https://github.com/hupe1980/emob",
       "docs": "https://hupe1980.github.io/emob",
       "present": true,
-      "version": "0.15.0",
+      "version": "0.16.0",
       "has_site": true,
-      "released": "0.15.0",
-      "commits": 47,
+      "released": "0.16.0",
+      "commits": 48,
       "last": "2026-12-12",
       "rust_loc": 193318,
       "tests": 1560,
@@ -2561,6 +2561,70 @@
       }
     },
     {
+      "id": "gridplan",
+      "name": "gridplan",
+      "kind": "library",
+      "tier": null,
+      "layer": "grid",
+      "domain": "energy",
+      "status": "active",
+      "role": "Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts; command line, a report in the browser, and a service for many streets.",
+      "standards": [
+        "DIN EN 50160",
+        "VDE-AR-N 4100",
+        "VDE-AR-N 4105",
+        "§14a EnWG"
+      ],
+      "crate": "gridplan",
+      "repo": "https://github.com/hupe1980/gridplan",
+      "docs": "https://hupe1980.github.io/gridplan",
+      "present": true,
+      "version": "0.1.1",
+      "has_site": true,
+      "released": "0.1.1",
+      "commits": 2,
+      "last": "2026-12-12",
+      "rust_loc": 10396,
+      "tests": 95,
+      "deps": {
+        "cloudevents-kit": {
+          "crate": "cloudevents-kit",
+          "crates": [
+            "cloudevents-kit"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "current": "0.2.0",
+          "lagging": false
+        },
+        "gridflow": {
+          "crate": "gridflow",
+          "crates": [
+            "gridflow"
+          ],
+          "req": "0.10",
+          "exact": false,
+          "current": "0.11.0",
+          "lagging": true
+        }
+      },
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 6,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": false,
+          "B8": false
+        }
+      }
+    },
+    {
       "id": "geoinfodok",
       "name": "geoinfodok",
       "kind": "protocol",
@@ -3445,11 +3509,11 @@
       "present": true,
       "version": "0.3.0",
       "has_site": true,
-      "released": "0.2.0",
-      "commits": 2,
-      "last": "2026-12-11",
-      "rust_loc": 6357,
-      "tests": 109,
+      "released": "0.3.0",
+      "commits": 3,
+      "last": "2026-12-12",
+      "rust_loc": 6370,
+      "tests": 110,
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4883,6 +4947,12 @@
       "current": "0.36.0"
     },
     {
+      "from": "gridplan",
+      "to": "gridflow",
+      "req": "0.10",
+      "current": "0.11.0"
+    },
+    {
       "from": "flexibility",
       "to": "iec60870",
       "req": "0.3",
@@ -4966,6 +5036,12 @@
       },
       {
         "member": "opcua-kit",
+        "crate": "sha2",
+        "req": "0.10",
+        "baseline": "0.11"
+      },
+      {
+        "member": "gridplan",
         "crate": "sha2",
         "req": "0.10",
         "baseline": "0.11"
