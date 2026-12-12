@@ -155,7 +155,10 @@
       "else": {
         "properties": {
           "kind": {
-            "const": "invoice"
+            "enum": [
+              "invoice",
+              "self-billed"
+            ]
           }
         }
       }

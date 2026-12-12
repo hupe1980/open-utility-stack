@@ -96,7 +96,8 @@ business step only inside an envelope a person approved
 
 ## Security model, in short
 
-- `#![forbid(unsafe_code)]` in library crates; dependencies audited with `cargo deny`.
+- `#![forbid(unsafe_code)]` in library crates; where one needs `unsafe`, it is denied by
+  default and allowed in scoped places with a written reason. Dependencies audited with `cargo deny`.
 - Decoders of untrusted input are fuzzed and bounded against hostile input.
 - TLS via rustls by default; sector-specific PKI where required (BDEW AS4
   certificates, BSI TR-03109 Brainpool, Plug & Charge).

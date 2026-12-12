@@ -1,0 +1,99 @@
+{
+  "profile": "bill@1",
+  "kind": "self-billed",
+  "number": {
+    "series": "G-2027",
+    "sequence": 7
+  },
+  "previous": {
+    "series": "G-2027",
+    "sequence": 6
+  },
+  "account": "EV-2000456",
+  "creditor": "stadtwerke-musterstadt",
+  "currency": "EUR",
+  "period": {
+    "from": "2027-01-01",
+    "to": "2027-01-31",
+    "zone": "Europe/Berlin"
+  },
+  "issue_date": "2027-02-05",
+  "due_date": "2027-02-19",
+  "sections": [
+    {
+      "key": "einspeisung",
+      "producer": "mako",
+      "title": "Einspeisung",
+      "net": {
+        "currency": "EUR",
+        "value": "58.40",
+        "scale": 2
+      },
+      "lines": [
+        {
+          "charge": "einspeisung-2027-01",
+          "description": "Einspeisung 730,0 kWh × 8,00 ct",
+          "net": {
+            "currency": "EUR",
+            "value": "58.40",
+            "scale": 2
+          },
+          "tax_category": "S",
+          "tax_rate": "0.19",
+          "quantity": {
+            "value": "730.0",
+            "unit": "KWH"
+          },
+          "unit_price": {
+            "currency": "EUR",
+            "value": "0.0800",
+            "scale": 4
+          }
+        }
+      ]
+    }
+  ],
+  "vat_groups": [
+    {
+      "category": "S",
+      "rate": "0.19",
+      "base": {
+        "currency": "EUR",
+        "value": "58.40",
+        "scale": 2
+      },
+      "tax": {
+        "currency": "EUR",
+        "value": "11.10",
+        "scale": 2
+      }
+    }
+  ],
+  "totals": {
+    "net": {
+      "currency": "EUR",
+      "value": "58.40",
+      "scale": 2
+    },
+    "vat": {
+      "currency": "EUR",
+      "value": "11.10",
+      "scale": 2
+    },
+    "gross": {
+      "currency": "EUR",
+      "value": "69.50",
+      "scale": 2
+    },
+    "prepaid": {
+      "currency": "EUR",
+      "value": "0.00",
+      "scale": 2
+    },
+    "payable": {
+      "currency": "EUR",
+      "value": "69.50",
+      "scale": 2
+    }
+  }
+}

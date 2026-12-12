@@ -53,7 +53,7 @@ every member automatically.
 
 | Tier | Meaning | Criteria |
 |---|---|---|
-| **Bronze** | Safe to depend on | `forbid(unsafe_code)` · `cargo deny` green · MSRV declared · MIT OR Apache-2.0 · CHANGELOG with semver · threat model and security contact · no intra-stack drift · docs with honest status |
+| **Bronze** | Safe to depend on | `forbid(unsafe_code)`, or a few scoped `unsafe` blocks, each with its reason · `cargo deny` green · MSRV declared · MIT OR Apache-2.0 · CHANGELOG with semver · threat model and security contact · no intra-stack drift · docs with honest status |
 | **Silver** | Proven by more than itself | Fuzzing of every untrusted decoder · exact arithmetic gate · conformance suite or PICS · differential tests against an independent implementation · SBOM (CycloneDX ≥ 1.6 or SPDX ≥ 3.0.1, as BSI TR-03183-2 asks) and provenance on every release · clause citations for regulatory rules |
 | **Gold** | Proven in the world | Interop report signed by a counterparty · published mutation score · production use by another organisation · 1.0 with a stability policy · two or more maintainers |
 

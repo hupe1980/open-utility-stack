@@ -123,6 +123,7 @@ version = 1
 classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
 schema = "profiles/bill@1.schema.json"
 example = "profiles/bill@1.example.json"
+examples = ["profiles/bill@1.self-billed.example.json"]
 invalid = "profiles/bill@1.invalid.json"
 digest = "sha256:d14201e45cfc0b56d29f8542d3df56a333f8355435a90ae414eb18c5d5ff5890"
 standard = "TMF678 Customer Bill v5, with the EN 16931 invoice attached"

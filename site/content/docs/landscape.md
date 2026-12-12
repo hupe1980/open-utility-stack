@@ -1,6 +1,6 @@
 +++
 title = "Market landscape"
-description = "Incumbent suites, closed SaaS, and the open-source projects the stack complements."
+description = "Three ways a utility gets its software, where the stack fits beside the system it runs, and the open-source projects it works with."
 weight = 31
 [extra]
 group = "Direction"
@@ -29,24 +29,13 @@ remain useful whichever core the utility picks:
 
 ## Open-source neighbours
 
-The stack complements far more projects than it competes with:
+The open projects the stack works with or tests against:
 
 | Project | What it does | Relationship |
 |---|---|---|
-| **LF Energy** (≈ 40 projects): PowSyBl, Power Grid Model, OpenSTEF, SEAPATH, CoMPAS and others | Grid analysis, load flow, forecasting, substation virtualisation | **Complement.** LF Energy is strong in grid analytics and has no German market communication or metering-to-ledger stack. Power Grid Model is a natural load-flow engine for fms. |
+| **LF Energy** (≈ 40 projects): PowSyBl, Power Grid Model, OpenSTEF, SEAPATH, CoMPAS and others | Grid analysis, load flow, forecasting, substation virtualisation | **Complement.** Power Grid Model and pandapower are reference load-flow engines for the grid crates. |
 | **EVerest** | Charger firmware (ISO 15118, OCPP station side) | **Complement.** `iso15118` tests against it; emob is the backend it talks to. |
-| **CitrineOS, SteVe** | Open-source CSMS | Overlap with emob's CSMS; emob adds billing, Eichrecht, roaming settlement and AFIR rules. |
-| **OpenEMS** | Open-source energy management (Java) | Overlap with ems; ems focuses on §14a/EEBUS, a small Rust edge footprint and the link to fms and flexpool. |
+| **CitrineOS, SteVe** | Open-source CSMS | **Overlap** with emob's CSMS; a test counterpart. |
+| **OpenEMS** | Open-source energy management (Java) | **Overlap** with ems; a device end for § 14a tests over EEBUS. |
 | **BO4E ecosystem** | Open business objects for the German energy market | **Complement.** `rubo4e` implements the same schemas in Rust. |
-| **libIEC61850, lib60870, Gurux DLMS, open62541, OpenLEADR, Josev, exificient** | Protocol libraries in C, Java and Python | **Reference peers** for differential testing; the stack adds memory safety, `no_std` and sans-I/O cores. |
-
-## What sets the stack apart
-
-- **Breadth from edge to ledger** in one coherent, open codebase: device protocols, grid
-  protocols, market communication, metering, invoicing, payments, books.
-- **German regulatory depth**: processes, deadlines and formats implemented and cited
-  to source.
-- **Engineering discipline that can be checked**: exact arithmetic, sans-I/O, fuzzing,
-  conformance, evidence trails.
-- **One language and toolchain**: Rust throughout, so there is no JVM, no runtime
-  bridge, and the same core runs from microcontroller to cloud.
+| **libIEC61850, lib60870, Gurux DLMS, open62541, OpenLEADR, Josev, exificient** | Protocol libraries in C, Java and Python | **Reference peers** for differential testing. |

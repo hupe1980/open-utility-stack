@@ -75,7 +75,7 @@ blurb = "Behind the meter: heat pumps, wallboxes, batteries, PV, building automa
 id    = "grid"
 order = 3
 name  = "Grid & field"
-blurb = "Substations, telecontrol, demand response and the grid model a DSO's control room speaks, and the calculations on it: power flow, state estimation, flow in heat and gas networks."
+blurb = "Substations, telecontrol, demand response and the grid model a DSO's control room speaks, the network model of any sector and the calculations on it (power flow, state estimation, flow in heat and gas networks), and the land register the networks lie in."
 
 [[layer]]
 id    = "charging"
@@ -93,7 +93,7 @@ blurb = "Business-to-business messaging between market roles and the master data
 id    = "telecom"
 order = 6
 name  = "Telecom interfaces"
-blurb = "Carrier processes, TM Forum APIs and network-to-billing mediation."
+blurb = "Carrier processes, TM Forum APIs, network-to-billing mediation and the network plans of funded fibre projects."
 
 [[layer]]
 id    = "evidence"
@@ -105,7 +105,7 @@ blurb = "Exact energy quantities in Europe/Berlin time, the regulated computatio
 id    = "money"
 order = 8
 name  = "Money & ledger"
-blurb = "Integer-exact invoice arithmetic, EN 16931 e-invoices, SEPA, the EBICS bank channel and a tamper-evident double-entry ledger."
+blurb = "Integer-exact invoice arithmetic, the German taxes and levies on energy by year, EN 16931 e-invoices, SEPA, the EBICS bank channel, a tamper-evident double-entry ledger and DATEV booking batches for the tax adviser."
 
 [[layer]]
 id    = "security"
@@ -424,6 +424,24 @@ status = "active"
 role = "Steady-state flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures, methane and hydrogen, time series; reads pandapipes networks; Python wheels."
 standards = ["pandapipes network format"]
 
+[[member]]
+id = "geoinfodok"
+kind = "protocol"
+layer = "grid"
+domain = "shared"
+status = "active"
+role = "The German land register (ALKIS) from NAS files as a stream: parcels, buildings, addresses and every other object with its geometry, heights and arcs kept; extracts and updates applied to a checked stock; personal data only on request; bounded memory, fuzzed."
+standards = ["GeoInfoDok 7.1", "NAS 7.1", "ALKIS"]
+
+[[member]]
+id = "utilnet"
+kind = "library"
+layer = "grid"
+domain = "shared"
+status = "active"
+role = "One network model for electricity, fibre, gas, water and heat: connections that say how they are known, inferred from the drawing by reach per kind of object, open points, cable in duct in trench; tracing, feeders for power flow, and questions with stable ids, ordered by the consumers they leave in doubt, whose answers survive a re-import."
+standards = []
+
 # ── Charging & roaming ────────────────────────────────────────────────────
 
 [[member]]
@@ -557,16 +575,6 @@ role = "BDEW API web services for electricity: typed REST and WebSocket clients 
 standards = ["EDI@Energy API-Webdienste Strom"]
 
 [[member]]
-id = "entsoe-edi"
-home = "mako"
-kind = "protocol"
-layer = "market"
-domain = "energy"
-status = "early"
-role = "ENTSO-E ESS schedule writer for bilateral trades within one German control area: the ScheduleMessage a balancing-group manager nominates to its TSO. Superseded by `entsoe::schedule`; mako switches next."
-standards = ["ENTSO-E ESS 2.3"]
-
-[[member]]
 id = "mastr"
 kind = "protocol"
 layer = "market"
@@ -613,6 +621,15 @@ domain = "telco"
 status = "active"
 role = "Zero-I/O arithmetic between a telecom network and billing: dedup, correlation, reconciliation that must balance."
 standards = ["3GPP TS 32.298", "GSMA TAP"]
+
+[[member]]
+id = "fibreplan"
+kind = "protocol"
+layer = "telecom"
+domain = "telco"
+status = "active"
+role = "Checks network plans for the German federal broadband funding against the GIS-Nebenbestimmungen 5.1 and 6.0 per phase: Shapefile and GeoJSON read without C, fields, values, references, geometry, lengths and the questions reviewers ask; findings in the authority's terms; a command line and a checker in the browser that uploads nothing."
+standards = ["GIS-Nebenbestimmungen 5.1", "GIS-Nebenbestimmungen 6.0", "ESRI Shapefile", "GeoJSON"]
 
 # ── Quantities ────────────────────────────────────────────────────────────
 
@@ -725,6 +742,24 @@ domain = "shared"
 status = "early"
 role = "The bank channel, EBICS 3.0 (H005), customer side: onboarding with the initialisation letter, key changes, upload and download of payment files and statements; a sans-I/O core and the ebics command."
 standards = ["EBICS 3.0 (H005)", "DK BTF"]
+
+[[member]]
+id = "abgaben"
+kind = "library"
+layer = "money"
+domain = "energy"
+status = "active"
+role = "German energy taxes and levies by year, each figure with its official name, law, source link and the day it was read: electricity and energy tax for gas, heating oil and liquid gas, the levies on electricity, concession fee caps, the CO₂ price and emission factors; exact and no_std."
+standards = ["StromStG", "EnergieStG", "EnFG", "KWKG", "StromNEV § 19", "KAV", "BEHG", "CO2KostAufG"]
+
+[[member]]
+id = "datev"
+kind = "protocol"
+layer = "money"
+domain = "shared"
+status = "active"
+role = "DATEV booking batches (EXTF Buchungsstapel) written and read: every field checked against DATEV's rules before it is written, Windows-1252, integer cents, byte-identical round trip; no_std, no dependency."
+standards = ["DATEV-Format EXTF/DTVF 9–13"]
 
 # ── Security ──────────────────────────────────────────────────────────────
 
@@ -881,11 +916,39 @@ crate = "dvgw-edi"       # DVGW gas EDIFACT; edifact and generic crates only
 home  = "mako"
 
 [[policy.g9.standalone]]
-crate = "redispatch-xml" # Redispatch 2.0 XML; generic crates only
+crate = "grid-billing"   # grid invoice positions; abgaben, bilarem, billing, rubo4e and generic crates only
 home  = "mako"
 
 [[policy.g9.standalone]]
-crate = "entsoe-edi"     # ENTSO-E ESS schedules; rubo4e and generic crates only
+crate = "energy-billing" # retail supply billing; grid-billing, abgaben, billing, en16931, rubo4e and generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "eeg-billing"    # EEG and KWKG feed-in settlement; grid-billing, eeg, billing, rubo4e and generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "hydrogen-market-messages" # hydrogen market JSON, draft 0.9; generic crates only
+home  = "mako"
+
+[[policy.g9.standalone]]
+crate = "gwa-events"     # imsys' event catalogue; cloudevents-kit and generic crates only
+home  = "imsys"
+
+[[policy.g9.standalone]]
+crate = "smgw-core"      # smart meter gateway types; no dependency
+home  = "imsys"
+
+[[policy.g9.standalone]]
+crate = "smgw-sec"       # gateway TLS and sealing; generic crates only
+home  = "imsys"
+
+[[policy.g9.standalone]]
+crate = "smgw-wan"       # BSI WAN-API 2.0.0; smgw-core, smgw-sec and generic crates only
+home  = "imsys"
+
+[[policy.g9.standalone]]
+crate = "redispatch-xml" # Redispatch 2.0 XML; generic crates only
 home  = "mako"
 
 [[policy.g9.standalone]]

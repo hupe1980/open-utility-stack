@@ -267,7 +267,7 @@ def derive_crate_map(members: list[dict]) -> dict[str, str]:
 # ── Bronze quality bar (ARCHITECTURE "The quality bar", B1–B8) ─────────────
 
 BRONZE = {
-    "B1": "forbid(unsafe_code) in every library crate (deny for a cdylib/staticlib export)",
+    "B1": "no unsafe code in library crates (forbid), or limited: deny, scoped allows, every block documented",
     "B2": "cargo-deny configured (deny.toml)",
     "B3": "MSRV declared (rust-version)",
     "B4": "MIT OR Apache-2.0 licence files",
@@ -280,6 +280,9 @@ FORBID_RE = re.compile(r"#!\[forbid\([^)]*unsafe_code")
 # A WebAssembly or C export needs `#[unsafe(no_mangle)]` (edition 2024), which the lint counts
 # even with no `unsafe` block; such a crate may `deny` instead, with a scoped, audited `allow`.
 DENY_RE = re.compile(r"#!\[deny\([^)]*unsafe_code")
+# A crate that needs `unsafe` may `deny` it and `allow` it per item or module, if clippy
+# enforces a `// SAFETY:` comment on every block.
+DOCUMENTED_RE = re.compile(r"#!\[(?:deny|forbid)\([^)]*clippy::undocumented_unsafe_blocks")
 
 
 def exports_symbols(manifest: dict) -> bool:
@@ -288,15 +291,23 @@ def exports_symbols(manifest: dict) -> bool:
 STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|^title\s*=\s*\x22(project\s+)?status\x22|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-|<h[1-6][^>]*>\s*(project\s+)?status\b")
 
 
-def unsafe_level(manifest: dict, workspace: dict) -> str | None:
+def lint_level(manifest: dict, workspace: dict, tool: str, lint: str) -> str | None:
     lints = manifest.get("lints", {})
     if lints.get("workspace") is True:
         lints = workspace.get("workspace", {}).get("lints", {})
-    rust = lints.get("rust", {})
-    level = rust.get("unsafe_code")
+    level = lints.get(tool, {}).get(lint)
     if isinstance(level, dict):
         level = level.get("level")
     return level
+
+
+def unsafe_level(manifest: dict, workspace: dict) -> str | None:
+    return lint_level(manifest, workspace, "rust", "unsafe_code")
+
+
+def documents_unsafe(manifest: dict, workspace: dict) -> bool:
+    level = lint_level(manifest, workspace, "clippy", "undocumented_unsafe_blocks")
+    return level in ("deny", "forbid")
 
 
 def forbids_unsafe(manifest: dict, workspace: dict) -> bool:
@@ -319,8 +330,11 @@ def bronze(repo: Path, drifting: bool) -> dict:
         text = lib.read_text(errors="ignore")
         if forbids_unsafe(m, root) or FORBID_RE.search(text):
             return True
-        # An export crate may deny instead, in its source or its manifest.
-        return exports_symbols(m) and (bool(DENY_RE.search(text)) or unsafe_level(m, root) == "deny")
+        # Otherwise it must deny, in its source or its manifest, and be an export crate
+        # or have clippy enforce a reason on every block.
+        denies = bool(DENY_RE.search(text)) or unsafe_level(m, root) == "deny"
+        documented = documents_unsafe(m, root) or bool(DOCUMENTED_RE.search(text))
+        return denies and (exports_symbols(m) or documented)
 
     b1 = bool(libs) and all(safe(m, lib) for m, lib in libs)
     pkg = root.get("package", {})

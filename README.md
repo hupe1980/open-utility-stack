@@ -80,7 +80,7 @@ Clone the members you want beside this repository, each in a folder named after 
 
 ```sh
 just matrix     # rebuild the matrix and print the drift report
-just check      # the same, failing on drift or a passed calendar date
+just check      # the same, failing on drift, a sideways dependency or a passed calendar date
 just contracts  # check every contract schema, example and refused case
 just status     # branch, dirty state and last commit of every member
 just serve      # the site on http://127.0.0.1:1111

@@ -17,9 +17,9 @@ protocol and library crates**, and each crate is usable on its own.
 
 ## The twelve platforms
 
-| Platform | Domain | Runs | Replaces or complements |
+| Platform | Domain | Runs | Takes the place of |
 |---|---|---|---|
-| **mako** | Energy | Market communication and settlement for electricity and gas: EDIFACT over AS4, GPKE, WiM, GeLi Gas, MaBiS, Redispatch 2.0, grid, EEG and supplier billing, a ledger and a customer portal | The MaKo modules of an IS-U, Schleupen or Wilken estate, or the whole back office |
+| **mako** | Energy | Market communication and settlement for electricity and gas: EDIFACT over AS4, GPKE, WiM, GeLi Gas, MaBiS, Redispatch 2.0, grid, EEG and supplier billing, a ledger and a customer portal | The market-communication modules of a back office, or the whole back office |
 | **imsys** | Energy | Smart-meter gateway administration (GWA) under BSI TR-03109-1 | A licensed GWA system |
 | **ems** | Energy | Energy management for homes (hemsd), buildings (bemsd) and industrial sites, with §14a control, dynamic tariffs, PV, battery, heat pump and EV | Closed HEMS boxes and building management silos |
 | **fms** | Energy | DSO flexibility management: estimating low-voltage feeder load, computing §14a limits and recording every decision as evidence | Spreadsheets and vendor-specific control-box portals |
@@ -30,7 +30,7 @@ protocol and library crates**, and each crate is usable on its own.
 | **esales** | Cross-domain | Sales for every product line: tariff comparison against the Grundversorgung, signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout | Sales and partner-commission tools bolted onto the billing system |
 | **fieldlink** | Cross-domain | Contracted field work (meter exchange, fibre repair, commissioning, inspection): who may do the job, whether the visit is complete, what is owed, and a signed Akte per job | E-mail, spreadsheets and the contractor's own portal |
 | **konto** | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning and one bill that proves itself; it bills the engines' rated charges and proposes, never decides, a suspension | A separate billing and dunning system per sector |
-| **nameplate** | Cross-domain | The installed base: which device is installed where, its Eichfrist and due dates, replacement rounds and rollout waves, and the work requests that carry them out; meters first | The equipment and device management of SAP PM or IS-U, Maximo, spreadsheets of meter lots |
+| **nameplate** | Cross-domain | The installed base: which device is installed where, its Eichfrist and due dates, replacement rounds and rollout waves, and the work requests that carry them out; meters first | Equipment management in an ERP, spreadsheets of meter lots |
 
 ## The protocol and library crates
 

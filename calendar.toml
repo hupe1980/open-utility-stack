@@ -120,9 +120,10 @@ event = "AgNes framework determination expected (GBK-25-01-1#3; draft 2026-08-06
 members = ["billing", "metering"]
 
 [[event]]
-date = "2026-12"
-event = "EEG reform and Netzanschlusspaket (BT-Drs. 21/7867), a bill: a compromise was announced on 30 Nov, but the Union group sees no majority for it yet, the Bundestag does not pass it in the week of 7 Dec and has set no new date, so the Bundesrat's last session on 18 Dec is unlikely. The EEG 2023 state-aid approval ends 2026-12-31; an extension is requested but open. Without either there is no support framework for plants commissioned from 2027-01-01 (existing claims are unaffected)."
-members = ["eeg", "mako", "esales", "ems", "flexpool", "fms"]
+date = "2026-12-18"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions)
+event = "Bundesrat on the EEG 2027 and the grid-connection package, passed by the Bundestag on 2026-12-10 (BT-Drs. 21/9691, 21/9679); both are meant to apply from 2027-01-01 but are not law before promulgation, and the EEG's support also needs EU state-aid approval"
+members = ["eeg", "mako", "esales", "ems", "flexpool", "fms", "imsys"]
 
 [[event]]
 date = "2026-12-02"
@@ -133,7 +134,9 @@ refs = ["A7"]
 
 [[event]]
 date = "2026-12-09"
-event = "New Produkthaftungsgesetz in force (BGBl. 2026 I Nr. 321, Directive (EU) 2024/2853): software and its updates are products; free software is exempt only when supplied outside a commercial activity, so whoever ships the stack commercially carries the liability"
+since = true
+# https://www.gesetze-im-internet.de/prodhaftg_2026/ProdHaftG.pdf
+event = "The new Produkthaftungsgesetz entered into force (BGBl. 2026 I Nr. 321). Section 2 includes software and excludes free and open-source software developed or supplied outside a commercial activity."
 members = []
 
 [[event]]
@@ -191,7 +194,7 @@ refs = ["FX6"]
 
 [[event]]
 date = "2027-09-30"
-event = "MiSpeL transition ends"
+event = "MiSpeL: last day on which the rules need the consent of the grid and metering operators (BNetzA 618-25-02, No. 9 a)"
 members = ["ems", "emob", "mako"]
 
 [[event]]
@@ -218,7 +221,7 @@ members = ["en16931", "konto"]
 
 [[event]]
 date = "2028-06-01"
-event = "§ 42c energy sharing across neighbouring balancing areas"
+event = "§ 42c energy sharing in adjacent balancing areas in the same control area"
 members = ["mako"]
 
 [[event]]
@@ -304,6 +307,12 @@ members = ["ems", "imsys"]
 date = "2028-12-31"
 event = "MsbG rollout quotas: the next 90 % steps, and 50 % of the generation capacity commissioned 2018–2025 (§ 45); rollout for consumers over 100,000 kWh starts in 2028"
 members = ["imsys"]
+
+[[event]]
+date = "2028-12-31"
+# https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/2022/BK6-22-300/Beschluss/BK6-22-300_Beschluss_Anlage1.pdf
+event = "§ 14a EnWG: preventive control ends at the latest (BK6-22-300, Annex 1, No. 10.5); per grid area it ends 24 months after its first use, and it is limited to two hours a day"
+members = ["fms", "ems", "imsys"]
 
 [[event]]
 date = "2029-01-01"

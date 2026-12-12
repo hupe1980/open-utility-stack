@@ -7,7 +7,7 @@
           "id": "cu-0001",
           "provider": "9999999999999",
           "connection": {
-            "malo": "50000000000",
+            "malo": "41000006929",
             "congestion_point": "ea1.2026-11.dso.example:cp-17"
           },
           "technology": "battery",
@@ -34,7 +34,7 @@
           "id": "cu-0001",
           "provider": "9912345000007",
           "connection": {
-            "malo": "50000000000",
+            "malo": "41000006929",
             "congestion_point": "ea1.2026-11.dso.example:cp-17"
           },
           "technology": "battery",
@@ -54,7 +54,7 @@
           "id": "cu-0001",
           "provider": "9912345000007",
           "connection": {
-            "malo": "50000000000",
+            "malo": "41000006929",
             "congestion_point": "ea1.2026-11.dso.example:cp-17"
           },
           "technology": "battery",
@@ -81,7 +81,7 @@
           "id": "cu-0001",
           "provider": "9912345000007",
           "connection": {
-            "malo": "50000000000",
+            "malo": "41000006929",
             "congestion_point": "ea1.2026-11.dso.example:cp-17"
           },
           "technology": "battery",
@@ -107,7 +107,7 @@
           "id": "cu-0001",
           "provider": "9912345000007",
           "connection": {
-            "malo": "50000000000",
+            "malo": "41000006929",
             "congestion_point": "ea1.2026-11.dso.example:cp-17"
           },
           "technology": "battery",

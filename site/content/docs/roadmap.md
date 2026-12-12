@@ -1,43 +1,27 @@
 +++
 title = "Roadmap"
-description = "The 2027 roadmap: three journeys end to end in CI — German market communication, § 14a on the grid operator's side, and energy sharing — with their data and the stack's agents evaluated on it."
+description = "The 2027 roadmap of Open Utility Stack: five steps from a supplier switch run end to end to the § 14a control chain, each with a public, repeatable proof."
 weight = 30
 [extra]
 group = "Direction"
 data = "calendar"
 +++
 
-Each member keeps its own roadmap. This page covers what no single repository can do
-alone.
+## 2027, one step at a time
 
-## Where we start
+The platforms are built and tested on their own. In 2027 they run processes together, and AI and data are added
+where they help someone at work. Each step is done when its run is public and anyone can repeat it.
 
-The platforms and the crates in the [catalogue](@/docs/catalogue.md) exist and are
-tested; esales and quartier are not released yet. No journey runs end to end in CI yet, tests against independent implementations
-are the exception, and no utility runs the stack in production.
+| Window | Step | Done when |
+|---|---|---|
+| Q1 | **A supplier switch, run together:** sales, the new and the old supplier and the grid operator, from order to assignment | CI runs it from released images, on time, refused and late; sender and receiver record every message and a judge compares both; the recorded run is a public page that links each step to its raw message |
+| Q2 | **A stuck case, explained:** a clerk reads what happened, what is missing and what may be done next | rules find the cause and the evidence; a model only words it, and only if it does better on the same test cases; cases opened, explained, closed and reopened are counted |
+| Q2–Q3 | **Energy sharing, billed:** one community's month from readings to bills | a second program, written independently, gives the same bills; totals are conserved; planted errors are found |
+| Q3–Q4 | **Questions to the data:** which switches are late, and why | answered from live events through a governed query; forbidden questions get no answer |
+| from Q4 | **The § 14a chain:** a grid limit reaches a device the way the market prescribes | limit, acknowledgement and expiry are seen and timed on a simulated feeder, with one device end that is not ours |
 
-## 2027: three journeys
-
-Each journey is defined as data in the umbrella's `journeys/` folder (roles, steps,
-deadlines, the expected outcome) and runs in
-[musterstadt](https://github.com/hupe1980/musterstadt), the platforms started together as
-one demo utility.
-
-| Journey | Done when |
-|---|---|
-| **German market communication** | The 24-hour supplier switch runs through to settlement in CI, with mako in the roles on both sides over AS4 |
-| **§ 14a, the grid operator's side** | A limit computed for a feeder reaches the device through the gateway in CI |
-| **Energy sharing (§ 42c)** | One community's month is settled at quarter-hour resolution, with a bill each member can recompute |
-
-## Data and AI
-
-Each journey's events land in an Apache Iceberg lakehouse under the same contracts the
-platforms speak. Agents read that data through governed tools, propose rather than act
-on anything that moves money or devices, and are evaluated in CI.
-
-## Tests against others
-
-Results against independent implementations and public test suites are published on
-this site as they exist.
+Every demo uses invented people and places. AI proposes; a person decides.
+[Journey definition](https://github.com/hupe1980/open-utility-stack/blob/main/journeys/supplier-switch.toml) ·
+[Musterstadt](https://github.com/hupe1980/musterstadt)
 
 ## The regulatory calendar behind the trains
