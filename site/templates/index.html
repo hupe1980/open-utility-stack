@@ -2,7 +2,10 @@
 {% block body_class %}home{% endblock %}
 {%- block head %}
 {%- set x = section.extra %}
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ section.permalink | json_encode() | safe }},"inLanguage":"{{ lang }}"},{"@type":"SoftwareSourceCode","name":{{ config.title | json_encode() | safe }},"description":{{ x.lead | replace(from="{crates}", to="") | json_encode() | safe }},"codeRepository":{{ config.extra.repository | json_encode() | safe }},"programmingLanguage":"Rust","license":["https://opensource.org/licenses/MIT","https://opensource.org/licenses/Apache-2.0"],"inLanguage":"{{ lang }}"},{"@type":"FAQPage","inLanguage":"{{ lang }}","mainEntity":[{% for f in x.faq %}{"@type":"Question","name":{{ f.q | json_encode() | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json_encode() | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}]}</script>
+{%- set mh = load_data(path="data/matrix.json") %}
+{%- set lead = x.lead | replace(from="{crates}", to=(mh.totals.members - mh.totals.platforms) ~ "") %}
+{%- set org_id = config.extra.repository ~ "#org" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":{{ org_id | json_encode() | safe }},"name":{{ config.title | json_encode() | safe }},"url":{{ (config.base_url ~ "/") | json_encode() | safe }},"logo":{{ get_url(path="favicon.svg") | json_encode() | safe }},"sameAs":[{{ config.extra.repository | json_encode() | safe }}]},{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ section.permalink | json_encode() | safe }},"inLanguage":"{{ lang }}","publisher":{"@id":{{ org_id | json_encode() | safe }}}},{"@type":"SoftwareSourceCode","name":{{ config.title | json_encode() | safe }},"description":{{ lead | json_encode() | safe }},"url":{{ section.permalink | json_encode() | safe }},"codeRepository":{{ config.extra.repository | json_encode() | safe }},"programmingLanguage":"Rust","license":["https://spdx.org/licenses/MIT.html","https://spdx.org/licenses/Apache-2.0.html"],"dateModified":"{{ mh.generated }}","inLanguage":"{{ lang }}","publisher":{"@id":{{ org_id | json_encode() | safe }}}},{"@type":"FAQPage","url":{{ (section.permalink ~ "#faq") | json_encode() | safe }},"inLanguage":"{{ lang }}","mainEntity":[{% for f in x.faq %}{"@type":"Question","name":{{ f.q | json_encode() | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json_encode() | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}]}</script>
 {%- endblock %}
 {% block content %}
 {%- set x = section.extra -%}
@@ -48,7 +51,7 @@
     <div class="gallery" role="list">
     {%- set plat = get_url(path='@/docs/platforms.md', lang=lang) %}
     {%- for id in config.extra.shot_order %}
-      {%- for p in m.members %}{% if p.id == id %}
+      {%- for p in m.members %}{% if p.id == id and not p.unreleased %}
       {%- set shot = config.extra.shots[id] %}{% set alt = trans(key="shot_" ~ id, lang=lang) %}{% set eager = false %}
       <a class="gallery-item {{ p.domain }}" role="listitem" href="{{ plat }}#{{ id }}">
         {% include "shot.html" %}
@@ -145,18 +148,6 @@
       <article class="card adopt"><span class="num">{{ loop.index }}</span><h3>{{ a.title }}</h3><p>{{ a.text }}</p><p class="more"><a href="{{ get_url(path=a.link, lang=lang) }}">{{ a.link_text }}</a></p></article>
       {%- endfor %}
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="kicker">{{ x.roadmap_kicker }}</h2>
-    <ol class="horizons">
-      {%- for r in x.roadmap %}
-      <li><span class="h">{{ loop.index }}</span><strong>{{ r.when }}</strong><em>{{ r.what }}</em><p>{{ r.text }}</p></li>
-      {%- endfor %}
-    </ol>
-    <p><a class="btn" href="{{ get_url(path='@/docs/roadmap.md', lang=lang) }}">{{ x.roadmap_link }}</a></p>
   </div>
 </section>
 

@@ -1,18 +1,18 @@
 +++
-title = "Architektur"
-description = "Wie Open Utility Stack aufgebaut ist: Plattformen über Protokoll- und Bibliotheks-Crates, Sans-I/O-Kerne, Kopplung über veröffentlichte Versionen und CloudEvents."
+title = "Architektur von Open Utility Stack"
+description = "Wie Open Utility Stack aufgebaut ist: Plattformen über Protokoll- und Bibliotheks-Crates, Sans-I/O-Kerne, Kopplung über Versionen und CloudEvents."
 weight = 20
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "The stack"
+short = "Architektur"
 +++
 
-## Wie ist der Stack aufgebaut?
+Open Utility Stack ist geschichtet: oben die Plattformen, darunter Protokoll-Crates nach
+Domäne, zuunterst gemeinsame Schichten für Mengen, Geld und Sicherheit. Mitglieder hängen
+nur über veröffentlichte Versionen und dokumentierte Events voneinander ab.
 
-Oben stehen die Plattformen; sie setzen sich aus Protokoll-Crates zusammen, gruppiert
-nach Domäne. Darunter liegen gemeinsame Schichten für Mengen, Geld und Sicherheit, die
-allen Domänen dienen. Mitglieder hängen nur über veröffentlichte Versionen und
-dokumentierte Events voneinander ab.
+## Wie ist der Stack aufgebaut?
 
 <figure class="diagram">
 <pre>
@@ -25,8 +25,8 @@ dokumentierte Events voneinander ab.
          │                │                │                │                │
  ┌───────▼──────┐ ┌───────▼──────┐ ┌───────▼──────┐ ┌───────▼──────┐ ┌───────▼──────┐
  │ Marktkomm.   │ │ Geräte &     │ │ Netz & Feld  │ │ Laden &      │ │ Telekom      │
- │ edifact asx  │ │ Gebäude      │ │ iec61850     │ │ Roaming      │ │ wbci spri    │
- │ rubo4e       │ │ eebus s2 …   │ │ gridflow …   │ │ iso15118 …   │ │ tmf mediation│
+ │ edifact asx  │ │ Gebäude      │ │ iec61850     │ │ Roaming      │ │ telco-interop│
+ │ rubo4e …     │ │ eebus s2 …   │ │ gridflow …   │ │ iso15118 …   │ │ rutmf …      │
  └───────┬──────┘ └───────┬──────┘ └───────┬──────┘ └───────┬──────┘ └───────┬──────┘
          └────────────────┴────────────────┼────────────────┴────────────────┘
                     ┌──────────────────────▼──────────────────────┐
@@ -36,85 +36,79 @@ dokumentierte Events voneinander ab.
                     │ Sicherheit: utility-pki                     │
                     └─────────────────────────────────────────────┘
 </pre>
-<figcaption>Plattformen setzen sich aus Protokoll-Crates zusammen. Die Schichten für Mengen, Geld und Sicherheit teilen sich alle Domänen. esales, fieldlink, konto, nameplate und trasse dienen allen drei.</figcaption>
+<figcaption>Plattformen setzen sich aus Protokoll-Crates zusammen. Mengen, Geld und Sicherheit teilen sich alle Domänen. esales, fieldlink, konto, nameplate und trasse dienen allen drei Domänen.</figcaption>
 </figure>
 
-## Bausteine: Protokoll-Crates, Fachbibliotheken, Plattformen
+## Was sind die Bausteine? {#bausteine-protokoll-crates-fachbibliotheken-plattformen}
 
-**Protokoll-Crates** implementieren je einen Standard: ein Leitungsformat, eine
-Zustandsmaschine, eine Konformitätssuite. Sie haben **Sans-I/O-Kerne**: Die
-Protokolllogik nimmt Bytes und Ereignisse entgegen und erzeugt Bytes und Ereignisse,
-ohne Sockets, Threads oder Uhren im Inneren. Derselbe Kern läuft:
+| Baustein | Was er ist |
+|---|---|
+| **Protokoll-Crate** | Ein Standard: ein Leitungsformat, eine Zustandsmaschine, eine Konformitätssuite |
+| **Fachbibliothek** | Regeln, die kein Leitungsformat sind, als reine Funktionen über exakten Typen: Mengen (`metering`), Rechnungsarithmetik (`billing`), die E-Rechnung (`en16931`), Zahlungsdateien (`sepa`), das Hauptbuch (`doubleentry`) |
+| **Plattform** | Einsatzfähige Dienste (Daemons) für eine Marktrolle, mit Datenbank, Arbeitsplatz für Sachbearbeiter, Kundenportal, Nachweiskette und meist einer MCP-Schnittstelle für kontrollierte Assistenten |
+
+Protokoll-Crates haben **Sans-I/O-Kerne**: Die Logik nimmt Bytes und Ereignisse entgegen
+und erzeugt Bytes und Ereignisse, ohne Sockets, Threads oder Uhren im Inneren. Derselbe
+Kern läuft:
 
 - auf einem Mikrocontroller (`no_std`, oft ohne Allokator: `matter-kit`,
-  `dlms-cosem-kit`, `iso15118`);
+  `dlms-cosem-kit`, `sml-kit`);
 - in einem Tokio-Dienst mit rustls (`ocpp-kit`, `eebus`, `openadr`);
 - im Browser über WebAssembly (der Validator von `mako`, die Prüfung von `ocmf`);
 - unter einem Fuzzer oder in einem Differenztest gegen eine andere Implementierung.
 
-**Fachbibliotheken** enthalten die Regeln, die kein Leitungsformat sind: exakte Mengen
-(`metering`), Rechnungsarithmetik (`billing`), das E-Rechnungsmodell (`en16931`),
-Zahlungsdateien (`sepa`), das Hauptbuch (`doubleentry`). Sie sind reine Funktionen über
-exakten Typen.
-
-**Plattformen** sind einsatzfähige Systeme für eine Marktrolle: eine Reihe von Diensten
-(Daemons) mit einer Datenbank, einem Arbeitsplatz für Sachbearbeiter, einem
-Kundenportal, einer Nachweiskette und in den meisten Fällen einer MCP-Schnittstelle für
-kontrollierte Assistenten.
-
 ## Wie hängen die Teile voneinander ab?
 
-1. **Nur über veröffentlichte Versionen.** Mitglieder hängen über Versionen auf
-   crates.io voneinander ab, nie über Git- oder Pfadabhängigkeiten auf main. Ein
-   Versorger kann ein Mitglied aktualisieren, ohne den Rest neu zu bauen.
+1. **Nur über veröffentlichte Versionen.** Mitglieder hängen von Versionen auf crates.io
+   ab, nie von Git- oder Pfadabhängigkeiten. Ein Mitglied lässt sich aktualisieren, ohne
+   den Rest neu zu bauen.
 2. **Zur Laufzeit nur über dokumentierte Schnittstellen.** Plattformen sprechen über
-   dokumentierte APIs und Events miteinander. Sie teilen sich nie eine Datenbank.
-3. **CloudEvents zwischen Plattformen.** Plattformen senden CloudEvents mit
-   veröffentlichten JSON-Schemas; die [Versionsmatrix](@/docs/matrix.de.md) zeigt,
-   welche. Die Regeln, denen jede Schnittstelle folgt (Zuständigkeit für Contracts, das
-   CloudEvents-Profil, die Client-Referenz und Idempotenz, Autonomiestufen), stehen unter
-   [Konventionen](@/docs/conventions.de.md). Die Rollenverträge (Aufträge,
-   Produktlebenszyklus, bewertete Entgelte, Rechnungen, Termine, Löschung, der
-   Flexibilitätsmarkt) liegen als Daten im Katalog `contracts/` des Dachprojekts. Jede
-   Plattform baut ihre Umschläge in ihren eigenen Diensten; keine veröffentlichte Crate
-   kennt den Stack.
-4. **Abweichungen sind sichtbar.** `just check` listet jedes Mitglied auf, das von einer
-   älteren Minor-Version eines anderen Mitglieds abhängt. Siehe die
+   dokumentierte APIs und Events und teilen sich nie eine Datenbank.
+3. **CloudEvents zwischen Plattformen.** Events tragen veröffentlichte JSON-Schemas. Die
+   Regeln jeder Schnittstelle (Zuständigkeit für Contracts, das CloudEvents-Profil,
+   Idempotenz, Autonomiestufen) stehen unter [Konventionen](@/docs/conventions.de.md).
+   Die Rollenverträge (Aufträge, Produktlebenszyklus, bewertete Entgelte, Rechnungen,
+   Termine, Löschung, der Flexibilitätsmarkt) liegen als Daten im Contract-Katalog des
+   Dach-Repositorys; siehe [Contracts](@/docs/contracts.de.md). Jede Plattform baut ihre
+   Event-Umschläge in ihren eigenen Diensten.
+4. **Abweichungen sind sichtbar.** `just check` listet jedes Mitglied, das von einer
+   älteren Version eines anderen Mitglieds abhängt; siehe die
    [Versionsmatrix](@/docs/matrix.de.md).
 
-## Wie die Architektur die Anforderungen erfüllt
+## Wie erfüllt die Architektur die Anforderungen? {#wie-die-architektur-die-anforderungen-erfullt}
 
-| Anforderung ([Hintergrund](@/docs/background.de.md)) | Antwort der Architektur |
+| Anforderung ([Hintergrund](@/docs/background.de.md)) | Antwort |
 |---|---|
-| Zusammensetzbar, nicht monolithisch | Plattformen und Crates werden unabhängig veröffentlicht; Schnittstellen sind Protokolle und Events |
-| Regulierung als getesteter Code | Regulatorische Regeln liegen in Fachbibliotheken mit Fundstellen; Formatprofile sind importierte Daten, kein handgeschriebener Code |
+| Zusammensetzbar statt monolithisch | Plattformen und Crates erscheinen unabhängig; Schnittstellen sind Protokolle und Events |
+| Regulierung als getesteter Code | Regeln liegen in Fachbibliotheken mit Fundstellen; Formatprofile sind importierte Daten, kein handgeschriebener Code |
 | Exakt durch Konstruktion | Dezimal- und Ganzzahltypen für Energie und Geld; Kalendertypen für Europe/Berlin; CI-Prüfungen gegen Gleitkommazahlen |
-| Vom Gerät bis zum Hauptbuch | Ein Stack reicht vom Geräteprotokoll bis zur doppelten Buchung, sodass der Nachweis dem Wert folgen kann |
-| Nachweise überall | Signierte Journale, OCMF-Belege, Hauptbuch als Merkle-Log, Entscheidungsprotokolle für jede Steuerhandlung |
-| Offen und überprüfbar | Alles unter MIT OR Apache-2.0, Konformitätssuiten öffentlich, unbewiesene Punkte gekennzeichnet |
+| Vom Gerät bis zum Hauptbuch | Ein Stack vom Geräteprotokoll bis zur doppelten Buchung, sodass der Nachweis dem Wert folgt |
+| Nachweise überall | Signierte Journale, OCMF-Belege, ein Hauptbuch als Merkle-Log, ein Entscheidungsprotokoll je Steuerhandlung |
+| Offen und überprüfbar | MIT OR Apache-2.0, Konformitätssuiten öffentlich, unbewiesene Punkte gekennzeichnet |
 
-## Wie KI-Assistenten kontrolliert werden
+## Wie werden KI-Assistenten kontrolliert? {#wie-ki-assistenten-kontrolliert-werden}
 
 Mehrere Plattformen stellen ihre Operationen als **MCP-Tools** (Model Context Protocol)
-bereit; mako allein hat mehr als 200 in 11 Diensten. Assistenten nutzen sie auf einer
-dauerhaften, wiederabspielbaren, richtliniengesteuerten Agenten-Laufzeit, in der das
-Journal der maßgebliche Plan ist. Jede Operation erklärt ihre **Autonomiestufe**, und
-die Laufzeit setzt sie durch. Die meisten Tools lesen, prüfen und
-*schlagen vor*, zum Beispiel eine Antwort auf eine abgelehnte Nachricht oder eine
-Korrektur zu einem Klärfall, und eine Person mit der passenden Rolle *entscheidet*. Ein
-Assistent handelt allein nur bis zu der Stufe, die eine Operation erklärt, einen
-fachlichen Schritt nur innerhalb eines Rahmens, den eine Person freigegeben hat
-([Konventionen](@/docs/conventions.de.md), AUT-1 bis AUT-6). Jeder Schritt ist
-wiederabspielbar.
+bereit. Assistenten rufen sie auf agentplane auf, einer dauerhaften, nachspielbaren,
+richtliniengesteuerten Laufzeit, deren Journal der maßgebliche Plan ist. Jede Operation
+erklärt ihre **Autonomiestufe**, und die Laufzeit setzt sie durch. Die meisten Tools
+lesen, prüfen und *schlagen vor* (eine Antwort auf eine abgelehnte Nachricht, eine
+Korrektur zu einem Klärfall); eine Person mit der passenden Rolle *entscheidet*. Ein
+Assistent handelt allein nur bis zur erklärten Stufe und einen fachlichen Schritt nur
+innerhalb eines Rahmens, den eine Person freigegeben hat
+([Konventionen](@/docs/conventions.de.md#autonomy-levels), AUT-1 bis AUT-6). Jeder
+Schritt ist nachspielbar.
 
-## Sicherheitsmodell
+## Wie sieht das Sicherheitsmodell aus? {#sicherheitsmodell}
 
-- `#![forbid(unsafe_code)]` in Bibliotheks-Crates; wo eines `unsafe` braucht, ist es
-  standardmäßig verboten und nur an eng begrenzten Stellen mit schriftlicher Begründung
-  erlaubt. Abhängigkeiten werden mit `cargo deny` geprüft.
-- Decoder für nicht vertrauenswürdige Eingaben werden gefuzzt und gegen feindliche
-  Eingaben begrenzt.
-- TLS standardmäßig über rustls; branchenspezifische PKI, wo vorgeschrieben (BDEW-AS4-
-  Zertifikate, BSI TR-03109 Brainpool, Plug & Charge).
-- Bedrohungsmodelle je Mitglied (`THREAT_MODEL.md`); SBOMs je Release in CycloneDX ≥ 1.6
-  oder SPDX ≥ 3.0.1 (BSI TR-03183-2).
+Die Sicherheitsregeln sind Teil der Qualitätsstufen unter
+[Prinzipien](@/docs/principles.de.md), deren Tabelle das Bronze-Ergebnis jedes Mitglieds
+zeigt.
+
+- **Bronze:** kein `unsafe` in Bibliotheks-Crates (`forbid(unsafe_code)`, oder begrenzt
+  und begründet, wo nötig); Abhängigkeiten mit `cargo deny` geprüft; ein
+  Sicherheitskontakt oder Bedrohungsmodell.
+- **Silber:** jeder Decoder für nicht vertrauenswürdige Eingaben gefuzzt; eine SBOM je
+  Release in CycloneDX ≥ 1.6 oder SPDX ≥ 3.0.1 (BSI TR-03183-2), mit Herkunftsnachweis.
+- TLS in den meisten Mitgliedern über rustls; branchenspezifische PKI, wo vorgeschrieben
+  (BDEW-AS4-Zertifikate, BSI TR-03109 Brainpool, Plug & Charge).

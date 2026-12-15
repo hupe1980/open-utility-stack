@@ -1,27 +1,28 @@
 +++
-title = "Konventionen"
-description = "Die MUSS- und SOLL-Regeln für die Anbindung an Open Utility Stack: Owner von Contracts, CloudEvents-Profil, idempotente Kommandos und Autonomiestufen für KI."
+title = "Konventionen für die Anbindung an den Stack"
+description = "Die MUSS- und SOLL-Regeln für die Anbindung an Open Utility Stack: Owner von Contracts, CloudEvents-Profil, idempotente Kommandos, Autonomiestufen für KI."
 weight = 26
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "The stack"
+short = "Konventionen"
 +++
 
-Diese Regeln befolgt jedes System, das mit Open Utility Stack Contracts austauscht: eine
-Plattform, ein Adapter für ein Herstellersystem oder Ihr eigener Code. Ein System, das sie
-befolgt, kann jede Rolle im Stack übernehmen, ohne dass jemand anderes Code ändert.
+Die Konventionen sind die verbindlichen Regeln für jedes System, das mit Open Utility
+Stack Contracts austauscht: eine Plattform, ein Adapter für ein Herstellersystem oder Ihr
+eigener Code. Ein System, das sie befolgt, kann jede Rolle im Stack übernehmen, ohne dass
+jemand anderes Code ändert.
 
-MUSS, SOLL und DARF werden wie MUST, SHOULD und MAY in
-[BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119 und RFC 8174) verwendet:
-MUSS für MUST, DARF NICHT für MUST NOT, SOLL für SHOULD, DARF oder KANN für MAY. Jede Regel
-hat eine Id, etwa `CE-3`, und sagt, wie sie geprüft wird; die Konformitäts-Probes melden
-je Id bestanden, nicht bestanden oder nicht unterstützt.
+- MUSS, SOLL und DARF entsprechen MUST, SHOULD und MAY in
+  [BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119, RFC 8174): MUSS für MUST,
+  DARF NICHT für MUST NOT, SOLL für SHOULD, DARF oder KANN für MAY.
+- Jede Regel hat eine Id, etwa `CE-3`, und sagt, wie sie geprüft wird. Die
+  Konformitäts-Probes melden je Id bestanden, nicht bestanden oder nicht unterstützt.
+- **Version:** Konventionen 1, 29. November 2026. Eine Änderung, die eine Regel
+  verschärft, bekommt eine neue Version, wie jeder Contract, mit einer Deprecation-Frist,
+  sobald der Stack in Produktion läuft.
 
-**Version:** Konventionen 1, 29. November 2026. Eine Änderung, die eine Regel verschärft,
-bekommt eine neue Version, wie jeder Contract, mit einer Deprecation-Frist, sobald der
-Stack in Produktion läuft.
-
-## Regeln zwischen Plattformen (G1–G9) {#seam-rules-g1-g9}
+## Welche Regeln gelten zwischen Plattformen (G1–G9)? {#seam-rules-g1-g9}
 
 | Id | Regel | Geprüft durch |
 |---|---|---|
@@ -33,13 +34,13 @@ Stack in Produktion läuft.
 | **G6** | **Rollen benennen, nicht Plattformen.** Konfiguration und Dokumentation sagen „das Vertragssystem“, „das Gateway für die Marktkommunikation“, nie einen Produktnamen. | Konfigurationsschlüssel und Dokumentation nennen Rollen |
 | **G7** | **Geschäftszustand verteilen, keine personenbezogenen Daten.** Jedes Event deklariert seine Klassifizierung (CE-6). Personenbezogene Daten, die nicht jeder Konsument braucht (Bankverbindung, Kontakt, Geburtsdatum), bleiben hinter einer Referenz: dem `dataref`-Claim-Check oder einem Aufruf mit den eigenen Zugangsdaten des Empfängers. Jede Rolle, die personenbezogene Daten hält, emittiert `erasure@1`, und jeder Konsument setzt es um. Crypto-Shredding ist eine zusätzliche Schutzschicht, kein Nachweis der Löschung. | Schema-Scan auf personenbezogene Felder in verteilten Events; Löschungs-Probe |
 | **G8** | **Plattformen erfinden keine Authentifizierung untereinander; der Betreiber bringt sie mit.** Webhooks werden mit [Standard Webhooks](https://www.standardwebhooks.com/) signiert. Kein nicht authentifizierter, zustandsändernder Endpunkt auf einem Netzwerk-Port. Kein gemeinsames statisches Geheimnis (ein API-Key oder Bearer-Token, fest in beiden Seiten hinterlegt) als Weg, auf dem eine Plattform eine andere authentifiziert: Der Betreiber setzt seinen eigenen Standard davor (ein Gateway, OIDC, ein Service Mesh). Ein Webhook-Signaturschlüssel (`whsec_`) je Absender und Empfänger, rotiert mit zwei während der Überlappung akzeptierten Schlüsseln, gilt nicht als gemeinsames statisches Geheimnis. Ein Empfänger akzeptiert einen `webhook-timestamp`, der höchstens 300 Sekunden von seiner eigenen Uhr abweicht, in beide Richtungen (die Toleranz der Referenzbibliotheken); ein Absender signiert jeden Zustellversuch beim Senden und verwendet nie eine alte Signatur wieder. Wo eine Plattform ihren Aufrufer kennen muss, wählt sie selbst, wie. Eine Plattform, die OAuth-Access-Tokens des Betreibers annimmt, validiert sie als JWTs nach [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068) (`typ` `at+jwt`, ihre eigene Audience); ein MCP-Endpunkt nennt den Issuer in Metadaten nach [RFC 9728](https://www.rfc-editor.org/rfc/rfc9728). | Probe: nicht signierte Webhooks werden abgewiesen; ein 301 Sekunden alter Zeitstempel wird abgewiesen, ein 299 Sekunden alter akzeptiert; ein zustandsändernder Endpunkt auf einem Netzwerk-Port weist einen nicht authentifizierten Aufruf ab |
-| **G9** | **Abhängigkeiten zeigen nach unten, nie zur Seite.** Eine Plattform hängt von eigenständigen Crates und Standard-Crates ab, nie vom internen Crate einer anderen Plattform. Eine Crate wird danach beurteilt, wovon es abhängt, nicht nach dem Workspace, in dem es liegt: Eine Crate, das von keinem Plattform-Crate abhängt und keinen Stack kennt, ist eigenständig, auch wenn es im Repository einer Plattform entwickelt wird. Eine domänenübergreifende Plattform (esales, konto, fieldlink) hängt von keinem Sparten-Crate ab. | `just check`, aus `cargo metadata` und `stack.toml` |
+| **G9** | **Abhängigkeiten zeigen nach unten, nie zur Seite.** Eine Plattform hängt von eigenständigen Crates und Standard-Crates ab, nie vom internen Crate einer anderen Plattform. Eine Crate wird danach beurteilt, wovon es abhängt, nicht nach dem Workspace, in dem es liegt: Eine Crate, das von keinem Plattform-Crate abhängt und keinen Stack kennt, ist eigenständig, auch wenn es im Repository einer Plattform entwickelt wird. Eine domänenübergreifende Plattform (esales, fieldlink, konto, nameplate, trasse) hängt von keinem Sparten-Crate ab. | `just check`, aus `cargo metadata` und `stack.toml` |
 
-## Das CloudEvents-Profil {#the-cloudevents-profile}
+## Was ist das CloudEvents-Profil? {#the-cloudevents-profile}
 
 Events zwischen Plattformen sind [CloudEvents 1.0.2](https://github.com/cloudevents/spec).
-Erweiterungen von CloudEvents haben keinen offiziellen Status, deshalb legt dieses Profil
-genau die fest, die es verwendet, und wie.
+Erweiterungen haben in CloudEvents keinen offiziellen Status, deshalb legt dieses Profil
+genau fest, welche verwendet werden und wie.
 
 | Id | Attribut | Regel |
 |---|---|---|
@@ -63,10 +64,10 @@ signiert. Über Kafka im Binary Mode, mit dem Record-Key nach CE-5. Batches sind
 JSON-Arrays strukturierter Events (`application/cloudevents-batch+json`), jedes einzeln
 dedupliziert (CE-1).
 
-## Idempotente Kommandos und die Client-Referenz {#the-client-reference-and-idempotency}
+## Wie werden Kommandos idempotent? {#the-client-reference-and-idempotency}
 
-Eine Übergabe zwischen Plattformen ist ein Kommando. Wer es sendet, benennt es, und
-dieser Name begleitet es bis zum Ende.
+Eine Übergabe zwischen Plattformen ist ein Kommando. Der Sender benennt es, und der Name
+begleitet es bis zum Ende.
 
 | Id | Regel |
 |---|---|
@@ -85,8 +86,8 @@ dieselbe `client_reference`.
 
 ## Wie viel darf ein KI-Agent? {#autonomy-levels}
 
-Ein KI-Agent entscheidet nie selbst, wie viel er darf. Jede Operation, die ein Agent
-aufrufen kann, deklariert eine von vier Stufen; die Laufzeit setzt sie durch, nie ein Prompt.
+Ein KI-Agent entscheidet nie selbst, wie viel er darf. Jede Operation, die er aufrufen
+kann, deklariert eine von vier Stufen, und die Laufzeit setzt sie durch, nie ein Prompt.
 
 | Stufe | Bedeutung | Mechanismus | MCP-Tool-Annotations |
 |---|---|---|---|
@@ -104,9 +105,9 @@ aufrufen kann, deklariert eine von vier Stufen; die Laufzeit setzt sie durch, ni
 | **AUT-5** | Maßgebliche Berechnungen bleiben deterministisch: Preise, Mengen, Grenzwerte, Rechnungen, Fristen, EDIFACT. Ein Agent darf sie vorschlagen oder erklären; bevor etwas wirksam wird, rechnet der Kern es nach und prüft es. |
 | **AUT-6** | Jedes Event, das ein Agent auslöst, trägt `authtype` und `authid` (CE-10), und seine Entscheidung steht im Journal, zusammen mit den Eingaben, die er gesehen hat. |
 
-## Health-Checks und Metriken {#operations}
+## Welche Health-Checks und Metriken liefert ein Daemon? {#operations}
 
-Eine Regel, damit die Probes und Dashboards eines Betreibers auf jeder Plattform gleich
+Eine Regel, damit Probes und Dashboards eines Betreibers auf jeder Plattform gleich
 funktionieren.
 
 | Id | Regel |

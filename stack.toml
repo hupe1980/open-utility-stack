@@ -134,8 +134,8 @@ tier = "vertical"
 layer = "platforms"
 domain = "energy"
 status = "core"
-role = "Market communication and settlement for German electricity and gas: 83 workflows over 499 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents."
-standards = ["EDI@Energy", "GPKE", "WiM", "GeLi Gas", "MaBiS", "Redispatch 2.0", "§14a EnWG"]
+role = "Market communication and settlement for German electricity and gas: 84 workflows over 494 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents."
+standards = ["EDI@Energy", "GPKE", "WiM", "GeLi Gas", "MaBiS", "Redispatch 2.0", "§14a EnWG", "AVBFernwärmeV", "CO2KostAufG", "AVBWasserV"]
 
 [[member]]
 id = "imsys"
@@ -461,6 +461,15 @@ domain = "shared"
 status = "active"
 role = "One network model for electricity, fibre, gas, water and heat: connections that say how they are known, cable in duct in trench, open points, tracing, feeders for power flow, and questions with stable ids whose answers survive a re-import."
 standards = []
+
+[[member]]
+id = "geopkg"
+kind = "library"
+layer = "grid"
+domain = "shared"
+status = "active"
+role = "GeoPackage in pure Rust: read, edit, create and validate the files, and sync the changesets that QGIS and geodiff exchange, in the browser too."
+standards = ["OGC GeoPackage 1.4"]
 
 # ── Charging & roaming ────────────────────────────────────────────────────
 
@@ -922,7 +931,13 @@ standards = ["OpenLineage 1.55"]
 # it lives in: a crate listed below is standalone although it is developed in a
 # platform's repository, and `just matrix` checks that it depends on no platform
 # crate that is not listed too. A known violation goes in `[[policy.g9.exception]]`
-# with the roadmap item that removes it; a new one fails the check. There is none.
+# with the roadmap item that removes it; a new one fails the check.
+#
+# Ports and adapters: a cross-domain platform keeps its core free of any
+# sector. It declares sector-neutral ports; a crate listed in
+# `[[policy.g9.adapter]]` fills a port for one sector from that sector's crates.
+# Only an adapter may depend on a sector crate, and no published crate of the
+# platform may be built from an adapter: the unpublished daemon wires it in.
 
 [[policy.g9.standalone]]
 crate = "energy-api"     # BDEW API-Webdienste; rubo4e and generic crates only
@@ -987,6 +1002,17 @@ home  = "ems"
 [[policy.g9.standalone]]
 crate = "ems-drv"        # device adapters over the protocol crates
 home  = "ems"
+
+[[policy.g9.adapter]]
+crate  = "esales-energy"  # national charges for energy quotes, from abgaben
+home   = "esales"
+sector = "energy"
+
+[[policy.g9.exception]]
+from  = "esales"
+to    = "abgaben"
+crate = "abgaben"
+until = "esales-energy fills the charges port"
 
 # Third-party versions every member shares. Reported by `just matrix` and on the
 # site's version matrix; `just check` enforces them once `enforce = true`.

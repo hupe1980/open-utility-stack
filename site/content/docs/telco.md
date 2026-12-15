@@ -2,19 +2,18 @@
 title = "Telco and fibre"
 description = "How German fibre operators work: NetCo and ServiceCo, S/PRI ordering, WBCI provider switch under §59 TKG, mediation, TM Forum APIs and transparent bills."
 weight = 14
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "Background"
 short = "Telco & fibre"
 +++
 
-Many Stadtwerke build and run **fibre-to-the-home** (FTTH) networks, which makes them telecom
-operators under the Telecommunications Act (TKG), with their own carrier interfaces and
-billing. The customer, contract account, SEPA mandate and ledger are often the same as for
-energy, so `telco` shares the stack's money layer (`billing`, `en16931`, `sepa`,
-`doubleentry`) with `mako` and `emob`: one customer, one ledger, three domains.
+A Stadtwerk that builds **fibre-to-the-home** (FTTH) networks becomes a telecom operator under
+the Telecommunications Act (TKG), with its own carrier interfaces and billing. The `telco`
+platform bills it with the stack's money crates (`billing`, `en16931`, `sepa`, `doubleentry`), as
+`mako` does; `konto` can put the rated charges of all three on one bill per customer.
 
-## NetCo, ServiceCo and open access
+## What are NetCo, ServiceCo and open access?
 
 Fibre networks are often split into roles:
 
@@ -27,7 +26,7 @@ The German industry interfaces for ordering and provisioning such access are **S
 (supplier/partner interfaces), specified by the industry working group AK S&P.
 `telco-interop` implements them.
 
-## Provider switching under §59 TKG (WBCI)
+## How does a provider switch work under §59 TKG (WBCI)?
 
 Customers in Germany may switch telecom provider without losing service for more than one
 working day and keep their number (§59 TKG). Carriers coordinate the switch through **WBCI**
@@ -35,20 +34,20 @@ working day and keep their number (§59 TKG). Carriers coordinate the switch thr
 and the new provider with deadlines, much like the supplier switch in energy.
 `telco-interop` implements WBCI as sans-I/O crates.
 
-## Mediation: from usage records to billable data
+## What does mediation do with usage records?
 
 Networks produce raw usage records: call detail records (CDRs), data sessions and roaming
 records (GSMA TAP). Before billing they must be deduplicated, correlated, validated and
 reconciled so that the totals balance. That is **mediation**, implemented by the zero-I/O
 `mediation` crate (3GPP TS 32.298, GSMA TAP).
 
-## TM Forum Open APIs
+## What are the TM Forum Open APIs?
 
 The TM Forum standardises the industry's business APIs: product catalogue, product ordering,
 customer bill, usage and many more. `rutmf` provides Rust types and clients, v5 first, so
 `telco` can integrate with OSS/BSS systems that speak them.
 
-## Transparent telecom bills
+## What must a telecom bill show?
 
 The TKG sets what a bill must contain (§62 TKG) and gives customers the right to an itemised bill
 (*Einzelverbindungsnachweis*, §65 TKG). `telco` turns contract, tariff and usage into a sealed

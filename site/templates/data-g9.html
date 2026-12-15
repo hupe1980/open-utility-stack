@@ -5,7 +5,7 @@
 {%- if m.g9 | length == 0 %}
 <p class="ok">{% if de %}Keine seitlichen Abhängigkeiten: Jede Plattform hängt nur von eigenständigen und Norm-Crates ab (G9).{% else %}No sideways dependencies: every platform depends only on standalone and standards crates (G9).{% endif %}</p>
 {%- else %}
-<p class="warn">{% if de %}<strong>{{ m.g9 | length }} seitliche Abhängigkeiten</strong> (G9: Abhängigkeiten zeigen nach unten, nie zur Seite). Jede ist als Ausnahme mit Enddatum eingetragen; eine neue lässt <code>just check</code> scheitern.{% else %}<strong>{{ m.g9 | length }} sideways dependencies</strong> (G9: dependencies point down, never sideways). Each is listed as an exception with an end date; a new one fails <code>just check</code>.{% endif %}</p>
+<p class="warn">{% if de %}<strong>{{ m.g9 | length }} seitliche Abhängigkeiten</strong> (G9: Abhängigkeiten zeigen nach unten, nie zur Seite). Jede ist als Ausnahme eingetragen, mit der Änderung, die sie beendet; eine neue lässt <code>just check</code> scheitern.{% else %}<strong>{{ m.g9 | length }} sideways dependencies</strong> (G9: dependencies point down, never sideways). Each is listed as an exception, with the change that ends it; a new one fails <code>just check</code>.{% endif %}</p>
 <table><thead><tr><th>{{ trans(key="platform", lang=lang) }}</th><th>{{ trans(key="depends_on", lang=lang) }}</th><th>{{ trans(key="crate", lang=lang) }}</th><th>{{ trans(key="until", lang=lang) }}</th></tr></thead><tbody>
 {%- for v in m.g9 %}<tr><td>{{ v.from }}</td><td>{{ v.to }}</td><td><code>{{ v.crate }}</code></td><td>{{ v.exception | default(value=trans(key="not_allowed", lang=lang)) }}</td></tr>{% endfor %}
 </tbody></table>

@@ -2,19 +2,18 @@
 title = "Der deutsche Energiemarkt"
 description = "So funktioniert die Marktkommunikation Strom und Gas: Marktrollen, MaLo- und MeLo-ID, EDIFACT und PIDs, AS4, GPKE und WiM, Fristen und Formatversionen."
 weight = 11
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "Background"
 short = "Deutscher Energiemarkt"
 +++
 
 Die Marktkommunikation (MaKo) im deutschen Strom- und Gasmarkt besteht aus standardisierten
-Nachrichten zwischen Marktrollen, jeweils gebunden an einen Geschäftsprozess und eine Frist.
-Ein Lieferantenwechsel, eine Zählerablesung oder eine Netznutzungsrechnung ist ein solcher
-Austausch. Diese Seite erklärt Rollen, Identifikatoren, Nachrichten, Transport, Prozesse und
-Zeitregeln, die die Plattform `mako` umsetzt.
+Nachrichten zwischen Marktrollen, jeweils gebunden an einen Geschäftsprozess und eine Frist:
+ein Lieferantenwechsel, eine Zählerablesung, eine Netznutzungsrechnung. Die Plattform `mako`
+setzt sie um.
 
-## Marktrollen {#market-roles}
+## Welche Marktrollen gibt es? {#market-roles}
 
 | Rolle | Abkürzung | Aufgabe |
 |---|---|---|
@@ -27,11 +26,10 @@ Zeitregeln, die die Plattform `mako` umsetzt.
 | Energieserviceanbieter | ESA | Dritter, der mit Zustimmung des Kunden Messwerte erhält |
 | Einsatzverantwortlicher / Betreiber der technischen Ressource | EIV / BTR | Rollen im Redispatch 2.0 für steuerbare Anlagen |
 
-Ein Stadtwerkskonzern hält oft mehrere Rollen (Lieferant, Netzbetreiber und gMSB). Die
-Entflechtungsregeln verlangen, dass diese Rollen dieselben Marktprozesse nutzen wie fremde
-Marktpartner.
+Ein Stadtwerkskonzern hält oft mehrere Rollen. Die Entflechtung verlangt, dass sie dieselben
+Marktprozesse nutzen wie fremde Marktpartner.
 
-## Marktlokation, Messlokation und weitere Identifikatoren {#locations-and-identifiers}
+## Wie werden Lokationen und Marktpartner identifiziert? {#locations-and-identifiers}
 
 | Identifikator | Bedeutung | Beispiel |
 |---|---|---|
@@ -43,9 +41,9 @@ Marktpartner.
 | **EIC** | European Energy Identification Code | Bilanzierungsgebiete, ÜNB |
 | **OBIS** | Eine Messgröße an einem Zähler | 1-0:1.8.0 = Wirkarbeit Bezug |
 
-`rubo4e` validiert all diese Identifikatoren als typisierte Werte, einschließlich Prüfziffern.
+`rubo4e` validiert sie als typisierte Werte, einschließlich Prüfziffern.
 
-## Nachrichten: EDIFACT, MIG, AHB und Prüfidentifikatoren {#messages-edifact-guides-and-prufidentifikatoren}
+## Welche Nachrichten werden ausgetauscht? EDIFACT, MIG, AHB und PIDs {#messages-edifact-guides-and-prufidentifikatoren}
 
 Der Markt nutzt **UN/EDIFACT** (ISO 9735). Für jeden Nachrichtentyp veröffentlicht der BDEW
 unter *EDI@Energy*:
@@ -69,25 +67,23 @@ unter *EDI@Energy*:
 | **UTILTS** | Zeitreihen und Berechnungsformeln |
 | **REQOTE / QUOTES** | Angebotsanfragen und Angebote |
 
-`edifact` liest und schreibt die Syntax. Die Crate `edi-energy` in `mako` importiert die
-BDEW-Profile und validiert jede Nachricht gegen den MIG und die AHB-Bedingungen ihres PID.
-mako deckt 83 Workflows über 499 PIDs ab.
+`edifact` liest und schreibt die Syntax. `edi-energy` liest die BDEW-Leitfäden und validiert
+jede Nachricht gegen den MIG und die AHB-Bedingungen ihres PID.
 
-## Transport: AS4, AS2 und API-Webdienste {#transport-as2-as4-and-what-comes-next}
+## Wie werden Nachrichten übertragen? {#transport-as2-as4-and-what-comes-next}
 
-- **AS4** (OASIS ebMS 3) ist seit April 2024 Pflicht für die Marktkommunikation Strom; das
-  BDEW-**AS4-Profil 1.2** ist seit dem 1. Oktober 2026 verbindlich. AS4 bringt signierte und
+- **AS4** (OASIS ebMS 3) ist seit April 2024 Pflicht für Strom und seit April 2025 für Gas;
+  das BDEW-**AS4-Profil 1.2** gilt seit dem 1. Oktober 2026. AS4 bringt signierte und
   verschlüsselte Nachrichten, Empfangsbestätigungen und Zertifikate aus der PKI der
   Energiewirtschaft.
-- **AS2** oder E-Mail mit S/MIME nutzen noch Gas und einige ältere Prozesse.
 - **API-Webdienste** decken neben EDIFACT zwei Anwendungen im Strom ab: die Identifikation
   einer Marktlokation und die Steuerung von Smart-Meter-Geräten. Die Mitteilung Nr. 58 der
   BNetzA belässt UTILTS und die anderen Formate in EDIFACT.
 
-`asx` setzt AS2 und AS4 mit dem BDEW-Profil um; makod in `mako` betreibt das Gateway mit
-gegenseitigem TLS.
+`asx` setzt AS4 mit dem BDEW-Profil um, dazu AS2; makod in `mako` betreibt das Gateway mit
+gegenseitigem TLS. `energy-api` setzt die Webdienste um.
 
-## Marktprozesse: GPKE, WiM, MaBiS und weitere {#processes}
+## Welche Marktprozesse gibt es? {#processes}
 
 | Prozessfamilie | Umfang |
 |---|---|
@@ -102,15 +98,14 @@ gegenseitigem TLS.
 | **NZR-EMob** | Netznutzung für öffentliches Laden, inkl. „Modell 2“, bei dem Ladepunkte in einem virtuellen Bilanzierungsgebiet bilanziert werden |
 | **Energy Sharing (§ 42c EnWG)** | Gemeinsame Nutzung von Erzeugung unter Teilnehmern über das öffentliche Netz |
 
-## Fristen {#deadlines-fristen}
+## Wie funktionieren Fristen? {#deadlines-fristen}
 
-Die meisten Prozesse haben Fristen in **Werktagen**: Wochenenden und Feiertage zählen nicht,
-und manche Feiertage unterscheiden sich je Bundesland. APERAK-Antworten haben kurze Fenster,
-Anmeldungen brauchen Vorlauf, und MaBiS läuft in täglichen und monatlichen Takten. Eine
-versäumte Frist hat wirtschaftliche Folgen. `mako-fristen` berechnet all das aus den Regeln
-und dem Feiertagskalender.
+Die meisten Fristen zählen **Werktage**: Wochenenden und Feiertage zählen nicht, und manche
+Feiertage unterscheiden sich je Bundesland. APERAK-Antworten haben kurze Fenster, Anmeldungen
+brauchen Vorlauf, und MaBiS läuft in täglichen und monatlichen Takten. `mako-fristen` berechnet
+sie aus den Regeln und dem Feiertagskalender.
 
-## Zeitzone, Sommerzeit und Gastag {#time-the-hardest-easy-problem}
+## Warum hat ein Tag nicht immer 24 Stunden? {#time-the-hardest-easy-problem}
 
 Die deutsche Energiewirtschaft läuft in der Zeitzone **Europe/Berlin**:
 
@@ -119,12 +114,11 @@ Die deutsche Energiewirtschaft läuft in der Zeitzone **Europe/Berlin**:
 - Der **Gastag** läuft von 06:00 bis 06:00 Uhr.
 - Marktzeitreihen werden in UTC übertragen, aber in lokaler Zeit abgerechnet.
 
-`metering` bildet diese Regeln in seinen Typen ab; kein Tag wird als 24 Stunden lang
-angenommen.
+`metering` bildet diese Regeln in seinen Typen ab.
 
-## Formatversionen (FV) {#format-releases}
+## Was ist eine Formatversion (FV)? {#format-releases}
 
-Der BDEW veröffentlicht jeweils im **April und Oktober** neue Formatversionen (FV2026-10,
-FV2027-04, …). Eine Formatversion kann Segmente, Codes, Bedingungen und Prozesse ändern. Der
-Stack folgt jeder Formatversion mit einem Release etwa vier Wochen später; siehe die
-[Roadmap](@/docs/roadmap.de.md).
+Formatversionen gelten jeweils ab **1. April und 1. Oktober** und können Segmente, Codes,
+Bedingungen und Prozesse ändern. Nicht jeder Termin bringt eine: Zum 1. April 2027 ändert sich
+kein EDIFACT-Format (Mitteilung Nr. 58 der BNetzA). Die Termine stehen im
+[regulatorischen Kalender](@/docs/roadmap.de.md).

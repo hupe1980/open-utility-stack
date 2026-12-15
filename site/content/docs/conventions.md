@@ -1,24 +1,27 @@
 +++
-title = "Conventions"
-description = "The MUST and SHOULD rules for connecting to Open Utility Stack: contract ownership, the CloudEvents profile, idempotent commands and AI autonomy levels."
+title = "Conventions for connecting to the stack"
+description = "The MUST and SHOULD rules for connecting to Open Utility Stack: contract ownership, the CloudEvents profile, idempotent commands, AI autonomy levels."
 weight = 26
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "The stack"
+short = "Conventions"
 +++
 
-These are the rules every system follows when it exchanges contracts with Open Utility
-Stack: a platform, an adapter for a vendor system or your own code. A system that
-follows them can take any role in the stack without anyone else changing code.
+The conventions are the normative rules for every system that exchanges contracts with
+Open Utility Stack: a platform, an adapter for a vendor system, or your own code. A
+system that follows them can take any role in the stack without anyone else changing
+code.
 
-MUST, SHOULD and MAY are used as in [BCP 14](https://www.rfc-editor.org/info/bcp14)
-(RFC 2119 and RFC 8174). Every rule has an id, such as `CE-3`, and says how it is
-checked; the conformance probes report passed, failed or unsupported per id.
+- MUST, SHOULD and MAY are used as in [BCP 14](https://www.rfc-editor.org/info/bcp14)
+  (RFC 2119, RFC 8174).
+- Every rule has an id, such as `CE-3`, and says how it is checked. The conformance
+  probes report passed, failed or unsupported per id.
+- **Version:** conventions 1, 2026-11-29. A change that tightens a rule gets a new
+  version, like any contract, with a deprecation window once the stack runs in
+  production.
 
-**Version:** conventions 1, 2026-11-29. A change that tightens a rule gets a new
-version, like any contract, with a deprecation window once the stack runs in production.
-
-## Rules between platforms (G1–G9) {#seam-rules-g1-g9}
+## Which rules apply between platforms (G1–G9)? {#seam-rules-g1-g9}
 
 | Id | Rule | Checked by |
 |---|---|---|
@@ -30,13 +33,13 @@ version, like any contract, with a deprecation window once the stack runs in pro
 | **G6** | **Name roles, not platforms.** Configuration and documentation say "the contract system", "the market-communication gateway", never a product name. | configuration keys and docs name roles |
 | **G7** | **Broadcast business state, not personal data.** Every event declares its classification (CE-6). Personal data not every consumer needs (bank, contact, birth date) stays behind a reference: the `dataref` claim check or a call with the receiver's own credentials. Every role that holds personal data emits `erasure@1`, and every consumer acts on it. Crypto-shredding is defence in depth, not proof of erasure. | schema scan for personal fields in broadcast events; erasure probe |
 | **G8** | **Platforms do not invent authentication between themselves; the operator brings it.** Webhooks are signed with [Standard Webhooks](https://www.standardwebhooks.com/). No unauthenticated endpoint that changes state on a network port. No shared static secret (an API key or bearer token baked into both sides) as the way one platform authenticates another: the operator puts its own standard in front (a gateway, OIDC, a service mesh). A webhook signing key (`whsec_`) per sender and receiver, rotated with two keys accepted during the overlap, does not count as a shared static secret. A receiver accepts a `webhook-timestamp` within 300 seconds of its own clock, either way (the reference libraries' tolerance); a sender signs each attempt when it sends it and never reuses an old signature. Where a platform must know its caller, it chooses how. A platform that takes the operator's OAuth access tokens validates them as [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068) JWTs (`typ` `at+jwt`, its own audience); an MCP endpoint names the issuer in [RFC 9728](https://www.rfc-editor.org/rfc/rfc9728) metadata. | probe: unsigned webhooks are refused; a timestamp 301 seconds old is refused, one 299 seconds old is accepted; a state-changing endpoint on a network port refuses an unauthenticated call |
-| **G9** | **Dependencies point down, never sideways.** A platform depends on standalone and standards crates, never on another platform's internal crate. A crate is judged by what it depends on, not by the workspace it lives in: a crate that depends on no platform crate and knows no stack is standalone, even when it is developed in a platform's repository. A cross-domain platform (esales, konto, fieldlink) depends on no sector crate. | `just check`, from `cargo metadata` and `stack.toml` |
+| **G9** | **Dependencies point down, never sideways.** A platform depends on standalone and standards crates, never on another platform's internal crate. A crate is judged by what it depends on, not by the workspace it lives in: a crate that depends on no platform crate and knows no stack is standalone, even when it is developed in a platform's repository. A cross-domain platform (esales, fieldlink, konto, nameplate, trasse) depends on no sector crate. | `just check`, from `cargo metadata` and `stack.toml` |
 
-## The CloudEvents profile {#the-cloudevents-profile}
+## What is the CloudEvents profile? {#the-cloudevents-profile}
 
 Events between platforms are [CloudEvents 1.0.2](https://github.com/cloudevents/spec).
-CloudEvents extensions have no official standing, so this profile pins exactly the ones
-it uses and how.
+Extensions have no official standing in CloudEvents, so this profile pins exactly which
+ones are used and how.
 
 | Id | Attribute | Rule |
 |---|---|---|
@@ -59,10 +62,10 @@ so attributes sent as HTTP headers in binary mode would be unsigned. Over Kafka,
 mode, with the record key set by CE-5. Batches are JSON arrays of structured events
 (`application/cloudevents-batch+json`), each deduplicated on its own (CE-1).
 
-## Idempotent commands and the client reference {#the-client-reference-and-idempotency}
+## How are commands made idempotent? {#the-client-reference-and-idempotency}
 
-A hand-over between platforms is a command. The party that sends it names it, and that
-name follows it to the end.
+A hand-over between platforms is a command. The sender names it, and the name follows
+it to the end.
 
 | Id | Rule |
 |---|---|
@@ -75,13 +78,13 @@ name follows it to the end.
 | **REF-7** | **Market messages correlate by their full reference tuple**, never by a MaLo, a MeLo or a document number alone: the original's BGM document number and transaction number (CNI; REQOTE, QUOTES, ORDERS and ORDRSP have none, so their document number stands alone), the market partner ids of both sides with their roles, and the direction. A location can carry several processes at once, and numbers repeat across partners. The rules are in the contracts' `common/market-correlation.md`. |
 
 The client reference is a business name, chosen by a person's system and quoted in
-letters and phone calls. `correlationid` is a technical chain id the runtime sets (CE-7).
+letters and calls. `correlationid` is a technical chain id set by the runtime (CE-7).
 Keep them apart: a retry gets a new `id` and the same `client_reference`.
 
 ## How much may an AI agent do? {#autonomy-levels}
 
-An AI agent never decides how much it may do. Every operation an agent can call
-declares one of four levels; the runtime enforces it, never a prompt.
+An AI agent never decides how much it may do. Every operation it can call declares one
+of four levels, and the runtime enforces it, never a prompt.
 
 | Level | Meaning | Mechanism | MCP tool annotations |
 |---|---|---|---|
@@ -99,9 +102,9 @@ declares one of four levels; the runtime enforces it, never a prompt.
 | **AUT-5** | Calculations of record stay deterministic: prices, quantities, limits, invoices, deadlines, EDIFACT. An agent may propose or explain them; before anything takes effect, the core recomputes and checks it. |
 | **AUT-6** | Every event an agent causes carries `authtype` and `authid` (CE-10), and its decision is in the journal with the inputs it saw. |
 
-## Health checks and metrics {#operations}
+## Which health checks and metrics does a daemon serve? {#operations}
 
-One rule, so an operator's probes and dashboards work the same on every platform.
+One rule, so an operator's probes and dashboards work alike on every platform.
 
 | Id | Rule |
 |---|---|

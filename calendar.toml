@@ -323,6 +323,37 @@ event = "Default metering operators fined by the BNetzA in November 2026 for mis
 members = ["imsys"]
 
 [[event]]
-date = "2027-10-01"
-event = "EEG and grid-connection package: the second batch of changes takes effect (as passed by the Bundestag on 2026-12-10; subject to promulgation)"
+date = "2027-08-01"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
+event = "EEG 2027: the solar values of § 48(1) and (2) degress by 1 % every six months for plants commissioned from that date (§ 49); § 42(5) EnWG on electricity labelling takes effect (Art. 9) (subject to promulgation)"
+members = ["eeg", "mako", "esales", "konto"]
+
+[[event]]
+date = "2027-01-01"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
+event = "EEG 2027 and the grid-connection package take effect if promulgated: new sale options by size, the market premium on the yearly market value, a refinancing contribution from 200 kW (§ 21d), smart meters for generators above 2 kW (MsbG); provisions that create a claim wait for the Commission's state-aid approval, announced in the Bundesanzeiger (§ 104 EEG)"
+members = ["eeg", "mako", "konto", "imsys", "ems", "gridplan"]
+
+[[event]]
+date = "2027-04-01"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
+event = "Grid-connection package: TSOs submit their procedures for ranking connection requests (§ 17a EnWG); distribution operators may adopt them (subject to promulgation)"
+members = ["gridplan"]
+
+[[event]]
+date = "2027-07-01"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
+event = "Connection caps of § 8(1) EEG (70 % for ground-mounted solar, 280 W/m² rotor area for onshore wind; 50 % and 245 W/m² in capacity-limited areas) apply to solar bid or commissioned from that date and wind permitted from now (subject to promulgation)"
+members = ["eeg", "gridplan"]
+
+[[event]]
+date = "2028-01-01"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
+event = "Grid-connection package: online connection enquiries and a common digital portal from 135 kW (§§ 17c, 17e EnWG); curtailment at the connection point for 100 kW to 1 MW (§ 13a(1b) EnWG), above 1 MW from 2029 (subject to promulgation)"
+members = ["gridplan", "fms"]
+
+[[event]]
+date = "2030-01-01"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
+event = "EEG 2027: for tenders after 2029 and plants commissioned from that date, a negative intraday reference price also zeroes payment and contribution (§ 51); the price is defined by ordinance (§ 88e) (subject to promulgation)"
 members = ["eeg"]

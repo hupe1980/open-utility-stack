@@ -1,17 +1,18 @@
 +++
-title = "Introduction"
-description = "What Open Utility Stack is: open-source software for multi-utilities, made of fourteen platforms and standalone Rust crates, and how membership is decided."
+title = "Introduction to Open Utility Stack"
+description = "Open Utility Stack is open-source software for multi-utilities: platforms for energy, e-mobility and telco, built from standalone Rust crates."
 weight = 1
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "Start"
+short = "Introduction"
 +++
 
-## What is Open Utility Stack?
+Open Utility Stack is open-source software for running a multi-utility: deployable
+platforms for energy, e-mobility and telco, built from Rust protocol and library crates
+that each work on their own.
 
-Open Utility Stack is open-source software for running a **multi-utility**. It consists
-of **fourteen platforms** built from **open Rust protocol and library crates**, and each
-crate is usable on its own.
+## What is Open Utility Stack?
 
 - **Multi-utility:** a company, typically a German *Stadtwerk*, that is at once
   electricity and gas supplier, distribution grid operator, metering point operator,
@@ -22,73 +23,70 @@ crate is usable on its own.
   standard each; library crates hold domain rules such as exact quantities or invoice
   arithmetic.
 
-## The fourteen platforms
+## Which platforms does the stack have? {#the-fourteen-platforms}
 
-| Platform | Domain | Runs | Takes the place of |
-|---|---|---|---|
-| **mako** | Energy | Market communication and settlement for electricity and gas: EDIFACT over AS4, GPKE, WiM, GeLi Gas, MaBiS, Redispatch 2.0, grid, EEG and supplier billing, a ledger and a customer portal | The market-communication modules of a back office, or the whole back office |
-| **imsys** | Energy | Smart-meter gateway administration (GWA) under BSI TR-03109-1 | A licensed GWA system |
-| **ems** | Energy | Energy management for homes (hemsd), buildings (bemsd) and industrial sites, with §14a control, dynamic tariffs, PV, battery, heat pump and EV | Closed HEMS boxes and building management silos |
-| **fms** | Energy | DSO flexibility management: estimating low-voltage feeder load, computing §14a limits and recording every decision as evidence | Spreadsheets and vendor-specific control-box portals |
-| **flexpool** | Energy | Virtual power plant: pooling sites for day-ahead, intraday, balancing (aFRR/mFRR) and Redispatch | Closed aggregator platforms |
-| **quartier** | Energy | The rented building: the Betriebskostenabrechnung derived down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) | Spreadsheets, statement modules of property-management software, separate tenant apps |
-| **gridplan** | Energy | Low-voltage grid planning: until which year a street's grid holds as heat pumps, cars and solar arrive, what breaks first, and the cheapest fix that lasts; hundreds of possible futures, each an unbalanced power flow | Planning studies in spreadsheets and one-off load assumptions |
-| **emob** | E-mobility | CPO and eMSP back office: stations, driver cards, tariffs, Eichrecht-verified billing, roaming, AFIR compliance | A CSMS licensed per connector |
-| **telco** | Telco | Fibre and telco billing: contracts, tariffs, usage, sealed invoices, provider switching | Telco-only billing systems |
-| **esales** | Cross-domain | Sales for every product line: tariff comparison against the Grundversorgung, signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout | Sales and partner-commission tools bolted onto the billing system |
-| **fieldlink** | Cross-domain | Contracted field work (meter exchange, fibre repair, commissioning, inspection): who may do the job, whether the visit is complete, what is owed, and a signed Akte per job | E-mail, spreadsheets and the contractor's own portal |
-| **konto** | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning and one bill that proves itself; it bills the engines' rated charges and proposes, never decides, a suspension | A separate billing and dunning system per sector |
-| **nameplate** | Cross-domain | The installed base: which device is installed where, its Eichfrist and due dates, replacement rounds and rollout waves, and the work requests that carry them out; meters first | Equipment management in an ERP, spreadsheets of meter lots |
-| **trasse** | Cross-domain | The network in the ground, electricity and fibre first: where it lies, what it is connected to and how that is known; its first function reviews the network plan of a funded fibre build-out, down to which home has a path to the PoP | Network-documentation GIS and plan reviews by hand |
+| Platform | Domain | What it runs |
+|---|---|---|
+| **mako** | Energy | Market communication and settlement for electricity and gas: EDIFACT over AS4, GPKE, WiM, GeLi Gas, MaBiS, Redispatch 2.0, grid, EEG and supplier billing, a ledger, a customer portal |
+| **imsys** | Energy | Smart-meter gateway administration (GWA) under BSI TR-03109-1 |
+| **ems** | Energy | Energy management for homes, buildings and industrial sites: §14a control, dynamic tariffs, PV, battery, heat pump, EV |
+| **fms** | Energy | DSO flexibility management: low-voltage feeder load from the grid model, §14a limits, every decision recorded as evidence |
+| **flexpool** | Energy | Virtual power plant: pools sites for day-ahead, intraday, balancing (aFRR/mFRR) and Redispatch |
+| **quartier** | Energy | The rented building: the Betriebskostenabrechnung down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) |
+| **gridplan** | Energy | Low-voltage grid planning: hundreds of possible futures per street, each an unbalanced power flow; the year a limit breaks and the cheapest fix that lasts |
+| **emob** | E-mobility | CPO and eMSP back office: stations, driver cards, tariffs, Eichrecht-verified billing, roaming, AFIR |
+| **telco** | Telco | Fibre and telco billing: contracts, tariffs, usage, sealed invoices, provider switching |
+| **esales** | Cross-domain | Sales for every product line: signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission, SEPA payout |
+| **fieldlink** | Cross-domain | Contracted field work: who may do the job, whether the visit is complete, what is owed, a signed Akte per job |
+| **konto** | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning, a bill that proves itself |
+| **nameplate** | Cross-domain | The installed base: which device is where, its Eichfrist, replacement rounds, rollout waves; meters first |
+| **trasse** | Cross-domain | An open GIS for utility networks, electricity and fibre first; checks the network plan of a funded fibre build-out down to which home reaches the PoP |
 
-Details per platform are on [Platforms](@/docs/platforms.md).
+Details and status per platform: [Platforms](@/docs/platforms.md).
 
-## What the crates cover
+## What do the crates cover? {#what-the-crates-cover}
 
-The platforms are built from crates, grouped into layers:
-
-| Layer | Examples |
+| Layer | Covers |
 |---|---|
-| Device & building | EEBUS, S2, Matter, KNX, BACnet, OPC UA, Modbus, SunSpec, DLMS/COSEM, SML, M-Bus, CLS |
-| Grid & field | IEC 61850, IEC 60870-5, OpenADR, CIM/CGMES, power flow; UFTP (experimental) |
+| Device & building | EEBUS, S2, CLS, DLMS/COSEM, SML, M-Bus, Matter, KNX, BACnet, OPC UA, Modbus, SunSpec |
+| Grid & field | IEC 61850, IEC 60870-5, OpenADR, CIM/CGMES, UFTP (experimental); power flow and state estimation, flow in heat and gas networks, one network model for every sector, the ALKIS land register, GeoPackage |
 | Charging & roaming | ISO 15118, OCPP, OCPI, OICP, OCMF, DATEX II |
-| Market communication | EDIFACT, AS2/AS4, BO4E |
-| Telecom interfaces | WBCI, S/PRI, TM Forum, mediation |
-| Quantities | Metering quantities, hot/cold meter storage, flexibility arithmetic |
-| Money & ledger | Invoice arithmetic, EN 16931, SEPA, a double-entry ledger |
+| Market communication | EDIFACT, AS2/AS4, BO4E, EDI@Energy, DVGW gas messages, Redispatch 2.0 XML, BDEW API web services, Marktstammdatenregister, ENTSO-E |
+| Telecom interfaces | WBCI, S/PRI, TM Forum Open APIs, mediation, network plans of funded fibre projects |
+| Quantities | Exact metering quantities, hot/cold meter storage, flexibility arithmetic, PV and wind yield, EEG payments, Redispatch lost energy, probabilistic forecasts |
+| Money & ledger | Invoice arithmetic, energy taxes and levies, EN 16931, SEPA, EBICS, a double-entry ledger, DATEV |
 | Security | Shared TLS and certificate profiles |
-| Runtime | The agent runtime agentplane, a hash-chained journal with failover, Kafka, a schema registry client, time-series storage, raw Ethernet |
-| Lakehouse (experimental) | An Iceberg catalog that enforces row and column policy, table maintenance, change data capture, a read-only query face with metrics and data-contract checks, OpenLineage |
+| Runtime | The agent runtime agentplane, a hash-chained fact journal, CloudEvents, Kafka, a schema registry client, time-series storage, raw Ethernet |
+| Lakehouse & data sharing | Experimental Iceberg crates (a policy-enforcing catalog, table maintenance, change data capture, a read-only query lens, OpenLineage); the Dataspace Protocol |
 
-Every crate is published on crates.io, documented on its own site and useful without
-the rest: a device maker can embed `eebus` in a heat pump without running `mako`. The
-full list is the [catalogue](@/docs/catalogue.md).
+Every crate is released on crates.io and useful without the rest: a device maker can
+embed `eebus` in a heat pump without running `mako`. Full list: the
+[catalogue](@/docs/catalogue.md).
 
 ## How is membership decided?
 
-The stack is the hand-maintained list in the umbrella repository's `stack.toml`: the
-fourteen platforms and the protocol, library and runtime crates.
+Membership is the hand-maintained list in the umbrella repository's `stack.toml`.
 
 - A crate belongs because it serves the multi-utility, not because a platform depends
-  on it. Some crates have no platform user yet.
-- Every crate is a standalone product, useful without any platform.
-- The platforms are reference implementations. You can run their services as they are,
-  build your own services on the same crates (each platform publishes its `-events`
-  and `-service` crates for that), or replace a platform with any system that speaks
-  the same [contracts](@/docs/contracts.md).
+  on it.
+- Every crate is a standalone product.
+- Platforms are reference implementations. Run their services as they are, build your
+  own on the same crates (platforms publish `-events` and `-service` crates for this),
+  or replace a platform with any system that speaks the same
+  [contracts](@/docs/contracts.md).
 
-## What it is not
+## What is it not? {#what-it-is-not}
 
-- **Not a monorepo.** Every member has its own repository, release cadence and
-  documentation. The umbrella holds the map, not the code.
-- **Not a finished product.** Every member is pre-1.0. The [roadmap](@/docs/roadmap.md)
-  says what is proven and what is not, and each member's site has a status section.
+- **Not a monorepo.** Each member has its own repository, releases and documentation.
+  The umbrella holds the map, not the code.
+- **Not finished.** Every member is pre-1.0. The [roadmap](@/docs/roadmap.md) and each
+  member's status section say what is proven.
 - **Not affiliated** with any standards body, regulator or vendor. Standards are
   implemented from their public or purchased specifications.
 
 ## Where to go next
 
-- [Why utilities need a new stack](@/docs/background.md): the background.
-- [Platforms](@/docs/platforms.md) and the full [catalogue](@/docs/catalogue.md).
-- [Architecture](@/docs/architecture.md): how the parts connect.
-- [Getting started](@/docs/getting-started.md): check out the workspace.
+- [Why utilities need a new stack](@/docs/background.md)
+- [Platforms](@/docs/platforms.md) and the [catalogue](@/docs/catalogue.md)
+- [Architecture](@/docs/architecture.md)
+- [Getting started](@/docs/getting-started.md)

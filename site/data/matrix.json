@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-15",
   "totals": {
-    "members": 82,
-    "present": 82,
-    "rust_loc": 5567563,
-    "tests": 52688,
-    "commits": 2861,
-    "standards": 188,
-    "edges": 135,
+    "members": 83,
+    "present": 83,
+    "rust_loc": 5660497,
+    "tests": 53683,
+    "commits": 2985,
+    "standards": 191,
+    "edges": 140,
     "platforms": 14,
-    "drift": 15,
-    "bronze": 27,
-    "g9": 0,
+    "drift": 27,
+    "bronze": 21,
+    "g9": 1,
     "g9_new": 0,
     "off_baseline": 13,
-    "d018": 0,
-    "tests_label": "53k",
-    "rust_loc_label": "5.6M"
+    "d018": 3,
+    "tests_label": "54k",
+    "rust_loc_label": "5.7M"
   },
   "domains": [
     {
@@ -115,7 +115,7 @@
       "layer": "platforms",
       "domain": "energy",
       "status": "core",
-      "role": "Market communication and settlement for German electricity and gas: 83 workflows over 499 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents.",
+      "role": "Market communication and settlement for German electricity and gas: 84 workflows over 494 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents.",
       "standards": [
         "EDI@Energy",
         "GPKE",
@@ -123,19 +123,410 @@
         "GeLi Gas",
         "MaBiS",
         "Redispatch 2.0",
-        "§14a EnWG"
+        "§14a EnWG",
+        "AVBFernwärmeV",
+        "CO2KostAufG",
+        "AVBWasserV"
       ],
       "crate": "mako",
       "repo": "https://github.com/hupe1980/mako",
       "docs": "https://hupe1980.github.io/mako",
       "present": true,
-      "version": "0.54.0",
+      "version": "0.57.0",
       "has_site": true,
-      "released": "0.54.0",
-      "commits": 360,
-      "last": "2026-12-11",
-      "rust_loc": 940840,
-      "tests": 9668,
+      "released": "0.57.0",
+      "commits": 366,
+      "last": "2026-12-15",
+      "rust_loc": 952761,
+      "tests": 9711,
+      "packages": {
+        "makotest-native": {
+          "published": false,
+          "local": [
+            "edi-energy",
+            "invoic-checker",
+            "mako-events",
+            "mako-fristen",
+            "mako-pruefung"
+          ]
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "edi-energy",
+            "mako-events",
+            "mako-fristen",
+            "mako-gpke",
+            "mako-mabis",
+            "mako-markt",
+            "mako-pruefung",
+            "mako-service"
+          ]
+        },
+        "vertragd": {
+          "published": false,
+          "local": [
+            "edi-energy",
+            "mako-events",
+            "mako-fristen",
+            "mako-markt",
+            "mako-pruefung",
+            "mako-service"
+          ]
+        },
+        "portald": {
+          "published": false,
+          "local": [
+            "mako-fristen",
+            "mako-markt",
+            "mako-service"
+          ]
+        },
+        "makod": {
+          "published": false,
+          "local": [
+            "dvgw-edi",
+            "edi-energy",
+            "energy-api",
+            "mako-as4",
+            "mako-emob",
+            "mako-engine",
+            "mako-events",
+            "mako-fristen",
+            "mako-gabi-gas",
+            "mako-geli-gas",
+            "mako-gpke",
+            "mako-invoic",
+            "mako-mabis",
+            "mako-markt",
+            "mako-pruefung",
+            "mako-redispatch",
+            "mako-service",
+            "mako-wim",
+            "redispatch-xml"
+          ]
+        },
+        "billingd": {
+          "published": false,
+          "local": [
+            "energy-billing",
+            "mako-events",
+            "mako-fristen",
+            "mako-geli-gas",
+            "mako-markt",
+            "mako-service"
+          ]
+        },
+        "edmd": {
+          "published": false,
+          "local": [
+            "mako-events",
+            "mako-fristen",
+            "mako-markt",
+            "mako-service",
+            "mako-wim"
+          ]
+        },
+        "outputd": {
+          "published": false,
+          "local": [
+            "mako-fristen",
+            "mako-service"
+          ]
+        },
+        "marktd": {
+          "published": false,
+          "local": [
+            "edi-energy",
+            "mako-engine",
+            "mako-events",
+            "mako-fristen",
+            "mako-markt",
+            "mako-service",
+            "mako-wim"
+          ]
+        },
+        "netzbilanzd": {
+          "published": false,
+          "local": [
+            "grid-billing",
+            "hydrogen-market-messages",
+            "invoic-checker",
+            "mako-engine",
+            "mako-events",
+            "mako-fristen",
+            "mako-mabis",
+            "mako-markt",
+            "mako-service"
+          ]
+        },
+        "productd": {
+          "published": false,
+          "local": [
+            "energy-billing",
+            "grid-billing",
+            "mako-events",
+            "mako-fristen",
+            "mako-markt",
+            "mako-service"
+          ]
+        },
+        "processd": {
+          "published": false,
+          "local": [
+            "edi-energy",
+            "mako-engine",
+            "mako-events",
+            "mako-fristen",
+            "mako-geli-gas",
+            "mako-gpke",
+            "mako-markt",
+            "mako-pruefung",
+            "mako-service",
+            "mako-wim"
+          ]
+        },
+        "accountingd": {
+          "published": false,
+          "local": [
+            "mako-events",
+            "mako-fristen",
+            "mako-markt",
+            "mako-service"
+          ]
+        },
+        "invoicd": {
+          "published": false,
+          "local": [
+            "invoic-checker",
+            "mako-events",
+            "mako-fristen",
+            "mako-invoic",
+            "mako-markt",
+            "mako-pruefung",
+            "mako-service"
+          ]
+        },
+        "agentd": {
+          "published": false,
+          "local": [
+            "mako-events",
+            "mako-fristen",
+            "mako-service"
+          ]
+        },
+        "einsd": {
+          "published": false,
+          "local": [
+            "eeg-billing",
+            "mako-events",
+            "mako-fristen",
+            "mako-markt",
+            "mako-service"
+          ]
+        },
+        "clippy-fixtures": {
+          "published": false,
+          "local": []
+        },
+        "mako-emob": {
+          "published": true,
+          "local": [
+            "mako-engine",
+            "mako-fristen",
+            "mako-mabis"
+          ]
+        },
+        "grid-billing": {
+          "published": true,
+          "local": []
+        },
+        "mako-redispatch": {
+          "published": true,
+          "local": [
+            "mako-engine"
+          ]
+        },
+        "eeg-billing": {
+          "published": true,
+          "local": [
+            "grid-billing"
+          ]
+        },
+        "mako-as4": {
+          "published": true,
+          "local": []
+        },
+        "hydrogen-market-messages": {
+          "published": true,
+          "local": []
+        },
+        "mako-geli-gas": {
+          "published": true,
+          "local": [
+            "mako-engine",
+            "mako-fristen",
+            "mako-invoic",
+            "mako-pruefung"
+          ]
+        },
+        "energy-api": {
+          "published": true,
+          "local": []
+        },
+        "mako-gpke": {
+          "published": true,
+          "local": [
+            "mako-engine",
+            "mako-fristen",
+            "mako-invoic",
+            "mako-markt",
+            "mako-pruefung"
+          ]
+        },
+        "mako-pruefung": {
+          "published": true,
+          "local": [
+            "mako-fristen",
+            "mako-markt"
+          ]
+        },
+        "mako-gabi-gas": {
+          "published": true,
+          "local": [
+            "dvgw-edi",
+            "mako-engine",
+            "mako-fristen",
+            "mako-invoic",
+            "mako-pruefung"
+          ]
+        },
+        "mako-service": {
+          "published": true,
+          "local": [
+            "mako-events",
+            "mako-markt"
+          ]
+        },
+        "mako-fristen": {
+          "published": true,
+          "local": []
+        },
+        "mako-mabis": {
+          "published": true,
+          "local": [
+            "mako-engine",
+            "mako-fristen",
+            "mako-pruefung"
+          ]
+        },
+        "dvgw-edi": {
+          "published": true,
+          "local": []
+        },
+        "redispatch-xml": {
+          "published": true,
+          "local": []
+        },
+        "mako-nbw": {
+          "published": true,
+          "local": [
+            "mako-fristen"
+          ]
+        },
+        "mako-wim": {
+          "published": true,
+          "local": [
+            "edi-energy",
+            "mako-engine",
+            "mako-fristen",
+            "mako-invoic",
+            "mako-pruefung"
+          ]
+        },
+        "energy-billing": {
+          "published": true,
+          "local": [
+            "grid-billing"
+          ]
+        },
+        "mako-invoic": {
+          "published": true,
+          "local": [
+            "edi-energy",
+            "mako-engine",
+            "mako-fristen",
+            "mako-pruefung"
+          ]
+        },
+        "invoic-checker": {
+          "published": true,
+          "local": [
+            "energy-billing",
+            "mako-fristen",
+            "mako-pruefung"
+          ]
+        },
+        "mako-events": {
+          "published": true,
+          "local": []
+        },
+        "mako-markt": {
+          "published": true,
+          "local": [
+            "edi-energy",
+            "mako-engine",
+            "mako-fristen"
+          ]
+        },
+        "edi-energy": {
+          "published": true,
+          "local": []
+        },
+        "mako-engine": {
+          "published": true,
+          "local": [
+            "mako-fristen"
+          ]
+        },
+        "mako-messkonzept": {
+          "published": true,
+          "local": [
+            "eeg-billing",
+            "grid-billing"
+          ]
+        },
+        "mako-conformance": {
+          "published": false,
+          "local": [
+            "mako-events",
+            "mako-fristen",
+            "mako-service"
+          ]
+        },
+        "mako-wasm": {
+          "published": false,
+          "local": [
+            "edi-energy",
+            "eeg-billing",
+            "grid-billing",
+            "mako-fristen",
+            "mako-pruefung"
+          ]
+        },
+        "mako-test-support": {
+          "published": false,
+          "local": []
+        },
+        "mako-seed": {
+          "published": false,
+          "local": [
+            "mako-events",
+            "mako-fristen",
+            "mako-service"
+          ]
+        }
+      },
       "deps": {
         "abgaben": {
           "crate": "abgaben",
@@ -144,6 +535,11 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "energy-billing",
+            "grid-billing",
+            "productd"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -152,9 +548,12 @@
           "crates": [
             "agentplane"
           ],
-          "req": "0.62",
+          "req": "0.65",
           "exact": false,
-          "current": "0.62.0",
+          "users": [
+            "agentd"
+          ],
+          "current": "0.65.0",
           "lagging": false
         },
         "asx": {
@@ -164,6 +563,10 @@
           ],
           "req": "0.21",
           "exact": false,
+          "users": [
+            "mako-as4",
+            "makod"
+          ],
           "current": "0.21.0",
           "lagging": false
         },
@@ -174,6 +577,11 @@
           ],
           "req": "0.8.0",
           "exact": false,
+          "users": [
+            "grid-billing",
+            "mako-redispatch",
+            "netzbilanzd"
+          ],
           "current": "0.8.0",
           "lagging": false
         },
@@ -184,8 +592,20 @@
           ],
           "req": "0.20.0",
           "exact": false,
-          "current": "0.20.0",
-          "lagging": false
+          "users": [
+            "billingd",
+            "edmd",
+            "eeg-billing",
+            "einsd",
+            "energy-billing",
+            "grid-billing",
+            "invoic-checker",
+            "mako-messkonzept",
+            "netzbilanzd",
+            "productd"
+          ],
+          "current": "0.21.0",
+          "lagging": true
         },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -194,6 +614,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "mako-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -204,6 +627,9 @@
           ],
           "req": "0.11.0",
           "exact": false,
+          "users": [
+            "accountingd"
+          ],
           "current": "0.11.0",
           "lagging": false
         },
@@ -214,7 +640,10 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.54.0",
+          "users": [
+            "mako-gabi-gas"
+          ],
+          "current": "0.57.0",
           "lagging": false
         },
         "edi-energy": {
@@ -224,7 +653,18 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.54.0",
+          "users": [
+            "mako-invoic",
+            "mako-markt",
+            "mako-wasm",
+            "mako-wim",
+            "makotest-native",
+            "marktd",
+            "processd",
+            "vertragd",
+            "xtask"
+          ],
+          "current": "0.57.0",
           "lagging": false
         },
         "edifact": {
@@ -234,6 +674,15 @@
           ],
           "req": "~0.22",
           "exact": false,
+          "users": [
+            "dvgw-edi",
+            "edi-energy",
+            "mako-invoic",
+            "mako-wasm",
+            "makod",
+            "makotest-native",
+            "xtask"
+          ],
           "current": "0.22.0",
           "lagging": false
         },
@@ -242,9 +691,12 @@
           "crates": [
             "eeg"
           ],
-          "req": "0.4",
+          "req": "0.5.1",
           "exact": false,
-          "current": "0.4.0",
+          "users": [
+            "eeg-billing"
+          ],
+          "current": "0.5.1",
           "lagging": false
         },
         "en16931": {
@@ -255,6 +707,11 @@
           ],
           "req": "0.13.0",
           "exact": false,
+          "users": [
+            "billingd",
+            "energy-billing",
+            "outputd"
+          ],
           "current": "0.13.0",
           "lagging": false
         },
@@ -266,6 +723,9 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "edmd"
+          ],
           "current": "0.10.0",
           "lagging": false
         },
@@ -276,8 +736,11 @@
           ],
           "req": "0.33.0",
           "exact": false,
-          "current": "0.33.1",
-          "lagging": false
+          "users": [
+            "edmd"
+          ],
+          "current": "0.34.1",
+          "lagging": true
         },
         "metering": {
           "crate": "metering",
@@ -286,6 +749,13 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "edmd",
+            "mako-emob",
+            "mako-mabis",
+            "marktd",
+            "netzbilanzd"
+          ],
           "current": "0.36.0",
           "lagging": false
         },
@@ -294,9 +764,12 @@
           "crates": [
             "meterstore"
           ],
-          "req": "0.22",
+          "req": "0.23",
           "exact": false,
-          "current": "0.22.0",
+          "users": [
+            "edmd"
+          ],
+          "current": "0.23.0",
           "lagging": false
         },
         "rubo4e": {
@@ -304,9 +777,39 @@
           "crates": [
             "rubo4e"
           ],
-          "req": "0.15.0",
+          "req": "0.16.0",
           "exact": false,
-          "current": "0.15.0",
+          "users": [
+            "accountingd",
+            "agentd",
+            "billingd",
+            "edi-energy",
+            "edmd",
+            "eeg-billing",
+            "energy-api",
+            "energy-billing",
+            "grid-billing",
+            "invoic-checker",
+            "invoicd",
+            "mako-emob",
+            "mako-invoic",
+            "mako-mabis",
+            "mako-markt",
+            "mako-messkonzept",
+            "mako-nbw",
+            "mako-seed",
+            "mako-wasm",
+            "mako-wim",
+            "makod",
+            "makotest-native",
+            "marktd",
+            "netzbilanzd",
+            "portald",
+            "productd",
+            "vertragd",
+            "xtask"
+          ],
+          "current": "0.16.0",
           "lagging": false
         },
         "sepa": {
@@ -316,6 +819,11 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "accountingd",
+            "einsd",
+            "vertragd"
+          ],
           "current": "0.10.0",
           "lagging": false
         }
@@ -328,13 +836,14 @@
           ],
           "req": "0.1",
           "exact": false,
+          "users": [],
           "current": "0.1.0",
           "lagging": false
         }
       },
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -342,7 +851,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -371,6 +880,102 @@
       "last": "2026-12-11",
       "rust_loc": 38325,
       "tests": 262,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": [
+            "smgw-wan"
+          ]
+        },
+        "gwad": {
+          "published": false,
+          "local": [
+            "gwa-events",
+            "gwa-service",
+            "smgw-core",
+            "smgw-sec",
+            "smgw-wan"
+          ]
+        },
+        "mme": {
+          "published": true,
+          "local": []
+        },
+        "gwa-events": {
+          "published": true,
+          "local": []
+        },
+        "smgw-cls": {
+          "published": true,
+          "local": [
+            "smgw-sec"
+          ]
+        },
+        "smgw-lmn": {
+          "published": true,
+          "local": [
+            "mme",
+            "smgw-core"
+          ]
+        },
+        "smgw": {
+          "published": true,
+          "local": [
+            "smgw-cls",
+            "smgw-core",
+            "smgw-lmn",
+            "smgw-sec"
+          ]
+        },
+        "smgw-sec": {
+          "published": true,
+          "local": []
+        },
+        "smgw-core": {
+          "published": true,
+          "local": []
+        },
+        "gwa-service": {
+          "published": true,
+          "local": []
+        },
+        "smgw-wan": {
+          "published": true,
+          "local": [
+            "smgw-core",
+            "smgw-sec"
+          ]
+        },
+        "mme-sim": {
+          "published": false,
+          "local": [
+            "mme",
+            "sim-console",
+            "smgw-lmn"
+          ]
+        },
+        "sim-console": {
+          "published": false,
+          "local": []
+        },
+        "emt-sim": {
+          "published": false,
+          "local": [
+            "sim-console",
+            "smgw-wan"
+          ]
+        },
+        "smgw-sim": {
+          "published": false,
+          "local": [
+            "sim-console",
+            "smgw",
+            "smgw-lmn",
+            "smgw-sec",
+            "smgw-wan"
+          ]
+        }
+      },
       "deps": {
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -379,6 +984,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "gwa-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -389,6 +997,9 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [
+            "smgw-cls"
+          ],
           "current": "0.3.0",
           "lagging": false
         },
@@ -399,6 +1010,9 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "smgw-lmn"
+          ],
           "current": "0.4.0",
           "lagging": false
         },
@@ -409,7 +1023,10 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.17.0",
+          "users": [
+            "smgw-cls"
+          ],
+          "current": "0.18.0",
           "lagging": true
         },
         "iec61850-kit": {
@@ -419,6 +1036,9 @@
           ],
           "req": "0.9",
           "exact": false,
+          "users": [
+            "smgw-cls"
+          ],
           "current": "0.9.0",
           "lagging": false
         },
@@ -429,6 +1049,9 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "smgw-lmn"
+          ],
           "current": "0.4.0",
           "lagging": false
         },
@@ -439,6 +1062,9 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "smgw-cls"
+          ],
           "current": "0.36.0",
           "lagging": false
         },
@@ -449,6 +1075,9 @@
           ],
           "req": "0.1.2",
           "exact": false,
+          "users": [
+            "smgw-lmn"
+          ],
           "current": "0.1.2",
           "lagging": false
         }
@@ -487,13 +1116,198 @@
       "repo": "https://github.com/hupe1980/ems",
       "docs": "https://hupe1980.github.io/ems",
       "present": true,
-      "version": "0.17.0",
+      "version": "0.20.0",
       "has_site": true,
-      "released": "0.17.0",
-      "commits": 66,
-      "last": "2026-12-12",
-      "rust_loc": 159192,
-      "tests": 1708,
+      "released": "0.20.0",
+      "commits": 72,
+      "last": "2026-12-15",
+      "rust_loc": 159979,
+      "tests": 1717,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": [
+            "ems-events"
+          ]
+        },
+        "cemsd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-service",
+            "ems-sim"
+          ]
+        },
+        "obsd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-events",
+            "ems-forecast",
+            "ems-service"
+          ]
+        },
+        "bemsd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-drv",
+            "ems-grid",
+            "ems-service"
+          ]
+        },
+        "portald": {
+          "published": false,
+          "local": [
+            "ems-service"
+          ]
+        },
+        "forecastd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-forecast",
+            "ems-service"
+          ]
+        },
+        "fleetd": {
+          "published": false,
+          "local": [
+            "ems-service"
+          ]
+        },
+        "tariffd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-grid",
+            "ems-service",
+            "ems-tariff"
+          ]
+        },
+        "histd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-events",
+            "ems-grid",
+            "ems-service"
+          ]
+        },
+        "hemsd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-device",
+            "ems-drv",
+            "ems-events",
+            "ems-flex",
+            "ems-forecast",
+            "ems-grid",
+            "ems-optimizer",
+            "ems-realtime",
+            "ems-service",
+            "ems-sim",
+            "ems-tariff"
+          ]
+        },
+        "agentd": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-service"
+          ]
+        },
+        "ems-drv": {
+          "published": true,
+          "local": [
+            "ems-core",
+            "ems-grid"
+          ]
+        },
+        "ems-core": {
+          "published": true,
+          "local": []
+        },
+        "ems-optimizer": {
+          "published": true,
+          "local": [
+            "ems-core",
+            "ems-forecast",
+            "ems-tariff"
+          ]
+        },
+        "ems-events": {
+          "published": true,
+          "local": []
+        },
+        "ems-forecast": {
+          "published": true,
+          "local": [
+            "ems-core"
+          ]
+        },
+        "ems-device": {
+          "published": true,
+          "local": [
+            "ems-core"
+          ]
+        },
+        "ems-service": {
+          "published": true,
+          "local": []
+        },
+        "ems-sim": {
+          "published": true,
+          "local": [
+            "ems-core"
+          ]
+        },
+        "ems-realtime": {
+          "published": true,
+          "local": [
+            "ems-core",
+            "ems-device",
+            "ems-grid"
+          ]
+        },
+        "ems-flex": {
+          "published": true,
+          "local": [
+            "ems-core",
+            "ems-device"
+          ]
+        },
+        "ems-grid": {
+          "published": true,
+          "local": [
+            "ems-core"
+          ]
+        },
+        "ems-tariff": {
+          "published": true,
+          "local": [
+            "ems-core",
+            "ems-grid"
+          ]
+        },
+        "ems-wasm": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-device",
+            "ems-sim"
+          ]
+        },
+        "emstest-native": {
+          "published": false,
+          "local": [
+            "ems-core",
+            "ems-drv",
+            "ems-sim"
+          ]
+        }
+      },
       "deps": {
         "abgaben": {
           "crate": "abgaben",
@@ -502,6 +1316,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "ems-tariff"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -510,9 +1327,12 @@
           "crates": [
             "agentplane"
           ],
-          "req": "0.62",
+          "req": "0.65",
           "exact": false,
-          "current": "0.62.0",
+          "users": [
+            "agentd"
+          ],
+          "current": "0.65.0",
           "lagging": false
         },
         "bacnet-kit": {
@@ -522,6 +1342,9 @@
           ],
           "req": "0.1.0",
           "exact": false,
+          "users": [
+            "bemsd"
+          ],
           "current": "0.1.0",
           "lagging": false
         },
@@ -532,6 +1355,9 @@
           ],
           "req": "0.13",
           "exact": false,
+          "users": [
+            "hemsd"
+          ],
           "current": "0.13.0",
           "lagging": false
         },
@@ -542,6 +1368,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "ems-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -550,19 +1379,27 @@
           "crates": [
             "eebus"
           ],
-          "req": "0.16",
+          "req": "0.18",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": true
+          "users": [
+            "ems-drv",
+            "emstest-native",
+            "hemsd"
+          ],
+          "current": "0.18.0",
+          "lagging": false
         },
         "eeg": {
           "crate": "eeg",
           "crates": [
             "eeg"
           ],
-          "req": "0.4",
+          "req": "0.5",
           "exact": false,
-          "current": "0.4.0",
+          "users": [
+            "ems-grid"
+          ],
+          "current": "0.5.1",
           "lagging": false
         },
         "entsoe": {
@@ -572,6 +1409,9 @@
           ],
           "req": "0.1",
           "exact": false,
+          "users": [
+            "ems-tariff"
+          ],
           "current": "0.1.0",
           "lagging": false
         },
@@ -580,9 +1420,14 @@
           "crates": [
             "flexibility"
           ],
-          "req": "0.6",
+          "req": "0.9",
           "exact": false,
-          "current": "0.6.0",
+          "users": [
+            "ems-core",
+            "ems-flex",
+            "hemsd"
+          ],
+          "current": "0.9.0",
           "lagging": false
         },
         "knx": {
@@ -592,6 +1437,9 @@
           ],
           "req": "0.1.1",
           "exact": false,
+          "users": [
+            "bemsd"
+          ],
           "current": "0.1.1",
           "lagging": false
         },
@@ -602,6 +1450,9 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "ems-drv"
+          ],
           "current": "0.4.0",
           "lagging": false
         },
@@ -612,6 +1463,9 @@
           ],
           "req": "0.4.0",
           "exact": false,
+          "users": [
+            "ems-drv"
+          ],
           "current": "0.4.0",
           "lagging": false
         },
@@ -622,6 +1476,12 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "ems-core",
+            "ems-grid",
+            "hemsd",
+            "histd"
+          ],
           "current": "0.36.0",
           "lagging": false
         },
@@ -630,9 +1490,12 @@
           "crates": [
             "meterstore"
           ],
-          "req": "0.22",
+          "req": "0.23",
           "exact": false,
-          "current": "0.22.0",
+          "users": [
+            "histd"
+          ],
+          "current": "0.23.0",
           "lagging": false
         },
         "modbus-kit": {
@@ -642,6 +1505,11 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [
+            "ems-drv",
+            "emstest-native",
+            "hemsd"
+          ],
           "current": "0.3.1",
           "lagging": false
         },
@@ -652,8 +1520,13 @@
           ],
           "req": "0.9",
           "exact": false,
-          "current": "0.9.0",
-          "lagging": false
+          "users": [
+            "bemsd",
+            "ems-drv",
+            "hemsd"
+          ],
+          "current": "0.10.0",
+          "lagging": true
         },
         "opcua-kit": {
           "crate": "opcua-kit",
@@ -662,6 +1535,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "cemsd"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -672,6 +1548,9 @@
           ],
           "req": "0.14",
           "exact": false,
+          "users": [
+            "cemsd"
+          ],
           "current": "0.14.1",
           "lagging": false
         },
@@ -682,6 +1561,9 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "ems-forecast"
+          ],
           "current": "0.4.0",
           "lagging": false
         },
@@ -692,6 +1574,10 @@
           ],
           "req": "0.8",
           "exact": false,
+          "users": [
+            "ems-flex",
+            "hemsd"
+          ],
           "current": "0.8.0",
           "lagging": false
         },
@@ -702,6 +1588,9 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [
+            "ems-drv"
+          ],
           "current": "0.3.0",
           "lagging": false
         }
@@ -709,9 +1598,9 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 7,
         "checks": {
-          "B1": false,
+          "B1": true,
           "B2": true,
           "B3": true,
           "B4": true,
@@ -740,13 +1629,55 @@
       "repo": "https://github.com/hupe1980/fms",
       "docs": "https://hupe1980.github.io/fms",
       "present": true,
-      "version": "0.10.0",
+      "version": "0.12.0",
       "has_site": true,
-      "released": "0.10.0",
-      "commits": 24,
-      "last": "2026-12-12",
-      "rust_loc": 28111,
-      "tests": 254,
+      "released": "0.12.0",
+      "commits": 27,
+      "last": "2026-12-15",
+      "rust_loc": 32086,
+      "tests": 295,
+      "packages": {
+        "fmsd": {
+          "published": false,
+          "local": [
+            "fms-adapters",
+            "fms-core",
+            "fms-events",
+            "fms-service"
+          ]
+        },
+        "fms-adapters": {
+          "published": true,
+          "local": [
+            "fms-core"
+          ]
+        },
+        "fms": {
+          "published": true,
+          "local": [
+            "fms-core"
+          ]
+        },
+        "fms-service": {
+          "published": true,
+          "local": []
+        },
+        "fms-core": {
+          "published": true,
+          "local": []
+        },
+        "fms-events": {
+          "published": true,
+          "local": []
+        },
+        "fms-lab": {
+          "published": false,
+          "local": [
+            "fms-adapters",
+            "fms-core"
+          ]
+        }
+      },
       "deps": {
         "cim-kit": {
           "crate": "cim-kit",
@@ -755,6 +1686,9 @@
           ],
           "req": "0.6",
           "exact": false,
+          "users": [
+            "fms-adapters"
+          ],
           "current": "0.6.0",
           "lagging": false
         },
@@ -765,6 +1699,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "fms-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -773,9 +1710,26 @@
           "crates": [
             "energy-api"
           ],
-          "req": "0.54",
+          "req": "0.56",
           "exact": false,
-          "current": "0.54.0",
+          "users": [
+            "fms-adapters",
+            "fms-lab"
+          ],
+          "current": "0.57.0",
+          "lagging": true
+        },
+        "factlog": {
+          "crate": "factlog",
+          "crates": [
+            "factlog"
+          ],
+          "req": "0.6.1",
+          "exact": false,
+          "users": [
+            "fms"
+          ],
+          "current": "0.6.1",
           "lagging": false
         },
         "flexibility": {
@@ -783,19 +1737,27 @@
           "crates": [
             "flexibility"
           ],
-          "req": "0.6",
+          "req": "0.8",
           "exact": false,
-          "current": "0.6.0",
-          "lagging": false
+          "users": [
+            "fms-adapters",
+            "fms-lab",
+            "fmsd"
+          ],
+          "current": "0.9.0",
+          "lagging": true
         },
         "gridflow": {
           "crate": "gridflow",
           "crates": [
             "gridflow"
           ],
-          "req": "0.13",
+          "req": "0.18",
           "exact": false,
-          "current": "0.13.1",
+          "users": [
+            "fms-core"
+          ],
+          "current": "0.18.0",
           "lagging": false
         },
         "iec60870": {
@@ -805,6 +1767,10 @@
           ],
           "req": "0.6",
           "exact": false,
+          "users": [
+            "fms-adapters",
+            "fms-lab"
+          ],
           "current": "0.6.0",
           "lagging": false
         },
@@ -815,6 +1781,9 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "fms-core"
+          ],
           "current": "0.36.0",
           "lagging": false
         },
@@ -825,7 +1794,24 @@
           ],
           "req": "0.14",
           "exact": false,
+          "users": [
+            "fms-adapters",
+            "fms-lab"
+          ],
           "current": "0.14.1",
+          "lagging": false
+        },
+        "probcast": {
+          "crate": "probcast",
+          "crates": [
+            "probcast"
+          ],
+          "req": "0.10",
+          "exact": false,
+          "users": [
+            "fms"
+          ],
+          "current": "0.10.0",
           "lagging": false
         },
         "rubo4e": {
@@ -835,8 +1821,13 @@
           ],
           "req": "0.15",
           "exact": false,
-          "current": "0.15.0",
-          "lagging": false
+          "users": [
+            "fms",
+            "fms-adapters",
+            "fms-core"
+          ],
+          "current": "0.16.0",
+          "lagging": true
         },
         "uftp": {
           "crate": "uftp",
@@ -845,6 +1836,9 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "fmsd"
+          ],
           "current": "0.4.0",
           "lagging": false
         }
@@ -857,13 +1851,14 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [],
           "current": "0.3.0",
           "lagging": false
         }
       },
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -871,7 +1866,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -901,6 +1896,154 @@
       "last": "2026-12-11",
       "rust_loc": 64643,
       "tests": 457,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": [
+            "flexpool-rules",
+            "flexpool-service"
+          ]
+        },
+        "flexrtd": {
+          "published": false,
+          "local": [
+            "flexpool-core",
+            "flexpool-files",
+            "flexpool-portfolio",
+            "flexpool-pq",
+            "flexpool-rt",
+            "flexpool-rules",
+            "flexpool-service",
+            "flexpool-sim",
+            "flexpool-telemetry"
+          ]
+        },
+        "flexpoold": {
+          "published": false,
+          "local": [
+            "flexpool-adapters",
+            "flexpool-alarms",
+            "flexpool-core",
+            "flexpool-events",
+            "flexpool-files",
+            "flexpool-forecast",
+            "flexpool-plan",
+            "flexpool-portfolio",
+            "flexpool-pq",
+            "flexpool-rt",
+            "flexpool-rules",
+            "flexpool-service",
+            "flexpool-sim",
+            "flexpool-telemetry"
+          ]
+        },
+        "flexpool-rules": {
+          "published": true,
+          "local": [
+            "flexpool-core"
+          ]
+        },
+        "flexpool-alarms": {
+          "published": true,
+          "local": [
+            "flexpool-rules"
+          ]
+        },
+        "flexpool-adapters": {
+          "published": false,
+          "local": [
+            "flexpool-core",
+            "flexpool-portfolio",
+            "flexpool-telemetry"
+          ]
+        },
+        "flexpool-files": {
+          "published": true,
+          "local": [
+            "flexpool-alarms",
+            "flexpool-portfolio",
+            "flexpool-rules",
+            "flexpool-sim"
+          ]
+        },
+        "flexpool-plan": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-forecast",
+            "flexpool-rules",
+            "flexpool-sim"
+          ]
+        },
+        "flexpool-core": {
+          "published": true,
+          "local": []
+        },
+        "flexpool-service": {
+          "published": true,
+          "local": []
+        },
+        "flexpool-events": {
+          "published": true,
+          "local": []
+        },
+        "flexpool-forecast": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-rules",
+            "flexpool-sim"
+          ]
+        },
+        "flexpool-sim": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-rules",
+            "flexpool-telemetry"
+          ]
+        },
+        "flexpool-pq": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-rules",
+            "flexpool-telemetry"
+          ]
+        },
+        "flexpool-portfolio": {
+          "published": true,
+          "local": [
+            "flexpool-core"
+          ]
+        },
+        "flexpool-telemetry": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-portfolio"
+          ]
+        },
+        "flexpool-rt": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-telemetry"
+          ]
+        },
+        "flexpool": {
+          "published": true,
+          "local": [
+            "flexpool-core",
+            "flexpool-files",
+            "flexpool-forecast",
+            "flexpool-plan",
+            "flexpool-portfolio",
+            "flexpool-rules",
+            "flexpool-sim"
+          ]
+        }
+      },
       "deps": {
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -909,6 +2052,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "flexpool-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -917,10 +2063,13 @@
           "crates": [
             "ems-drv"
           ],
-          "req": "0.16",
+          "req": "0.20",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": true
+          "users": [
+            "flexpool-adapters"
+          ],
+          "current": "0.20.0",
+          "lagging": false
         },
         "entsoe": {
           "crate": "entsoe",
@@ -929,6 +2078,10 @@
           ],
           "req": "0.1",
           "exact": false,
+          "users": [
+            "flexpool",
+            "flexpool-sim"
+          ],
           "current": "0.1.0",
           "lagging": false
         },
@@ -937,9 +2090,13 @@
           "crates": [
             "factlog"
           ],
-          "req": "0.4.1",
+          "req": "0.6",
           "exact": false,
-          "current": "0.4.1",
+          "users": [
+            "flexpoold",
+            "flexrtd"
+          ],
+          "current": "0.6.1",
           "lagging": false
         },
         "flexibility": {
@@ -947,9 +2104,12 @@
           "crates": [
             "flexibility"
           ],
-          "req": "0.6",
+          "req": "0.9",
           "exact": false,
-          "current": "0.6.0",
+          "users": [
+            "flexpoold"
+          ],
+          "current": "0.9.0",
           "lagging": false
         },
         "iec60870": {
@@ -959,6 +2119,9 @@
           ],
           "req": "0.6",
           "exact": false,
+          "users": [
+            "flexpool-adapters"
+          ],
           "current": "0.6.0",
           "lagging": false
         },
@@ -969,6 +2132,9 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "flexpool-core"
+          ],
           "current": "0.36.0",
           "lagging": false
         },
@@ -977,9 +2143,13 @@
           "crates": [
             "probcast"
           ],
-          "req": "0.4",
+          "req": "0.10",
           "exact": false,
-          "current": "0.4.0",
+          "users": [
+            "flexpool-forecast",
+            "flexpool-plan"
+          ],
+          "current": "0.10.0",
           "lagging": false
         },
         "rubo4e": {
@@ -987,9 +2157,12 @@
           "crates": [
             "rubo4e"
           ],
-          "req": "0.15",
+          "req": "0.16",
           "exact": false,
-          "current": "0.15.0",
+          "users": [
+            "flexpool-portfolio"
+          ],
+          "current": "0.16.0",
           "lagging": false
         },
         "uftp": {
@@ -999,14 +2172,17 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "flexpoold"
+          ],
           "current": "0.4.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1014,7 +2190,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": false,
+          "B7": true,
           "B8": true
         }
       }
@@ -1047,6 +2223,12 @@
       "last": "2026-12-08",
       "rust_loc": 6,
       "tests": 0,
+      "packages": {
+        "quartier": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -1083,13 +2265,48 @@
       "repo": "https://github.com/hupe1980/gridplan",
       "docs": "https://hupe1980.github.io/gridplan",
       "present": true,
-      "version": "0.2.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.2.0",
-      "commits": 3,
-      "last": "2026-12-12",
-      "rust_loc": 11115,
-      "tests": 105,
+      "released": "0.4.0",
+      "commits": 5,
+      "last": "2026-12-14",
+      "rust_loc": 13335,
+      "tests": 156,
+      "packages": {
+        "gridpland": {
+          "published": false,
+          "local": [
+            "gridplan",
+            "gridplan-core",
+            "gridplan-events",
+            "gridplan-service"
+          ]
+        },
+        "gridplan-events": {
+          "published": true,
+          "local": []
+        },
+        "gridplan": {
+          "published": true,
+          "local": [
+            "gridplan-core"
+          ]
+        },
+        "gridplan-service": {
+          "published": true,
+          "local": []
+        },
+        "gridplan-core": {
+          "published": true,
+          "local": []
+        },
+        "gridplan-wasm": {
+          "published": false,
+          "local": [
+            "gridplan-core"
+          ]
+        }
+      },
       "deps": {
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1098,6 +2315,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "gridplan-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1106,16 +2326,19 @@
           "crates": [
             "gridflow"
           ],
-          "req": "0.13",
+          "req": "0.18",
           "exact": false,
-          "current": "0.13.1",
+          "users": [
+            "gridplan-core"
+          ],
+          "current": "0.18.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1124,7 +2347,7 @@
           "B5": true,
           "B6": true,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -1155,6 +2378,283 @@
       "last": "2026-12-12",
       "rust_loc": 193318,
       "tests": 1560,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": [
+            "accountingd",
+            "billd",
+            "csmsd",
+            "deskd",
+            "emob-core",
+            "emob-events",
+            "emob-ocpp",
+            "emob-roam",
+            "emob-service",
+            "emob-sim",
+            "empd",
+            "poid",
+            "portald",
+            "roamd",
+            "tariffd"
+          ]
+        },
+        "billd": {
+          "published": false,
+          "local": [
+            "emob-billing",
+            "emob-cdr",
+            "emob-core",
+            "emob-events",
+            "emob-service",
+            "emob-tariff"
+          ]
+        },
+        "sited": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-eebus",
+            "emob-ocpp",
+            "emob-service",
+            "emob-smart"
+          ]
+        },
+        "portald": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-service"
+          ]
+        },
+        "roamd": {
+          "published": false,
+          "local": [
+            "emob-cdr",
+            "emob-core",
+            "emob-eichrecht",
+            "emob-events",
+            "emob-poi",
+            "emob-roam",
+            "emob-service",
+            "emob-tariff"
+          ]
+        },
+        "csmsd": {
+          "published": false,
+          "local": [
+            "emob-cdr",
+            "emob-core",
+            "emob-eichrecht",
+            "emob-events",
+            "emob-ocpp",
+            "emob-pnc",
+            "emob-poi",
+            "emob-roam",
+            "emob-service",
+            "emob-session",
+            "emob-tariff",
+            "emob-verify"
+          ]
+        },
+        "poid": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-poi",
+            "emob-service",
+            "emob-tariff"
+          ]
+        },
+        "tariffd": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-ocpp",
+            "emob-poi",
+            "emob-roam",
+            "emob-service",
+            "emob-tariff"
+          ]
+        },
+        "empd": {
+          "published": false,
+          "local": [
+            "emob-billing",
+            "emob-core",
+            "emob-events",
+            "emob-roam",
+            "emob-service",
+            "emob-session",
+            "emob-tariff"
+          ]
+        },
+        "deskd": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-eichrecht",
+            "emob-service",
+            "emob-session",
+            "emob-tariff"
+          ]
+        },
+        "accountingd": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-service"
+          ]
+        },
+        "agentd": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-service",
+            "emob-tariff"
+          ]
+        },
+        "emob-events": {
+          "published": true,
+          "local": [
+            "emob-core"
+          ]
+        },
+        "emob-cdr": {
+          "published": true,
+          "local": [
+            "emob-core",
+            "emob-eichrecht",
+            "emob-session",
+            "emob-tariff"
+          ]
+        },
+        "emob-ocpp": {
+          "published": true,
+          "local": [
+            "emob-core",
+            "emob-eichrecht",
+            "emob-session",
+            "emob-smart",
+            "emob-tariff"
+          ]
+        },
+        "emob-poi": {
+          "published": true,
+          "local": [
+            "emob-core",
+            "emob-tariff"
+          ]
+        },
+        "emob-smart": {
+          "published": true,
+          "local": [
+            "emob-core"
+          ]
+        },
+        "emob-sim": {
+          "published": true,
+          "local": [
+            "emob-cdr",
+            "emob-core",
+            "emob-eichrecht",
+            "emob-ocpp",
+            "emob-session",
+            "emob-tariff"
+          ]
+        },
+        "emob-thg": {
+          "published": true,
+          "local": [
+            "emob-cdr",
+            "emob-core"
+          ]
+        },
+        "emob-pnc": {
+          "published": true,
+          "local": [
+            "emob-core"
+          ]
+        },
+        "emob-eebus": {
+          "published": true,
+          "local": [
+            "emob-core",
+            "emob-smart"
+          ]
+        },
+        "emob-tariff": {
+          "published": true,
+          "local": [
+            "emob-core"
+          ]
+        },
+        "emob-roam": {
+          "published": true,
+          "local": [
+            "emob-cdr",
+            "emob-core",
+            "emob-poi",
+            "emob-session",
+            "emob-tariff"
+          ]
+        },
+        "emob-eichrecht": {
+          "published": true,
+          "local": [
+            "emob-core"
+          ]
+        },
+        "emob-session": {
+          "published": true,
+          "local": [
+            "emob-core"
+          ]
+        },
+        "emob": {
+          "published": true,
+          "local": [
+            "emob-eichrecht",
+            "emob-verify"
+          ]
+        },
+        "emob-billing": {
+          "published": true,
+          "local": [
+            "emob-cdr",
+            "emob-core",
+            "emob-tariff"
+          ]
+        },
+        "emob-verify": {
+          "published": true,
+          "local": []
+        },
+        "emob-core": {
+          "published": true,
+          "local": []
+        },
+        "emob-service": {
+          "published": true,
+          "local": [
+            "emob-core",
+            "emob-eichrecht",
+            "emob-events",
+            "emob-poi",
+            "emob-tariff"
+          ]
+        },
+        "emobtest-native": {
+          "published": false,
+          "local": [
+            "emob-core",
+            "emob-eichrecht",
+            "emob-sim",
+            "emob-tariff",
+            "emob-verify"
+          ]
+        }
+      },
       "deps": {
         "agentplane": {
           "crate": "agentplane",
@@ -1163,8 +2663,11 @@
           ],
           "req": "0.62",
           "exact": false,
-          "current": "0.62.0",
-          "lagging": false
+          "users": [
+            "agentd"
+          ],
+          "current": "0.65.0",
+          "lagging": true
         },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1173,6 +2676,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "emob-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1183,6 +2689,11 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [
+            "emob-poi",
+            "emobtest-native",
+            "xtask"
+          ],
           "current": "0.3.0",
           "lagging": false
         },
@@ -1193,6 +2704,9 @@
           ],
           "req": "0.11",
           "exact": false,
+          "users": [
+            "billd"
+          ],
           "current": "0.11.0",
           "lagging": false
         },
@@ -1203,7 +2717,11 @@
           ],
           "req": "0.16",
           "exact": false,
-          "current": "0.17.0",
+          "users": [
+            "emob-eebus",
+            "sited"
+          ],
+          "current": "0.18.0",
           "lagging": true
         },
         "en16931": {
@@ -1214,6 +2732,10 @@
           ],
           "req": "0.13",
           "exact": false,
+          "users": [
+            "emob-billing",
+            "xtask"
+          ],
           "current": "0.13.0",
           "lagging": false
         },
@@ -1224,8 +2746,11 @@
           ],
           "req": "0.4.1",
           "exact": false,
-          "current": "0.4.1",
-          "lagging": false
+          "users": [
+            "emob-service"
+          ],
+          "current": "0.6.1",
+          "lagging": true
         },
         "iso15118": {
           "crate": "iso15118",
@@ -1234,6 +2759,10 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "csmsd",
+            "emob-pnc"
+          ],
           "current": "0.10.0",
           "lagging": false
         },
@@ -1244,6 +2773,9 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "emob-core"
+          ],
           "current": "0.36.0",
           "lagging": false
         },
@@ -1254,6 +2786,15 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "csmsd",
+            "emob-eichrecht",
+            "emob-ocpp",
+            "emob-service",
+            "emob-sim",
+            "emob-verify",
+            "roamd"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1264,6 +2805,12 @@
           ],
           "req": "0.9",
           "exact": false,
+          "users": [
+            "emob-roam",
+            "roamd",
+            "tariffd",
+            "xtask"
+          ],
           "current": "0.9.0",
           "lagging": false
         },
@@ -1274,8 +2821,16 @@
           ],
           "req": "0.9",
           "exact": false,
-          "current": "0.9.0",
-          "lagging": false
+          "users": [
+            "csmsd",
+            "emob-ocpp",
+            "emobtest-native",
+            "sited",
+            "tariffd",
+            "xtask"
+          ],
+          "current": "0.10.0",
+          "lagging": true
         },
         "oicp-kit": {
           "crate": "oicp-kit",
@@ -1284,6 +2839,10 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "emob-roam",
+            "roamd"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1294,6 +2853,9 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "emob-billing"
+          ],
           "current": "0.10.0",
           "lagging": false
         }
@@ -1331,23 +2893,137 @@
       "repo": "https://github.com/hupe1980/telco",
       "docs": "https://hupe1980.github.io/telco",
       "present": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "has_site": true,
-      "released": "0.3.0",
-      "commits": 10,
-      "last": "2026-12-07",
-      "rust_loc": 81579,
-      "tests": 503,
+      "released": "0.4.0",
+      "commits": 12,
+      "last": "2026-12-14",
+      "rust_loc": 83038,
+      "tests": 516,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": []
+        },
+        "billd": {
+          "published": false,
+          "local": [
+            "telco-core",
+            "telco-events",
+            "telco-render",
+            "telco-service"
+          ]
+        },
+        "portald": {
+          "published": false,
+          "local": [
+            "telco-service"
+          ]
+        },
+        "usaged": {
+          "published": false,
+          "local": [
+            "telco-core",
+            "telco-events",
+            "telco-render",
+            "telco-service"
+          ]
+        },
+        "accountingd": {
+          "published": false,
+          "local": [
+            "telco-core",
+            "telco-service"
+          ]
+        },
+        "contractd": {
+          "published": false,
+          "local": [
+            "telco-core",
+            "telco-events",
+            "telco-render",
+            "telco-service"
+          ]
+        },
+        "chargingd": {
+          "published": false,
+          "local": [
+            "telco-core",
+            "telco-service"
+          ]
+        },
+        "agentd": {
+          "published": false,
+          "local": [
+            "telco-core"
+          ]
+        },
+        "telco-core": {
+          "published": true,
+          "local": []
+        },
+        "telco-service": {
+          "published": true,
+          "local": [
+            "telco-core",
+            "telco-events"
+          ]
+        },
+        "telco-render": {
+          "published": true,
+          "local": [
+            "telco-core"
+          ]
+        },
+        "telco": {
+          "published": true,
+          "local": [
+            "telco-core",
+            "telco-events"
+          ]
+        },
+        "telco-events": {
+          "published": true,
+          "local": []
+        },
+        "telco-cutover": {
+          "published": false,
+          "local": [
+            "accountingd",
+            "billd",
+            "contractd",
+            "telco",
+            "telco-core",
+            "telco-service"
+          ]
+        },
+        "telco-wasm": {
+          "published": false,
+          "local": [
+            "telco-core"
+          ]
+        },
+        "telco-conformance": {
+          "published": false,
+          "local": [
+            "telco-events",
+            "telco-service"
+          ]
+        }
+      },
       "deps": {
         "agentplane": {
           "crate": "agentplane",
           "crates": [
             "agentplane"
           ],
-          "req": "0.62",
+          "req": "0.63",
           "exact": false,
-          "current": "0.62.0",
-          "lagging": false
+          "users": [
+            "agentd"
+          ],
+          "current": "0.65.0",
+          "lagging": true
         },
         "billing": {
           "crate": "billing",
@@ -1356,8 +3032,11 @@
           ],
           "req": "0.20",
           "exact": false,
-          "current": "0.20.0",
-          "lagging": false
+          "users": [
+            "telco-core"
+          ],
+          "current": "0.21.0",
+          "lagging": true
         },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1366,6 +3045,11 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "telco",
+            "telco-events",
+            "telco-service"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1376,6 +3060,9 @@
           ],
           "req": "0.11",
           "exact": false,
+          "users": [
+            "accountingd"
+          ],
           "current": "0.11.0",
           "lagging": false
         },
@@ -1387,6 +3074,9 @@
           ],
           "req": "0.13",
           "exact": false,
+          "users": [
+            "telco-render"
+          ],
           "current": "0.13.0",
           "lagging": false
         },
@@ -1397,6 +3087,10 @@
           ],
           "req": "0.3.0",
           "exact": false,
+          "users": [
+            "billd",
+            "usaged"
+          ],
           "current": "0.3.0",
           "lagging": false
         },
@@ -1405,10 +3099,13 @@
           "crates": [
             "rutmf"
           ],
-          "req": "0.3.0",
+          "req": "0.4",
           "exact": false,
+          "users": [
+            "billd"
+          ],
           "current": "0.4.0",
-          "lagging": true
+          "lagging": false
         },
         "sepa": {
           "crate": "sepa",
@@ -1417,6 +3114,10 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "accountingd",
+            "telco-core"
+          ],
           "current": "0.10.0",
           "lagging": false
         },
@@ -1427,6 +3128,9 @@
           ],
           "req": "0.1.3",
           "exact": false,
+          "users": [
+            "contractd"
+          ],
           "current": "0.1.3",
           "lagging": false
         }
@@ -1469,19 +3173,289 @@
       "version": "0.1.0",
       "has_site": true,
       "unreleased": true,
-      "commits": 169,
-      "last": "2026-12-07",
-      "rust_loc": 193390,
-      "tests": 1899,
+      "commits": 170,
+      "last": "2026-12-14",
+      "rust_loc": 194457,
+      "tests": 1909,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": [
+            "esales-connect",
+            "esales-verify"
+          ]
+        },
+        "orderd": {
+          "published": false,
+          "local": [
+            "esales-bo4e",
+            "esales-commission",
+            "esales-connect",
+            "esales-core",
+            "esales-events",
+            "esales-field-core",
+            "esales-journey",
+            "esales-lead",
+            "esales-order",
+            "esales-rules",
+            "esales-service",
+            "esales-tariff",
+            "esales-terms",
+            "esales-verify"
+          ]
+        },
+        "payoutd": {
+          "published": false,
+          "local": [
+            "esales-commission",
+            "esales-core",
+            "esales-events",
+            "esales-payout",
+            "esales-service"
+          ]
+        },
+        "customerd": {
+          "published": false,
+          "local": [
+            "esales-connect",
+            "esales-core",
+            "esales-events",
+            "esales-journey",
+            "esales-lead",
+            "esales-rules",
+            "esales-service"
+          ]
+        },
+        "commissiond": {
+          "published": false,
+          "local": [
+            "esales-commission",
+            "esales-core",
+            "esales-events",
+            "esales-lead",
+            "esales-payout",
+            "esales-rules",
+            "esales-service",
+            "esales-terms"
+          ]
+        },
+        "quoted": {
+          "published": false,
+          "local": [
+            "esales-bo4e",
+            "esales-connect",
+            "esales-core",
+            "esales-events",
+            "esales-order",
+            "esales-rules",
+            "esales-service",
+            "esales-tariff",
+            "esales-terms",
+            "esales-verify"
+          ]
+        },
+        "checkoutd": {
+          "published": false,
+          "local": [
+            "esales-connect",
+            "esales-core",
+            "esales-journey",
+            "esales-order",
+            "esales-rules",
+            "esales-service",
+            "esales-tariff",
+            "esales-terms"
+          ]
+        },
+        "esales-e2e": {
+          "published": false,
+          "local": [
+            "checkoutd",
+            "commissiond",
+            "customerd",
+            "esales-commission",
+            "esales-connect",
+            "esales-core",
+            "esales-events",
+            "esales-rules",
+            "esales-service",
+            "esales-tariff",
+            "esales-terms",
+            "orderd",
+            "payoutd",
+            "quoted"
+          ]
+        },
+        "esales-events": {
+          "published": true,
+          "local": []
+        },
+        "esales-service": {
+          "published": false,
+          "local": [
+            "esales-commission",
+            "esales-connect",
+            "esales-core",
+            "esales-events",
+            "esales-lead",
+            "esales-payout",
+            "esales-rules",
+            "esales-tariff",
+            "esales-terms",
+            "esales-verify"
+          ]
+        },
+        "esales-connect": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-lead",
+            "esales-tariff"
+          ]
+        },
+        "esales-payout": {
+          "published": true,
+          "local": [
+            "esales-commission",
+            "esales-core"
+          ]
+        },
+        "esales-terms": {
+          "published": true,
+          "local": [
+            "esales-core"
+          ]
+        },
+        "esales-sim": {
+          "published": false,
+          "local": [
+            "esales-commission",
+            "esales-connect",
+            "esales-core",
+            "esales-order",
+            "esales-rules",
+            "esales-tariff",
+            "esales-terms"
+          ]
+        },
+        "esales-field-core": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-journey"
+          ]
+        },
+        "esales-order": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-rules",
+            "esales-terms"
+          ]
+        },
+        "esales-core": {
+          "published": true,
+          "local": []
+        },
+        "esales-tariff": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-rules",
+            "esales-terms"
+          ]
+        },
+        "esales-journey": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-rules"
+          ]
+        },
+        "esales-bo4e": {
+          "published": true,
+          "local": [
+            "esales-connect",
+            "esales-core",
+            "esales-order",
+            "esales-rules",
+            "esales-tariff",
+            "esales-terms"
+          ]
+        },
+        "esales-lead": {
+          "published": true,
+          "local": [
+            "esales-core"
+          ]
+        },
+        "esales-commission": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-terms"
+          ]
+        },
+        "esales-rules": {
+          "published": true,
+          "local": [
+            "esales-core",
+            "esales-terms"
+          ]
+        },
+        "esales-verify": {
+          "published": true,
+          "local": []
+        },
+        "esales-conformance": {
+          "published": false,
+          "local": [
+            "esales-commission",
+            "esales-connect",
+            "esales-core",
+            "esales-events",
+            "esales-service",
+            "esales-terms"
+          ]
+        },
+        "esales-demo": {
+          "published": false,
+          "local": [
+            "esales-commission",
+            "esales-core",
+            "esales-terms"
+          ]
+        }
+      },
       "deps": {
+        "abgaben": {
+          "crate": "abgaben",
+          "crates": [
+            "abgaben"
+          ],
+          "req": "0.2",
+          "exact": false,
+          "users": [
+            "esales-connect"
+          ],
+          "current": "0.2.0",
+          "lagging": false
+        },
         "billing": {
           "crate": "billing",
           "crates": [
             "billing"
           ],
-          "req": "0.17",
+          "req": "0.20",
           "exact": false,
-          "current": "0.20.0",
+          "users": [
+            "esales-commission",
+            "esales-core",
+            "esales-payout",
+            "esales-tariff",
+            "esales-terms"
+          ],
+          "current": "0.21.0",
           "lagging": true
         },
         "doubleentry": {
@@ -1489,10 +3463,13 @@
           "crates": [
             "doubleentry"
           ],
-          "req": "0.10",
+          "req": "0.11",
           "exact": false,
+          "users": [
+            "commissiond"
+          ],
           "current": "0.11.0",
-          "lagging": true
+          "lagging": false
         },
         "en16931": {
           "crate": "en16931",
@@ -1500,19 +3477,25 @@
             "en16931",
             "en16931-formats"
           ],
-          "req": "0.11",
+          "req": "0.13",
           "exact": false,
+          "users": [
+            "esales-payout"
+          ],
           "current": "0.13.0",
-          "lagging": true
+          "lagging": false
         },
         "mako": {
           "crate": "mako-fristen",
           "crates": [
             "mako-fristen"
           ],
-          "req": "0.48",
+          "req": "0.56",
           "exact": false,
-          "current": "0.54.0",
+          "users": [
+            "esales-core"
+          ],
+          "current": "0.57.0",
           "lagging": true
         },
         "metering": {
@@ -1520,10 +3503,13 @@
           "crates": [
             "metering"
           ],
-          "req": "0.29",
+          "req": "0.36",
           "exact": false,
+          "users": [
+            "esales-tariff"
+          ],
           "current": "0.36.0",
-          "lagging": true
+          "lagging": false
         },
         "rubo4e": {
           "crate": "rubo4e",
@@ -1532,8 +3518,12 @@
           ],
           "req": "0.15",
           "exact": false,
-          "current": "0.15.0",
-          "lagging": false
+          "users": [
+            "esales-bo4e",
+            "esales-journey"
+          ],
+          "current": "0.16.0",
+          "lagging": true
         },
         "sepa": {
           "crate": "sepa",
@@ -1542,6 +3532,9 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "esales-payout"
+          ],
           "current": "0.10.0",
           "lagging": false
         }
@@ -1586,6 +3579,48 @@
       "last": "2026-12-12",
       "rust_loc": 87993,
       "tests": 708,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": [
+            "fieldlink-core"
+          ]
+        },
+        "fieldlinkd": {
+          "published": false,
+          "local": [
+            "fieldlink-core",
+            "fieldlink-events",
+            "fieldlink-service"
+          ]
+        },
+        "fieldlink-service": {
+          "published": true,
+          "local": [
+            "fieldlink-events"
+          ]
+        },
+        "fieldlink-core": {
+          "published": true,
+          "local": []
+        },
+        "fieldlink-events": {
+          "published": true,
+          "local": []
+        },
+        "fieldlink": {
+          "published": true,
+          "local": [
+            "fieldlink-core"
+          ]
+        },
+        "fieldlink-wasm": {
+          "published": false,
+          "local": [
+            "fieldlink-core"
+          ]
+        }
+      },
       "deps": {
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1594,6 +3629,11 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "fieldlink-events",
+            "fieldlink-service",
+            "fieldlinkd"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1604,6 +3644,9 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "fieldlinkd"
+          ],
           "current": "0.36.0",
           "lagging": false
         }
@@ -1644,13 +3687,84 @@
       "repo": "https://github.com/hupe1980/konto",
       "docs": "https://hupe1980.github.io/konto",
       "present": true,
-      "version": "0.10.0",
+      "version": "0.12.2",
       "has_site": true,
-      "released": "0.10.0",
-      "commits": 20,
-      "last": "2026-12-12",
-      "rust_loc": 51691,
-      "tests": 388,
+      "released": "0.12.2",
+      "commits": 25,
+      "last": "2026-12-14",
+      "rust_loc": 53469,
+      "tests": 413,
+      "packages": {
+        "kontod": {
+          "published": false,
+          "local": [
+            "konto-bill",
+            "konto-collect",
+            "konto-core",
+            "konto-events",
+            "konto-ledger",
+            "konto-render",
+            "konto-service"
+          ]
+        },
+        "konto-wasm": {
+          "published": false,
+          "local": [
+            "konto-bill",
+            "konto-core"
+          ]
+        },
+        "konto-ledger": {
+          "published": true,
+          "local": [
+            "konto-bill",
+            "konto-collect",
+            "konto-core"
+          ]
+        },
+        "konto": {
+          "published": true,
+          "local": [
+            "konto-bill",
+            "konto-core",
+            "konto-ledger",
+            "konto-render"
+          ]
+        },
+        "konto-service": {
+          "published": true,
+          "local": [
+            "konto-core"
+          ]
+        },
+        "konto-render": {
+          "published": true,
+          "local": [
+            "konto-bill",
+            "konto-core"
+          ]
+        },
+        "konto-collect": {
+          "published": true,
+          "local": [
+            "konto-core"
+          ]
+        },
+        "konto-bill": {
+          "published": true,
+          "local": [
+            "konto-core"
+          ]
+        },
+        "konto-core": {
+          "published": true,
+          "local": []
+        },
+        "konto-events": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "billing": {
           "crate": "billing",
@@ -1659,8 +3773,12 @@
           ],
           "req": "0.20",
           "exact": false,
-          "current": "0.20.0",
-          "lagging": false
+          "users": [
+            "konto-bill",
+            "konto-collect"
+          ],
+          "current": "0.21.0",
+          "lagging": true
         },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1669,6 +3787,11 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "konto-events",
+            "konto-service",
+            "kontod"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1679,6 +3802,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "konto-ledger"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1689,6 +3815,9 @@
           ],
           "req": "0.11",
           "exact": false,
+          "users": [
+            "konto-ledger"
+          ],
           "current": "0.11.0",
           "lagging": false
         },
@@ -1700,6 +3829,9 @@
           ],
           "req": "0.13",
           "exact": false,
+          "users": [
+            "konto-render"
+          ],
           "current": "0.13.0",
           "lagging": false
         },
@@ -1710,14 +3842,17 @@
           ],
           "req": "0.10",
           "exact": false,
+          "users": [
+            "kontod"
+          ],
           "current": "0.10.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1725,7 +3860,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -1749,23 +3884,62 @@
       "repo": "https://github.com/hupe1980/nameplate",
       "docs": "https://hupe1980.github.io/nameplate",
       "present": true,
-      "version": "0.5.0",
+      "version": "0.6.0",
       "has_site": true,
-      "released": "0.5.0",
-      "commits": 11,
-      "last": "2026-12-12",
-      "rust_loc": 38894,
-      "tests": 267,
+      "released": "0.6.0",
+      "commits": 12,
+      "last": "2026-12-15",
+      "rust_loc": 39147,
+      "tests": 273,
+      "packages": {
+        "nameplated": {
+          "published": false,
+          "local": [
+            "nameplate-core",
+            "nameplate-events",
+            "nameplate-service"
+          ]
+        },
+        "nameplate-core": {
+          "published": true,
+          "local": []
+        },
+        "nameplate-service": {
+          "published": true,
+          "local": []
+        },
+        "nameplate-events": {
+          "published": true,
+          "local": [
+            "nameplate-core"
+          ]
+        },
+        "nameplate": {
+          "published": true,
+          "local": [
+            "nameplate-core"
+          ]
+        },
+        "nameplate-wasm": {
+          "published": false,
+          "local": [
+            "nameplate-core"
+          ]
+        }
+      },
       "deps": {
         "agentplane": {
           "crate": "agentplane",
           "crates": [
             "agentplane"
           ],
-          "req": "0.62",
+          "req": "0.64",
           "exact": false,
-          "current": "0.62.0",
-          "lagging": false
+          "users": [
+            "nameplated"
+          ],
+          "current": "0.65.0",
+          "lagging": true
         },
         "cloudevents-kit": {
           "crate": "cloudevents-kit",
@@ -1774,6 +3948,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "nameplate-events"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -1784,14 +3961,17 @@
           ],
           "req": "0.36",
           "exact": false,
+          "users": [
+            "nameplate-core"
+          ],
           "current": "0.36.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -1799,7 +3979,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -1825,19 +4005,73 @@
       "version": "0.1.0",
       "has_site": true,
       "unreleased": true,
-      "commits": 2,
-      "last": "2026-12-11",
-      "rust_loc": 7256,
-      "tests": 56,
+      "commits": 8,
+      "last": "2026-12-15",
+      "rust_loc": 14508,
+      "tests": 111,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": []
+        },
+        "trassed": {
+          "published": false,
+          "local": [
+            "trasse-core",
+            "trasse-events",
+            "trasse-service"
+          ]
+        },
+        "trasse-events": {
+          "published": true,
+          "local": []
+        },
+        "trasse-core": {
+          "published": true,
+          "local": []
+        },
+        "trasse": {
+          "published": true,
+          "local": [
+            "trasse-core"
+          ]
+        },
+        "trasse-service": {
+          "published": false,
+          "local": []
+        },
+        "trasse-wasm": {
+          "published": false,
+          "local": [
+            "trasse-core"
+          ]
+        }
+      },
       "deps": {
         "fibreplan": {
           "crate": "fibreplan",
           "crates": [
             "fibreplan"
           ],
-          "req": "0.4",
+          "req": "0.5",
           "exact": false,
-          "current": "0.4.0",
+          "users": [
+            "trasse-core"
+          ],
+          "current": "0.5.1",
+          "lagging": false
+        },
+        "geopkg": {
+          "crate": "geopkg",
+          "crates": [
+            "geopkg"
+          ],
+          "req": "0.1",
+          "exact": false,
+          "users": [
+            "trassed"
+          ],
+          "current": "0.1.0",
           "lagging": false
         },
         "utilnet": {
@@ -1845,9 +4079,12 @@
           "crates": [
             "utilnet"
           ],
-          "req": "0.6",
+          "req": "0.11",
           "exact": false,
-          "current": "0.6.0",
+          "users": [
+            "trasse-core"
+          ],
+          "current": "0.11.0",
           "lagging": false
         }
       },
@@ -1885,13 +4122,29 @@
       "repo": "https://github.com/hupe1980/eebus",
       "docs": "https://hupe1980.github.io/eebus",
       "present": true,
-      "version": "0.17.0",
+      "version": "0.18.0",
       "has_site": true,
-      "released": "0.17.0",
-      "commits": 53,
-      "last": "2026-12-12",
-      "rust_loc": 103951,
-      "tests": 941,
+      "released": "0.18.0",
+      "commits": 55,
+      "last": "2026-12-13",
+      "rust_loc": 104852,
+      "tests": 947,
+      "packages": {
+        "eebus": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": []
+        },
+        "eebus-embedded": {
+          "published": false,
+          "local": [
+            "eebus"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -1933,6 +4186,18 @@
       "last": "2026-11-30",
       "rust_loc": 41517,
       "tests": 413,
+      "packages": {
+        "s2-kit": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "s2-kit"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -1974,6 +4239,28 @@
       "last": "2026-11-30",
       "rust_loc": 11919,
       "tests": 106,
+      "packages": {
+        "cls-eedi": {
+          "published": true,
+          "local": []
+        },
+        "cls-eedi-smgw-interop": {
+          "published": false,
+          "local": []
+        },
+        "cls-eedi-device-peer-check": {
+          "published": false,
+          "local": [
+            "cls-eedi"
+          ]
+        },
+        "cls-eedi-eebus-interop": {
+          "published": false,
+          "local": [
+            "cls-eedi"
+          ]
+        }
+      },
       "deps": {
         "eebus": {
           "crate": "eebus",
@@ -1982,7 +4269,11 @@
           ],
           "req": "0.16.0",
           "exact": false,
-          "current": "0.17.0",
+          "users": [
+            "cls-eedi",
+            "cls-eedi-eebus-interop"
+          ],
+          "current": "0.18.0",
           "lagging": true
         }
       },
@@ -1994,6 +4285,7 @@
           ],
           "req": "0.5",
           "exact": false,
+          "users": [],
           "current": "0.10.0",
           "lagging": true
         }
@@ -2038,6 +4330,12 @@
       "last": "2026-11-30",
       "rust_loc": 31164,
       "tests": 367,
+      "packages": {
+        "dlms-cosem-kit": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2079,6 +4377,12 @@
       "last": "2026-11-30",
       "rust_loc": 7377,
       "tests": 121,
+      "packages": {
+        "sml-kit": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2122,6 +4426,12 @@
       "last": "2026-11-30",
       "rust_loc": 14058,
       "tests": 181,
+      "packages": {
+        "mbus-kit": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2162,6 +4472,28 @@
       "last": "2026-11-22",
       "rust_loc": 240794,
       "tests": 1855,
+      "packages": {
+        "matter-kit": {
+          "published": true,
+          "local": []
+        },
+        "matter-kit-interop": {
+          "published": false,
+          "local": [
+            "matter-kit"
+          ]
+        },
+        "matter-kit-footprint": {
+          "published": false,
+          "local": [
+            "matter-kit"
+          ]
+        },
+        "xtask": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2203,6 +4535,18 @@
       "last": "2026-11-23",
       "rust_loc": 24829,
       "tests": 206,
+      "packages": {
+        "knx": {
+          "published": true,
+          "local": []
+        },
+        "switch-peer": {
+          "published": false,
+          "local": [
+            "knx"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2244,6 +4588,18 @@
       "last": "2026-11-24",
       "rust_loc": 7155,
       "tests": 51,
+      "packages": {
+        "bacnet-kit": {
+          "published": true,
+          "local": []
+        },
+        "bacnet-firmware-check": {
+          "published": false,
+          "local": [
+            "bacnet-kit"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2284,6 +4640,12 @@
       "last": "2026-11-27",
       "rust_loc": 23370,
       "tests": 130,
+      "packages": {
+        "opcua-kit": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2326,6 +4688,16 @@
       "last": "2026-12-09",
       "rust_loc": 9581,
       "tests": 164,
+      "packages": {
+        "modbus-kit": {
+          "published": true,
+          "local": []
+        },
+        "modbus-kit-oracles": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2367,6 +4739,12 @@
       "last": "2026-12-10",
       "rust_loc": 11539,
       "tests": 97,
+      "packages": {
+        "sunspec-kit": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "modbus-kit": {
           "crate": "modbus-kit",
@@ -2375,6 +4753,9 @@
           ],
           "req": "0.3.1",
           "exact": false,
+          "users": [
+            "sunspec-kit"
+          ],
           "current": "0.3.1",
           "lagging": false
         }
@@ -2421,6 +4802,16 @@
       "last": "2026-12-05",
       "rust_loc": 51673,
       "tests": 561,
+      "packages": {
+        "iec61850-kit": {
+          "published": true,
+          "local": []
+        },
+        "csp0924-probe": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {
         "rawether": {
           "crate": "rawether",
@@ -2429,6 +4820,9 @@
           ],
           "req": "0.2",
           "exact": false,
+          "users": [
+            "iec61850-kit"
+          ],
           "current": "0.2.0",
           "lagging": false
         }
@@ -2473,6 +4867,18 @@
       "last": "2026-12-05",
       "rust_loc": 36771,
       "tests": 418,
+      "packages": {
+        "iec60870": {
+          "published": true,
+          "local": []
+        },
+        "iec60870-embedded-example": {
+          "published": false,
+          "local": [
+            "iec60870"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2513,6 +4919,24 @@
       "last": "2026-12-05",
       "rust_loc": 66052,
       "tests": 669,
+      "packages": {
+        "openadr": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "openadr"
+          ]
+        },
+        "own-provider": {
+          "published": false,
+          "local": [
+            "openadr"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2555,6 +4979,16 @@
       "last": "2026-11-29",
       "rust_loc": 427686,
       "tests": 269,
+      "packages": {
+        "cim-kit": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2596,6 +5030,12 @@
       "last": "2026-12-05",
       "rust_loc": 15363,
       "tests": 250,
+      "packages": {
+        "uftp": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2633,13 +5073,25 @@
       "repo": "https://github.com/hupe1980/gridflow",
       "docs": "https://hupe1980.github.io/gridflow",
       "present": true,
-      "version": "0.13.1",
+      "version": "0.18.0",
       "has_site": true,
-      "released": "0.13.1",
-      "commits": 20,
-      "last": "2026-12-12",
-      "rust_loc": 33127,
-      "tests": 267,
+      "released": "0.18.0",
+      "commits": 28,
+      "last": "2026-12-14",
+      "rust_loc": 36349,
+      "tests": 318,
+      "packages": {
+        "gridflow": {
+          "published": true,
+          "local": []
+        },
+        "gridflow-python": {
+          "published": false,
+          "local": [
+            "gridflow"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2673,18 +5125,36 @@
       "repo": "https://github.com/hupe1980/pipegrid",
       "docs": "https://hupe1980.github.io/pipegrid",
       "present": true,
-      "version": "0.2.0",
+      "version": "0.8.0",
       "has_site": true,
-      "released": "0.2.0",
-      "commits": 5,
-      "last": "2026-12-09",
-      "rust_loc": 9359,
-      "tests": 68,
+      "released": "0.8.0",
+      "commits": 21,
+      "last": "2026-12-14",
+      "rust_loc": 12997,
+      "tests": 131,
+      "packages": {
+        "pipegrid": {
+          "published": true,
+          "local": []
+        },
+        "pipegrid-python": {
+          "published": false,
+          "local": [
+            "pipegrid"
+          ]
+        },
+        "supply-probe": {
+          "published": false,
+          "local": [
+            "pipegrid"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 7,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
@@ -2693,7 +5163,7 @@
           "B5": true,
           "B6": true,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -2722,6 +5192,12 @@
       "last": "2026-12-11",
       "rust_loc": 2756,
       "tests": 27,
+      "packages": {
+        "geoinfodok": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2753,13 +5229,77 @@
       "repo": "https://github.com/hupe1980/utilnet",
       "docs": "https://hupe1980.github.io/utilnet",
       "present": true,
-      "version": "0.6.0",
+      "version": "0.11.0",
       "has_site": true,
-      "released": "0.6.0",
-      "commits": 6,
-      "last": "2026-12-12",
-      "rust_loc": 6597,
-      "tests": 134,
+      "released": "0.11.0",
+      "commits": 12,
+      "last": "2026-12-15",
+      "rust_loc": 12969,
+      "tests": 213,
+      "packages": {
+        "utilnet": {
+          "published": true,
+          "local": []
+        },
+        "utilnet-python": {
+          "published": false,
+          "local": [
+            "utilnet"
+          ]
+        },
+        "utilnet-postgres-check": {
+          "published": false,
+          "local": [
+            "utilnet"
+          ]
+        }
+      },
+      "deps": {},
+      "dev_deps": {},
+      "quality": {
+        "bronze": false,
+        "passed": 7,
+        "checks": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "B4": true,
+          "B5": true,
+          "B6": true,
+          "B7": true,
+          "B8": false
+        }
+      }
+    },
+    {
+      "id": "geopkg",
+      "name": "geopkg",
+      "kind": "library",
+      "tier": null,
+      "layer": "grid",
+      "domain": "shared",
+      "status": "active",
+      "role": "GeoPackage in pure Rust: read, edit, create and validate the files, and sync the changesets that QGIS and geodiff exchange, in the browser too.",
+      "standards": [
+        "OGC GeoPackage 1.4"
+      ],
+      "crate": "geopkg",
+      "repo": "https://github.com/hupe1980/geopkg",
+      "docs": "https://hupe1980.github.io/geopkg",
+      "present": true,
+      "version": "0.1.0",
+      "has_site": true,
+      "released": "0.1.0",
+      "commits": 3,
+      "last": "2026-12-15",
+      "rust_loc": 19597,
+      "tests": 133,
+      "packages": {
+        "geopkg": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2802,6 +5342,16 @@
       "last": "2026-12-06",
       "rust_loc": 138848,
       "tests": 595,
+      "packages": {
+        "iso15118": {
+          "published": true,
+          "local": []
+        },
+        "iso15118-codegen": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2837,13 +5387,23 @@
       "repo": "https://github.com/hupe1980/ocpp-kit",
       "docs": "https://hupe1980.github.io/ocpp-kit",
       "present": true,
-      "version": "0.9.0",
+      "version": "0.10.0",
       "has_site": true,
-      "released": "0.9.0",
-      "commits": 28,
-      "last": "2026-11-28",
-      "rust_loc": 112536,
-      "tests": 487,
+      "released": "0.10.0",
+      "commits": 37,
+      "last": "2026-12-15",
+      "rust_loc": 112729,
+      "tests": 491,
+      "packages": {
+        "ocpp-kit": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2886,6 +5446,18 @@
       "last": "2026-12-06",
       "rust_loc": 50348,
       "tests": 615,
+      "packages": {
+        "ocpi-kit": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "ocpi-kit"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2926,6 +5498,18 @@
       "last": "2026-12-06",
       "rust_loc": 23335,
       "tests": 365,
+      "packages": {
+        "oicp-kit": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "oicp-kit"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -2967,6 +5551,24 @@
       "last": "2026-11-20",
       "rust_loc": 18702,
       "tests": 245,
+      "packages": {
+        "ocmf-cli": {
+          "published": true,
+          "local": [
+            "ocmf"
+          ]
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "ocmf"
+          ]
+        },
+        "ocmf": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3008,6 +5610,16 @@
       "last": "2026-11-20",
       "rust_loc": 214975,
       "tests": 182,
+      "packages": {
+        "datex2": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3048,6 +5660,18 @@
       "last": "2026-12-03",
       "rust_loc": 61234,
       "tests": 946,
+      "packages": {
+        "edifact": {
+          "published": true,
+          "local": [
+            "edifact-derive"
+          ]
+        },
+        "edifact-derive": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3090,6 +5714,18 @@
       "last": "2026-11-27",
       "rust_loc": 79799,
       "tests": 1186,
+      "packages": {
+        "asx": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "asx"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3123,13 +5759,23 @@
       "repo": "https://github.com/hupe1980/bo4e-rs",
       "docs": "https://hupe1980.github.io/rubo4e",
       "present": true,
-      "version": "0.15.0",
+      "version": "0.16.0",
       "has_site": true,
-      "released": "0.15.0",
-      "commits": 33,
-      "last": "2026-11-07",
-      "rust_loc": 79135,
-      "tests": 648,
+      "released": "0.16.0",
+      "commits": 34,
+      "last": "2026-12-15",
+      "rust_loc": 79256,
+      "tests": 650,
+      "packages": {
+        "rubo4e": {
+          "published": true,
+          "local": []
+        },
+        "bo4e-generator": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3163,14 +5809,20 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/edi-energy",
       "docs": "https://docs.rs/edi-energy",
       "present": true,
-      "version": "0.54.0",
+      "version": "0.57.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.54.0",
-      "commits": 111,
-      "last": "2026-12-11",
-      "rust_loc": 53213,
-      "tests": 537,
+      "released": "0.57.0",
+      "commits": 114,
+      "last": "2026-12-15",
+      "rust_loc": 54287,
+      "tests": 547,
+      "packages": {
+        "edi-energy": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "edifact": {
           "crate": "edifact",
@@ -3179,6 +5831,9 @@
           ],
           "req": null,
           "exact": false,
+          "users": [
+            "edi-energy"
+          ],
           "current": "0.22.0",
           "lagging": false
         },
@@ -3189,14 +5844,17 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.15.0",
+          "users": [
+            "edi-energy"
+          ],
+          "current": "0.16.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3204,7 +5862,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -3225,14 +5883,20 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/dvgw-edi",
       "docs": "https://docs.rs/dvgw-edi",
       "present": true,
-      "version": "0.54.0",
+      "version": "0.57.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.54.0",
+      "released": "0.57.0",
       "commits": 26,
       "last": "2026-12-11",
       "rust_loc": 5808,
       "tests": 74,
+      "packages": {
+        "dvgw-edi": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "edifact": {
           "crate": "edifact",
@@ -3241,14 +5905,17 @@
           ],
           "req": null,
           "exact": false,
+          "users": [
+            "dvgw-edi"
+          ],
           "current": "0.22.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3256,7 +5923,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -3277,19 +5944,25 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/redispatch-xml",
       "docs": "https://docs.rs/redispatch-xml",
       "present": true,
-      "version": "0.54.0",
+      "version": "0.57.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.54.0",
+      "released": "0.57.0",
       "commits": 25,
       "last": "2026-12-11",
       "rust_loc": 6870,
       "tests": 40,
+      "packages": {
+        "redispatch-xml": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3297,7 +5970,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -3318,14 +5991,20 @@
       "repo": "https://github.com/hupe1980/mako/tree/main/crates/energy-api",
       "docs": "https://docs.rs/energy-api",
       "present": true,
-      "version": "0.54.0",
+      "version": "0.57.0",
       "has_site": false,
       "home": "mako",
-      "released": "0.54.0",
-      "commits": 28,
-      "last": "2026-11-30",
-      "rust_loc": 5412,
-      "tests": 29,
+      "released": "0.57.0",
+      "commits": 31,
+      "last": "2026-12-15",
+      "rust_loc": 5583,
+      "tests": 32,
+      "packages": {
+        "energy-api": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "rubo4e": {
           "crate": "rubo4e",
@@ -3334,14 +6013,17 @@
           ],
           "req": null,
           "exact": false,
-          "current": "0.15.0",
+          "users": [
+            "energy-api"
+          ],
+          "current": "0.16.0",
           "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3349,7 +6031,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -3378,6 +6060,18 @@
       "last": "2026-12-06",
       "rust_loc": 16782,
       "tests": 81,
+      "packages": {
+        "mastr": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "mastr"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3421,6 +6115,18 @@
       "last": "2026-12-07",
       "rust_loc": 8894,
       "tests": 80,
+      "packages": {
+        "entsoe": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": [
+            "entsoe"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3463,6 +6169,42 @@
       "last": "2026-11-22",
       "rust_loc": 30841,
       "tests": 424,
+      "packages": {
+        "playground": {
+          "published": false,
+          "local": [
+            "telco-interop"
+          ]
+        },
+        "wbci": {
+          "published": true,
+          "local": [
+            "carrier-core"
+          ]
+        },
+        "spri": {
+          "published": true,
+          "local": [
+            "carrier-core"
+          ]
+        },
+        "wita-kit": {
+          "published": true,
+          "local": []
+        },
+        "carrier-core": {
+          "published": true,
+          "local": []
+        },
+        "telco-interop": {
+          "published": true,
+          "local": [
+            "carrier-core",
+            "spri",
+            "wbci"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3503,6 +6245,12 @@
       "last": "2026-12-07",
       "rust_loc": 40055,
       "tests": 441,
+      "packages": {
+        "rutmf": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3544,6 +6292,12 @@
       "last": "2026-11-20",
       "rust_loc": 43884,
       "tests": 818,
+      "packages": {
+        "mediation": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3580,13 +6334,25 @@
       "repo": "https://github.com/hupe1980/fibreplan",
       "docs": "https://hupe1980.github.io/fibreplan",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.5.1",
       "has_site": true,
-      "released": "0.4.0",
-      "commits": 4,
-      "last": "2026-12-12",
-      "rust_loc": 6616,
-      "tests": 115,
+      "released": "0.5.1",
+      "commits": 6,
+      "last": "2026-12-14",
+      "rust_loc": 7600,
+      "tests": 127,
+      "packages": {
+        "fibreplan": {
+          "published": true,
+          "local": []
+        },
+        "fibreplan-web": {
+          "published": false,
+          "local": [
+            "fibreplan"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3630,6 +6396,18 @@
       "last": "2026-12-10",
       "rust_loc": 41013,
       "tests": 720,
+      "packages": {
+        "metering": {
+          "published": true,
+          "local": []
+        },
+        "metering-downstream": {
+          "published": false,
+          "local": [
+            "metering"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3664,13 +6442,25 @@
       "repo": "https://github.com/hupe1980/flexibility",
       "docs": "https://hupe1980.github.io/flexibility",
       "present": true,
-      "version": "0.6.0",
+      "version": "0.9.0",
       "has_site": true,
-      "released": "0.6.0",
-      "commits": 11,
-      "last": "2026-12-05",
-      "rust_loc": 23305,
-      "tests": 354,
+      "released": "0.9.0",
+      "commits": 15,
+      "last": "2026-12-15",
+      "rust_loc": 24230,
+      "tests": 380,
+      "packages": {
+        "flexibility": {
+          "published": true,
+          "local": []
+        },
+        "flexibility-python": {
+          "published": false,
+          "local": [
+            "flexibility"
+          ]
+        }
+      },
       "deps": {
         "cls-eedi": {
           "crate": "cls-eedi",
@@ -3679,6 +6469,9 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [
+            "flexibility"
+          ],
           "current": "0.3.0",
           "lagging": false
         },
@@ -3687,10 +6480,13 @@
           "crates": [
             "eebus"
           ],
-          "req": "0.16",
+          "req": "0.18",
           "exact": false,
-          "current": "0.17.0",
-          "lagging": true
+          "users": [
+            "flexibility"
+          ],
+          "current": "0.18.0",
+          "lagging": false
         },
         "iec60870": {
           "crate": "iec60870",
@@ -3699,6 +6495,9 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [
+            "flexibility"
+          ],
           "current": "0.6.0",
           "lagging": true
         },
@@ -3709,6 +6508,9 @@
           ],
           "req": "0.29",
           "exact": false,
+          "users": [
+            "flexibility"
+          ],
           "current": "0.36.0",
           "lagging": true
         },
@@ -3719,6 +6521,9 @@
           ],
           "req": "0.14",
           "exact": false,
+          "users": [
+            "flexibility"
+          ],
           "current": "0.14.1",
           "lagging": false
         },
@@ -3729,6 +6534,9 @@
           ],
           "req": "0.8",
           "exact": false,
+          "users": [
+            "flexibility"
+          ],
           "current": "0.8.0",
           "lagging": false
         },
@@ -3739,6 +6547,9 @@
           ],
           "req": "0.4",
           "exact": false,
+          "users": [
+            "flexibility"
+          ],
           "current": "0.4.0",
           "lagging": false
         }
@@ -3746,7 +6557,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 5,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3755,7 +6566,7 @@
           "B5": true,
           "B6": false,
           "B7": false,
-          "B8": true
+          "B8": false
         }
       }
     },
@@ -3775,13 +6586,19 @@
       "repo": "https://github.com/hupe1980/meterstore",
       "docs": "https://hupe1980.github.io/meterstore",
       "present": true,
-      "version": "0.22.0",
+      "version": "0.23.0",
       "has_site": true,
-      "released": "0.22.0",
-      "commits": 40,
-      "last": "2026-12-10",
-      "rust_loc": 75754,
-      "tests": 1074,
+      "released": "0.23.0",
+      "commits": 41,
+      "last": "2026-12-14",
+      "rust_loc": 77358,
+      "tests": 1095,
+      "packages": {
+        "meterstore": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "metering": {
           "crate": "metering",
@@ -3790,6 +6607,9 @@
           ],
           "req": "0.36.0",
           "exact": false,
+          "users": [
+            "meterstore"
+          ],
           "current": "0.36.0",
           "lagging": false
         }
@@ -3797,7 +6617,7 @@
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3806,7 +6626,7 @@
           "B5": true,
           "B6": false,
           "B7": true,
-          "B8": false
+          "B8": true
         }
       }
     },
@@ -3835,6 +6655,18 @@
       "last": "2026-12-05",
       "rust_loc": 9761,
       "tests": 147,
+      "packages": {
+        "renewables": {
+          "published": true,
+          "local": []
+        },
+        "renewables-python": {
+          "published": false,
+          "local": [
+            "renewables"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {
         "bilarem": {
@@ -3844,6 +6676,7 @@
           ],
           "req": "0.3",
           "exact": false,
+          "users": [],
           "current": "0.8.0",
           "lagging": true
         }
@@ -3882,18 +6715,24 @@
       "repo": "https://github.com/hupe1980/eeg",
       "docs": "https://hupe1980.github.io/eeg",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.5.1",
       "has_site": true,
-      "released": "0.4.0",
-      "commits": 10,
-      "last": "2026-12-12",
-      "rust_loc": 6055,
-      "tests": 105,
+      "released": "0.5.1",
+      "commits": 12,
+      "last": "2026-12-13",
+      "rust_loc": 9699,
+      "tests": 167,
+      "packages": {
+        "eeg": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -3902,7 +6741,7 @@
           "B5": true,
           "B6": true,
           "B7": true,
-          "B8": true
+          "B8": false
         }
       }
     },
@@ -3930,6 +6769,24 @@
       "last": "2026-12-10",
       "rust_loc": 11228,
       "tests": 180,
+      "packages": {
+        "bilarem": {
+          "published": true,
+          "local": []
+        },
+        "bilarem-python": {
+          "published": false,
+          "local": [
+            "bilarem"
+          ]
+        },
+        "bilarem-web": {
+          "published": false,
+          "local": [
+            "bilarem"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -3961,13 +6818,37 @@
       "repo": "https://github.com/hupe1980/probcast",
       "docs": "https://hupe1980.github.io/probcast",
       "present": true,
-      "version": "0.4.0",
+      "version": "0.10.0",
       "has_site": true,
-      "released": "0.4.0",
-      "commits": 6,
-      "last": "2026-12-11",
-      "rust_loc": 8489,
-      "tests": 116,
+      "released": "0.10.0",
+      "commits": 13,
+      "last": "2026-12-15",
+      "rust_loc": 14605,
+      "tests": 187,
+      "packages": {
+        "probcast": {
+          "published": true,
+          "local": []
+        },
+        "probcast-py": {
+          "published": false,
+          "local": [
+            "probcast"
+          ]
+        },
+        "feeder-check": {
+          "published": true,
+          "local": [
+            "probcast"
+          ]
+        },
+        "probcast-registry-check": {
+          "published": true,
+          "local": [
+            "probcast"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4001,15 +6882,44 @@
       "repo": "https://github.com/hupe1980/billing",
       "docs": "https://hupe1980.github.io/billing",
       "present": true,
-      "version": "0.20.0",
+      "version": "0.21.0",
       "has_site": true,
-      "released": "0.20.0",
-      "commits": 37,
-      "last": "2026-12-05",
-      "rust_loc": 21223,
-      "tests": 393,
+      "released": "0.21.0",
+      "commits": 40,
+      "last": "2026-12-15",
+      "rust_loc": 22297,
+      "tests": 410,
+      "packages": {
+        "billing": {
+          "published": true,
+          "local": []
+        },
+        "billing-size": {
+          "published": false,
+          "local": [
+            "billing"
+          ]
+        },
+        "billing-validator": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
-      "dev_deps": {},
+      "dev_deps": {
+        "en16931": {
+          "crate": "en16931",
+          "crates": [
+            "en16931",
+            "en16931-formats"
+          ],
+          "req": "=0.13.0",
+          "exact": true,
+          "users": [],
+          "current": "0.13.0",
+          "lagging": false
+        }
+      },
       "quality": {
         "bronze": false,
         "passed": 5,
@@ -4043,22 +6953,48 @@
       "repo": "https://github.com/hupe1980/en16931",
       "docs": "https://hupe1980.github.io/en16931",
       "present": true,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "has_site": true,
       "released": "0.13.0",
-      "commits": 61,
-      "last": "2026-12-05",
-      "rust_loc": 76974,
-      "tests": 775,
+      "commits": 63,
+      "last": "2026-12-15",
+      "rust_loc": 77595,
+      "tests": 789,
+      "packages": {
+        "xtask": {
+          "published": false,
+          "local": []
+        },
+        "en16931": {
+          "published": true,
+          "local": []
+        },
+        "en16931-cli": {
+          "published": true,
+          "local": [
+            "en16931",
+            "en16931-formats"
+          ]
+        },
+        "en16931-formats": {
+          "published": true,
+          "local": [
+            "en16931"
+          ]
+        }
+      },
       "deps": {
         "billing": {
           "crate": "billing",
           "crates": [
             "billing"
           ],
-          "req": "0.20",
+          "req": "0.21",
           "exact": false,
-          "current": "0.20.0",
+          "users": [
+            "en16931"
+          ],
+          "current": "0.21.0",
           "lagging": false
         },
         "sepa": {
@@ -4066,25 +7002,28 @@
           "crates": [
             "sepa"
           ],
-          "req": "0.5",
+          "req": "0.10",
           "exact": false,
+          "users": [
+            "en16931"
+          ],
           "current": "0.10.0",
-          "lagging": true
+          "lagging": false
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": false,
-        "passed": 5,
+        "bronze": true,
+        "passed": 8,
         "checks": {
           "B1": true,
           "B2": true,
           "B3": true,
           "B4": true,
           "B5": true,
-          "B6": false,
-          "B7": false,
-          "B8": false
+          "B6": true,
+          "B7": true,
+          "B8": true
         }
       }
     },
@@ -4112,6 +7051,12 @@
       "last": "2026-11-20",
       "rust_loc": 33994,
       "tests": 536,
+      "packages": {
+        "sepa": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4154,6 +7099,18 @@
       "last": "2026-12-02",
       "rust_loc": 77152,
       "tests": 675,
+      "packages": {
+        "doubleentry": {
+          "published": true,
+          "local": []
+        },
+        "no_time_dep": {
+          "published": false,
+          "local": [
+            "doubleentry"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4195,6 +7152,12 @@
       "last": "2026-12-05",
       "rust_loc": 12539,
       "tests": 150,
+      "packages": {
+        "ebics-kit": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4242,6 +7205,12 @@
       "last": "2026-12-11",
       "rust_loc": 1339,
       "tests": 16,
+      "packages": {
+        "abgaben": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4282,6 +7251,12 @@
       "last": "2026-12-12",
       "rust_loc": 4322,
       "tests": 77,
+      "packages": {
+        "datev": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4326,6 +7301,12 @@
       "last": "2026-11-30",
       "rust_loc": 4196,
       "tests": 57,
+      "packages": {
+        "utility-pki": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4361,13 +7342,25 @@
       "repo": "https://github.com/hupe1980/agentplane",
       "docs": "https://hupe1980.github.io/agentplane",
       "present": true,
-      "version": "0.62.0",
+      "version": "0.65.0",
       "has_site": true,
-      "released": "0.62.0",
-      "commits": 165,
-      "last": "2026-12-05",
-      "rust_loc": 324782,
-      "tests": 2840,
+      "released": "0.65.0",
+      "commits": 170,
+      "last": "2026-12-15",
+      "rust_loc": 325379,
+      "tests": 2848,
+      "packages": {
+        "agentplane": {
+          "published": true,
+          "local": []
+        },
+        "pyagentplane-native": {
+          "published": false,
+          "local": [
+            "agentplane"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4410,6 +7403,16 @@
       "last": "2026-12-07",
       "rust_loc": 10617,
       "tests": 206,
+      "packages": {
+        "cloudevents-kit": {
+          "published": true,
+          "local": []
+        },
+        "cloudevents-kit-oracles": {
+          "published": false,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4443,18 +7446,48 @@
       "repo": "https://github.com/hupe1980/krafka",
       "docs": "https://hupe1980.github.io/krafka",
       "present": true,
-      "version": "0.33.1",
+      "version": "0.34.1",
       "has_site": true,
-      "released": "0.33.1",
-      "commits": 450,
-      "last": "2026-12-08",
-      "rust_loc": 148310,
-      "tests": 2192,
-      "deps": {},
+      "released": "0.34.1",
+      "commits": 460,
+      "last": "2026-12-15",
+      "rust_loc": 153334,
+      "tests": 2246,
+      "packages": {
+        "krafka": {
+          "published": true,
+          "local": []
+        },
+        "krafka-schemreg-example": {
+          "published": false,
+          "local": [
+            "krafka"
+          ]
+        },
+        "codec-review": {
+          "published": true,
+          "local": []
+        }
+      },
+      "deps": {
+        "schemreg": {
+          "crate": "schemreg",
+          "crates": [
+            "schemreg"
+          ],
+          "req": "0.9",
+          "exact": false,
+          "users": [
+            "krafka-schemreg-example"
+          ],
+          "current": "0.10.0",
+          "lagging": true
+        }
+      },
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 7,
+        "passed": 6,
         "checks": {
           "B1": true,
           "B2": true,
@@ -4462,7 +7495,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": false
         }
       }
@@ -4488,6 +7521,101 @@
       "last": "2026-12-11",
       "rust_loc": 261032,
       "tests": 4081,
+      "packages": {
+        "chronixd": {
+          "published": true,
+          "local": [
+            "chronix",
+            "chronix-core",
+            "chronix-query",
+            "chronix-security"
+          ]
+        },
+        "chronix": {
+          "published": true,
+          "local": [
+            "chronix-analytics",
+            "chronix-core",
+            "chronix-encoding",
+            "chronix-engine",
+            "chronix-query",
+            "chronix-security",
+            "chronix-streaming"
+          ]
+        },
+        "chronix-security": {
+          "published": true,
+          "local": [
+            "chronix-core"
+          ]
+        },
+        "chronix-meta": {
+          "published": false,
+          "local": []
+        },
+        "chronixd-cluster": {
+          "published": false,
+          "local": [
+            "chronix",
+            "chronix-cluster",
+            "chronix-core",
+            "chronix-meta",
+            "chronix-query",
+            "chronix-security",
+            "chronixd"
+          ]
+        },
+        "chronix-query": {
+          "published": true,
+          "local": [
+            "chronix-core",
+            "chronix-engine"
+          ]
+        },
+        "chronix-engine": {
+          "published": true,
+          "local": [
+            "chronix-core",
+            "chronix-encoding"
+          ]
+        },
+        "chronix-encoding": {
+          "published": true,
+          "local": [
+            "chronix-core"
+          ]
+        },
+        "chronix-core": {
+          "published": true,
+          "local": []
+        },
+        "chronix-dsim": {
+          "published": false,
+          "local": [
+            "chronix-meta"
+          ]
+        },
+        "chronix-analytics": {
+          "published": true,
+          "local": [
+            "chronix-core"
+          ]
+        },
+        "chronix-streaming": {
+          "published": true,
+          "local": [
+            "chronix-core"
+          ]
+        },
+        "chronix-cluster": {
+          "published": false,
+          "local": [
+            "chronix-analytics",
+            "chronix-core",
+            "chronix-meta"
+          ]
+        }
+      },
       "deps": {
         "krafka": {
           "crate": "krafka",
@@ -4496,14 +7624,17 @@
           ],
           "req": "0.33.1",
           "exact": false,
-          "current": "0.33.1",
-          "lagging": false
+          "users": [
+            "chronixd"
+          ],
+          "current": "0.34.1",
+          "lagging": true
         }
       },
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 7,
+        "passed": 6,
         "checks": {
           "B1": false,
           "B2": true,
@@ -4511,7 +7642,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -4539,6 +7670,18 @@
       "last": "2026-11-09",
       "rust_loc": 6774,
       "tests": 70,
+      "packages": {
+        "rawether": {
+          "published": true,
+          "local": []
+        },
+        "rawether-bench": {
+          "published": false,
+          "local": [
+            "rawether"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4573,13 +7716,25 @@
       "repo": "https://github.com/hupe1980/schemreg",
       "docs": "https://hupe1980.github.io/schemreg",
       "present": true,
-      "version": "0.8.0",
+      "version": "0.10.0",
       "has_site": true,
-      "released": "0.8.0",
-      "commits": 18,
-      "last": "2026-12-03",
-      "rust_loc": 30080,
-      "tests": 590,
+      "released": "0.10.0",
+      "commits": 22,
+      "last": "2026-12-15",
+      "rust_loc": 31662,
+      "tests": 616,
+      "packages": {
+        "schemreg": {
+          "published": true,
+          "local": []
+        },
+        "schemreg-krafka-example": {
+          "published": false,
+          "local": [
+            "schemreg"
+          ]
+        }
+      },
       "deps": {
         "krafka": {
           "crate": "krafka",
@@ -4588,14 +7743,17 @@
           ],
           "req": "0.33",
           "exact": false,
-          "current": "0.33.1",
-          "lagging": false
+          "users": [
+            "schemreg-krafka-example"
+          ],
+          "current": "0.34.1",
+          "lagging": true
         }
       },
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 5,
         "checks": {
           "B1": true,
           "B2": true,
@@ -4603,7 +7761,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": true,
+          "B7": false,
           "B8": false
         }
       }
@@ -4626,13 +7784,19 @@
       "repo": "https://github.com/hupe1980/factlog",
       "docs": "https://hupe1980.github.io/factlog",
       "present": true,
-      "version": "0.4.1",
+      "version": "0.6.1",
       "has_site": true,
-      "released": "0.4.1",
-      "commits": 13,
-      "last": "2026-12-05",
-      "rust_loc": 13601,
-      "tests": 162,
+      "released": "0.6.1",
+      "commits": 20,
+      "last": "2026-12-15",
+      "rust_loc": 19608,
+      "tests": 255,
+      "packages": {
+        "factlog": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4675,6 +7839,12 @@
       "last": "2026-12-07",
       "rust_loc": 76606,
       "tests": 1256,
+      "packages": {
+        "rustberg": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4715,6 +7885,12 @@
       "last": "2026-11-20",
       "rust_loc": 28508,
       "tests": 445,
+      "packages": {
+        "bergman": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4757,6 +7933,28 @@
       "last": "2026-12-08",
       "rust_loc": 206414,
       "tests": 2560,
+      "packages": {
+        "crash-workers": {
+          "published": false,
+          "local": [
+            "rustcdc"
+          ]
+        },
+        "rustcdc": {
+          "published": true,
+          "local": []
+        },
+        "xtask": {
+          "published": false,
+          "local": []
+        },
+        "rustcdc-server": {
+          "published": false,
+          "local": [
+            "rustcdc"
+          ]
+        }
+      },
       "deps": {
         "krafka": {
           "crate": "krafka",
@@ -4765,8 +7963,11 @@
           ],
           "req": "0.33.0",
           "exact": false,
-          "current": "0.33.1",
-          "lagging": false
+          "users": [
+            "rustcdc-server"
+          ],
+          "current": "0.34.1",
+          "lagging": true
         },
         "rustlineage": {
           "crate": "rustlineage",
@@ -4775,6 +7976,9 @@
           ],
           "req": "0.2.0",
           "exact": false,
+          "users": [
+            "rustcdc-server"
+          ],
           "current": "0.2.0",
           "lagging": false
         },
@@ -4785,14 +7989,17 @@
           ],
           "req": "0.8.0",
           "exact": false,
-          "current": "0.8.0",
-          "lagging": false
+          "users": [
+            "rustcdc"
+          ],
+          "current": "0.10.0",
+          "lagging": true
         }
       },
       "dev_deps": {},
       "quality": {
-        "bronze": true,
-        "passed": 8,
+        "bronze": false,
+        "passed": 7,
         "checks": {
           "B1": true,
           "B2": true,
@@ -4800,7 +8007,7 @@
           "B4": true,
           "B5": true,
           "B6": true,
-          "B7": true,
+          "B7": false,
           "B8": true
         }
       }
@@ -4831,6 +8038,18 @@
       "last": "2026-12-08",
       "rust_loc": 15320,
       "tests": 169,
+      "packages": {
+        "dataspace": {
+          "published": true,
+          "local": []
+        },
+        "dataspace-connector-example": {
+          "published": false,
+          "local": [
+            "dataspace"
+          ]
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4877,6 +8096,12 @@
       "last": "2026-12-03",
       "rust_loc": 23102,
       "tests": 167,
+      "packages": {
+        "berglens": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {},
       "dev_deps": {},
       "quality": {
@@ -4917,6 +8142,12 @@
       "last": "2026-12-03",
       "rust_loc": 16098,
       "tests": 217,
+      "packages": {
+        "rustlineage": {
+          "published": true,
+          "local": []
+        }
+      },
       "deps": {
         "krafka": {
           "crate": "krafka",
@@ -4925,14 +8156,17 @@
           ],
           "req": "0.33",
           "exact": false,
-          "current": "0.33.1",
-          "lagging": false
+          "users": [
+            "rustlineage"
+          ],
+          "current": "0.34.1",
+          "lagging": true
         }
       },
       "dev_deps": {},
       "quality": {
         "bronze": false,
-        "passed": 6,
+        "passed": 5,
         "checks": {
           "B1": true,
           "B2": true,
@@ -4940,7 +8174,7 @@
           "B4": true,
           "B5": true,
           "B6": false,
-          "B7": true,
+          "B7": false,
           "B8": false
         }
       }
@@ -4948,76 +8182,118 @@
   ],
   "drift": [
     {
+      "from": "mako",
+      "to": "billing",
+      "req": "0.20.0",
+      "current": "0.21.0"
+    },
+    {
+      "from": "mako",
+      "to": "krafka",
+      "req": "0.33.0",
+      "current": "0.34.1"
+    },
+    {
       "from": "imsys",
       "to": "eebus",
       "req": "0.16",
-      "current": "0.17.0"
+      "current": "0.18.0"
     },
     {
       "from": "ems",
-      "to": "eebus",
-      "req": "0.16",
-      "current": "0.17.0"
+      "to": "ocpp-kit",
+      "req": "0.9",
+      "current": "0.10.0"
     },
     {
-      "from": "flexpool",
-      "to": "ems-drv (ems)",
-      "req": "0.16",
-      "current": "0.17.0"
+      "from": "fms",
+      "to": "energy-api",
+      "req": "0.56",
+      "current": "0.57.0"
+    },
+    {
+      "from": "fms",
+      "to": "flexibility",
+      "req": "0.8",
+      "current": "0.9.0"
+    },
+    {
+      "from": "fms",
+      "to": "rubo4e",
+      "req": "0.15",
+      "current": "0.16.0"
+    },
+    {
+      "from": "emob",
+      "to": "agentplane",
+      "req": "0.62",
+      "current": "0.65.0"
     },
     {
       "from": "emob",
       "to": "eebus",
       "req": "0.16",
-      "current": "0.17.0"
+      "current": "0.18.0"
+    },
+    {
+      "from": "emob",
+      "to": "factlog",
+      "req": "0.4.1",
+      "current": "0.6.1"
+    },
+    {
+      "from": "emob",
+      "to": "ocpp-kit",
+      "req": "0.9",
+      "current": "0.10.0"
     },
     {
       "from": "telco",
-      "to": "rutmf",
-      "req": "0.3.0",
-      "current": "0.4.0"
+      "to": "agentplane",
+      "req": "0.63",
+      "current": "0.65.0"
+    },
+    {
+      "from": "telco",
+      "to": "billing",
+      "req": "0.20",
+      "current": "0.21.0"
     },
     {
       "from": "esales",
       "to": "billing",
-      "req": "0.17",
-      "current": "0.20.0"
-    },
-    {
-      "from": "esales",
-      "to": "doubleentry",
-      "req": "0.10",
-      "current": "0.11.0"
-    },
-    {
-      "from": "esales",
-      "to": "en16931",
-      "req": "0.11",
-      "current": "0.13.0"
+      "req": "0.20",
+      "current": "0.21.0"
     },
     {
       "from": "esales",
       "to": "mako-fristen (mako)",
-      "req": "0.48",
-      "current": "0.54.0"
+      "req": "0.56",
+      "current": "0.57.0"
     },
     {
       "from": "esales",
-      "to": "metering",
-      "req": "0.29",
-      "current": "0.36.0"
+      "to": "rubo4e",
+      "req": "0.15",
+      "current": "0.16.0"
+    },
+    {
+      "from": "konto",
+      "to": "billing",
+      "req": "0.20",
+      "current": "0.21.0"
+    },
+    {
+      "from": "nameplate",
+      "to": "agentplane",
+      "req": "0.64",
+      "current": "0.65.0"
     },
     {
       "from": "cls-eedi",
       "to": "eebus",
       "req": "0.16.0",
-      "current": "0.17.0"
-    },
-    {
-      "from": "flexibility",
-      "to": "eebus",
-      "req": "0.16",
-      "current": "0.17.0"
+      "current": "0.18.0"
     },
     {
       "from": "flexibility",
@@ -5032,14 +8308,58 @@
       "current": "0.36.0"
     },
     {
-      "from": "en16931",
-      "to": "sepa",
-      "req": "0.5",
+      "from": "krafka",
+      "to": "schemreg",
+      "req": "0.9",
       "current": "0.10.0"
+    },
+    {
+      "from": "chronix",
+      "to": "krafka",
+      "req": "0.33.1",
+      "current": "0.34.1"
+    },
+    {
+      "from": "schemreg",
+      "to": "krafka",
+      "req": "0.33",
+      "current": "0.34.1"
+    },
+    {
+      "from": "rustcdc",
+      "to": "krafka",
+      "req": "0.33.0",
+      "current": "0.34.1"
+    },
+    {
+      "from": "rustcdc",
+      "to": "schemreg",
+      "req": "0.8.0",
+      "current": "0.10.0"
+    },
+    {
+      "from": "rustlineage",
+      "to": "krafka",
+      "req": "0.33",
+      "current": "0.34.1"
     }
   ],
-  "exact_pins": [],
-  "g9": [],
+  "exact_pins": [
+    {
+      "from": "billing",
+      "to": "en16931",
+      "req": "=0.13.0"
+    }
+  ],
+  "g9": [
+    {
+      "from": "esales",
+      "to": "abgaben",
+      "crate": "abgaben",
+      "rule": "a cross-domain platform depends on a sector crate outside its energy adapter (used by esales-connect)",
+      "exception": "esales-energy fills the charges port"
+    }
+  ],
   "g9_standalone": [
     "dvgw-edi",
     "edi-energy",
@@ -5059,7 +8379,29 @@
     "smgw-wan"
   ],
   "g9_misfits": [],
-  "d018": [],
+  "d018": [
+    {
+      "member": "esales",
+      "crate": "esales-events",
+      "at": "crates/esales-events/src/lib.rs:422",
+      "names": "urn:open-utility-stack",
+      "lines": 1
+    },
+    {
+      "member": "esales",
+      "crate": "esales-connect",
+      "at": "crates/esales-connect/src/handoff/simulated.rs:175",
+      "names": "product-notice@1",
+      "lines": 1
+    },
+    {
+      "member": "esales",
+      "crate": "esales-lead",
+      "at": "crates/esales-lead/src/retention.rs:19",
+      "names": "product-lifecycle@1",
+      "lines": 1
+    }
+  ],
   "baseline": {
     "enforce": false,
     "versions": {
@@ -5849,6 +9191,18 @@
       ]
     },
     {
+      "date": "2027-01-01",
+      "event": "EEG 2027 and the grid-connection package take effect if promulgated: new sale options by size, the market premium on the yearly market value, a refinancing contribution from 200 kW (§ 21d), smart meters for generators above 2 kW (MsbG); provisions that create a claim wait for the Commission's state-aid approval, announced in the Bundesanzeiger (§ 104 EEG)",
+      "members": [
+        "eeg",
+        "mako",
+        "konto",
+        "imsys",
+        "ems",
+        "gridplan"
+      ]
+    },
+    {
       "date": "2027-03-15",
       "event": "Public TLS certificates carry server authentication only (Chrome Root Program): mTLS client certificates for market communication come from a private or dedicated CA",
       "members": [
@@ -5882,6 +9236,13 @@
       ]
     },
     {
+      "date": "2027-04-01",
+      "event": "Grid-connection package: TSOs submit their procedures for ranking connection requests (§ 17a EnWG); distribution operators may adopt them (subject to promulgation)",
+      "members": [
+        "gridplan"
+      ]
+    },
+    {
       "date": "2027-04-09",
       "event": "Instant Payments Regulation (EU) 2024/886: payment and e-money institutions receive and send SEPA instant credit transfers",
       "members": [
@@ -5904,10 +9265,28 @@
       ]
     },
     {
+      "date": "2027-07-01",
+      "event": "Connection caps of § 8(1) EEG (70 % for ground-mounted solar, 280 W/m² rotor area for onshore wind; 50 % and 245 W/m² in capacity-limited areas) apply to solar bid or commissioned from that date and wind permitted from now (subject to promulgation)",
+      "members": [
+        "eeg",
+        "gridplan"
+      ]
+    },
+    {
       "date": "2027-07-09",
       "event": "Instant Payments Regulation: senders outside the euro area send instant transfers and offer Verification of Payee",
       "members": [
         "sepa"
+      ]
+    },
+    {
+      "date": "2027-08-01",
+      "event": "EEG 2027: the solar values of § 48(1) and (2) degress by 1 % every six months for plants commissioned from that date (§ 49); § 42(5) EnWG on electricity labelling takes effect (Art. 9) (subject to promulgation)",
+      "members": [
+        "eeg",
+        "mako",
+        "esales",
+        "konto"
       ]
     },
     {
@@ -5946,13 +9325,6 @@
       ]
     },
     {
-      "date": "2027-10-01",
-      "event": "EEG and grid-connection package: the second batch of changes takes effect (as passed by the Bundestag on 2026-12-10; subject to promulgation)",
-      "members": [
-        "eeg"
-      ]
-    },
-    {
       "date": "2027-12-02",
       "event": "AI Act Annex III high-risk obligations, including safety components in electricity, gas, heat and water supply",
       "members": []
@@ -5968,6 +9340,14 @@
       "members": [
         "en16931",
         "konto"
+      ]
+    },
+    {
+      "date": "2028-01-01",
+      "event": "Grid-connection package: online connection enquiries and a common digital portal from 135 kW (§§ 17c, 17e EnWG); curtailment at the connection point for 100 kW to 1 MW (§ 13a(1b) EnWG), above 1 MW from 2029 (subject to promulgation)",
+      "members": [
+        "gridplan",
+        "fms"
       ]
     },
     {
@@ -6026,6 +9406,13 @@
       "date": "2030-01-01",
       "event": "KRITIS-Dachgesetz § 14 Abs. 3–5 apply; registration itself is due three months after the KRITIS-Verordnung takes effect (still a draft)",
       "members": []
+    },
+    {
+      "date": "2030-01-01",
+      "event": "EEG 2027: for tenders after 2029 and plants commissioned from that date, a negative intraday reference price also zeroes payment and contribution (§ 51); the price is defined by ordinance (§ 88e) (subject to promulgation)",
+      "members": [
+        "eeg"
+      ]
     },
     {
       "date": "2031-12-31",

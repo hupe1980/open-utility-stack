@@ -1,6 +1,6 @@
 base_url = "https://hupe1980.github.io/open-utility-stack"
 title = "Open Utility Stack"
-description = "Open-source software for the next-generation Stadtwerk: fourteen platforms for energy, e-mobility and fibre, built from standalone Rust crates."
+description = "Open-source software for the multi-utility: platforms for energy, e-mobility and fibre, built from standalone Rust crates for German market rules."
 default_language = "en"
 compile_sass = false
 build_search_index = false
@@ -96,7 +96,7 @@ st_experimental = "experimental"
 shot_mako = "mako Desk: an approval with its deadline, the assistant's proposed answer code and the button that sends the market message"
 shot_imsys = "imsys gateway directory: two simulated smart-meter gateways with health, firmware, last contact and certificate expiry"
 shot_ems = "ems at home: current grid draw, the price per kWh, what the heat pump is doing and the cheap hours ahead"
-shot_fms = "fms operator desk: a § 14a power limit on a feeder with estimated load, threshold, rule set and evidence timeline"
+shot_fms = "fms operator desk: a confirmed § 14a power limit on a feeder with its acknowledgement, estimated load, threshold and rule set"
 shot_flexpool = "flexpool plan: a battery pool's bids against the price forecast, with revenue, perfect foresight and state of charge"
 shot_emob = "emob Heute: the share of charging sessions billed, why the rest failed and the stations that need attention"
 shot_telco = "telco Desk: a fibre invoice with a plain-language explanation per line, payment status and seal"
@@ -109,7 +109,7 @@ shot_nameplate = "nameplate horizon: how many meters reach the end of their veri
 # ── Deutsch ────────────────────────────────────────────────────────────
 [languages.de]
 title = "Open Utility Stack"
-description = "Open-Source-Software für das Stadtwerk der Zukunft: vierzehn Plattformen für Energie, E-Mobilität und Glasfaser, gebaut aus eigenständigen Rust-Crates."
+description = "Open-Source-Software für das Stadtwerk: Plattformen für Energie, E-Mobilität und Glasfaser, gebaut aus eigenständigen Rust-Crates für deutsche Marktregeln."
 generate_feeds = false
 build_search_index = false
 
@@ -188,7 +188,7 @@ st_experimental = "experimentell"
 shot_mako = "mako Desk: eine Freigabe mit Frist, dem vom Assistenten vorgeschlagenen Antwortcode und der Schaltfläche, die die Marktnachricht sendet"
 shot_imsys = "imsys Gateway-Verzeichnis: zwei simulierte Smart-Meter-Gateways mit Zustand, Firmware, letztem Kontakt und Zertifikatsablauf"
 shot_ems = "ems im Haushalt: aktueller Netzbezug, Preis pro kWh, was die Wärmepumpe gerade tut und die günstigen Stunden"
-shot_fms = "fms Leitstand: eine § 14a-Leistungsbegrenzung an einem Abgang mit geschätzter Last, Schwelle, Regelwerk und Nachweisverlauf"
+shot_fms = "fms Leitstand: eine bestätigte § 14a-Leistungsbegrenzung an einem Abgang mit Quittung, geschätzter Last, Schwelle und Regelwerk"
 shot_flexpool = "flexpool Plan: die Gebote eines Batteriepools gegen die Preisprognose, mit Erlös, perfekter Voraussicht und Ladezustand"
 shot_emob = "emob Heute: der Anteil abgerechneter Ladevorgänge, woran der Rest scheiterte und welche Stationen Aufmerksamkeit brauchen"
 shot_telco = "telco Desk: eine Glasfaserrechnung mit verständlicher Erklärung je Position, Zahlungsstand und Siegel"

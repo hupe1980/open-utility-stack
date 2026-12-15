@@ -1,8 +1,8 @@
 +++
 title = "Plattformen"
-description = "Die vierzehn Plattformen von Open Utility Stack: was jede leistet, für welche Marktrolle, und wie man sie direkt einsetzt oder auf denselben Crates selbst baut."
+description = "Die Plattformen von Open Utility Stack: was jede leistet, für welche Marktrolle, und wie man sie direkt einsetzt oder auf denselben Crates selbst baut."
 weight = 21
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 data = "platforms"
 group = "The stack"
@@ -32,51 +32,54 @@ imsys = """
 **Smart-Meter-Gateway-Administration nach BSI TR-03109-1.**
 
 
-Die Seite des Gateway-Administrators (GWA) im intelligenten Messsystem: Gateway-Bestand
-und -Konfiguration, Zertifikate, Tarif- und Kommunikationsprofile, Lieferaufträge
-und der CLS-Kanal zu Steuerboxen und Energiemanagern. Der Administrator
-sieht nie einen Messwert: Das Gateway versiegelt die Werte und sendet sie an das
-Messdatensystem, das sie mit der veröffentlichten Crate `smgw-wan` empfängt. Simulatoren für
-Gateway und Zähler lassen die ganze Kette ohne Hardware laufen.
+`gwad` ist ein Gateway-Administrator (GWA) mit Arbeitsplatz im Browser. Er weckt Gateways,
+beauftragt Lieferungen, liest Zustand und Protokolle, alarmiert bei falscher Uhr oder einem
+beobachteten Ereignis und markiert Zertifikate, die binnen 90 Tagen ablaufen. Der Administrator
+sieht nie einen Messwert: Das Gateway signiert und verschlüsselt die Werte und sendet sie an den
+externen Marktteilnehmer. Simulatoren für Zähler, Gateway und Empfänger spielen den ganzen
+Austausch ohne Hardware durch.
 """
 ems = """
 **Energiemanagement hinter dem Zähler: Haushalte, Gebäude, Industriestandorte.**
 
 
-`hemsd` steuert einen Haushalt: PV, Batterie, Wärmepumpe, Warmwasser, Wallbox. Es hält die
-§-14a-Grenzen des Netzbetreibers, den dynamischen Tarif des Kunden und dessen Komfortvorgaben ein.
-`bemsd` leistet dasselbe für Gebäude über KNX, BACnet und OPC UA. Darauf sitzen ein
-Flotten-Arbeitsplatz und ein Haushaltsportal. In ems treffen `eebus`, `s2-kit`, `openadr`, `ocpp-kit` und
-`matter-kit` auf echte Geräte.
+`hemsd` steuert einen Haushalt: PV, Batterie, Wärmepumpe, Warmwasser, Wallbox. Ein
+deterministischer Wächter hält bei jedem Regeltakt die Grenzen nach § 14a und § 9 EEG,
+Sicherungen und Gerätenennwerte; ein Viertelstunden-Planer plant gegen Preise, Prognosen und
+Fristen. `bemsd` bedient Gebäude über BACnet, KNX und OCPP, `cemsd` Industriestandorte über
+OPC UA und OpenADR. Flottendienste ergänzen Preise, Wetter, Verlauf, einen Betreiber-Arbeitsplatz
+und ein Haushaltsportal. `emstest` stellt einen simulierten Haushalt und eine §-14a-Steuerbox
+für jedes Energiemanagementsystem bereit.
 """
 fms = """
 **Flexibilitätsmanagement für Verteilnetzbetreiber.**
 
 
-fms schätzt die Auslastung von Niederspannungsabgängen aus dem CIM-Netzmodell, Messwerten und
-registrierten §-14a-Geräten. Nähert sich ein Abgang seiner Bemessungsgrenze, berechnet es Grenzwerte,
-sendet sie über den CLS-Kanal, OpenADR oder IEC 60870-5-104 und hält jede Entscheidung als
-Nachweis fest. Es läuft zuerst im Schattenbetrieb: Es liest und schlägt vor, steuert aber nicht.
+fms schätzt die Auslastung von Niederspannungsabgängen aus dem CIM-Netzmodell, IEC-104-Messwerten
+und registrierten §-14a-Geräten. Es fragt zuerst den Flexibilitätsmarkt (UFTP) und berechnet
+§-14a-Grenzen nur, wenn das Netz sie braucht; dann sendet es sie an einen beauftragten
+Messstellenbetreiber oder über OpenADR. Jede Eingabe und Entscheidung landet in einem
+hash-verketteten Nachweisprotokoll; ein einzelner Datensatz lässt sich dem Kunden mit einem
+signierten RFC-9162-Beweis belegen. Es läuft zuerst im Schattenbetrieb: Es liest und schlägt vor,
+steuert aber nicht.
 """
 flexpool = """
-**Ein virtuelles Kraftwerk: Standorte für Märkte bündeln.**
+**Ein virtuelles Kraftwerk für Aggregatoren.**
 
 
-flexpool bündelt Haushalte und Gebäude, die ems betreibt, und größere Anlagen, die über IEC 104
-und SunSpec erreichbar sind. Es prognostiziert Preise mit Quantilen und plant Gebote für Day-Ahead,
-Intraday, Regelenergie (aFRR/mFRR) und Redispatch. Es läuft gegen eine Sandbox:
-Markttage werden auf einer Testuhr nachgespielt, Gebote sind Papiergebote, und keine
-Börse ist angebunden.
+flexpool bündelt Batterien, Haushalte und Depots und liest SunSpec- und IEC-104-Geräte.
+Es prognostiziert Preise als Quantile, plant Day-Ahead- und Intraday-Auktionen, bietet
+FCR- und aFRR-Leistung an und macht aus UFTP-Anfragen von Netzbetreibern Angebote. Jede
+Order gibt ein Mensch frei, und jede lässt sich nachrechnen. Es läuft gegen eine Sandbox:
+Markttage werden auf einer Testuhr nachgespielt, Orders sind Papierorders, keine Börse ist
+angebunden, und Geräte werden nur gelesen.
 """
 quartier = """
-**Das vermietete Gebäude und das Quartier, für Vermieter, Hausverwaltungen und Mieter.**
+**Das vermietete Gebäude und das Quartier: die Betriebskostenabrechnung, das Mieterportal und der eigene Strom und die eigene Wärme des Gebäudes.**
 
 
-Die Betriebskostenabrechnung nach BetrKV, HeizkostenV und CO2KostAufG, jeder Betrag
-hergeleitet bis zum Beleg oder zum Zählerstand; ein Mieterportal mit der Abrechnung,
-den Belegen und der monatlichen Verbrauchsinformation; PV vom Dach, unter den Mietern geteilt
-nach § 42b EnWG, als Mieterstrom oder über Energy Sharing. Zählerwerte kommen über
-die Marktprozesse und das Smart-Meter-Gateway statt über eine Ablesung.
+Das Repository enthält den Workspace und seine CI; Code gibt es noch nicht. Die
+Heizkostenanteile nach HeizkostenV berechnet heute die Crate `metering`.
 """
 gridplan = """
 **Bis wann das Netz einer Straße hält, und die günstigste Maßnahme, die dauerhaft hilft.**
@@ -105,10 +108,11 @@ telco = """
 **Glasfaser- und Telekommunikationsabrechnung für das Stadtwerk.**
 
 
-Verträge, Tarife und Nutzung (über `mediation`) werden zu versiegelten Rechnungen mit einer
-Erklärung in einfachem Deutsch je Position. Anbieterwechsel und Open-Access-Aufträge laufen
-über `telco-interop`, die OSS/BSS-Integration über TM-Forum-APIs (`rutmf`). Es
-teilt die Geldschicht mit mako und emob.
+Verträge, Tarife und Nutzung (aufbereitet von `mediation`) werden zu versiegelten Rechnungen
+mit einer Erklärung in einfachem Deutsch je Position, als PDF, XRechnung und ZUGFeRD.
+Open-Access-Aufträge kommen über S/PRI (`telco-interop`); TM-Forum-Typen liefert `rutmf`. Ein
+Buchhaltungsdienst ordnet Überweisungen den Rechnungen zu. telco teilt die Geldschicht mit
+mako und emob.
 """
 esales = """
 **Vertrieb für jede Sparte, vom ersten Angebot bis zur Auszahlung an den Partner.**
@@ -160,20 +164,20 @@ trasse = """
 **Das Netz im Boden, und woher wir wissen, wo es liegt.**
 
 
-Ein offenes GIS für Versorgungsnetze, zuerst Strom und Glasfaser: wo jedes Kabel, jedes
-Rohr und jede Muffe liegt, womit es verbunden ist, seit wann und auf welchem Beleg. Jede
-Änderung ist ein Vorschlag mit Beleg, wer auch immer ihn macht: eine Zeichnerin, ein
-Import, eine Messung oder ein Assistent. Ein Mensch nimmt ihn an.
-
-Als Erstes prüft trasse den Netzplan eines geförderten Glasfaserausbaus: mit `fibreplan`
-gegen die GIS-Nebenbestimmungen 5.1 und 6.0, und mit `utilnet` verfolgt es jeden
-Haushalt bis zum PoP. Die Prüfung sagt, wie viele Haushalte einen Weg haben und wie viele
-dieser Wege nur auf der Zeichnung beruhen. Sie läuft im Browser, ohne den Plan
+Ein offenes GIS für Versorgungsnetze, zuerst Strom und Glasfaser. Als Erstes prüft es den
+Netzplan eines geförderten Glasfaserausbaus gegen die GIS-Nebenbestimmungen 5.1 und 6.0
+(`fibreplan`) und verfolgt jeden Haushalt bis zum PoP (`utilnet`): wie viele Haushalte einen
+Weg haben und wie viele dieser Wege nur auf der Zeichnung beruhen. Wo der Plan unklar ist,
+stellt es eine Frage mit Beleg, statt zu raten. Die Prüfung läuft im Browser, ohne den Plan
 hochzuladen.
+
+`trassed` führt ein Netzregister mit zwei Zeiten an jedem Objekt. Jede Änderung ist ein
+Vorschlag, über den ein zweiter Mensch entscheidet. QGIS verbindet sich über OGC API –
+Features oder offline über ein GeoPackage, das `geopkg` schreibt.
 """
 +++
 
-Eine **Plattform** ist eine Referenzimplementierung für eine oder mehrere Marktrollen: eine Gruppe lauffähiger Dienste, gebaut aus den veröffentlichten Crates, die unter ihr aufgeführt sind. Jede Plattform läuft für sich.
+Eine **Plattform** ist eine Referenzimplementierung für eine oder mehrere Marktrollen: eine Gruppe lauffähiger Dienste, gebaut aus den veröffentlichten Crates, die unter ihr aufgeführt sind. Jede läuft für sich.
 
 ## Plattform einsetzen oder selbst bauen
 
@@ -183,4 +187,4 @@ Jede Plattform veröffentlicht, woraus ihre Dienste bestehen:
 - eine `-events`-Crate mit ihren Ereignistypen und Schemas;
 - eine `-service`-Crate mit der Laufzeit, die ihre eigenen Dienste nutzen (Konfiguration, Health-Probes, Telemetrie).
 
-Ein Team kann eine Plattform so einsetzen, wie sie ist, einen ihrer Dienste durch einen eigenen ersetzen oder ein anderes System auf denselben Crates bauen. Austauschbar bleiben die Teile durch die [Contracts](@/docs/contracts.de.md): Ein System, das sie spricht, kann den Platz einer Plattform einnehmen. Die plattformübergreifenden Abläufe beschreibt die [Roadmap](@/docs/roadmap.de.md).
+Ein Team kann eine Plattform so einsetzen, wie sie ist, einen ihrer Dienste durch einen eigenen ersetzen oder ein anderes System auf denselben Crates bauen. Austauschbar bleiben die Teile durch die [Contracts](@/docs/contracts.de.md): Ein System, das sie spricht, kann den Platz einer Plattform einnehmen. Das Zusammenspiel der Plattformen ist Thema der [Roadmap](@/docs/roadmap.de.md).

@@ -182,15 +182,27 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
     # Per target member: the oldest real requirement, the crate that carries
     # it, and every kind it is used as.
     found: dict[str, dict] = {}
+    # Per own package: published or not, and the own packages it is built from
+    # (path dependencies, dev aside). G9 follows these to a sector adapter.
+    packages: dict[str, dict] = {}
     for cargo_path in member_manifests(repo):
-        for name, req, local, kind in iter_deps(load_toml(cargo_path)):
+        manifest = load_toml(cargo_path)
+        package = manifest.get("package", {})
+        pkg = package.get("name")
+        if pkg:
+            packages[pkg] = {"published": is_published(package, repo), "local": sorted(
+                {n for n, _r, _loc, k in iter_deps(manifest) if k in ("normal", "build")})}
+        for name, req, local, kind in iter_deps(manifest):
             target = crate_of.get(name)
             if not target or target == member["id"] or local:
                 continue
-            entry = found.setdefault(target, {"crate": name, "req": None, "kinds": set(), "names": set()})
+            entry = found.setdefault(target, {"crate": name, "req": None, "kinds": set(), "names": set(),
+                                              "users": set()})
             entry["names"].add(name)
             if kind != "workspace":
                 entry["kinds"].add(kind)
+                if kind != "dev" and pkg:
+                    entry["users"].add(pkg)
             # `{ workspace = true }` carries no version: keep the real one.
             # Of several real requirements, the oldest is the one that lags.
             if req and (not entry["req"] or parse_ver(req) < parse_ver(entry["req"])):
@@ -200,13 +212,17 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
     dev_deps: dict[str, dict] = {}
     for target, e in sorted(found.items()):
         d = {"crate": e["crate"], "crates": sorted(e["names"]), "req": e["req"],
-             "exact": bool(e["req"] and e["req"].lstrip().startswith("="))}
+             "exact": bool(e["req"] and e["req"].lstrip().startswith("=")), "users": sorted(e["users"])}
         # Only declared in [workspace.dependencies] and never used counts as a
         # real dependency: it is there to be used, and nothing says otherwise.
         if e["kinds"] and e["kinds"] <= {"dev"}:
             dev_deps[target] = d
         else:
             deps[target] = d
+    # `{ workspace = true }` carries no path: an own package is local by its name.
+    for info_p in packages.values():
+        info_p["local"] = [n for n in info_p["local"] if n in packages]
+    info["packages"] = packages
     info["deps"] = deps          # "Built from": normal and build dependencies
     info["dev_deps"] = dev_deps  # tests, examples, interop harnesses
     return info
@@ -404,8 +420,27 @@ def d018(members: list[dict]) -> list[dict]:
     return found
 
 
+def wiring(packages: dict[str, dict], adapters: set[str]) -> list[str]:
+    """Published packages that are built, directly or through other own packages,
+    from a sector adapter and are not adapters themselves. Only unpublished crates
+    (the daemon, a simulator) may wire an adapter in."""
+    reaches: dict[str, bool] = {}
+
+    def reach(p: str, seen: frozenset = frozenset()) -> bool:
+        if p in reaches:
+            return reaches[p]
+        if p in seen or p not in packages:
+            return False
+        r = any(d in adapters or reach(d, seen | {p}) for d in packages[p]["local"])
+        reaches[p] = r
+        return r
+
+    return sorted(p for p, info in packages.items()
+                  if info["published"] and p not in adapters and reach(p))
+
+
 def g9(scanned: list[dict], members: list[dict], exceptions: list[dict],
-       standalone: set[str]) -> list[dict]:
+       standalone: set[str], adapters: list[dict] | None = None) -> list[dict]:
     """G9 judges a crate by what it depends on, not by the workspace it lives in: a
     crate listed in `[[policy.g9.standalone]]` (checked by `standalone_misfits`) is
     standalone even inside a platform's repository."""
@@ -425,7 +460,19 @@ def g9(scanned: list[dict], members: list[dict], exceptions: list[dict],
                 rule = "a platform depends on another platform's crate"
             elif (s.get("tier") == "cross-domain" and t.get("domain") not in (None, "shared")
                   and not t.get("standards_crate")):
-                rule = "a cross-domain platform depends on a sector crate"
+                # Ports and adapters: a listed adapter for the target's sector may use it,
+                # and no published crate of the platform may be built from that adapter.
+                own = {a["crate"] for a in adapters or []
+                       if a["home"] == s["id"] and a["sector"] == t.get("domain")}
+                strays = [u for u in d.get("users", []) if u not in own] or ([] if own else [d["crate"]])
+                if strays:
+                    rule = (f"a cross-domain platform depends on a sector crate outside its "
+                            f"{t.get('domain')} adapter (used by {', '.join(strays)})")
+                else:
+                    wired = wiring(s.get("packages", {}), own)
+                    if not wired:
+                        continue
+                    rule = f"a published crate is built from a sector adapter ({', '.join(wired)})"
             else:
                 continue
             key = (s["id"], target, d["crate"])
@@ -565,7 +612,7 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
     base = manifest["meta"]["docs"].rstrip("/")
     out = [f"# {manifest['meta']['name']}", "",
            f"> {manifest['meta']['tagline']} {sum(1 for m in manifest['member'] if m.get('kind') == 'platform')} platforms and the standalone Rust protocol"
-           " and library crates they are built from, for energy, e-mobility and telco."
+           " and library crates they are built from, for energy (electricity, gas, heat and water), e-mobility and telco."
            " Experimental, pre-1.0: APIs and contracts can change.", "",
            "The platforms are reference implementations: run their services, or build your own"
            " on the same published crates (each platform's domain crates, `-events` and `-service`)."
@@ -585,6 +632,7 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
         return [f"- [{title}]({base}{prefix}/docs/{stem}/)" + (f": {desc}" if desc else "")
                 for _, title, desc, stem in sorted(pages)]
     out += docs("", "")
+    out.append(f"- [All English docs in one file]({base}/llms-full.txt): every page above in full, for reading whole")
     out += ["", "## Docs in German (Deutsch)", ""] + docs(".de", "/de")
     out += ["", "## Contracts", ""]
     catalog = tomllib.loads((ROOT / "contracts" / "catalog.toml").read_text())
@@ -599,6 +647,34 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
             first = first_sentence(desc)
             out.append(f"- [{name}]({base}/contracts/{e['schema']})" + (f": {first}" if first else ""))
     out += ["", "## Members", ""]
+    for m in scanned:
+        tag = " (not released yet)" if m.get("unreleased") else ""
+        out.append(f"- [{m['name']}]({m['repo']}): {m['kind']}, {m.get('layer')}{tag}. {m['role']}")
+    return "\n".join(out) + "\n"
+
+def llms_full_txt(manifest: dict, scanned: list[dict]) -> str:
+    """llms.txt with every English docs page in full, in reading order: one file a
+    language model can take whole. Zola shortcodes and templates are left out; the
+    generated tables (catalogue, matrix) are summed up by the member list."""
+    base = manifest["meta"]["docs"].rstrip("/")
+    out = [llms_txt(manifest, scanned).split("\n## Docs\n")[0].rstrip(), ""]
+    pages = []
+    for md in (ROOT / "site" / "content" / "docs").glob("*.md"):
+        stem = md.stem
+        if stem == "_index" or "." in stem:
+            continue
+        text = md.read_text(errors="ignore")
+        parts = text.split("+++", 2)
+        meta = tomllib.loads(parts[1]) if text.startswith("+++") else {}
+        body = parts[2] if text.startswith("+++") else text
+        body = re.sub(r"\{%.*?%\}|\{\{.*?\}\}", "", body, flags=re.S).strip()
+        pages.append((meta.get("weight", 99), meta.get("title", stem), meta.get("description", ""), stem, body))
+    for _, title, desc, stem, body in sorted(pages):
+        out += [f"# {title}", "", f"Source: {base}/docs/{stem}/", ""]
+        if desc:
+            out += [f"> {desc}", ""]
+        out += [body, ""]
+    out += ["# Members", ""]
     for m in scanned:
         tag = " (not released yet)" if m.get("unreleased") else ""
         out.append(f"- [{m['name']}]({m['repo']}): {m['kind']}, {m.get('layer')}{tag}. {m['role']}")
@@ -644,7 +720,8 @@ def main() -> int:
                                   s["id"] in drifting or m.get("home") in drifting)
     g9_policy = manifest.get("policy", {}).get("g9", {})
     standalone = {s["crate"]: s["home"] for s in g9_policy.get("standalone", [])}
-    violations = g9(scanned, members, g9_policy.get("exception", []), set(standalone))
+    violations = g9(scanned, members, g9_policy.get("exception", []), set(standalone),
+                    g9_policy.get("adapter", []))
     misfits = standalone_misfits(members, standalone, crate_of)
     new_violations = [v for v in violations if not v["exception"]]
     events, calendar_errors = calendar({m["id"] for m in members}, date.today())
@@ -676,6 +753,7 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     (ROOT / "site" / "static" / "llms.txt").write_text(llms_txt(manifest, scanned))
+    (ROOT / "site" / "static" / "llms-full.txt").write_text(llms_full_txt(manifest, scanned))
     OUT.write_text(json.dumps({
         "generated": date.today().isoformat(),
         "totals": totals,

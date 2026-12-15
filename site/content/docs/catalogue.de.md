@@ -1,8 +1,8 @@
 +++
 title = "Katalog"
-description = "Alle Mitglieder von Open Utility Stack nach Schicht: Plattformen, Protokoll- und Bibliotheks-Crates, was sie tun, welche Standards sie umsetzen, Version und Status."
+description = "Jedes Mitglied von Open Utility Stack nach Schicht: Plattformen, Protokoll- und Bibliotheks-Crates, was es tut, welche Standards es umsetzt, Version, Status."
 weight = 22
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 data = "catalogue"
 group = "The stack"

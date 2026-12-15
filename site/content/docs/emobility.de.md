@@ -2,7 +2,7 @@
 title = "E-Mobilität"
 description = "So funktioniert öffentliches Laden in Deutschland: ISO 15118, OCPP, Roaming mit OCPI und OICP, CPO und eMSP, Eichrecht mit OCMF, AFIR und Laden im Energiemarkt."
 weight = 13
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "Background"
 short = "E-Mobilität"
@@ -13,7 +13,7 @@ Roaming-Partner und die Rechnung des Fahrers, jeweils über ein eigenes Protokol
 deutschen Mess- und Eichrecht und EU-Regeln. **emob** betreibt das Backend dieser Kette;
 Mitglieds-Crates decken die einzelnen Protokolle ab.
 
-## Die Ladekette und ihre Protokolle
+## Welche Protokolle verbinden Fahrzeug, Ladestation und Backend?
 
 <figure class="diagram">
 <pre>
@@ -35,7 +35,7 @@ Mitglieds-Crates decken die einzelnen Protokolle ab.
 | Backend ↔ Haus und Netz | EEBUS, § 14a | `eebus` |
 | Rechnung, Zahlung, Buchhaltung | EN 16931, SEPA, Hauptbuch | `en16931`, `sepa`, `doubleentry` |
 
-## Rollen: CPO, eMSP und Roaming-Hub
+## Wer ist CPO, eMSP und Roaming-Hub?
 
 - **CPO** (Ladepunktbetreiber): besitzt und betreibt Ladestationen und legt den Preis an der
   Ladestation fest.
@@ -48,7 +48,7 @@ Viele Stadtwerke sind CPO und eMSP zugleich. **emob** betreibt beide Rollen in e
 CSMS, eMSP, Tarif-Engine, Roaming, Abrechnung, einen Arbeitsplatz für Sachbearbeiter
 („Heute“) und ein Fahrerportal.
 
-## Eichrecht: prüfbare Kilowattstunden
+## Wie macht das Eichrecht Kilowattstunden prüfbar?
 
 Das Mess- und Eichrecht (MessEG/MessEV) verlangt, dass Fahrer die Energie, die sie bezahlen,
 selbst prüfen können. Ladestationen signieren ihre Zählerstände, und der Fahrer prüft die
@@ -57,7 +57,7 @@ Signatur mit dem öffentlichen Schlüssel, meist in der Transparenzsoftware von 
 serialisieren, für alle sieben Signaturkurven des Formats. emob zeigt den Zählerschlüssel und
 die Prüfung auf jedem Beleg.
 
-## AFIR und deutsche Regeln für das Laden
+## Welche Regeln gelten für das Laden? AFIR und deutsches Recht
 
 | Regel | Was sie verlangt | Im Stack |
 |---|---|---|
@@ -68,7 +68,7 @@ die Prüfung auf jedem Beleg.
 | **NIS2** | Sicherheitspflichten für größere Betreiber | Betrieb in `emob` |
 | **§ 14a EnWG** | Private Wallboxen und Wallboxen in Depots als steuerbare Verbrauchseinrichtungen | `ems`, `eebus`, `ocpp-kit` |
 
-## Wie Laden im Energiemarkt bilanziert wird
+## Wie wird Laden im Energiemarkt bilanziert?
 
 Die an einer öffentlichen Ladestation abgegebene Energie muss im Bilanzkreis eines
 Lieferanten bilanziert werden, Viertelstunde für Viertelstunde. Die Regeln der BNetzA zu
@@ -78,10 +78,9 @@ Bilanzierungsgebiet gebündelt. emob teilt jeden Ladevorgang in Viertelstunden-S
 Messherkunft auf; `mako-emob` übernimmt die Marktnachrichten. Bidirektionales Laden (V2G)
 ergänzt dieselbe Kette um Einspeisung.
 
-## Exakte Dezimalzahlen für Preise und Energie
+## Warum exakte Dezimalzahlen für Preise und Energie?
 
-Ladetarife kombinieren Energie, Zeit, Parken und Pauschalen, manchmal mit Regeln nach
-Wochentag und Leistungsstufe, und Rundungsfehler summieren sich über Ladevorgänge und
-Roaming-Partner. Jeder Preis, jeder Energiewert und jede Steuer in `ocpi-kit`, `oicp-kit`,
-`ocmf` und `emob` ist eine exakte Dezimalzahl; die CI schlägt fehl, sobald ein Gleitkommatyp
-auftaucht.
+Ladetarife kombinieren Energie, Zeit, Parken und Pauschalen, und Rundungsfehler summieren sich
+über Ladevorgänge und Roaming-Partner. `emob` führt Geld und Energie als exakte Dezimalzahlen,
+nie als binäre Gleitkommazahlen, und seine Viertelstundenaufteilung erhält die Energie exakt;
+`ocpi-kit` bewertet Tarife in exakten Dezimalzahlen.

@@ -1,5 +1,19 @@
 {% extends "base.html" %}
 {% block body_class %}docs{% endblock %}
+{%- block head %}
+{%- set block = page.extra.data | default(value="") %}
+{%- if block == "catalogue" or block == "platforms" %}
+{%- set m = load_data(path="data/matrix.json") %}
+{%- if lang == "de" %}{% set tx = load_data(path="data/de.toml", required=false) %}{% endif %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":{{ page.title | json_encode() | safe }},"url":{{ page.permalink | json_encode() | safe }},"itemListElement":[
+{%- set_global n = 0 %}
+{%- for p in m.members %}{% if p.present and not p.unreleased and (block == "catalogue" or p.kind == "platform") %}
+{%- set_global n = n + 1 %}
+{%- if lang == "de" %}{% set role = tx.roles[p.id] | default(value=p.role) %}{% else %}{% set role = p.role %}{% endif %}
+{% if n > 1 %},{% endif %}{"@type":"ListItem","position":{{ n }},"item":{"@type":"SoftwareSourceCode","name":{{ p.name | json_encode() | safe }},"description":{{ role | json_encode() | safe }},"codeRepository":{{ p.repo | json_encode() | safe }},"url":{{ p.docs | json_encode() | safe }},"programmingLanguage":"Rust","license":["https://spdx.org/licenses/MIT.html","https://spdx.org/licenses/Apache-2.0.html"],"version":{{ p.version | json_encode() | safe }}}}
+{%- endif %}{% endfor %}]}</script>
+{%- endif %}
+{%- endblock %}
 {% block content %}
 {%- set docs_url = get_url(path='@/docs/_index.md', lang=lang) %}
 <div class="wrap docs-grid">

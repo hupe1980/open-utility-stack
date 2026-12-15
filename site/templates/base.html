@@ -22,6 +22,11 @@
   {%- set meta_url = home %}
   {%- set tr = section.translations | default(value=[]) %}
 {%- endif %}
+{%- if meta_desc | length > 160 %}
+  {%- set_global cut = "" %}{% set_global full = false %}
+  {%- for w in meta_desc | split(pat=" ") %}{% if not full and (cut ~ " " ~ w) | length < 158 %}{% set_global cut = cut ~ " " ~ w %}{% else %}{% set_global full = true %}{% endif %}{% endfor %}
+  {%- set meta_desc = cut | trim ~ " …" %}
+{%- endif %}
 <title>{{ meta_title }}</title>
 <meta name="description" content="{{ meta_desc }}">
 <link rel="canonical" href="{{ meta_url }}">
@@ -44,9 +49,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ ltitle }}: {{ trans(key='tagline', lang=lang) }}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title }}">
+<meta name="twitter:description" content="{{ meta_desc }}">
+<meta name="twitter:image" content="{{ get_url(path='og-' ~ lang ~ '.jpg') }}">
+{%- if page is defined and page.updated %}
+<meta property="article:modified_time" content="{{ page.updated }}">
+{%- endif %}
 {%- if page is defined and page.title %}
 {%- set docs_sec = get_section(path="docs/_index.md", lang=lang, metadata_only=true) %}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":{{ page.title | json_encode() | safe }},"description":{{ meta_desc | json_encode() | safe }},"url":{{ meta_url | json_encode() | safe }},"inLanguage":"{{ lang }}",{% if page.updated %}"dateModified":"{{ page.updated }}",{% endif %}"author":{"@type":"Person","name":"hupe1980","url":"https://github.com/hupe1980"},"isPartOf":{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ home | json_encode() | safe }}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ ltitle | json_encode() | safe }},"item":{{ home | json_encode() | safe }}},{"@type":"ListItem","position":2,"name":{{ docs_sec.title | json_encode() | safe }},"item":{{ docs_sec.permalink | json_encode() | safe }}},{"@type":"ListItem","position":3,"name":{{ page.title | json_encode() | safe }},"item":{{ meta_url | json_encode() | safe }}}]}]}</script>
+{%- elif section is defined and section.path != "/" and section.path != "/de/" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":{{ section.title | json_encode() | safe }},"description":{{ meta_desc | json_encode() | safe }},"url":{{ meta_url | json_encode() | safe }},"inLanguage":"{{ lang }}","isPartOf":{"@type":"WebSite","name":{{ config.title | json_encode() | safe }},"url":{{ home | json_encode() | safe }}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ ltitle | json_encode() | safe }},"item":{{ home | json_encode() | safe }}},{"@type":"ListItem","position":2,"name":{{ section.title | json_encode() | safe }},"item":{{ meta_url | json_encode() | safe }}}]}]}</script>
 {%- endif %}
 {% block head %}{% endblock %}
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">

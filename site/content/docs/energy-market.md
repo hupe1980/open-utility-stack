@@ -2,19 +2,17 @@
 title = "The German energy market"
 description = "How German energy market communication works: market roles, MaLo and MeLo IDs, EDIFACT and PIDs, AS4, GPKE and WiM, deadlines and format versions."
 weight = 11
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 group = "Background"
 short = "German energy market"
 +++
 
 German electricity and gas market communication (*Marktkommunikation*, MaKo) is a set of
-standardised messages between market roles, each tied to a business process and a deadline.
-A supplier switch, a meter reading or a grid-charge invoice is one such exchange. This page
-explains the roles, identifiers, messages, transport, processes and time rules that the
-`mako` platform implements.
+standardised messages between market roles, each tied to a business process and a deadline:
+a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform implements it.
 
-## Market roles
+## Which market roles are there?
 
 | Role (German) | Abbreviation | What it does |
 |---|---|---|
@@ -27,10 +25,10 @@ explains the roles, identifiers, messages, transport, processes and time rules t
 | Energieserviceanbieter | ESA | A third party that receives meter data with the customer's consent |
 | Einsatzverantwortlicher / Betreiber der technischen Ressource | EIV / BTR | Redispatch 2.0 roles for controllable plants |
 
-A Stadtwerk group often holds several roles (supplier, DSO and gMSB). Unbundling rules
-require these roles to use the same market processes as unrelated market partners.
+A Stadtwerk group often holds several roles. Unbundling requires them to use the same
+market processes as unrelated partners.
 
-## Market location, metering location and other identifiers {#locations-and-identifiers}
+## How are locations and market partners identified? {#locations-and-identifiers}
 
 | Identifier | Means | Example |
 |---|---|---|
@@ -42,11 +40,11 @@ require these roles to use the same market processes as unrelated market partner
 | **EIC** | European energy identification code | Balancing areas, TSOs |
 | **OBIS** | A measured quantity on a meter | 1-0:1.8.0 = active energy import |
 
-`rubo4e` validates all of these as typed values, including check digits.
+`rubo4e` validates these as typed values, check digits included.
 
-## Messages: EDIFACT, MIG, AHB and Prüfidentifikatoren {#messages-edifact-guides-and-prufidentifikatoren}
+## Which messages are exchanged? EDIFACT, MIG, AHB and PIDs {#messages-edifact-guides-and-prufidentifikatoren}
 
-The market uses **UN/EDIFACT** (ISO 9735). For every message type the BDEW publishes, under
+The market uses **UN/EDIFACT** (ISO 9735). For each message type the BDEW publishes, under
 *EDI@Energy*:
 
 - a **MIG** (Message Implementation Guide): which segments, in which order, with which codes;
@@ -67,24 +65,22 @@ The market uses **UN/EDIFACT** (ISO 9735). For every message type the BDEW publi
 | **UTILTS** | Time series and calculation formulas |
 | **REQOTE / QUOTES** | Requests for quotation and quotes |
 
-`edifact` parses and writes the syntax. `mako`'s `edi-energy` crate imports the BDEW profiles
-and validates each message against the MIG and the AHB conditions of its PID. mako covers
-83 workflows over 499 PIDs.
+`edifact` parses and writes the syntax. `edi-energy` reads the BDEW guides and validates each
+message against the MIG and the AHB conditions of its PID.
 
-## Transport: AS4, AS2 and API web services {#transport-as2-as4-and-what-comes-next}
+## How are messages transported? {#transport-as2-as4-and-what-comes-next}
 
-- **AS4** (OASIS ebMS 3) is mandatory for electricity market communication since April 2024;
-  the BDEW **AS4-Profil 1.2** is binding since 1 October 2026. AS4 gives signed and encrypted
-  messages, receipts and certificates from the energy sector's PKI.
-- **AS2** or e-mail with S/MIME is still used for gas and some older processes.
-- **API web services** cover two electricity uses next to EDIFACT: identifying a market
+- **AS4** (OASIS ebMS 3) is mandatory for electricity since April 2024 and for gas since
+  April 2025; the BDEW **AS4-Profil 1.2** applies since 1 October 2026. It gives signed and
+  encrypted messages, receipts and certificates from the energy sector's PKI.
+- **API web services** cover two electricity uses beside EDIFACT: identifying a market
   location and controlling smart-meter devices. BNetzA notice no. 58 keeps UTILTS and the
   other formats in EDIFACT.
 
-`asx` implements AS2 and AS4 with the BDEW profile; `mako`'s makod runs the gateway with
-mutual TLS.
+`asx` implements AS4 with the BDEW profile, and AS2; `mako`'s makod runs the gateway with
+mutual TLS. `energy-api` implements the web services.
 
-## Market processes: GPKE, WiM, MaBiS and more {#processes}
+## Which market processes are there? {#processes}
 
 | Process set | Scope |
 |---|---|
@@ -99,15 +95,14 @@ mutual TLS.
 | **NZR-EMob** | Grid use for public charging, incl. "Modell 2", where charging points are balanced in a virtual balancing area |
 | **Energy sharing (§42c EnWG)** | Sharing generation among participants through the public grid |
 
-## Deadlines (Fristen)
+## How do deadlines (Fristen) work?
 
-Most processes have deadlines in **working days** (*Werktage*): weekends and public holidays
-don't count, and some holidays differ by federal state. APERAK replies have short windows,
-registrations need lead time (*Vorlauf*), and MaBiS runs on daily and monthly cycles. A missed
-deadline has commercial consequences. `mako-fristen` computes all of these from the rules and
-the holiday calendar.
+Most deadlines count **working days** (*Werktage*): weekends and public holidays don't count,
+and some holidays differ by federal state. APERAK replies have short windows, registrations
+need lead time (*Vorlauf*), and MaBiS runs on daily and monthly cycles. `mako-fristen` computes
+them from the rules and the holiday calendar.
 
-## Time zones, daylight saving and the gas day {#time-the-hardest-easy-problem}
+## Why is a day not always 24 hours? {#time-the-hardest-easy-problem}
 
 German energy runs on **Europe/Berlin** time:
 
@@ -116,10 +111,10 @@ German energy runs on **Europe/Berlin** time:
 - The **gas day** runs from 06:00 to 06:00.
 - Market time series travel in UTC but are settled in local time.
 
-`metering` builds these rules into its types; no day is assumed to have 24 hours.
+`metering` builds these rules into its types.
 
-## Format versions (FV) {#format-releases}
+## What is a format version (FV)? {#format-releases}
 
-The BDEW publishes new format versions every **April and October** (FV2026-10, FV2027-04, …).
-A format version can change segments, codes, conditions and processes. The stack follows each
-one with a release about four weeks later; see the [roadmap](@/docs/roadmap.md).
+Format versions take effect on **1 April and 1 October** and can change segments, codes,
+conditions and processes. Not every date brings one: on 1 April 2027 no EDIFACT format changes
+(BNetzA notice no. 58). The dates are in the [regulatory calendar](@/docs/roadmap.md).

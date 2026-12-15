@@ -1,8 +1,8 @@
 +++
 title = "Platforms"
-description = "The fourteen Open Utility Stack platforms: what each one runs, for which market role, and how to deploy it as is or build your own on the same crates."
+description = "The Open Utility Stack platforms: what each runs, for which market role, and how to deploy it as is or build your own on the same crates."
 weight = 21
-updated = 2026-12-12
+updated = 2026-12-15
 [extra]
 data = "platforms"
 group = "The stack"
@@ -32,51 +32,51 @@ imsys = """
 **Smart-meter gateway administration under BSI TR-03109-1.**
 
 
-The gateway administrator (GWA) side of the intelligent metering system: gateway
-inventory and configuration, certificates, tariff and communication profiles, delivery
-orders, and the CLS channel to control boxes and energy managers. The administrator
-never sees a reading: the gateway seals the values and sends them to the metering data
-system, which receives them with the published `smgw-wan` crate. Simulators for the
-gateway and meters let the whole chain run without hardware.
+`gwad` is a gateway administrator (GWA) with a browser desk. It wakes gateways, orders
+deliveries, reads their state and logs, raises alarms on a wrong clock or a watched event,
+and flags certificates that expire within 90 days. The administrator never sees a reading:
+the gateway signs and encrypts the values and sends them to the external market participant.
+Simulators for the meter, the gateway and the receiving participant run the whole exchange
+without hardware.
 """
 ems = """
 **Energy management behind the meter: homes, buildings, industrial sites.**
 
 
-`hemsd` manages a home: PV, battery, heat pump, hot water, wallbox. It follows the
-grid operator's §14a limits, the customer's dynamic tariff and comfort constraints.
-`bemsd` does the same for buildings over KNX, BACnet and OPC UA. A fleet desk and a
-household portal sit on top. ems is where `eebus`, `s2-kit`, `openadr`, `ocpp-kit` and
-`matter-kit` meet real devices.
+`hemsd` manages a home: PV, battery, heat pump, hot water, wallbox. A deterministic guard
+holds the §14a and § 9 EEG limits, fuses and device ratings on every control tick; a
+quarter-hour planner schedules against prices, forecasts and deadlines. `bemsd` serves
+buildings over BACnet, KNX and OCPP, `cemsd` industrial sites over OPC UA and OpenADR. Fleet
+services add prices, weather, history, an operator desk and a household portal. `emstest`
+puts a simulated household and a §14a control box on the wire for any energy manager.
 """
 fms = """
 **Flexibility management for distribution grid operators.**
 
 
-fms estimates low-voltage feeder loading from the CIM grid model, measurements and
-registered §14a devices. It computes limits when a feeder approaches its rating, sends
-them over the CLS channel, OpenADR or IEC 60870-5-104, and records every decision as
-evidence. It runs in shadow mode first: it reads and proposes but does not control.
+fms estimates low-voltage feeder loading from the CIM grid model, IEC 104 measurements and
+registered §14a devices. It asks the flexibility market first (UFTP) and computes §14a limits
+only when the grid needs them, then sends them to a commissioned metering point operator or
+over OpenADR. Every input and decision goes into a hash-chained evidence log; one record can be
+proven to its customer with a signed RFC 9162 proof. It runs in shadow mode first: it reads and
+proposes but does not control.
 """
 flexpool = """
-**A virtual power plant: pooling sites for markets.**
+**A virtual power plant for aggregators.**
 
 
-flexpool pools homes and buildings run by ems and larger plants reached over IEC 104
-and SunSpec. It forecasts prices with quantiles and plans bids for day-ahead,
-intraday, balancing (aFRR/mFRR) and Redispatch. It runs against a market replay
-sandbox: market days are replayed on a test clock, orders are paper orders, and no
-exchange is connected.
+flexpool pools batteries, homes and depots, reading SunSpec and IEC 104 devices. It
+forecasts prices as quantiles, plans day-ahead and intraday auctions, bids FCR and aFRR
+capacity, and turns UFTP requests from grid operators into offers. Every order is released by
+a person and can be recomputed. It runs against a sandbox: market days are replayed on a test
+clock, orders are paper orders, no exchange is connected, and devices are only read.
 """
 quartier = """
-**The rented building and the Quartier, for landlords, property managers and tenants.**
+**The rented building and the Quartier: the Betriebskostenabrechnung, the tenant portal, and the building's own power and heat.**
 
 
-The Betriebskostenabrechnung under the BetrKV, HeizkostenV and CO2KostAufG, every amount
-derived down to the receipt or the meter reading; a tenant portal with the statement,
-the receipts and the monthly consumption information; rooftop PV shared among tenants
-under § 42b EnWG, as Mieterstrom or through energy sharing. Meter values arrive through
-the market processes and the smart-meter gateway instead of a reading round.
+The repository holds the workspace and its CI; there is no code yet. Heating-cost shares under
+the HeizkostenV are computed today by the `metering` crate.
 """
 gridplan = """
 **Until when a street's grid holds, and the cheapest fix that lasts.**
@@ -104,10 +104,10 @@ telco = """
 **Fibre and telco billing for the Stadtwerk.**
 
 
-Contracts, tariffs and usage (through `mediation`) become sealed invoices with a
-plain-German explanation per charge. Provider switching and open-access orders go
-through `telco-interop`, and OSS/BSS integration through TM Forum APIs (`rutmf`). It
-shares the money layer with mako and emob.
+Contracts, tariffs and usage (normalised by `mediation`) become sealed invoices with a
+plain-German explanation per charge, as PDF, XRechnung and ZUGFeRD. Open-access orders
+arrive over S/PRI (`telco-interop`); TM Forum types come from `rutmf`. A ledger service
+matches bank transfers to invoices. It shares the money layer with mako and emob.
 """
 esales = """
 **Sales for every product line, from the first offer to the partner's payout.**
@@ -159,20 +159,20 @@ trasse = """
 **The network in the ground, and how we know where it is.**
 
 
-An open GIS for utility networks, electricity and fibre first: where each cable, duct
-and joint lies, what it is connected to, since when, and on what evidence. Every change
-is a proposal with its evidence, whoever makes it: a drafter, an import, a measurement
-or an assistant. A person accepts it.
+An open GIS for utility networks, electricity and fibre first. Its first function checks the
+network plan of a funded fibre build-out against the GIS-Nebenbestimmungen 5.1 and 6.0
+(`fibreplan`) and traces every home to the PoP (`utilnet`): how many homes have a path, and
+how many of those paths rest on the drawing alone. Where the plan is unclear, it asks a
+question with its evidence instead of guessing. The check runs in the browser without
+uploading the plan.
 
-Its first function reviews the network plan of a funded fibre build-out: it checks the
-plan against the GIS-Nebenbestimmungen 5.1 and 6.0 with `fibreplan` and traces every
-home to the PoP with `utilnet`. The review says how many homes have a path and how many
-of those paths rest on the drawing alone. It runs in the browser without uploading the
-plan.
+`trassed` keeps a network record with two times on every object. Every change is a proposal
+that a second person decides. QGIS connects through OGC API – Features, or offline through a
+GeoPackage written by `geopkg`.
 """
 +++
 
-A **platform** is a reference implementation for one or more market roles: a set of deployable services built from the published crates listed under it. Each platform runs on its own.
+A **platform** is a reference implementation for one or more market roles: a set of deployable services built from the published crates listed under it. Each runs on its own.
 
 ## Run a platform or build your own
 
@@ -182,4 +182,4 @@ Every platform publishes what its services are made of:
 - a `-events` crate with its event types and schemas;
 - a `-service` crate with the runtime its own services use (configuration, health probes, telemetry).
 
-A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. The [contracts](@/docs/contracts.md) keep the pieces interchangeable: a system that speaks them can take a platform's place. The journeys across platforms are described on the [roadmap](@/docs/roadmap.md).
+A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. The [contracts](@/docs/contracts.md) keep the pieces interchangeable: a system that speaks them can take a platform's place. Running platforms together is the subject of the [roadmap](@/docs/roadmap.md).
