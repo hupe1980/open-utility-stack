@@ -1,7 +1,7 @@
 # Contracts
 
 The role contracts of the Open Utility Stack, and the definitions they share. Data
-only: JSON Schema (draft 2020-12) plus examples and probes, no crate. Nobody links
+only: JSON Schema (draft 2020-12) plus examples and probes, no crate. No code links
 this folder; a platform generates or writes its own types and checks them against the
 schemas in CI (conventions G1).
 
@@ -63,6 +63,9 @@ and a tolerant consumer ignores (Conventions, Contract versions).
 | `rated-charge@1` | `client_reference` | `source_reference` |
 | `collection-terms@1` | `contract` | `contract` |
 | `erasure@1` | `client_reference` when set; never the person | not set |
+| `account-holder@1` | not an event: REST only | not an event |
+| `payment-outcome@1` | `payment` | `account` |
+| `fahrplan-acceptance@1` | `submission.document_id` | `balance_group` |
 | `erasure@1#Confirmation` | `erasure` (the erasure event's `id`) | not set |
 
 - **Every document names its profile** (`"profile": "order@1"`), so a payload stored
@@ -228,11 +231,23 @@ carries it out and emits the outcome, so a replacement does not have to imitate 
 
 `rated-charge@1` carries one settlement-period line before invoice rounding. A negative net value is a credit. The amount is a decimal string and `scale` is its number of fractional digits. The VAT rate is a fraction. Both service dates are inclusive in the stated time zone. When mapping to TMF635 v5, put the signed net in the duty-free amount of the usage product price and multiply the fractional tax rate by 100.
 
-`client_reference` identifies the line within the producer and tenant. Replaying the same source yields the same reference. `rating_evidence_digest` identifies the producer’s rating evidence. `source_reference` identifies the contract, supply point or dispatch. Sector details belong in `extensions`.
+`client_reference` identifies the line within the producer and tenant: the account system keys a line by tenant, producer and reference, so two engines never collide. Replaying the same source yields the same reference. `rating_evidence_digest` identifies the producer’s rating evidence. `source_reference` identifies the contract, supply point or dispatch. Sector details belong in `extensions`.
 
 Run `uv run contracts/check.py` for the catalogue and its rejection examples. Use `uv run contracts/check.py rated-charge@1 charge.json` for a producer. [Schema](profiles/rated-charge@1.schema.json) · [TMF635 Product Usage Management v5](https://www.tmforum.org/open-digital-architecture/open-apis/usage-management-api-TMF635/v5.0)
 
-### `collection-terms@1`: when an overdue claim may lead to a suspension
+### `payment-outcome@1`: what happened to the money
+
+The account system tells an engine what became of the money it billed or credited (TMF676 Payment): a payment
+`booked` (for one contract when its transfer carried that contract's ISO 11649 RF reference), `released` to settle
+the whole account, `paid_out`, `set_off` without money moving, or `returned` by the bank or a clerk with its
+ISO 20022 reason. `settled` lists the engine's charges (their `client_reference`) and the part of each, so a
+movement may settle several charges and a charge may be paid in parts. Each engine receives only its own contracts
+and charges: one payment across two engines is two documents. Amounts are never negative; `direction` says which
+way the money went. The engine reads it for what only it reports or decides: a credit really paid (EnFG § 13 Abs. 1),
+a prepaid top-up, a suspension a payment ends. It goes on the bus without names or bank details (G7).
+[Schema](profiles/payment-outcome@1.schema.json)
+
+### `collection-terms@1`: overdue claims and set-off
 
 The stack's own profile; no standard covers it. Each contract system states, per
 contract, the rules its law sets: the minimum overdue amount (a fixed amount, a multiple
@@ -240,12 +255,36 @@ of the instalment, a fraction of the annual bill; the highest applies), what nev
 counts towards it, the threat and announcement leads in calendar, working (Monday to
 Saturday) or business days, whether a suspension is possible at all, the instalment
 plan that must be offered, and the text blocks the letters must carry. konto evaluates
-the terms and proposes a suspension; it never knows how a Sperrung works.
+the terms and proposes a suspension; it never knows how a Sperrung works. `set_off` says
+which debits the account system may net against the contract's credits before paying
+them out (`none`, `own_contract`, `any`; EEG 2023 § 27 Abs. 1 for feed-in claims).
+
+### `account-holder@1`: who a bill goes to
+
+The holder of an account's contracts (TMF629 Customer, TMF632 Individual or Organization): name (in parts, or whole as
+`full_name` where the sender keeps no parts) or registered name,
+postal and billing address, contact, delivery channel (`post`, `email`, `portal`, `peppol`) and language. The contract
+system that holds the contracts sends it to the account system before the first bill, so nobody enters a customer
+twice (a sales system hands its signed customer to the contract system first);
+the account system sends it back the same way when the holder changes the delivery in its portal. Each sender names
+only its own contracts. The account is the one the request's path names; the document names none. `holder` is the
+sender's stable id (`<producer>:holder/<id>`). The first document applies at once, a later one from `valid_from`. An
+account follows the holder id stated first; a document for another holder id on it is answered `other_holder`.
+`delivery.consented_on` is the day the holder agreed to electronic bills (UStG § 14 Abs. 1). An account system
+without the chosen channel uses another and names it in its answer; a business holder still receives an EN 16931
+e-invoice.
+
+It goes over REST with `Idempotency-Key` equal to `client_reference` (REF-3), never on the event bus: a person's
+name and address stay out of events (G7), and `erasure@1` erases the holder in every system that holds it. Bank
+details are not in it: they belong to the mandate. [Schema](profiles/account-holder@1.schema.json)
 
 ### Rated charges: corrections, quantities and exemptions
 
 - **A line is never edited.** A re-rating is a new line whose `corrects` names the
-  corrected line's `client_reference`; the bill shows it as a correction. It carries
+  corrected line's `client_reference`, always the original line, never another correction; the bill shows it as a
+  correction. A correction moves the line by what changed since its state before; the one that brings it to zero
+  is its cancellation, and none takes it past zero. Its `rating_evidence_digest` is the line's whole trace after
+  it (all zeros for a cancellation). It carries
   the difference, so the line and its corrections add up to the right amount
   (`rated-charge@1.correction.example.json`: 6.543211 kWh more shared, 0.78518532 EUR
   more credit). It keeps the corrected line's tax category and rate, also across a VAT
@@ -263,11 +302,19 @@ the terms and proposes a suspension; it never knows how a Sperrung works.
   and a variance separate quantity from price. The unit is a UN/ECE Recommendation 20
   code (`KWH`, `MTQ`, `MON`); the unit price is never negative, so a credit has a
   negative quantity (EN 16931 BR-27).
+  To credit part of a line, send a line with a negative quantity at the same unit price;
+  a correction replaces the whole line.
+- **An end price** (`gross_amount` instead of `net_amount`) is a price set to the cent with
+  VAT, such as 39.99 EUR a month: the customer pays exactly that, and `unit_price` includes
+  VAT. On `bill@1` the line keeps it as `gross`, its `net` is gross ÷ (1 + rate) rounded
+  once, and the VAT group states the sum as `gross`. The group's tax is the end prices
+  minus their nets plus the rest of the base × rate, rounded once: one cent from base ×
+  rate at most, inside EN 16931 BR-CO-17's tolerance (`bill@1.end-price.example.json`).
 - **Example digests.** The sharing, reverse-charge and correction examples are billingd's
   output (`mako/services/billingd/tests/fixtures/rating/`): their `client_reference`
   and `rating_evidence_digest` reproduce from billingd's synthetic inputs
-  (`cargo test -p billingd --lib catalogue_cases`). The not-subject example still
-  carries placeholder digests; only its shape and arithmetic are checked.
+  (`cargo test -p billingd --lib catalogue_cases`). The not-subject example carries
+  placeholder digests; only its shape and arithmetic are checked.
 - **`tax_exemption`** (`text`, `code` from the VATEX list) is required for categories
   `E`, `AE` and `O`, and absent otherwise (EN 16931 BT-120, BT-121).
 - **A not-subject (`O`) line never shares an invoice with taxed lines** (EN 16931
@@ -292,6 +339,11 @@ the terms and proposes a suspension; it never knows how a Sperrung works.
   `collection-terms@1.contract` and `bill-section@1.contract`; `product-lifecycle@1`
   has an optional `contract` in the same form. The account system assesses claims per
   contract and links a site to its contract through them.
+- **A contract belongs to its producer.** An engine delivers only under its own contracts: a `bill-section@1`
+  whose `producer` and `contract` both name it, its own `collection-terms@1`, and lines whose contract
+  `source_reference` names it. A supply point or dispatch id names no producer and passes. The account system
+  refuses anything else (`403 foreign_contract`) and stores nothing, so no engine replaces another's section,
+  terms or lines.
 - **Reverse charge for electricity** (`AE`, VATEX-EU-AE) applies only when both supplier
   and recipient are resellers of electricity (§ 13b Abs. 2 Nr. 5 Buchst. b, Abs. 5 with
   § 3g UStG).
@@ -313,7 +365,8 @@ attached under `documents`). It is built to be checked by anyone:
 - each section's net is the sum of its lines, each VAT group's base the sum of its
   lines, its tax the base times the rate rounded once per group (EN 16931 BG-23);
 - net, VAT, gross, prepaid and payable follow from those, and prepaid is the sum of
-  the payments; a negative payable is a credit;
+  the payments; a negative payable is a credit. A prepaid wallet and its holds stay with the engine that sells
+  against them (telco); a top-up reaches the account system as a payment;
 - **array order is fixed, because the digest keeps it**: sections as the bill shows them,
   lines in section order, VAT groups in the order the lines first use them, payments as
   applied;
@@ -380,6 +433,41 @@ sender, recipient, message id), ISP spans and powers.
 
 The settlement example is UFTP's own: 2 MW ordered down from a 10 MW baseline, actual 7, 8,
 9, 10 and 11 MW, delivered −2, −2, −1, 0 and 0 MW, deficiency 0, 0, 1, 2 and 3 MW.
+
+### `fahrplan-acceptance@1`: what the TSO answered to a Fahrplan
+
+One answer to one ESS schedule document of one Bilanzkreis and delivery day: the platform that
+submits it to the TSO (mako) reports each answer to the platform that nominated it (flexpool). It
+follows the ENTSO-E Scheduling System: the codes are the StandardReasonCodeTypeList's, the figures
+the TSO's.
+
+| `stage` | `evidence.kind` | Document-level reason | Means |
+|---|---|---|---|
+| `delivered` | `as4-receipt` | none | the TSO's gateway has it; never a business answer |
+| `acknowledged` | `A17` | A01 | accepted for processing |
+| `partly-rejected` | `A17` | A03 | the series in `series` are left out of the global position |
+| `rejected` | `A17` | A02, A04, A05 or A10 | nothing was taken |
+| `anomaly` | `A16` | any | series that do not match the counterparty's (A09, A28, A29), to be fixed before the gate closes |
+| `confirmed` | `A07` intermediate, `A08` final | A06, A07 or A08 | `summary` holds the TSO's figures; A06 as submitted, A07 and A08 name the changed series |
+
+- **The TSO owns the summary.** The submitter copies the confirmation report's figures in whole kW
+  (ESS states MW to three decimals, so the copy is exact) and never recomputes them; a value it cannot
+  carry is refused, never rounded. A nominated counterparty left out is confirmed at zero. The
+  nominating platform computes the differences against its own nomination.
+- **A series is a counterparty and a direction** (`sell` leaves the Bilanzkreis, `buy` comes in), with
+  the TSO's reasons per series: A20 rejected, A21 corrected in some quarters, A26 a default series,
+  A28 counterpart missing, A29 quantities differ, A30 imposed from the counterpart, A63 modified.
+  `quarters` are numbered from 1 at the day's start in Europe/Berlin.
+- **The nomination is named, not copied:** `revision` and `release_digest` say which revision the
+  submitter read; `submission` names the ESS document and its version. A version belongs to one
+  revision, a later revision has a higher version, and answers to an earlier revision never change
+  the current one's state.
+- **Order and finality:** a receipt after a business answer changes nothing; the same ACK, ANO or CNF
+  identification with other content is refused; after A08 the version takes no other business
+  answer.
+- `check.py` verifies every EIC's check character, that each series of figures has as many quarters
+  as the day has in Europe/Berlin (92, 96 or 100), that a counterparty appears once and is never the
+  Bilanzkreis itself, and that A06 names no changed series while A07 and A08 do.
 
 ### `erasure@1`: a person's data was erased, and every consumer follows
 
@@ -450,7 +538,7 @@ A subscription is a CloudEvents Subscriptions API filter (conventions CE-2). The
 cases are `cloudevents-kit`'s published vectors, not copied here:
 [`tests/vectors/filters/`](https://github.com/hupe1980/cloudevents-kit/tree/main/tests/vectors/filters)
 (its own cases, Knative's tables with the cases where it differs, and the CESQL TCK). A
-platform's matcher passes them before it replaces its own.
+platform's own matcher must pass them.
 
 ### `flex-register@1`: who may sell flexibility, and with which units
 
@@ -460,7 +548,7 @@ congestion point), its technology and power limits in watts, its baseline method
 what it and its provider are prequalified for, by whom and until when. `check.py`
 refuses a unit whose provider is not listed, a duplicate id and a qualification that
 ends before it starts. Units sit in homes, so the file is GDPR data, served only to the
-providers and the operator. A national register will replace the file; the shapes stay.
+providers and the operator.
 
 ## mako's contract events onto the profiles
 
@@ -499,21 +587,7 @@ schema too; the product ends with `belieferung.beendet`.
 | `preisaenderung.ankuendigung` | product-notice@1 | `price-change`, with `pass_through` when the change only passes on a VAT rate or a relief | the day the new prices apply |
 | `ablauf.ankuendigung` | product-notice@1 | `term-ends` | the last day of the term |
 | `autoerneuerung.ankuendigung` | product-notice@1 | `renewed` | the first day of the renewed term |
-| a move (no mako event yet) | product-notice@1 | `move` | the move-out day |
+| a move (mako emits none) | product-notice@1 | `move` | the move-out day |
 
 The other `de.mako.vertrag.*` events (tariff changes, Kündigung received, the
 Vorversorger and Neulieferant steps) keep mako's own schemas.
-
-## esales' field-work events onto `appointment@1`
-
-| `de.esales.montage.*` | `status` | Field changes |
-|---|---|---|
-| `termin` | `confirmed` | `on` becomes `{date, zone}`; `firm` becomes `performer` |
-| `erledigt` | `completed` | as above |
-| `gescheitert` | `failed` | as above; `reason`, `responsible`, `disputed` unchanged |
-
-The `de.esales.montage.*` types are removed when `appointment@1` lands (a hard cut,
-before production). A field-service
-system emits `appointment@1` under its own types, and esales and telco route on the
-`dataschema`. That removes the coupling where telco accepted only esales' type names
-and a field-service system had to pretend to be esales.

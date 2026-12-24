@@ -284,6 +284,10 @@
           "description": "The charge's net amount rounded once, half away from zero, to the cent (EN 16931 BT-131).",
           "$ref": "#/$defs/Money2"
         },
+        "gross": {
+          "description": "The end price including VAT, where the charge stated one (`rated-charge@1.gross_amount`): quantity × unit price gives it, and `net` is gross ÷ (1 + rate), rounded once.",
+          "$ref": "#/$defs/Money2"
+        },
         "tax_category": {
           "enum": [
             "S",
@@ -349,7 +353,11 @@
           "$ref": "#/$defs/Money2"
         },
         "tax": {
-          "description": "EN 16931 BT-117: base × rate, rounded once per group, half away from zero.",
+          "description": "EN 16931 BT-117: base × rate, rounded once per group, half away from zero. With `gross`, the end prices keep their VAT: gross minus their lines' nets, plus the rest of the base × rate, rounded once (within EN 16931 BR-CO-17's tolerance).",
+          "$ref": "#/$defs/Money2"
+        },
+        "gross": {
+          "description": "The sum of the group's end-price lines (`gross` on a line); absent when it has none.",
           "$ref": "#/$defs/Money2"
         },
         "exemption": {

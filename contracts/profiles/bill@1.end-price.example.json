@@ -1,0 +1,120 @@
+{
+  "profile": "bill@1",
+  "kind": "invoice",
+  "number": {
+    "series": "R-2027",
+    "sequence": 43
+  },
+  "previous": {
+    "series": "R-2027",
+    "sequence": 42
+  },
+  "account": "VK-1000456",
+  "creditor": "stadtwerke-musterstadt",
+  "currency": "EUR",
+  "period": {
+    "from": "2027-01-01",
+    "to": "2027-01-31",
+    "zone": "Europe/Berlin"
+  },
+  "issue_date": "2027-02-03",
+  "due_date": "2027-02-17",
+  "sections": [
+    {
+      "key": "internet",
+      "producer": "telco",
+      "title": "Internet",
+      "net": {
+        "currency": "EUR",
+        "value": "48.38",
+        "scale": 2
+      },
+      "lines": [
+        {
+          "charge": "telco-2027-01-anschluss",
+          "description": "Glasfaseranschluss Januar",
+          "net": {
+            "currency": "EUR",
+            "value": "39.99",
+            "scale": 2
+          },
+          "tax_category": "S",
+          "tax_rate": "0.19"
+        },
+        {
+          "charge": "telco-2027-01-tv",
+          "description": "TV-Option Januar",
+          "net": {
+            "currency": "EUR",
+            "value": "8.39",
+            "scale": 2
+          },
+          "gross": {
+            "currency": "EUR",
+            "value": "9.99",
+            "scale": 2
+          },
+          "tax_category": "S",
+          "tax_rate": "0.19",
+          "quantity": {
+            "value": "1",
+            "unit": "MON"
+          },
+          "unit_price": {
+            "currency": "EUR",
+            "value": "9.99",
+            "scale": 2
+          }
+        }
+      ]
+    }
+  ],
+  "vat_groups": [
+    {
+      "category": "S",
+      "rate": "0.19",
+      "base": {
+        "currency": "EUR",
+        "value": "48.38",
+        "scale": 2
+      },
+      "tax": {
+        "currency": "EUR",
+        "value": "9.20",
+        "scale": 2
+      },
+      "gross": {
+        "currency": "EUR",
+        "value": "9.99",
+        "scale": 2
+      }
+    }
+  ],
+  "totals": {
+    "net": {
+      "currency": "EUR",
+      "value": "48.38",
+      "scale": 2
+    },
+    "vat": {
+      "currency": "EUR",
+      "value": "9.20",
+      "scale": 2
+    },
+    "gross": {
+      "currency": "EUR",
+      "value": "57.58",
+      "scale": 2
+    },
+    "prepaid": {
+      "currency": "EUR",
+      "value": "0.00",
+      "scale": 2
+    },
+    "payable": {
+      "currency": "EUR",
+      "value": "57.58",
+      "scale": 2
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "profile": "fahrplan-acceptance@1",
+  "day": "2025-10-02",
+  "balance_group": "11XFLEXPOOLNORDQ",
+  "revision": "sha256:92d753b50fa53ad627a7be70b22dde15171da0b448415ac07d355a432b7dc2d2",
+  "release_digest": "edd6813d92735cc667a1d4e54679bcd6eb9bc8aed4dbd279c6acc1b3c7611c60",
+  "submission": {
+    "document_id": "FP-20251002-NORD",
+    "version": 1
+  },
+  "stage": "anomaly",
+  "at": "2025-10-01T13:06:00Z",
+  "evidence": {
+    "kind": "A16",
+    "document_id": "ANO-NORD-0001"
+  },
+  "series": [
+    {
+      "counterparty": "11XFLEXPOOL-TRDF",
+      "direction": "sell",
+      "reasons": [
+        {
+          "code": "A28",
+          "text": "Gegenfahrplan fehlt"
+        }
+      ]
+    }
+  ]
+}

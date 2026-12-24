@@ -74,18 +74,26 @@ def bill_arithmetic(bill):
     cent = Decimal("0.01")
     d = lambda money: Decimal(money["value"])
     rnd = lambda x: x.quantize(cent, rounding=ROUND_HALF_UP)  # half away from zero
-    groups = {}
+    groups, gross_of = {}, {}
     for i, section in enumerate(bill["sections"]):
         total = Decimal(0)
         for j, line in enumerate(section["lines"]):
             net = d(line["net"])
+            key = (line["tax_category"], Decimal(line.get("tax_rate", "0")))  # O states no rate (BR-O-05)
+            priced = d(line["gross"]) if "gross" in line else net  # an end price: unit price includes VAT
+            if "gross" in line:
+                gross_of.setdefault(key, [Decimal(0), Decimal(0)])
+                gross_of[key][0] += priced
+                gross_of[key][1] += net
+                if rnd(priced / (1 + key[1])) != net:
+                    yield ValidationError(f"net is {rnd(priced / (1 + key[1]))} from the end price, not {net}",
+                                          path=["sections", i, "lines", j, "net"])
             if "quantity" in line and "unit_price" in line:
                 expected = rnd(Decimal(line["quantity"]["value"]) * d(line["unit_price"]))
-                if expected != net:
-                    yield ValidationError(f"quantity × unit price is {expected}, not {net}",
-                                          path=["sections", i, "lines", j, "net"])
+                if expected != priced:
+                    yield ValidationError(f"quantity × unit price is {expected}, not {priced}",
+                                          path=["sections", i, "lines", j, "gross" if "gross" in line else "net"])
             total += net
-            key = (line["tax_category"], Decimal(line.get("tax_rate", "0")))  # O states no rate (BR-O-05)
             groups[key] = groups.get(key, Decimal(0)) + net
         if total != d(section["net"]):
             yield ValidationError(f"the lines sum to {total}, not {d(section['net'])}", path=["sections", i, "net"])
@@ -99,8 +107,13 @@ def bill_arithmetic(bill):
         key = (g["category"], rate(g))
         if key in groups and groups[key] != d(g["base"]):
             yield ValidationError(f"base is {groups[key]} from the lines, not {d(g['base'])}", path=["vat_groups", i, "base"])
-        if rnd(d(g["base"]) * rate(g)) != d(g["tax"]):
-            yield ValidationError(f"tax is {rnd(d(g['base']) * rate(g))}, not {d(g['tax'])}", path=["vat_groups", i, "tax"])
+        gross, gnet = gross_of.get(key, (Decimal(0), Decimal(0)))
+        if gross != d(g.get("gross", {"value": "0"})):
+            yield ValidationError(f"gross is {gross} from the end-price lines", path=["vat_groups", i, "gross"])
+        # End prices keep their VAT; the rest of the base is taxed once (EN 16931 BR-CO-17 allows the difference).
+        tax = gross - gnet + rnd((d(g["base"]) - gnet) * rate(g))
+        if tax != d(g["tax"]):
+            yield ValidationError(f"tax is {tax}, not {d(g['tax'])}", path=["vat_groups", i, "tax"])
     t = bill["totals"]
     want = {
         "net": sum((d(s["net"]) for s in bill["sections"]), Decimal(0)),
@@ -196,6 +209,62 @@ def register_rules(doc):
                                           path=[kind, i, "products", j, "valid_until"])
 
 
+EIC_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-"
+
+
+def eic_ok(code):
+    """The EIC check character (ENTSO-E EIC Implementation Guide § 7.1): weights 16 to 2
+    over the first 15 characters, then 36 − (Σ − 1) mod 37; `-` is never a check character."""
+    total = sum(EIC_ALPHABET.index(c) * (16 - i) for i, c in enumerate(code[:15]))
+    n = 36 - (total + 36) % 37
+    return n != 36 and EIC_ALPHABET[n] == code[15]
+
+
+def quarters_of(day):
+    """Quarter hours of a delivery day in Europe/Berlin: 92, 96 or 100."""
+    from datetime import date, datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+    berlin = ZoneInfo("Europe/Berlin")
+    d = date.fromisoformat(day)
+    start = datetime(d.year, d.month, d.day, tzinfo=berlin).astimezone(timezone.utc)
+    nxt = d + timedelta(days=1)
+    end = datetime(nxt.year, nxt.month, nxt.day, tzinfo=berlin).astimezone(timezone.utc)
+    return int((end - start).total_seconds() // 900)
+
+
+def fahrplan_rules(doc):
+    """fahrplan-acceptance@1: EIC check characters, the day's quarters, the CNF's series."""
+    if not eic_ok(doc["balance_group"]):
+        yield ValidationError("the EIC check character is wrong", path=["balance_group"])
+    n = quarters_of(doc["day"])
+    for i, s in enumerate(doc.get("series", [])):
+        if not eic_ok(s["counterparty"]):
+            yield ValidationError("the EIC check character is wrong", path=["series", i, "counterparty"])
+        for j, q in enumerate(s.get("quarters", [])):
+            if not q["from"] <= q["to"] <= n:
+                yield ValidationError(f"quarters run from 1 to {n} on {doc['day']}, forward",
+                                      path=["series", i, "quarters", j])
+    seen = set()
+    for i, s in enumerate(doc.get("summary", [])):
+        cp = s["counterparty"]
+        if not eic_ok(cp):
+            yield ValidationError("the EIC check character is wrong", path=["summary", i, "counterparty"])
+        if cp == doc["balance_group"] or cp in seen:
+            yield ValidationError("a counterparty appears once and is never the Bilanzkreis itself",
+                                  path=["summary", i, "counterparty"])
+        seen.add(cp)
+        for k in ("sell_kw", "buy_kw"):
+            if len(s[k]) != n:
+                yield ValidationError(f"{doc['day']} has {n} quarters in Europe/Berlin, not {len(s[k])}",
+                                      path=["summary", i, k])
+    if doc["stage"] == "confirmed":
+        codes = {r["code"] for r in doc["reasons"]}
+        if "A06" in codes and "series" in doc:
+            yield ValidationError("A06 confirms the schedule as submitted: no series changed", path=["series"])
+        if codes & {"A07", "A08"} and "series" not in doc:
+            yield ValidationError("a partly or wholly rejected schedule names its series", path=["reasons"])
+
+
 def errors(key, document):
     found = sorted(validator(key).iter_errors(document), key=lambda e: list(e.path))
     if not found:
@@ -204,6 +273,8 @@ def errors(key, document):
         found = list(bill_arithmetic(document))
     if not found and key == "flex-register@1":
         found = list(register_rules(document))
+    if not found and key == "fahrplan-acceptance@1":
+        found = list(fahrplan_rules(document))
     if not found and key.startswith("flex-") and key != "flex-register@1":
         found = list(flex_rules(key, document))
     return found

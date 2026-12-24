@@ -108,3 +108,9 @@ community that has consequences for everyone else in it:
 | `sharing_total_unrepresentable` | a period total exceeds the decimal range | `community_id`, `malo_id` |
 
 `sharing_total_unrepresentable` maps metering's `TotalOverflow`.
+
+## Conformance
+
+[`tests/fixtures/sharing/month.json`](https://github.com/hupe1980/metering/blob/main/tests/fixtures/sharing/month.json)
+in metering is the shared test case: October 2026 and March 2027, two plants, surplus, residual supply, rounding, a
+23- and a 25-hour day and one correction. An implementation conforms when it computes every value in that file.

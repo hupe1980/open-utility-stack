@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-utility-stack:fahrplan-acceptance:1",
+  "title": "fahrplan-acceptance@1",
+  "description": "One answer to one submitted Fahrplan: an ESS schedule document of one Bilanzkreis and delivery day, as the platform that submitted it to the TSO (mako) reports it to the platform that nominated it (flexpool). One document per answer: the AS4 receipt, the TSO's acknowledgement (ESS ACK, A17), anomaly report (ANO, A16) or confirmation report (CNF, A07 intermediate, A08 final). Codes are those of the ENTSO-E StandardReasonCodeTypeList; the confirmed figures are the TSO's, copied, never recomputed. It goes on the bus: a company's balance group, no person.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "day",
+    "balance_group",
+    "revision",
+    "release_digest",
+    "submission",
+    "stage",
+    "at",
+    "evidence"
+  ],
+  "properties": {
+    "profile": {
+      "const": "fahrplan-acceptance@1"
+    },
+    "day": {
+      "description": "The delivery day in Europe/Berlin: 92, 96 or 100 quarter hours.",
+      "$ref": "urn:open-utility-stack:common:time:1#/$defs/Date"
+    },
+    "balance_group": {
+      "description": "The Bilanzkreis's EIC, the ESS sender (Prozessbeschreibung Fahrplananmeldung v4.6, Annex A.2.1.1 f; v4.7 applies from 2027-04-01). Its check character is verified.",
+      "$ref": "#/$defs/Eic"
+    },
+    "revision": {
+      "description": "The nomination as the submitting platform read it: the nominating platform's `sha256:` digest of that revision. Answers to an earlier revision never change the current one's state.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "release_digest": {
+      "description": "The digest of the release the revision belongs to, bare hex, as the nominating platform published it.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "submission": {
+      "description": "The ESS schedule document the answer is about.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "version"
+      ],
+      "properties": {
+        "document_id": {
+          "description": "ESS DocumentIdentification: one per day and Bilanzkreis.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 35,
+          "pattern": "^[!-~]+$"
+        },
+        "version": {
+          "description": "ESS DocumentVersion. A version belongs to one revision; a later revision has a higher version.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "submitter": {
+          "description": "The market partner that sent it over AS4 (a 13-digit MP-ID), when that is not the Bilanzkreis itself.",
+          "type": "string",
+          "pattern": "^[0-9]{13}$"
+        }
+      }
+    },
+    "stage": {
+      "description": "`delivered`: the TSO's AS4 gateway has the document, a receipt and never a business answer. `acknowledged`: ACK with A01, the document is accepted for processing. `partly-rejected`: ACK with A03, the time series in `series` are left out of the global position. `rejected`: ACK with A02, A04, A05 or A10, nothing was taken. `anomaly`: ANO, time series that do not match the counterparty's (A09, A28, A29), to be corrected before the gate closes. `confirmed`: CNF with the TSO's figures in `summary`; A06 as submitted, A07 partly, A08 not at all, the changed series in `series`.",
+      "enum": [
+        "delivered",
+        "acknowledged",
+        "partly-rejected",
+        "rejected",
+        "anomaly",
+        "confirmed"
+      ]
+    },
+    "at": {
+      "description": "When the receipt or the TSO's document was created.",
+      "$ref": "urn:open-utility-stack:common:time:1#/$defs/Instant"
+    },
+    "evidence": {
+      "description": "What the answer rests on. An ACK, ANO or CNF document identification is answered once: the same id with other content is refused. After A08 the version takes no other business answer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document_id"
+      ],
+      "properties": {
+        "kind": {
+          "description": "`as4-receipt`, or the ESS document type: `A17` acknowledgement, `A16` anomaly report, `A07` intermediate and `A08` final confirmation report.",
+          "enum": [
+            "as4-receipt",
+            "A17",
+            "A16",
+            "A07",
+            "A08"
+          ]
+        },
+        "document_id": {
+          "description": "The AS4 message id, or the TSO document's identification.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[!-~]+$"
+        }
+      }
+    },
+    "reasons": {
+      "description": "The document-level reasons, as the TSO coded them.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/EssReason"
+      }
+    },
+    "series": {
+      "description": "Time-series findings: each a counterparty and direction with its reasons and, where the TSO names them, the quarter hours affected. A series the TSO replaced, rejected or imposed appears here; its confirmed figures are in `summary`.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "counterparty",
+          "direction",
+          "reasons"
+        ],
+        "properties": {
+          "counterparty": {
+            "$ref": "#/$defs/Eic"
+          },
+          "direction": {
+            "description": "`sell`: energy leaves the Bilanzkreis to the counterparty; `buy`: it comes in.",
+            "enum": [
+              "sell",
+              "buy"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/$defs/EssReason"
+            }
+          },
+          "quarters": {
+            "description": "The quarter hours affected, numbered from 1 at the day's start in Europe/Berlin. Absent: the whole day.",
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "from",
+                "to"
+              ],
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "description": "The TSO's confirmed Bilanzkreis summary: per counterparty, both directions, in whole kW per quarter hour (ESS states MW to three decimals, so the copy is exact; a value it cannot carry is refused, never rounded). A nominated counterparty left out is confirmed at zero. The receiver computes the differences against its nomination.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "counterparty",
+          "sell_kw",
+          "buy_kw"
+        ],
+        "properties": {
+          "counterparty": {
+            "$ref": "#/$defs/Eic"
+          },
+          "sell_kw": {
+            "$ref": "#/$defs/Quarters"
+          },
+          "buy_kw": {
+            "$ref": "#/$defs/Quarters"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "description": "One object per namespace: a sector or an emitter (`de.mako`).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "delivered"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "properties": {
+              "kind": {
+                "const": "as4-receipt"
+              }
+            }
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "reasons"
+              ]
+            },
+            {
+              "required": [
+                "series"
+              ]
+            },
+            {
+              "required": [
+                "summary"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "enum": [
+              "acknowledged",
+              "partly-rejected",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reasons"
+        ],
+        "properties": {
+          "evidence": {
+            "properties": {
+              "kind": {
+                "const": "A17"
+              }
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "summary"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "acknowledged"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "contains": {
+              "properties": {
+                "code": {
+                  "const": "A01"
+                }
+              }
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "series"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "partly-rejected"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "series"
+        ],
+        "properties": {
+          "reasons": {
+            "contains": {
+              "properties": {
+                "code": {
+                  "const": "A03"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "contains": {
+              "properties": {
+                "code": {
+                  "enum": [
+                    "A02",
+                    "A04",
+                    "A05",
+                    "A10"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "anomaly"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "series"
+        ],
+        "properties": {
+          "evidence": {
+            "properties": {
+              "kind": {
+                "const": "A16"
+              }
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "summary"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "confirmed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reasons",
+          "summary"
+        ],
+        "properties": {
+          "evidence": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "A07",
+                  "A08"
+                ]
+              }
+            }
+          },
+          "reasons": {
+            "contains": {
+              "properties": {
+                "code": {
+                  "enum": [
+                    "A06",
+                    "A07",
+                    "A08"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Eic": {
+      "description": "A 16-character ENTSO-E Energy Identification Code; `check.py` verifies its check character.",
+      "type": "string",
+      "pattern": "^[0-9A-Z][0-9A-Z-]{14}[0-9A-Z]$"
+    },
+    "EssReason": {
+      "description": "A code of the ENTSO-E StandardReasonCodeTypeList and the TSO's text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[AB][0-9]{2}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 512
+        }
+      }
+    },
+    "Quarters": {
+      "description": "Whole kW per quarter hour of the delivery day, never negative: as many values as the day has quarters.",
+      "type": "array",
+      "minItems": 92,
+      "maxItems": 100,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  }
+}

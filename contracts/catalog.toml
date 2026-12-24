@@ -39,9 +39,9 @@ version = 1
 classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
 schema = "profiles/rated-charge@1.schema.json"
 example = "profiles/rated-charge@1.example.json"
-examples = ["profiles/rated-charge@1.reverse-charge.example.json", "profiles/rated-charge@1.not-subject.example.json", "profiles/rated-charge@1.correction.example.json"]
+examples = ["profiles/rated-charge@1.reverse-charge.example.json", "profiles/rated-charge@1.not-subject.example.json", "profiles/rated-charge@1.correction.example.json", "profiles/rated-charge@1.gross.example.json"]
 invalid = "profiles/rated-charge@1.invalid.json"
-emitted_by = ["energy rating (mako billingd)"]
+emitted_by = ["energy rating (mako billingd)", "telco rating (telco)"]
 consumed_by = ["invoice settlement (mako billingd)", "the account system (konto)"]
 probe = "profiles/check-rated-charge.py"
 standard = "TMF635 Usage v5"
@@ -96,6 +96,18 @@ emitted_by = ["the field-service system (fieldlink, or any vendor system)"]
 consumed_by = ["the sales system (esales)", "the telco contract system (telco contractd)"]
 
 [[profile]]
+name = "payment-outcome"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/payment-outcome@1.schema.json"
+example = "profiles/payment-outcome@1.example.json"
+examples = ["profiles/payment-outcome@1.booked.example.json", "profiles/payment-outcome@1.returned.example.json"]
+invalid = "profiles/payment-outcome@1.invalid.json"
+standard = "TMF676 Payment Management v5"
+emitted_by = ["the account system (konto)"]
+consumed_by = ["the engine whose contracts and charges it names (mako, telco, emob)"]
+
+[[profile]]
 name = "collection-terms"
 version = 1
 classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
@@ -105,6 +117,18 @@ invalid = "profiles/collection-terms@1.invalid.json"
 standard = "none (stack's own; the rules cite § 19 StromGVV, §§ 41f, 41g EnWG, § 61 TKG, AVBFernwärmeV § 33, AVBWasserV § 33)"
 emitted_by = ["every contract system (mako vertragd, telco contractd, a heat or water engine)"]
 consumed_by = ["the account system (konto, konto-collect)"]
+
+[[profile]]
+name = "account-holder"
+version = 1
+classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
+schema = "profiles/account-holder@1.schema.json"
+example = "profiles/account-holder@1.example.json"
+examples = ["profiles/account-holder@1.organization.example.json"]
+invalid = "profiles/account-holder@1.invalid.json"
+standard = "TMF629 Customer v5, TMF632 Party v5"
+emitted_by = ["the contract system that holds the contracts (mako vertragd, telco contractd, emob), over REST", "the account system (konto) for a change made in its portal"]
+consumed_by = ["the account system (konto)", "the engine whose contracts it names"]
 
 [[profile]]
 name = "bill-section"
@@ -123,7 +147,7 @@ version = 1
 classification = { dataclassification = "confidential", dataregulation = "GDPR", datacategory = "standard" }
 schema = "profiles/bill@1.schema.json"
 example = "profiles/bill@1.example.json"
-examples = ["profiles/bill@1.self-billed.example.json"]
+examples = ["profiles/bill@1.self-billed.example.json", "profiles/bill@1.end-price.example.json"]
 invalid = "profiles/bill@1.invalid.json"
 digest = "sha256:d14201e45cfc0b56d29f8542d3df56a333f8355435a90ae414eb18c5d5ff5890"
 standard = "TMF678 Customer Bill v5, with the EN 16931 invoice attached"
@@ -151,6 +175,18 @@ invalid = "profiles/flex-offer@1.invalid.json"
 standard = "UFTP 3.1 FlexOffer (§ 4.2.26)"
 emitted_by = ["aggregators (flexpool)"]
 consumed_by = ["the DSO role (fms)"]
+
+[[profile]]
+name = "fahrplan-acceptance"
+version = 1
+classification = { dataclassification = "confidential" }
+schema = "profiles/fahrplan-acceptance@1.schema.json"
+example = "profiles/fahrplan-acceptance@1.example.json"
+examples = ["profiles/fahrplan-acceptance@1.modified.example.json", "profiles/fahrplan-acceptance@1.anomaly.example.json", "profiles/fahrplan-acceptance@1.rejected.example.json"]
+invalid = "profiles/fahrplan-acceptance@1.invalid.json"
+standard = "ENTSO-E ESS 2.3 (ACK, ANO, CNF), StandardReasonCodeTypeList; Prozessbeschreibung Fahrplananmeldung v4.6 (v4.7 from 2027-04-01)"
+emitted_by = ["the platform that submits the Fahrplan to the TSO (mako)"]
+consumed_by = ["the platform that nominated it (flexpool)"]
 
 [[profile]]
 name = "flex-prognosis"
