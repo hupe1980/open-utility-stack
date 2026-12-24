@@ -2,16 +2,16 @@
 title = "E-Mobilität"
 description = "So funktioniert öffentliches Laden in Deutschland: ISO 15118, OCPP, Roaming mit OCPI und OICP, CPO und eMSP, Eichrecht mit OCMF, AFIR und Laden im Energiemarkt."
 weight = 13
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "E-Mobilität"
 +++
 
-Ein öffentlicher Ladevorgang verbindet Fahrzeug, Ladestation, Backend des Betreibers,
-Roaming-Partner und die Rechnung des Fahrers, jeweils über ein eigenes Protokoll, unter dem
-deutschen Mess- und Eichrecht und EU-Regeln. **emob** betreibt das Backend dieser Kette;
-Mitglieds-Crates decken die einzelnen Protokolle ab.
+Öffentliches Laden in Deutschland verbindet Fahrzeug, Ladestation, Backend des Betreibers,
+Roaming-Partner und die Rechnung des Fahrers über ISO 15118, OCPP, OCPI oder OICP und OCMF,
+unter Eichrecht und AFIR. **emob** betreibt das Backend; Mitglieds-Crates decken die
+einzelnen Protokolle ab.
 
 ## Welche Protokolle verbinden Fahrzeug, Ladestation und Backend?
 
@@ -44,18 +44,17 @@ Mitglieds-Crates decken die einzelnen Protokolle ab.
 - **Roaming-Hub**: eine Clearingstelle zwischen vielen CPOs und eMSPs (Hubject mit OICP,
   andere mit OCPI).
 
-Viele Stadtwerke sind CPO und eMSP zugleich. **emob** betreibt beide Rollen in einem System:
-CSMS, eMSP, Tarif-Engine, Roaming, Abrechnung, einen Arbeitsplatz für Sachbearbeiter
-(„Heute“) und ein Fahrerportal.
+**emob** betreibt beide Rollen in einem System: CSMS, eMSP, Tarif-Engine, Roaming,
+Abrechnung, einen Arbeitsplatz für Sachbearbeiter („Heute“) und ein Kundenportal.
 
 ## Wie macht das Eichrecht Kilowattstunden prüfbar?
 
 Das Mess- und Eichrecht (MessEG/MessEV) verlangt, dass Fahrer die Energie, die sie bezahlen,
-selbst prüfen können. Ladestationen signieren ihre Zählerstände, und der Fahrer prüft die
-Signatur mit dem öffentlichen Schlüssel, meist in der Transparenzsoftware von S.A.F.E.
-**ocmf** liest und prüft diese signierten Datensätze, ohne die signierten Bytes neu zu
-serialisieren, für alle sieben Signaturkurven des Formats. emob zeigt den Zählerschlüssel und
-die Prüfung auf jedem Beleg.
+selbst prüfen können. Ladestationen signieren ihre Zählerstände; der Fahrer prüft die Signatur
+mit dem öffentlichen Schlüssel, meist in der Transparenzsoftware von S.A.F.E. **ocmf** prüft
+diese Datensätze auf den signierten Bytes, wie sie ankommen, für alle sieben
+Signaturalgorithmen des Formats. emob zeigt den Zählerschlüssel und das Ergebnis auf jedem
+Beleg.
 
 ## Welche Regeln gelten für das Laden? AFIR und deutsches Recht
 
@@ -70,17 +69,16 @@ die Prüfung auf jedem Beleg.
 
 ## Wie wird Laden im Energiemarkt bilanziert?
 
-Die an einer öffentlichen Ladestation abgegebene Energie muss im Bilanzkreis eines
-Lieferanten bilanziert werden, Viertelstunde für Viertelstunde. Die Regeln der BNetzA zu
+Die an einer öffentlichen Ladestation abgegebene Energie wird im Bilanzkreis eines
+Lieferanten bilanziert, Viertelstunde für Viertelstunde. Die Regeln der BNetzA zu
 *NZR-EMob* erlauben es Fahrern, ihren eigenen Lieferanten an eine öffentliche Ladestation
 mitzubringen („Modell 2“); die Ladepunkte werden dabei in einem virtuellen
-Bilanzierungsgebiet gebündelt. emob teilt jeden Ladevorgang in Viertelstunden-Slots mit ihrer
-Messherkunft auf; `mako-emob` übernimmt die Marktnachrichten. Bidirektionales Laden (V2G)
-ergänzt dieselbe Kette um Einspeisung.
+Bilanzierungsgebiet gebündelt. emob teilt jeden Ladevorgang in Viertelstunden mit ihrer
+Messherkunft auf; `mako-emob` übernimmt die Marktnachrichten.
 
 ## Warum exakte Dezimalzahlen für Preise und Energie?
 
 Ladetarife kombinieren Energie, Zeit, Parken und Pauschalen, und Rundungsfehler summieren sich
-über Ladevorgänge und Roaming-Partner. `emob` führt Geld und Energie als exakte Dezimalzahlen,
-nie als binäre Gleitkommazahlen, und seine Viertelstundenaufteilung erhält die Energie exakt;
-`ocpi-kit` bewertet Tarife in exakten Dezimalzahlen.
+über Ladevorgänge und Roaming-Partner. `emob` und `ocpi-kit` führen Geld und Energie als exakte
+Dezimalzahlen, nie als binäre Gleitkommazahlen, und emobs Viertelstundenaufteilung erhält die
+Energie exakt.

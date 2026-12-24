@@ -2,7 +2,7 @@
 title = "Telekommunikation und Glasfaser"
 description = "Wie deutsche Glasfaseranbieter arbeiten: NetCo und ServiceCo, Bestellung über S/PRI, Anbieterwechsel per WBCI nach § 59 TKG, Mediation, TM-Forum-APIs, Rechnung."
 weight = 14
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "Telko & Glasfaser"
@@ -10,9 +10,9 @@ short = "Telko & Glasfaser"
 
 Ein Stadtwerk, das **Glasfasernetze bis in die Wohnung** (FTTH) baut, wird zum
 Telekommunikationsanbieter nach dem Telekommunikationsgesetz (TKG), mit eigenen Schnittstellen
-zu anderen Carriern und eigener Abrechnung. Die Plattform `telco` rechnet mit den
-Geld-Crates des Stacks ab (`billing`, `en16931`, `sepa`, `doubleentry`), wie `mako`; `konto` kann
-die bewerteten Entgelte aller drei auf eine Rechnung je Kunde bringen.
+zu anderen Carriern wie S/PRI und WBCI und eigener Abrechnung. Die Plattform `telco` bewertet
+Glasfaser und Telefonie und erklärt jedes Entgelt; `konto` stellt die Rechnung und bringt die
+Entgelte von `telco`, `mako` und `emob` auf eine Rechnung je Kunde.
 
 ## Was sind NetCo, ServiceCo und Open Access?
 
@@ -23,36 +23,34 @@ Glasfasernetze sind oft in Rollen aufgeteilt:
 - **Open Access**: andere Anbieter mieten Zugang zu den Leitungen der NetCo und versorgen
   ihre eigenen Kunden.
 
-Die deutschen Branchenschnittstellen für Bestellung und Bereitstellung eines solchen Zugangs
-sind **S/PRI** (Supplier/Partner Interfaces), spezifiziert vom Arbeitskreis AK S&P der
-Branche. `telco-interop` implementiert sie.
+Bestellt und bereitgestellt wird ein solcher Zugang über **S/PRI** (Supplier/Partner
+Interfaces), spezifiziert vom Arbeitskreis AK S&P der Branche und umgesetzt in `telco-interop`.
 
 ## Wie funktioniert der Anbieterwechsel nach § 59 TKG (WBCI)?
 
-Kunden in Deutschland dürfen den Telekommunikationsanbieter wechseln, ohne länger als einen
-Werktag ohne Dienst zu sein, und ihre Rufnummer behalten (§ 59 TKG). Die Carrier stimmen den
+Kunden dürfen den Telekommunikationsanbieter wechseln, ohne länger als einen Werktag ohne
+Dienst zu sein, und ihre Rufnummer behalten (§ 59 TKG). Alter und neuer Anbieter stimmen den
 Wechsel über **WBCI** (Wechselprozess bei Carrier-Interconnection) ab, einen standardisierten
-Nachrichtenaustausch zwischen altem und neuem Anbieter mit Fristen, ähnlich dem
-Lieferantenwechsel in der Energie. `telco-interop` implementiert WBCI als Sans-I/O-Crates.
+Nachrichtenaustausch mit Fristen. `telco-interop` implementiert WBCI und S/PRI als
+Sans-I/O-Crates.
 
 ## Was macht Mediation mit Nutzungsdaten?
 
-Netze erzeugen rohe Nutzungsdaten: Verbindungsdatensätze (CDRs), Datensitzungen und
-Roaming-Datensätze (GSMA TAP). Vor der Abrechnung müssen sie dedupliziert, korreliert,
-validiert und abgeglichen werden, sodass die Summen aufgehen. Das ist **Mediation**, umgesetzt
-im Zero-I/O-Crate `mediation` (3GPP TS 32.298, GSMA TAP).
+**Mediation** macht aus rohen Nutzungsdaten (Verbindungsdatensätze, Datensitzungen,
+Roaming-Datensätze nach GSMA TAP) abrechenbare Nutzung: dedupliziert, korreliert, validiert
+und abgeglichen, sodass die Summen aufgehen. Die Crate `mediation` setzt sie um; `telco` nutzt
+sie für Datensätze aus Festnetz-Vermittlungsstellen.
 
 ## Was sind die TM Forum Open APIs?
 
-Das TM Forum standardisiert die Geschäfts-APIs der Branche: Produktkatalog,
-Produktbestellung, Kundenrechnung, Nutzung und viele mehr. `rutmf` liefert Rust-Typen und
-Clients, v5 zuerst, sodass `telco` sich an OSS/BSS-Systeme anbinden kann, die diese APIs
-sprechen.
+Das TM Forum standardisiert die Geschäfts-APIs der Branche, etwa Produktkatalog,
+Produktbestellung, Kundenrechnung und Nutzung. `rutmf` liefert Rust-Typen und Clients, v5
+zuerst; `telco` nutzt sie für Rechnungen und Nutzung.
 
 ## Was muss eine Telekommunikationsrechnung zeigen?
 
 Das TKG legt fest, was eine Rechnung enthalten muss (§ 62 TKG), und gibt Kunden Anspruch auf
-einen Einzelverbindungsnachweis (§ 65 TKG). `telco` macht aus Vertrag, Tarif und Nutzung eine
-versiegelte Rechnung mit einer Erklärung in einfachem Deutsch zu jeder Position, stellt sie,
-wo vorgeschrieben, als E-Rechnung nach EN 16931 aus, zieht per SEPA ein und bucht sie in ein
-manipulationssicheres Hauptbuch.
+einen Einzelverbindungsnachweis (§ 65 TKG). `telco` macht aus Vertrag, Tarif und Nutzung
+bewertete Entgelte mit einer Erklärung in einfachem Deutsch und übergibt jeden abgerechneten
+Monat an `konto`, das die Rechnung stellt (PDF, XRechnung, ZUGFeRD) und einzieht. Prepaid-Guthaben
+bleibt in `telco`.

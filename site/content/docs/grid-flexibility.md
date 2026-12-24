@@ -2,29 +2,28 @@
 title = "Grid, metering and flexibility"
 description = "How German grids are metered and steered: smart-meter gateways, §14a EnWG control of heat pumps and wallboxes, IEC 61850 and 104, and flexibility markets."
 weight = 12
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "Grid & flexibility"
 +++
 
-German distribution grids are becoming observed and steered networks: smart-meter gateways
-measure, §14a EnWG lets grid operators limit flexible devices when a cable nears its limit, and
+German distribution grids are metered by smart-meter gateways and steered under §14a EnWG,
+which lets a grid operator limit heat pumps and wallboxes when a cable nears its limit;
 flexibility markets pay for shifted load. The platforms **imsys**, **ems**, **fms** and
-**flexpool** work in this chain.
+**flexpool** cover this chain.
 
 ## Why does the low-voltage grid need control?
 
-A street of twenty houses once peaked at perhaps 40 kW. Ten 11 kW wallboxes and ten heat
-pumps can push the same cable well over 100 kW, and rooftop PV reverses the flow at noon.
-Rebuilding every cable takes decades. The faster answer is to **measure** the grid and
+Wallboxes, heat pumps and rooftop PV can push a street's cable past its rating, and
+rebuilding every cable takes decades. Grid operators therefore **measure** the grid and
 **briefly reduce** flexible devices when a cable nears its limit. `gridplan` shows, street by
 street, in which year a limit breaks and which fix lasts.
 
 ## How does a smart-meter gateway (iMSys) work?
 
-Germany's intelligent metering system is specified by the BSI (Federal Office for
-Information Security):
+The BSI (Federal Office for Information Security) specifies Germany's intelligent metering
+system:
 
 <figure class="diagram">
 <pre>
@@ -84,14 +83,12 @@ capacity.
 
 ## Which protocols run substations and telecontrol?
 
-Above the low-voltage grid, substations and control centres speak their own protocols:
-
 | Protocol | Where | Member |
 |---|---|---|
 | **IEC 61850** | Substation automation: GOOSE for fast protection signals, Sampled Values for digitised current and voltage, MMS for client/server access, SCL for configuration | `iec61850-kit` |
 | **IEC 60870-5-101/104** | Telecontrol between control centres and stations; the dominant SCADA protocol in Europe | `iec60870` |
 | **IEC 61968/61970 CIM, CGMES** | The grid model: topology, equipment and parameters, exchanged between operators | `cim-kit` |
-| **IEC 62351** | Security for the protocols above | `utility-pki` (TLS and certificate profiles) |
+| **IEC 62351** | Security for the protocols above: TLS for IEC 104 (part 3), GOOSE replay protection (part 6) | `iec60870`, `iec61850-kit` |
 
 ## Where does shifted load earn money?
 
@@ -104,7 +101,7 @@ Above the low-voltage grid, substations and control centres speak their own prot
 | **Dynamic tariffs** | Since 2025 suppliers must offer tariffs that follow the exchange price, so a battery or car can charge when power is cheap |
 
 **flexpool** pools batteries, homes and depots, plans day-ahead and intraday auctions, bids
-FCR and aFRR capacity and answers UFTP requests, all in a market sandbox. **OpenADR 3**
+FCR and aFRR capacity and answers UFTP requests, against a market sandbox. **OpenADR 3**
 (`openadr`) and **S2** (`s2-kit`, EN 50491-12-2) carry price and flexibility signals to
 devices.
 

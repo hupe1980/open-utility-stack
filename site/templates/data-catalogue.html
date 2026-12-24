@@ -14,7 +14,7 @@
     <p>{{ role }}</p>
     {% if p.standards %}<p class="stds">{% for s in p.standards %}<span>{{ s }}</span>{% endfor %}</p>{% endif %}
     <p class="meta">{{ trans(key="crate", lang=lang) }} <code>{{ p.crate }}</code> · {{ p.tests }} {{ trans(key="tests", lang=lang) }} · {{ p.commits }} {{ trans(key="commits", lang=lang) }} · {{ trans(key="last_change", lang=lang) }} {{ p.last }}</p>
-    <p class="links"><a href="{{ p.docs }}">{{ trans(key="nav_docs", lang=lang) }}</a> <a href="{{ p.repo }}">{{ trans(key="source", lang=lang) }}</a>{% if p.deps %} · {{ trans(key="uses", lang=lang) }} {% for d, v in p.deps %}<a href="#{{ d }}">{{ d }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+    <p class="links">{% if not p.unreleased %}<a href="{{ p.docs }}">{{ trans(key="nav_docs", lang=lang) }}</a> <a href="{{ p.repo }}">{{ trans(key="source", lang=lang) }}</a>{% endif %}{% if p.deps %}{% if not p.unreleased %} · {% endif %}{{ trans(key="uses", lang=lang) }} {% for d, v in p.deps %}<a href="#{{ d }}">{{ d }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
   </article>
 {%- endif %}{% endfor %}
 </div>

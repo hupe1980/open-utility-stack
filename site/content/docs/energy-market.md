@@ -2,15 +2,16 @@
 title = "The German energy market"
 description = "How German energy market communication works: market roles, MaLo and MeLo IDs, EDIFACT and PIDs, AS4, GPKE and WiM, deadlines and format versions."
 weight = 11
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "German energy market"
 +++
 
-German electricity and gas market communication (*Marktkommunikation*, MaKo) is a set of
-standardised messages between market roles, each tied to a business process and a deadline:
-a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform implements it.
+German electricity and gas market communication (*Marktkommunikation*, MaKo) is the exchange
+of standardised EDIFACT messages between market roles, each tied to a business process and a
+deadline: a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform
+implements it.
 
 ## Which market roles are there?
 
@@ -25,8 +26,8 @@ a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform i
 | Energieserviceanbieter | ESA | A third party that receives meter data with the customer's consent |
 | Einsatzverantwortlicher / Betreiber der technischen Ressource | EIV / BTR | Redispatch 2.0 roles for controllable plants |
 
-A Stadtwerk group often holds several roles. Unbundling requires them to use the same
-market processes as unrelated partners.
+A Stadtwerk group often holds several roles; unbundling makes them use the same market
+processes as unrelated partners.
 
 ## How are locations and market partners identified? {#locations-and-identifiers}
 
@@ -71,13 +72,13 @@ message against the MIG and the AHB conditions of its PID.
 ## How are messages transported? {#transport-as2-as4-and-what-comes-next}
 
 - **AS4** (OASIS ebMS 3) is mandatory for electricity since April 2024 and for gas since
-  April 2025; the BDEW **AS4-Profil 1.2** applies since 1 October 2026. It gives signed and
-  encrypted messages, receipts and certificates from the energy sector's PKI.
+  April 2025; the BDEW **AS4-Profil 1.2** applies since 1 October 2026. Messages are signed
+  and encrypted, receipted, and certified through the energy sector's PKI.
 - **API web services** cover two electricity uses beside EDIFACT: identifying a market
   location and controlling smart-meter devices. BNetzA notice no. 58 keeps UTILTS and the
   other formats in EDIFACT.
 
-`asx` implements AS4 with the BDEW profile, and AS2; `mako`'s makod runs the gateway with
+`asx` implements AS2 and AS4, for the BDEW profile as for Peppol and eDelivery; `mako`'s makod runs the gateway with
 mutual TLS. `energy-api` implements the web services.
 
 ## Which market processes are there? {#processes}
@@ -97,10 +98,10 @@ mutual TLS. `energy-api` implements the web services.
 
 ## How do deadlines (Fristen) work?
 
-Most deadlines count **working days** (*Werktage*): weekends and public holidays don't count,
-and some holidays differ by federal state. APERAK replies have short windows, registrations
-need lead time (*Vorlauf*), and MaBiS runs on daily and monthly cycles. `mako-fristen` computes
-them from the rules and the holiday calendar.
+Most deadlines count **working days** (*Werktage*), without weekends and public holidays.
+APERAK replies have short windows, registrations need lead time (*Vorlauf*), and MaBiS runs
+on daily and monthly cycles. `mako-fristen` computes them from the rules and the MaKo holiday
+calendar.
 
 ## Why is a day not always 24 hours? {#time-the-hardest-easy-problem}
 

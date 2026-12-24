@@ -1,8 +1,8 @@
 +++
 title = "Getting started with Open Utility Stack"
-description = "Run a platform demo, add a single crate, or set up the umbrella workspace to build the version matrix and check the contracts."
+description = "How to start with Open Utility Stack: run a platform demo, add a single Rust crate, or set up the umbrella workspace to build the version matrix."
 weight = 2
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Start"
 short = "Getting started"
@@ -13,8 +13,8 @@ crate to your project, or clone the umbrella workspace to work on the stack as a
 
 ## How do I run a platform demo? {#run-a-platform-demo}
 
-Run each demo from the platform's own checkout. All demo data is invented. Each README
-says what the demo needs (Docker, Rust or both); `just doctor` lists missing tools.
+Run each demo from the platform's own checkout; all demo data is invented. Each README
+says what the demo needs (Docker, Rust or both), and `just doctor` lists missing tools.
 
 | You work in … | Platform | Run |
 |---|---|---|
@@ -26,11 +26,9 @@ says what the demo needs (Docker, Rust or both); `just doctor` lists missing too
 | Aggregator, virtual power plant | flexpool | `just demo`: a replayed market day, 400 assets in two pools, the desk on port 8380 |
 | E-mobility | emob | `just demo`: seven services, three simulated OCPP stations, a local OCPI peer |
 | Fibre and telco | telco | `just demo`: a year of bills, the Desk on port 9400 |
-| Sales, partners, call centre | esales | `just demo`, then sign in as **Innendienst** on port 9090 (not released yet) |
 | Field work and contractors | fieldlink | `just demo`: a sample Stadtwerk on http://127.0.0.1:8080/dev |
 | Installed devices and Eichfristen | nameplate | `just demo`: nameplate beside fieldlink, the desk on port 8080 |
 | Customer accounts and bills | konto | `just portal`: household and community bills in memory; or `just demo` in Docker |
-| Network plans, GIS | trasse | `cargo install --locked --git https://github.com/hupe1980/trasse trasse`, then `trasse demo --open` |
 
 ## How do I use a single crate? {#use-a-single-crate}
 
@@ -49,8 +47,8 @@ Feature flags are in each crate's documentation. Many have a `no_std` core with 
 ## How do I set up the umbrella workspace? {#set-up-the-umbrella-workspace}
 
 The umbrella repository holds the manifest (`stack.toml`), the contracts, the script
-that reads member checkouts, and this site. Clone each member you need beside it, in a
-folder named after the member; `just matrix` reads whichever are present.
+that reads member checkouts, and this site. Clone the members you need beside it, each in
+a folder named after it; `just matrix` reads whichever are present.
 
 Requirements: Python 3.11+, [`just`](https://just.systems),
 [`zola`](https://www.getzola.org), and [`uv`](https://docs.astral.sh/uv/) for the
@@ -60,7 +58,7 @@ contracts.
 git clone https://github.com/hupe1980/open-utility-stack
 cd open-utility-stack
 just matrix     # read every member, write site/data/matrix.json, print drift
-just check      # the same, exit 1 on drift, a dependency violation or a calendar error
+just check      # writes nothing; exit 1 on drift, a dependency violation or a calendar error
 just contracts  # check every contract schema, example and refused case
 just status     # branch, dirty state and last commit of every member
 just serve      # this site on http://127.0.0.1:1111

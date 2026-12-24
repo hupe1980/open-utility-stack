@@ -1,8 +1,8 @@
 +++
-title = "Contracts"
+title = "Role contracts"
 description = "The role contracts Open Utility Stack platforms exchange as JSON Schema: what each says, who emits and consumes it, its standard, and how to check a document."
 weight = 27
-updated = 2026-12-12
+updated = 2026-12-24
 [extra]
 data = "contracts"
 group = "The stack"

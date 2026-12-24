@@ -2,7 +2,7 @@
 title = "Glossary of utility terms"
 description = "Definitions of the German and international utility terms used across Open Utility Stack, from AHB, MaLo and GPKE to OCPP, §14a EnWG and WBCI."
 weight = 32
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Direction"
 toc = false
@@ -18,7 +18,7 @@ used on this site, one sentence each.
 | **aFRR / mFRR** | Automatic / manual frequency restoration reserve: balancing products TSOs buy to hold 50 Hz |
 | **AFIR** | The EU Alternative Fuels Infrastructure Regulation: rules for public charging, incl. ad-hoc payment and price transparency |
 | **AHB** (Anwendungshandbuch) | BDEW application handbook: for each use case (PID), which message fields are mandatory, conditional or forbidden |
-| **AgNes** | The BNetzA process to redesign grid charges; no Festlegung yet |
+| **AgNes** | The BNetzA's determination of the general system of electricity grid charges (2026-12-22); grid charges follow it from 2029 |
 | **APERAK** | The EDIFACT application error and acknowledgement message |
 | **AS2 / AS4** | B2B transport protocols; AS4 (ebMS 3) is mandatory for German electricity market communication |
 | **AVBFernwärmeV** | The ordinance on general conditions for district heating supply; § 24 sets what a price change clause must contain |

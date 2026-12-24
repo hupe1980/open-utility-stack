@@ -6,15 +6,18 @@ version and crate name from Cargo.toml, commit count and last commit date
 from git, tracked Rust lines and test attributes, and every dependency on
 another member — with the version requirement, so drift is visible.
 
-It also checks three rules of the umbrella:
+It also checks the umbrella's rules:
 - G9: no platform depends on another platform's crate, and no cross-domain
   platform on a sector crate (standards crates and listed exceptions aside);
 - the regulatory calendar (calendar.toml): no past date left unmarked;
+- the shared third-party baseline;
 - the Bronze quality bar, scored per member from its checkout.
 
-Writes site/data/matrix.json and prints a report.
-Exit code 1 with --check on version drift, a new G9 violation or a calendar
-error (0.x: minor differs; ≥1: major differs).
+Writes site/data/matrix.json, site/static/llms.txt and llms-full.txt, and prints
+a report. --check writes nothing; --check ID reports one member only. Exit code 1 with
+--check on version drift (0.x: minor differs; ≥1: major
+differs), a new G9 violation, a calendar error or, when enforced, an off-baseline
+requirement.
 
 Python ≥ 3.11, standard library only.
 """
@@ -38,10 +41,8 @@ OUT = ROOT / "site" / "data" / "matrix.json"
 DEP_TABLES = ("dependencies", "dev-dependencies", "build-dependencies")
 TEST_RE = re.compile(r"#\[(tokio::)?test\b|#\[test_case|proptest!")
 
-# Directories that are not the member's own code: build output, vendored
-# frontends, agent worktrees (`.claude/worktrees` holds whole copies of the
-# repo) and local-only concept notes (which can contain copies of other
-# members). Counting them inflated lines and tests and invented edges.
+# Not the member's own code (build output, vendored frontends, worktree copies, local
+# notes): counting them would inflate lines and tests and invent edges.
 SKIP_DIRS = {"target", "node_modules", ".git", ".venv", ".claude", "concepts"}
 SKIP_MANIFEST_DIRS = SKIP_DIRS | {"fuzz", "fixtures"}  # a test fixture crate is never published
 
@@ -154,7 +155,7 @@ def scan(member: dict, crate_of: dict[str, str]) -> dict:
         info["docs"] = f"https://docs.rs/{info['crate']}"
         info["has_site"] = False
     # A repository without any tag has never released: its workspace version is a plan,
-    # and the site says "coming soon" instead of showing it.
+    # and the site says "not released" instead of showing it.
     if not git(repo, "tag", "-l").strip():
         info["unreleased"] = True  # absent, never false: missing data shows the version
     # Drift is measured against the newest release tag: a version bumped on `main`
@@ -280,7 +281,7 @@ def derive_crate_map(members: list[dict]) -> dict[str, str]:
     return crate_of
 
 
-# ── Bronze quality bar (ARCHITECTURE "The quality bar", B1–B8) ─────────────
+# ── Bronze quality bar (the Principles page, B1–B8) ───────────────────────
 
 BRONZE = {
     "B1": "no unsafe code in library crates (forbid), or limited: deny, scoped allows, every block documented",
@@ -304,7 +305,7 @@ DOCUMENTED_RE = re.compile(r"#!\[(?:deny|forbid)\([^)]*clippy::undocumented_unsa
 def exports_symbols(manifest: dict) -> bool:
     return bool({"cdylib", "staticlib"} & set(manifest.get("lib", {}).get("crate-type", [])))
 # A heading, a bold label, a badge, or a docs page titled "Status" in its front matter.
-STATUS_RE = re.compile(r"(?im)^#+\s*(project\s+)?status\b|^title\s*=\s*\x22(project\s+)?status\x22|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-|<h[1-6][^>]*>\s*(project\s+)?status\b")
+STATUS_RE = re.compile(r"(?im)^#+\s*(?:[^\w\s]+\s*)?(project\s+)?status\b|^title\s*=\s*\x22(project\s+)?status\x22|\*\*status:?\*\*|\*\*experimental\b[^*\n]*\*\*|badge/status-|<h[1-6][^>]*>\s*(project\s+)?status\b")
 
 
 def lint_level(manifest: dict, workspace: dict, tool: str, lint: str) -> str | None:
@@ -566,8 +567,9 @@ def calendar(ids: set[str], today: date) -> tuple[list[dict], list[str]]:
 
 FAMILIES = [
     ("customer", "Orders, products and visits", ("order", "product-lifecycle", "product-notice", "appointment")),
-    ("billing", "Charges, bills and collection", ("rated-charge", "bill-section", "bill", "collection-terms")),
+    ("billing", "Charges, bills and collection", ("account-holder", "rated-charge", "bill-section", "bill", "payment-outcome", "collection-terms")),
     ("flex", "Grid flexibility", ("flex-request", "flex-offer", "flex-prognosis", "flex-order", "flex-settlement", "flex-register")),
+    ("schedules", "Schedules and the TSO", ("fahrplan-acceptance",)),
     ("assets", "Installed devices and field work", ("work-request",)),
     ("privacy", "Privacy", ("erasure",)),
 ]
@@ -605,6 +607,12 @@ def contracts() -> dict:
     return {"families": families, "common": [entry(e, "common") for e in catalog.get("common", [])]}
 
 # ── llms.txt: the site's map for language models (https://llmstxt.org) ─────
+
+def member_line(m: dict) -> str:
+    """One member; an unreleased one gets no link, since its repository is not public."""
+    if m.get("unreleased"):
+        return f"- {m['name']}: {m['kind']}, {m.get('layer')} (not released). {m['role']}"
+    return f"- [{m['name']}]({m['repo']}): {m['kind']}, {m.get('layer')}. {m['role']}"
 
 def llms_txt(manifest: dict, scanned: list[dict]) -> str:
     """Built from the same sources as the site, so it cannot drift: the docs pages'
@@ -648,8 +656,7 @@ def llms_txt(manifest: dict, scanned: list[dict]) -> str:
             out.append(f"- [{name}]({base}/contracts/{e['schema']})" + (f": {first}" if first else ""))
     out += ["", "## Members", ""]
     for m in scanned:
-        tag = " (not released yet)" if m.get("unreleased") else ""
-        out.append(f"- [{m['name']}]({m['repo']}): {m['kind']}, {m.get('layer')}{tag}. {m['role']}")
+        out.append(member_line(m))
     return "\n".join(out) + "\n"
 
 def llms_full_txt(manifest: dict, scanned: list[dict]) -> str:
@@ -676,14 +683,15 @@ def llms_full_txt(manifest: dict, scanned: list[dict]) -> str:
         out += [body, ""]
     out += ["# Members", ""]
     for m in scanned:
-        tag = " (not released yet)" if m.get("unreleased") else ""
-        out.append(f"- [{m['name']}]({m['repo']}): {m['kind']}, {m.get('layer')}{tag}. {m['role']}")
+        out.append(member_line(m))
     return "\n".join(out) + "\n"
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 on drift, a new G9 violation or a calendar error")
+    ap.add_argument("--check", nargs="?", const="*", metavar="ID",
+                    help="write nothing; exit 1 on drift, a new G9 violation or a calendar error (with ID: that member only)")
     args = ap.parse_args()
+    only = args.check if args.check not in (None, "*") else None
 
     manifest = tomllib.loads(MANIFEST.read_text())
     members = manifest["member"]
@@ -751,28 +759,46 @@ def main() -> int:
     totals["tests_label"] = f"{round(totals['tests'] / 1000)}k"
     totals["rust_loc_label"] = f"{totals['rust_loc'] / 1e6:.1f}M"
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    (ROOT / "site" / "static" / "llms.txt").write_text(llms_txt(manifest, scanned))
-    (ROOT / "site" / "static" / "llms-full.txt").write_text(llms_full_txt(manifest, scanned))
-    OUT.write_text(json.dumps({
-        "generated": date.today().isoformat(),
-        "totals": totals,
-        "domains": sorted(manifest["domain"], key=lambda l: l["order"]),
-        "layers": sorted(manifest["layer"], key=lambda l: l["order"]),
-        "members": scanned,
-        "drift": [{"from": a, "to": b, "req": r, "current": c} for a, b, r, c in drift],
-        "exact_pins": [{"from": a, "to": b, "req": r} for a, b, r in exact],
-        "g9": violations,
-        "g9_standalone": sorted(standalone),
-        "g9_misfits": misfits,
-        "d018": stack_aware,
-        "baseline": {"enforce": enforce_baseline,
-                     "versions": {k: v for k, v in base_policy.items() if k != "enforce"},
-                     "off": off_baseline},
-        "contracts": contracts(),
-        "calendar": events,
-        "bronze_criteria": BRONZE,
-    }, indent=2, ensure_ascii=False) + "\n")
+    if only:
+        member = next((s for s in present if s["id"] == only), None)
+        if member is None:
+            print(f"{only}: not a member, or not checked out")
+            return 2
+        lagging = [(b, r, c) for a, b, r, c in drift if a == only]
+        misses = [k for k, ok in member.get("quality", {}).get("checks", {}).items() if not ok]
+        sideways = [v for v in new_violations if v["from"] == only]
+        print(f"{only} {member.get('version')}: Bronze {'yes' if not misses else 'no'}")
+        for k in misses:
+            print(f"  {k} {BRONZE[k]}")
+        for b, r, c in sorted(lagging):
+            print(f"  → {b} wants {r}, current {c}")
+        for v in sideways:
+            print(f"  G9: {v['to']} ({v['crate']}): {v['rule']}")
+        return 1 if misses or lagging or sideways else 0
+
+    if args.check is None:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / "site" / "static" / "llms.txt").write_text(llms_txt(manifest, scanned))
+        (ROOT / "site" / "static" / "llms-full.txt").write_text(llms_full_txt(manifest, scanned))
+        OUT.write_text(json.dumps({
+            "generated": date.today().isoformat(),
+            "totals": totals,
+            "domains": sorted(manifest["domain"], key=lambda l: l["order"]),
+            "layers": sorted(manifest["layer"], key=lambda l: l["order"]),
+            "members": scanned,
+            "drift": [{"from": a, "to": b, "req": r, "current": c} for a, b, r, c in drift],
+            "exact_pins": [{"from": a, "to": b, "req": r} for a, b, r in exact],
+            "g9": violations,
+            "g9_standalone": sorted(standalone),
+            "g9_misfits": misfits,
+            "d018": stack_aware,
+            "baseline": {"enforce": enforce_baseline,
+                         "versions": {k: v for k, v in base_policy.items() if k != "enforce"},
+                         "off": off_baseline},
+            "contracts": contracts(),
+            "calendar": events,
+            "bronze_criteria": BRONZE,
+        }, indent=2, ensure_ascii=False) + "\n")
 
     print(f"{totals['present']}/{totals['members']} members present · "
           f"{totals['rust_loc']:,} Rust lines (incl. generated) · {totals['tests']:,} tests · "
@@ -823,7 +849,8 @@ def main() -> int:
     for k in BRONZE:
         if k in misses:
             print(f"  {k} {BRONZE[k]}: {len(misses[k])} missing ({', '.join(sorted(misses[k])[:8])}{', …' if len(misses[k]) > 8 else ''})")
-    print(f"\nwrote {OUT.relative_to(ROOT)}")
+    if args.check is None:
+        print(f"\nwrote {OUT.relative_to(ROOT)}")
     failing = drift or new_violations or calendar_errors or (enforce_baseline and off_baseline)
     return 1 if (args.check and failing) else 0
 

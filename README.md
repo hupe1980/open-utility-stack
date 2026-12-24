@@ -4,7 +4,7 @@
 
 <h1 align="center">Open Utility Stack</h1>
 
-<p align="center"><b>The open, verifiable operating system for the multi-utility.</b></p>
+<p align="center"><b>Open-source platforms and Rust crates for municipal utilities in energy, e-mobility and telco.</b></p>
 
 <p align="center">
   🌐 <a href="https://hupe1980.github.io/open-utility-stack">Website</a> ·
@@ -18,11 +18,10 @@
 > 🧪 **Experimental.** Every member is pre-1.0 and none runs in production yet. APIs and
 > contracts can change. Test with your counterparties before production use.
 
-Open-source platforms for what a German Stadtwerk does across **energy, e-mobility and
-telco**. They are built from standalone Rust protocol and library crates, each useful
+For German Stadtwerke, their service providers and anyone building utility software.
+The platforms are built from standalone Rust protocol and library crates, each useful
 without any platform, and meet only through published contracts. Adopt one piece at a
-time next to the systems you run, or build a new product on tested market communication,
-device protocols and exact billing.
+time next to the systems you run.
 
 <a href="https://hupe1980.github.io/open-utility-stack/docs/platforms/"><picture><source media="(prefers-color-scheme: dark)" srcset="site/static/shots/mako-dark.webp"><img src="site/static/shots/mako-light.webp" alt="mako Desk: an approval with its deadline, the assistant's proposed answer code and the button that sends the market message"></picture></a>
 
@@ -37,15 +36,15 @@ device protocols and exact billing.
 | ⚡ | [ems](https://github.com/hupe1980/ems) | Home, building and site energy management (§ 14a, dynamic tariffs) |
 | ⚡ | [fms](https://github.com/hupe1980/fms) | DSO flexibility management for the low-voltage grid |
 | ⚡ | [flexpool](https://github.com/hupe1980/flexpool) | Virtual power plant for wholesale, balancing and Redispatch |
-| ⚡ | [quartier](https://github.com/hupe1980/quartier) | The rented building · 🚧 *coming soon* |
+| ⚡ | quartier | The rented building: the service-charge statement, each amount derived to its receipt · *not released* |
 | ⚡ | [gridplan](https://github.com/hupe1980/gridplan) | Low-voltage grid planning: until when a street's grid holds, and the cheapest fix that lasts |
 | 🔌 | [emob](https://github.com/hupe1980/emob) | CPO and eMSP back office with Eichrecht and roaming |
-| 📡 | [telco](https://github.com/hupe1980/telco) | Fibre and telco billing |
-| 🤝 | [esales](https://github.com/hupe1980/esales) | Sales · 🚧 *coming soon* |
+| 📡 | [telco](https://github.com/hupe1980/telco) | Fibre and telco rating, explained per line; prepaid credit |
+| 🤝 | esales | Sales across energy, telco and mobility · *not released* |
 | 🤝 | [fieldlink](https://github.com/hupe1980/fieldlink) | Contracted field work: visits, evidence, acceptance, statements |
 | 🤝 | [konto](https://github.com/hupe1980/konto) | One customer account for every sector: ledger, payments, dunning, one bill |
 | 🤝 | [nameplate](https://github.com/hupe1980/nameplate) | The installed base: devices, where they are installed, Eichfrist and due dates |
-| 🤝 | [trasse](https://github.com/hupe1980/trasse) | GIS for utility networks · 🚧 *coming soon* |
+| 🤝 | trasse | GIS for utility networks · *not released* |
 
 ⚡ energy · 🔌 e-mobility · 📡 telco · 🤝 cross-domain. Every platform is a reference
 implementation: run its services, or build your own on the same published crates
@@ -53,11 +52,11 @@ implementation: run its services, or build your own on the same published crates
 
 ## 🧱 The crates
 
-Below the platforms sit the crates, by layer: device & building, grid & field, charging
-& roaming, market communication, telecom interfaces, quantities, money & ledger,
+The crates sit below the platforms in layers: device and building, grid and field,
+charging and roaming, market communication, telecom, quantities, money and ledger,
 security, runtime and an experimental lakehouse. The
-[catalogue](https://hupe1980.github.io/open-utility-stack/docs/catalogue/) lists each
-with its version, status and standards.
+[crate catalogue](https://hupe1980.github.io/open-utility-stack/docs/catalogue/) lists
+each with its version, status and standards.
 
 ## 📜 The contracts
 
@@ -78,6 +77,8 @@ It holds no product code, only the map:
 | [`stack.toml`](stack.toml) | Every member: layer, status, role and standards. Membership is this list |
 | [`contracts/`](contracts/) | The role contracts and their checker |
 | [`journeys/`](journeys/) | End-to-end journeys as data (roles, steps, deadlines, outcome) and their checker; [musterstadt](https://github.com/hupe1980/musterstadt) checks recorded runs against them |
+| [`design/`](design/) | The design every platform's screens share: tokens, CSS, icons and the contrast check |
+| [`cla/`](cla/) | The contributor license agreement the platforms use |
 | [`calendar.toml`](calendar.toml) | The regulatory dates the roadmap follows |
 | [`scripts/matrix.py`](scripts/matrix.py) | Builds the live matrix from the member checkouts: versions, drift, Bronze checks, `llms.txt` |
 | [`site/`](site/) | The website and documentation |
@@ -88,7 +89,7 @@ Clone the members you want beside this repository, each in a folder named after 
 
 ```sh
 just matrix     # rebuild the matrix and print the drift report
-just check      # the same, failing on drift, a sideways dependency or a passed calendar date
+just check      # writes nothing; fails on drift, a new sideways dependency or an unmarked past calendar date
 just contracts  # check every contract schema, example and refused case
 just journeys   # check every journey definition against the contracts
 just status     # branch, dirty state and last commit of every member
@@ -100,4 +101,5 @@ and, for the contracts, [`uv`](https://docs.astral.sh/uv/).
 
 ## ⚖️ License
 
-MIT OR Apache-2.0, like every member.
+MIT OR Apache-2.0, like every member. Contributions to this repository are accepted
+under the same terms; the platforms take theirs under the [contributor license agreement](cla/CLA.md).

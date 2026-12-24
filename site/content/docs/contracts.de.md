@@ -1,8 +1,8 @@
 +++
-title = "Contracts"
+title = "Rollenverträge"
 description = "Die Rollenverträge, die Plattformen von Open Utility Stack als JSON Schema austauschen: Inhalt, Sender und Empfänger, Standard und wie man Dokumente prüft."
 weight = 27
-updated = 2026-12-12
+updated = 2026-12-24
 [extra]
 data = "contracts"
 group = "The stack"

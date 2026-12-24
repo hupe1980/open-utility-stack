@@ -2,7 +2,7 @@
 title = "Glossar der Versorgerbegriffe"
 description = "Definitionen der deutschen und internationalen Versorgerbegriffe in Open Utility Stack, von AHB, MaLo und GPKE über OCPP und § 14a EnWG bis WBCI."
 weight = 32
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Direction"
 toc = false
@@ -18,7 +18,7 @@ Elektromobilität und Telekommunikation, die auf dieser Website vorkommen, in je
 | **aFRR / mFRR** | Automatische / manuelle Frequenzwiederherstellungsreserve (Sekundär- / Minutenreserve): Regelenergieprodukte, die die ÜNB beschaffen, um 50 Hz zu halten |
 | **AFIR** | EU-Verordnung über den Aufbau der Infrastruktur für alternative Kraftstoffe: Regeln für öffentliches Laden, u. a. Ad-hoc-Zahlung und Preistransparenz |
 | **AHB** (Anwendungshandbuch) | Anwendungshandbuch des BDEW: legt je Anwendungsfall (PID) fest, welche Nachrichtenfelder Pflicht, bedingt oder unzulässig sind |
-| **AgNes** | Das Verfahren der BNetzA zur Neugestaltung der Netzentgelte; noch ohne Festlegung |
+| **AgNes** | Die Festlegung der BNetzA zur allgemeinen Netzentgeltsystematik Strom (22.12.2026); ab 2029 richten sich die Netzentgelte nach ihr |
 | **APERAK** | EDIFACT-Nachricht für Anwendungsfehler und Bestätigungen |
 | **AS2 / AS4** | B2B-Transportprotokolle; AS4 (ebMS 3) ist für die Marktkommunikation Strom Pflicht |
 | **AVBFernwärmeV** | Verordnung über Allgemeine Bedingungen für die Versorgung mit Fernwärme; § 24 regelt, was eine Preisänderungsklausel enthalten muss |

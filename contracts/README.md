@@ -66,7 +66,7 @@ and a tolerant consumer ignores (Conventions, Contract versions).
 | `account-holder@1` | not an event: REST only | not an event |
 | `payment-outcome@1` | `payment` | `account` |
 | `fahrplan-acceptance@1` | `submission.document_id` | `balance_group` |
-| `erasure@1#Confirmation` | `erasure` (the erasure event's `id`) | not set |
+| `erasure@1` confirmation | `erasure` (the erasure event's `id`) | not set |
 
 - **Every document names its profile** (`"profile": "order@1"`), so a payload stored
   without its envelope still says what it is.

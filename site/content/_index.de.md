@@ -6,7 +6,7 @@ template = "index.html"
 sectors = ["Energie", "E-Mobilität", "Telekommunikation", "Spartenübergreifend"]
 status_note = "<strong>Experimentell</strong> · vor 1.0 · APIs und Contracts können sich ändern"
 h1 = "Das offene, nachprüfbare Betriebssystem für das Stadtwerk."
-lead = "Open-Source-Plattformen für das Stadtwerk: Marktkommunikation und Abrechnung für Strom, Gas, Wärme und Wasser, Smart-Meter-Gateway-Administration, Flexibilität im Haus und im Netz, Netzplanung, virtuelle Kraftwerke, Ladeinfrastruktur, Glasfaserabrechnung, Außendienst, Gerätebestand und ein Kundenkonto für alle Sparten. Gebaut sind sie aus {crates} offenen Rust-Crates – jede einzeln nutzbar und exakt gerechnet."
+lead = "Open-Source-Plattformen für das Stadtwerk: Marktkommunikation und Abrechnung für Strom, Gas, Wärme und Wasser, Smart-Meter-Gateway-Administration, Flexibilität im Haus und im Netz, Netzplanung, virtuelle Kraftwerke, Ladeinfrastruktur, Glasfaserabrechnung, Außendienst, Gerätebestand und ein Kundenkonto für alle Sparten. Gebaut aus {crates} offenen Rust-Crates, jede einzeln nutzbar."
 cta_primary = "Zur Einführung"
 cta_secondary = "So sieht es aus"
 cta_ghost = "Warum Stadtwerke das jetzt brauchen →"
@@ -18,7 +18,7 @@ stats = ["Plattformen", "Protokoll- & Bibliotheks-Crates", "Normen & Regeln umge
 stats_note = "Live aus <code>stack.toml</code> und den Repositorys der Mitglieder, erzeugt am {date}. Die Zeilenzahl enthält generierten Codec- und Schema-Code."
 
 shots_kicker = "So sieht es aus"
-shots_lead = "Jede Plattform bringt ihren eigenen Arbeitsplatz oder ihr Portal mit. Das sind die echten Oberflächen, mit erfundenen Daten aus der Demo-Stadt Musterstadt."
+shots_lead = "Echte Oberflächen der Arbeitsplätze und Portale, mit erfundenen Daten aus der Demo-Stadt Musterstadt."
 shots_more = "Alle Plattformen →"
 
 why_kicker = "Warum jetzt"
@@ -31,12 +31,12 @@ forces = [
 ]
 
 stack_kicker = "Der Stack"
-stack_lead = "Oben die Plattformen, darunter die Protokoll-, Bibliotheks- und Laufzeit-Crates, nach Schichten geordnet. Jede Crate ist ein eigenes Produkt; die Plattformen setzen sie zusammen."
+stack_lead = "Oben die Plattformen, darunter die Crates nach Schichten. Jede Crate funktioniert allein; die Plattformen setzen sie zusammen."
 platforms_label = ["Plattformen", "Referenzimplementierungen: betreiben oder selbst bauen"]
 legend = ["tragend", "findet seine Form", "erste Commits", "Vollständiger Katalog →"]
 
 journeys_kicker = "Drei Abläufe, durchgängig"
-journeys_lead = "Jede Plattform funktioniert für sich. Diese Abläufe zeigen, wo sie sich treffen."
+journeys_lead = "Wo sich die Plattformen treffen."
 journeys = [
   { cls = "energy", title = "§ 14a durchgängig", text = "Ein Netzbetreiber begrenzt einen Abgang. Die Begrenzung erreicht Wärmepumpe und Wallbox. Jeder Schritt hinterlässt einen Nachweis.", steps = [["fms", "Grenzwert aus CGMES"], ["imsys", "Gateway-Admin"], ["cls-eedi", "CLS-Kanal"], ["eebus", "Use Case LPC"], ["ems", "hemsd drosselt"], ["metering", "Nachweis"]] },
   { cls = "emobility", title = "Vom Laden zur Zahlung", text = "Ein Auto wird eingesteckt. Aus einem signierten Messwert wird eine versiegelte Buchung, und Dritte können jeden Schritt prüfen.", steps = [["iso15118", "Plug & Charge"], ["ocpp-kit", "CSMS"], ["ocmf", "Eichrecht"], ["emob", "CDR, Tarif"], ["en16931", "XRechnung"], ["sepa → doubleentry", "einziehen, buchen"]] },
@@ -44,23 +44,23 @@ journeys = [
 ]
 
 principles_kicker = "Grundsätze"
-principles_lead = "Jedes Mitglied folgt denselben Regeln, und jede Regel lässt sich im Repository prüfen."
+principles_lead = "Jedes Mitglied folgt denselben Regeln, und jede lässt sich im Repository prüfen."
 principles = [
   { title = "Exakt gerechnet", text = "Geld und gemessene Energie sind exakte Dezimalzahlen, nie Gleitkommazahlen. Zeit ist Europe/Berlin, mit 23- und 25-Stunden-Tagen und dem Gastag ab 6 Uhr." },
   { title = "Sans-I/O-Kerne", text = "Protokolllogik enthält keine Sockets und keine Uhren. Derselbe Kern läuft auf einem Mikrocontroller, in einem Tokio-Dienst, im Browser oder unter einem Fuzzer." },
   { title = "Regulierung mit Quelle", text = "Jede regulatorische Regel nennt Quelle und Fundstelle, etwa BK6-22-300, einen MsbG-Paragrafen oder eine AHB-Tabelle." },
-  { title = "Nachweis statt Behauptung", text = "Konformitätssuiten, Interoperabilitätserklärungen und Differenztests gegen unabhängige Implementierungen wie EVerest und exificient. Was nicht nachgewiesen ist, steht als nicht nachgewiesen da." },
-  { title = "Lückenlose Nachweise", text = "Signierte Journale, ein Hauptbuch auf einem Merkle-Baum, OCMF-Belege und ein hashverkettetes Protokoll jeder Steuerentscheidung. Prüfer können nachvollziehen, was geschah." },
+  { title = "Nachweis statt Behauptung", text = "Konformitätssuiten, Interoperabilitätserklärungen und Differenztests gegen unabhängige Implementierungen wie EVerest und exificient. Was nicht nachgewiesen ist, ist so gekennzeichnet." },
+  { title = "Lückenlose Nachweise", text = "Signierte Journale, ein Hauptbuch auf einem Merkle-Baum, OCMF-Belege und ein hashverkettetes Protokoll jeder Steuerentscheidung, damit Prüfer nachvollziehen können, was geschah." },
   { title = "Menschen entscheiden", text = "Assistenten laufen in einer dauerhaften, regelgesteuerten Laufzeitumgebung. Sie bereiten Vorschläge vor; eine Person gibt frei, bevor etwas versendet wird." },
 ]
 
 adopt_kicker = "Schritt für Schritt einführen"
-adopt_lead = "Am ersten Tag muss nichts ersetzt werden. Beginnen Sie dort, wo der Stack hilft, behalten Sie Ihre Systeme – oder bauen Sie etwas Neues."
+adopt_lead = "Nichts muss ersetzt werden. Beginnen Sie mit einem Teil und behalten Sie Ihre Systeme."
 adopt = [
-  { title = "Eine Crate nutzen", text = "Ein Protokoll oder eine Bibliothek ins eigene Produkt aufnehmen: OCPP, EEBUS, EDIFACT, exakte Messgrößen. Veröffentlicht auf crates.io.", link = "@/docs/getting-started.md", link_text = "Erste Schritte →" },
-  { title = "Eine Plattform betreiben", text = "Die Dienste einer Plattform neben dem Kernsystem betreiben, etwa Marktkommunikation, § 14a-Steuerung oder ein Lade-Backend.", link = "@/docs/platforms.md", link_text = "Die Plattformen →" },
+  { title = "Eine Crate nutzen", text = "Ein Protokoll oder eine Bibliothek von crates.io ins eigene Produkt aufnehmen: OCPP, EEBUS, EDIFACT, exakte Messgrößen.", link = "@/docs/getting-started.md", link_text = "Erste Schritte →" },
+  { title = "Eine Plattform betreiben", text = "Eine Plattform neben dem Kernsystem betreiben, etwa Marktkommunikation, § 14a-Steuerung oder ein Lade-Backend.", link = "@/docs/platforms.md", link_text = "Die Plattformen →" },
   { title = "Die Contracts sprechen", text = "Das eigene System über die veröffentlichten JSON Schemas und CloudEvents-Regeln anbinden und die eigenen Dokumente mit den Tests prüfen, die die Plattformen bestehen.", link = "@/docs/contracts.md", link_text = "Die Contracts →" },
-  { title = "Etwas Neues bauen", text = "Energy Sharing, ein dynamischer Tarif oder ein Flexibilitätsdienst startet auf geprüfter Marktkommunikation, Geräteprotokollen und exakter Abrechnung.", link = "@/docs/catalogue.md", link_text = "Was schon nutzbar ist →" },
+  { title = "Etwas Neues bauen", text = "Energy Sharing, ein dynamischer Tarif oder ein Flexibilitätsdienst startet auf geprüfter Marktkommunikation, Geräteprotokollen und exakter Abrechnung.", link = "@/docs/catalogue.md", link_text = "Der Katalog →" },
 ]
 
 faq_kicker = "Fragen"
@@ -68,7 +68,7 @@ faq = [
   { q = "Was ist Open Utility Stack?", a = "Open-Source-Software für Mehrspartenunternehmen, typischerweise ein Stadtwerk, das Energie liefert, Netz und Messstellen betreibt, Ladepunkte anbietet und Glasfaser ausbaut. Sie besteht aus Plattformen und den offenen Rust-Crates, aus denen sie gebaut sind." },
   { q = "Für wen ist das?", a = "Für Stadtwerke, Netz-, Messstellen- und Ladepunktbetreiber, Glasfaseranbieter, ihre Softwareteams und Dienstleister sowie Startups. Gerätehersteller und Integratoren nutzen einzelne Crates." },
   { q = "Kann ich einen Teil ohne den Rest nutzen?", a = "Ja. Jede Crate liegt auf crates.io und funktioniert allein, und jede Plattform läuft neben bestehenden Systemen. Plattformen treffen sich nur über veröffentlichte Contracts, nie über eine gemeinsame Datenbank." },
-  { q = "Ist es produktionsreif?", a = "Noch nicht. Jedes Mitglied liegt vor Version 1.0, und keines läuft produktiv. Die Dokumentation jedes Mitglieds sagt, was nachgewiesen ist und was nicht." },
+  { q = "Ist es produktionsreif?", a = "Nein. Jedes Mitglied liegt vor Version 1.0, und keines läuft produktiv. Die Dokumentation jedes Mitglieds sagt, was nachgewiesen ist und was nicht." },
   { q = "Welche Normen setzt es um?", a = "Unter anderem EDI@Energy (EDIFACT, AS4), GPKE, WiM, MaBiS, Redispatch 2.0, § 14a EnWG, BSI TR-03109, EEBUS, OCPP, ISO 15118, OCPI, OCMF, IEC 61850, IEC 60870-5-104, CIM/CGMES, EN 16931 und SEPA. Die Normenübersicht listet jede einzelne je Mitglied." },
   { q = "Welche Rolle spielt KI?", a = "Assistenten lesen, prüfen und schlagen vor, etwa eine Antwort auf eine abgelehnte Marktnachricht; eine Person mit der passenden Rolle entscheidet. Jede Operation legt fest, wie viel ein Assistent tun darf, und die Laufzeitumgebung setzt das durch. Modelle können im eigenen Rechenzentrum laufen." },
   { q = "Unter welcher Lizenz steht es?", a = "Jedes Mitglied steht unter MIT OR Apache-2.0." },
