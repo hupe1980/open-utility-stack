@@ -1,0 +1,19 @@
+name: Design
+
+on:
+  push:
+    branches: [main]
+    paths: ["design/**", ".github/workflows/design.yml"]
+  pull_request:
+    paths: ["design/**", ".github/workflows/design.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Tokens, stack.css and contrast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 design/build.py --check

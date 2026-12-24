@@ -1,8 +1,8 @@
 +++
 title = "Einführung in Open Utility Stack"
-description = "Open Utility Stack ist Open-Source-Software für Stadtwerke: Plattformen für Energie, Elektromobilität und Telko, gebaut aus eigenständigen Rust-Crates."
+description = "Was Open Utility Stack ist: Open-Source-Software für Stadtwerke, mit Plattformen für Energie, Elektromobilität und Glasfaser aus eigenständigen Rust-Crates."
 weight = 1
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Start"
 short = "Einführung"
@@ -13,7 +13,7 @@ Mehrspartenunternehmens: einsatzfähige Plattformen für Energie, Elektromobilit
 Telekommunikation, gebaut aus Rust-Crates für Protokolle und Bibliotheken, die jede für
 sich funktionieren.
 
-## Was ist Open Utility Stack? {#was-ist-open-utility-stack}
+## Begriffe {#was-ist-open-utility-stack}
 
 - **Mehrspartenunternehmen:** ein Unternehmen, meist ein Stadtwerk, das zugleich Strom-
   und Gaslieferant, Verteilnetzbetreiber, Messstellenbetreiber, Ladepunktbetreiber und
@@ -33,15 +33,15 @@ sich funktionieren.
 | **ems** | Energie | Energiemanagement für Haushalte, Gebäude und Industriestandorte: Steuerung nach § 14a, dynamische Tarife, PV, Batteriespeicher, Wärmepumpe, E-Auto |
 | **fms** | Energie | Flexibilitätsmanagement für Verteilnetzbetreiber: Last von Niederspannungsabgängen aus dem Netzmodell, Grenzen nach § 14a, jede Entscheidung als Nachweis |
 | **flexpool** | Energie | Virtuelles Kraftwerk: bündelt Standorte für Day-Ahead, Intraday, Regelenergie (aFRR/mFRR) und Redispatch |
-| **quartier** | Energie | Das vermietete Gebäude: die Betriebskostenabrechnung bis zum Beleg, ein Mieterportal, PV vom Dach geteilt unter den Mietern (§ 42b, Mieterstrom) |
+| **quartier** | Energie | Das vermietete Gebäude: die Betriebskostenabrechnung mit Heiz- und CO₂-Kosten, jeder Betrag bis zum Beleg hergeleitet. Nicht veröffentlicht |
 | **gridplan** | Energie | Niederspannungsnetzplanung: Hunderte möglicher Zukünfte je Straße, jede als unsymmetrische Lastflussrechnung; das Jahr, in dem eine Grenze reißt, und die günstigste dauerhafte Maßnahme |
 | **emob** | Elektromobilität | Backoffice für CPO und eMSP: Ladestationen, Ladekarten, Tarife, eichrechtskonforme Abrechnung, Roaming, AFIR |
 | **telco** | Telekommunikation | Abrechnung für Glasfaser und Telekommunikation: Verträge, Tarife, Nutzung, versiegelte Rechnungen, Anbieterwechsel |
-| **esales** | Spartenübergreifend | Vertrieb für jede Produktlinie: signierte nachrechenbare Angebote, Abschluss, ein CRM für Vertriebler, rechtskonforme Anrufe, Partnerprovision, SEPA-Auszahlung |
+| **esales** | Spartenübergreifend | Vertrieb für jede Produktlinie: signierte nachrechenbare Angebote, Abschluss, ein CRM für Vertriebler, rechtskonforme Anrufe, Partnerprovision, SEPA-Auszahlung. Nicht veröffentlicht |
 | **fieldlink** | Spartenübergreifend | Beauftragte Außendienstarbeit: wer den Auftrag ausführen darf, ob der Einsatz vollständig ist, was geschuldet wird, eine signierte Akte je Auftrag |
 | **konto** | Spartenübergreifend | Ein Kundenkonto für alle Sparten: Partner, Vertragskonto, Hauptbuch, Zahlungen, Mahnwesen, eine Rechnung, die sich selbst belegt |
-| **nameplate** | Spartenübergreifend | Der installierte Bestand: welches Gerät wo eingebaut ist, seine Eichfrist, Turnuswechsel, Rollout-Wellen; zuerst Zähler |
-| **trasse** | Spartenübergreifend | Ein offenes GIS für Versorgungsnetze, zuerst Strom und Glasfaser; prüft den Netzplan eines geförderten Glasfaserausbaus bis zu der Frage, welcher Haushalt den PoP erreicht |
+| **nameplate** | Spartenübergreifend | Der installierte Zählerbestand: welcher Zähler wo eingebaut ist, seine Eichfrist, Turnuswechsel, Rollout-Wellen |
+| **trasse** | Spartenübergreifend | Ein offenes GIS für Strom- und Glasfasernetze; prüft den Netzplan eines geförderten Glasfaserausbaus bis zu der Frage, welcher Haushalt den PoP erreicht. Nicht veröffentlicht |
 
 Einzelheiten und Stand je Plattform: [Plattformen](@/docs/platforms.de.md).
 
@@ -60,17 +60,16 @@ Einzelheiten und Stand je Plattform: [Plattformen](@/docs/platforms.de.md).
 | Laufzeit | Die Agenten-Laufzeit agentplane, ein hash-verkettetes Journal entschiedener Fakten, CloudEvents, Kafka, ein Client für eine Schema-Registry, Zeitreihenspeicher, Raw Ethernet |
 | Lakehouse & Datenaustausch | Experimentelle Iceberg-Crates (ein Katalog, der Richtlinien durchsetzt, Tabellenwartung, Change Data Capture, eine lesende Abfrageschicht, OpenLineage); das Dataspace Protocol |
 
-Jede Crate ist auf crates.io veröffentlicht und ohne den Rest nützlich: Ein
-Gerätehersteller kann `eebus` in eine Wärmepumpe einbauen, ohne `mako` zu betreiben.
-Vollständige Liste: der [Katalog](@/docs/catalogue.de.md).
+Jede Crate liegt auf crates.io und ist allein nützlich: Ein Gerätehersteller kann `eebus`
+in eine Wärmepumpe einbauen, ohne `mako` zu betreiben. Vollständige Liste: der
+[Katalog](@/docs/catalogue.de.md).
 
 ## Wer gehört zum Stack? {#wer-gehort-zum-stack}
 
 Die Mitgliedschaft ist die von Hand gepflegte Liste in `stack.toml` im Dach-Repository.
 
 - Eine Crate gehört dazu, weil sie dem Mehrspartenunternehmen dient, nicht weil eine
-  Plattform von ihr abhängt.
-- Jede Crate ist ein eigenständiges Produkt.
+  Plattform von ihr abhängt. Jede Crate ist ein eigenständiges Produkt.
 - Die Plattformen sind Referenzimplementierungen. Sie können ihre Dienste so betreiben,
   eigene Dienste auf denselben Crates bauen (Plattformen veröffentlichen dafür Crates
   `-events` und `-service`) oder eine Plattform durch ein System ersetzen, das dieselben
@@ -80,12 +79,12 @@ Die Mitgliedschaft ist die von Hand gepflegte Liste in `stack.toml` im Dach-Repo
 
 - **Kein Monorepo.** Jedes Mitglied hat eigenes Repository, eigene Releases und eigene
   Dokumentation. Das Dach-Repository enthält die Karte, nicht den Code.
-- **Nicht fertig.** Jedes Mitglied ist vor 1.0. Die [Roadmap](@/docs/roadmap.de.md) und
-  der Abschnitt zum Stand jedes Mitglieds sagen, was erprobt ist.
+- **Nicht fertig.** Jedes Mitglied ist vor 1.0; der Abschnitt zum Stand jedes Mitglieds
+  sagt, was erprobt ist. Siehe die [Roadmap](@/docs/roadmap.de.md).
 - **Nicht verbunden** mit einem Normungsgremium, Regulierer oder Hersteller. Standards
   werden aus ihren öffentlichen oder gekauften Spezifikationen umgesetzt.
 
-## Wie es weitergeht
+## Weiterlesen
 
 - [Warum Versorger einen neuen Stack brauchen](@/docs/background.de.md)
 - [Plattformen](@/docs/platforms.de.md) und der [Katalog](@/docs/catalogue.de.md)

@@ -2,14 +2,15 @@
 title = "Der deutsche Energiemarkt"
 description = "So funktioniert die Marktkommunikation Strom und Gas: Marktrollen, MaLo- und MeLo-ID, EDIFACT und PIDs, AS4, GPKE und WiM, Fristen und Formatversionen."
 weight = 11
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "Deutscher Energiemarkt"
 +++
 
-Die Marktkommunikation (MaKo) im deutschen Strom- und Gasmarkt besteht aus standardisierten
-Nachrichten zwischen Marktrollen, jeweils gebunden an einen Geschäftsprozess und eine Frist:
+Die Marktkommunikation (MaKo) im deutschen Strom- und Gasmarkt ist der Austausch
+standardisierter EDIFACT-Nachrichten zwischen Marktrollen, jeweils gebunden an einen
+Geschäftsprozess und eine Frist:
 ein Lieferantenwechsel, eine Zählerablesung, eine Netznutzungsrechnung. Die Plattform `mako`
 setzt sie um.
 
@@ -26,7 +27,7 @@ setzt sie um.
 | Energieserviceanbieter | ESA | Dritter, der mit Zustimmung des Kunden Messwerte erhält |
 | Einsatzverantwortlicher / Betreiber der technischen Ressource | EIV / BTR | Rollen im Redispatch 2.0 für steuerbare Anlagen |
 
-Ein Stadtwerkskonzern hält oft mehrere Rollen. Die Entflechtung verlangt, dass sie dieselben
+Ein Stadtwerkskonzern hält oft mehrere Rollen; die Entflechtung verlangt, dass sie dieselben
 Marktprozesse nutzen wie fremde Marktpartner.
 
 ## Wie werden Lokationen und Marktpartner identifiziert? {#locations-and-identifiers}
@@ -73,14 +74,13 @@ jede Nachricht gegen den MIG und die AHB-Bedingungen ihres PID.
 ## Wie werden Nachrichten übertragen? {#transport-as2-as4-and-what-comes-next}
 
 - **AS4** (OASIS ebMS 3) ist seit April 2024 Pflicht für Strom und seit April 2025 für Gas;
-  das BDEW-**AS4-Profil 1.2** gilt seit dem 1. Oktober 2026. AS4 bringt signierte und
-  verschlüsselte Nachrichten, Empfangsbestätigungen und Zertifikate aus der PKI der
-  Energiewirtschaft.
+  das BDEW-**AS4-Profil 1.2** gilt seit dem 1. Oktober 2026. Nachrichten sind signiert und
+  verschlüsselt, werden quittiert und über die PKI der Energiewirtschaft zertifiziert.
 - **API-Webdienste** decken neben EDIFACT zwei Anwendungen im Strom ab: die Identifikation
   einer Marktlokation und die Steuerung von Smart-Meter-Geräten. Die Mitteilung Nr. 58 der
   BNetzA belässt UTILTS und die anderen Formate in EDIFACT.
 
-`asx` setzt AS4 mit dem BDEW-Profil um, dazu AS2; makod in `mako` betreibt das Gateway mit
+`asx` setzt AS2 und AS4 um, für das BDEW-Profil wie für Peppol und eDelivery; makod in `mako` betreibt das Gateway mit
 gegenseitigem TLS. `energy-api` setzt die Webdienste um.
 
 ## Welche Marktprozesse gibt es? {#processes}
@@ -100,10 +100,9 @@ gegenseitigem TLS. `energy-api` setzt die Webdienste um.
 
 ## Wie funktionieren Fristen? {#deadlines-fristen}
 
-Die meisten Fristen zählen **Werktage**: Wochenenden und Feiertage zählen nicht, und manche
-Feiertage unterscheiden sich je Bundesland. APERAK-Antworten haben kurze Fenster, Anmeldungen
-brauchen Vorlauf, und MaBiS läuft in täglichen und monatlichen Takten. `mako-fristen` berechnet
-sie aus den Regeln und dem Feiertagskalender.
+Die meisten Fristen zählen **Werktage**, ohne Wochenenden und Feiertage. APERAK-Antworten
+haben kurze Fenster, Anmeldungen brauchen Vorlauf, und MaBiS läuft in täglichen und
+monatlichen Takten. `mako-fristen` berechnet sie aus den Regeln und dem MaKo-Feiertagskalender.
 
 ## Warum hat ein Tag nicht immer 24 Stunden? {#time-the-hardest-easy-problem}
 

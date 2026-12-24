@@ -2,30 +2,28 @@
 title = "Netz, Messwesen und Flexibilität"
 description = "Wie deutsche Netze gemessen und gesteuert werden: Smart-Meter-Gateways, § 14a EnWG für Wärmepumpen und Wallboxen, IEC 61850 und 104 und Flexibilitätsmärkte."
 weight = 12
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "Netz & Flexibilität"
 +++
 
-Deutsche Verteilnetze werden zu beobachteten und gesteuerten Netzen: Smart-Meter-Gateways
-messen, § 14a EnWG erlaubt Netzbetreibern, flexible Geräte zu begrenzen, wenn ein Kabel an
-seine Grenze kommt, und Flexibilitätsmärkte vergüten verschobene Last. Die Plattformen
-**imsys**, **ems**, **fms** und **flexpool** arbeiten in dieser Kette.
+Deutsche Verteilnetze werden von Smart-Meter-Gateways gemessen und nach § 14a EnWG
+gesteuert: Der Netzbetreiber darf Wärmepumpen und Wallboxen begrenzen, wenn ein Kabel an seine
+Grenze kommt; Flexibilitätsmärkte vergüten verschobene Last. Die Plattformen **imsys**,
+**ems**, **fms** und **flexpool** decken diese Kette ab.
 
 ## Warum braucht das Niederspannungsnetz Steuerung?
 
-Eine Straße mit zwanzig Häusern erreichte früher vielleicht 40 kW Spitzenlast. Zehn Wallboxen
-mit 11 kW und zehn Wärmepumpen bringen dasselbe Kabel deutlich über 100 kW, und PV-Dachanlagen
-kehren mittags den Lastfluss um. Jedes Kabel neu zu verlegen dauert Jahrzehnte. Die schnellere
-Antwort ist, das Netz zu **messen** und flexible Geräte **kurz zu reduzieren**, wenn ein Kabel
-an seine Grenze kommt. `gridplan` zeigt Straße für Straße, in welchem Jahr eine Grenze reißt und
-welche Maßnahme hält.
+Wallboxen, Wärmepumpen und PV-Dachanlagen können das Kabel einer Straße über seine Grenze
+bringen, und jedes Kabel neu zu verlegen dauert Jahrzehnte. Netzbetreiber **messen** deshalb
+das Netz und **reduzieren** flexible Geräte **kurz**, wenn ein Kabel an seine Grenze kommt.
+`gridplan` zeigt Straße für Straße, in welchem Jahr eine Grenze reißt und welche Maßnahme hält.
 
 ## Wie funktioniert ein Smart-Meter-Gateway (iMSys)?
 
-Das intelligente Messsystem in Deutschland ist vom BSI (Bundesamt für Sicherheit in der
-Informationstechnik) spezifiziert:
+Das BSI (Bundesamt für Sicherheit in der Informationstechnik) spezifiziert das intelligente
+Messsystem:
 
 <figure class="diagram">
 <pre>
@@ -86,14 +84,12 @@ Anschluss darf nicht wegen fehlender Netzkapazität abgelehnt werden.
 
 ## Welche Protokolle sprechen Umspannwerke und Fernwirktechnik?
 
-Oberhalb des Niederspannungsnetzes sprechen Umspannwerke und Leitstellen eigene Protokolle:
-
 | Protokoll | Wo | Mitglied |
 |---|---|---|
 | **IEC 61850** | Stationsautomatisierung: GOOSE für schnelle Schutzsignale, Sampled Values für digitalisierten Strom und Spannung, MMS für Client/Server-Zugriff, SCL für die Konfiguration | `iec61850-kit` |
 | **IEC 60870-5-101/104** | Fernwirken zwischen Leitstellen und Stationen; das vorherrschende SCADA-Protokoll in Europa | `iec60870` |
 | **IEC 61968/61970 CIM, CGMES** | Das Netzmodell: Topologie, Betriebsmittel und Parameter, ausgetauscht zwischen Netzbetreibern | `cim-kit` |
-| **IEC 62351** | Sicherheit für die Protokolle oben | `utility-pki` (Profile für TLS und Zertifikate) |
+| **IEC 62351** | Sicherheit für die Protokolle oben: TLS für IEC 104 (Teil 3), Schutz vor GOOSE-Wiedereinspielung (Teil 6) | `iec60870`, `iec61850-kit` |
 
 ## Wo bringt verschobene Last Geld?
 
@@ -106,7 +102,7 @@ Oberhalb des Niederspannungsnetzes sprechen Umspannwerke und Leitstellen eigene 
 | **Dynamische Tarife** | Seit 2025 müssen Lieferanten Tarife anbieten, die dem Börsenpreis folgen, damit Speicher oder Auto laden, wenn Strom günstig ist |
 
 **flexpool** bündelt Batterien, Haushalte und Depots, plant Day-Ahead- und Intraday-Auktionen,
-bietet FCR- und aFRR-Leistung an und beantwortet UFTP-Anfragen, alles in einer Markt-Sandbox.
+bietet FCR- und aFRR-Leistung an und beantwortet UFTP-Anfragen, gegen eine Markt-Sandbox.
 **OpenADR 3** (`openadr`) und **S2** (`s2-kit`, EN 50491-12-2) übertragen Preis- und
 Flexibilitätssignale an Geräte.
 

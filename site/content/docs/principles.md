@@ -2,16 +2,16 @@
 title = "Engineering principles and quality tiers"
 description = "The six engineering principles of Open Utility Stack, and the Bronze, Silver and Gold tiers that show how far each member is proven."
 weight = 24
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "The stack"
 data = "quality"
 short = "Principles & quality"
 +++
 
-Every member of Open Utility Stack follows six engineering principles, and three quality
-tiers, Bronze, Silver and Gold, say how far a member is proven. The table at the end
-shows where each member stands.
+Every member of Open Utility Stack follows six engineering principles. Three quality
+tiers, Bronze, Silver and Gold, say how far a member is proven; the table at the end
+shows where each stands.
 
 ## Which engineering principles apply? {#engineering-principles}
 
@@ -23,20 +23,20 @@ Silver tier asks for a CI gate that fails if a float type appears.
 
 ### Sans-I/O cores
 A protocol is a state machine, not a socket. Cores consume and produce bytes and events,
-which makes them portable (microcontroller, server, browser), deterministic and
-testable exhaustively.
+so they are portable (microcontroller, server, browser), deterministic and fully
+testable.
 
 ### Regulation, cited
 A rule from a regulation names its source: the Festlegung, the clause, the AHB table,
-the PDF page. Citations are checked against the source documents where licences allow,
-so a reviewer, auditor or regulator can check the code against the law.
+the PDF page. Where licences allow, citations are checked against the source documents, so an
+auditor can compare the code with the law.
 
 ### Proof over claims
 Every member states what is proven and what is not. Proof means conformance suites,
 interoperability statements (PICS), differential tests against independent
 implementations (for example EVerest, Josev, exificient, Gurux, chip-tool, rs-matter,
-libIEC61850, lib60870, pandapower), fuzzing, mutation testing and live peers. "Pre-1.0"
-and "not tested against a peer" stay on the page until an artefact removes them.
+libIEC61850, lib60870, pandapower), fuzzing, mutation testing and live peers. "Not tested against a peer" stays on the
+page until an artefact proves otherwise.
 
 ### Evidence trails
 Operations leave evidence a third party can check: signed meter values, signed event
@@ -52,8 +52,8 @@ AUT-1 to AUT-6). Every calculation of record is recomputed before it takes effec
 
 ## What do Bronze, Silver and Gold mean? {#quality-tiers-bronze-silver-gold}
 
-Each criterion can be checked from a member's repository. `just matrix` scores Bronze
-for every member; the table below shows the result.
+Each criterion can be checked in a member's repository. `just matrix` scores Bronze for
+every member; the table below shows the result.
 
 | Tier | Meaning | Criteria |
 |---|---|---|

@@ -11,9 +11,9 @@ default:
 matrix:
     python3 scripts/matrix.py
 
-# Fail if any intra-stack dependency lags the member's current version
-check:
-    python3 scripts/matrix.py --check
+# Report drift, a new G9 violation or a calendar error and fail on it; writes nothing (`just check konto`: one member)
+check member="":
+    python3 scripts/matrix.py --check {{member}}
 
 # Show branch, dirty state and last commit for every member checkout
 status:
@@ -66,3 +66,7 @@ contracts:
 # Check every journey definition in journeys/ against the contracts
 journeys:
     uv run -q journeys/check.py
+
+# Build design/stack.css from design/tokens.json and check every text colour's contrast
+design:
+    python3 design/build.py

@@ -146,7 +146,7 @@ tier = "specialist"
 layer = "platforms"
 domain = "energy"
 status = "active"
-role = "Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and profiles from the gateways and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators."
+role = "Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and power limits from the gateways, proves from the gateway's log that a device confirmed its limit, and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators."
 standards = ["BSI TR-03109-1 v2.0", "MsbG"]
 
 [[member]]
@@ -175,8 +175,8 @@ kind = "platform"
 tier = "specialist"
 layer = "platforms"
 domain = "energy"
-status = "early"
-role = "Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first."
+status = "active"
+role = "Virtual power plant: pools batteries, homes, heat sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch, bids only what every member can deliver, and checks the TSO's answer to each schedule; replayed in a market sandbox first."
 standards = ["aFRR / mFRR", "MaBiS", "Redispatch 2.0"]
 
 [[member]]
@@ -185,9 +185,9 @@ kind = "platform"
 tier = "specialist"
 layer = "platforms"
 domain = "energy"
-status = "active"
-role = "The rented building: the Betriebskostenabrechnung derived down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) and meter values ordered as Energieserviceanbieter."
-standards = ["BetrKV", "HeizkostenV", "CO2KostAufG", "BGB § 556", "EnWG §§ 42a–42c", "MsbG § 6"]
+status = "early"
+role = "The rented building: the Betriebskostenabrechnung with heating and CO₂ costs, each amount derived down to the receipt, a second person releasing every run."
+standards = ["BetrKV", "HeizkostenV", "CO2KostAufG", "BGB § 556"]
 
 [[member]]
 id = "gridplan"
@@ -196,7 +196,7 @@ tier = "specialist"
 layer = "platforms"
 domain = "energy"
 status = "active"
-role = "Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts; command line, a report in the browser, and a service for many streets."
+role = "Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts, phase turns and flexible connections included; command line, a report in the browser, and a service for many streets."
 standards = ["DIN EN 50160", "VDE-AR-N 4100", "VDE-AR-N 4105", "§14a EnWG"]
 
 [[member]]
@@ -216,8 +216,8 @@ tier = "vertical"
 layer = "platforms"
 domain = "telco"
 status = "active"
-role = "Fibre and telco billing: contract, tariff and usage become a sealed invoice with a plain-German explanation per charge."
-standards = ["TKG §§ 62/65", "XRechnung"]
+role = "Fibre and telco rating: contract, tariff and usage become charges with a plain-German explanation each; konto issues the invoice. Prepaid credit stays here."
+standards = ["TKG §§ 62/65", "TMF635", "ISO 11649"]
 
 [[member]]
 id = "esales"
@@ -245,9 +245,9 @@ kind = "platform"
 tier = "cross-domain"
 layer = "platforms"
 domain = "shared"
-status = "early"
-role = "One customer account for every sector: party, contract account, ledger, payments, dunning and the bill that proves itself. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges and proposes, never decides, a suspension."
-standards = ["EN 16931", "SEPA", "TMF666", "§ 19 StromGVV", "§ 61 TKG"]
+status = "active"
+role = "One customer account for every sector: contract account, ledger, payments and payouts, dunning and the bill that proves itself; the bill's recipient comes from the contract system. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges, sends payment runs to the bank over EBICS, and proposes, never decides, a suspension."
+standards = ["EN 16931", "SEPA", "ISO 11649", "TMF629", "TMF666", "§ 19 StromGVV", "§ 61 TKG"]
 
 [[member]]
 id = "nameplate"
@@ -255,7 +255,7 @@ kind = "platform"
 tier = "cross-domain"
 layer = "platforms"
 domain = "shared"
-status = "experimental"
+status = "active"
 role = "The installed base: which device is installed where, its Eichfrist and due dates, lots, replacement rounds and rollout waves, and the work requests that carry them out. Meters first; the work is fieldlink's, the market messages mako's."
 standards = ["MessEG § 37", "MessEV § 34", "GM-VA SPV", "CloudEvents 1.0"]
 
@@ -295,7 +295,7 @@ kind = "protocol"
 layer = "device"
 domain = "energy"
 status = "early"
-role = "KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel."
+role = "KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel; a limit reaches the device through a control box or the gateway, with the same delivery evidence either way."
 standards = ["CLS.EEDI 1.2.0", "FNN guidance"]
 
 [[member]]
@@ -441,7 +441,7 @@ kind = "library"
 layer = "grid"
 domain = "energy"
 status = "active"
-role = "Steady-state flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures, methane and hydrogen, time series; reads pandapipes networks; Python wheels."
+role = "Flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures with transport delays, calibration from sensors, natural gas and hydrogen blends up to 350 bar; reads pandapipes networks; Python wheels."
 standards = ["pandapipes network format"]
 
 [[member]]
@@ -480,7 +480,7 @@ layer = "charging"
 domain = "emobility"
 status = "active"
 role = "Vehicle ↔ charger: ISO 15118-2 and -20 incl. bidirectional, AC_DER, MCS; generated EXI codec round-trips all 166 messages; Plug & Charge PKI."
-standards = ["ISO 15118-2", "ISO 15118-20", "DIN SPEC 70121 (planned)"]
+standards = ["ISO 15118-2", "ISO 15118-20", "DIN SPEC 70121 (message set)"]
 
 [[member]]
 id = "ocpp-kit"
@@ -544,10 +544,10 @@ id = "asx"
 crate = "asx"
 kind = "protocol"
 layer = "market"
-domain = "energy"
+domain = "shared"
 status = "core"
-role = "Embeddable AS2 and AS4 — BDEW AS4-Profil 1.2 end-to-end, Peppol, eDelivery, ENTSOG — pure-Rust crypto."
-standards = ["RFC 4130", "OASIS ebMS3 / AS4", "BDEW AS4-Profil 1.2"]
+role = "AS2 and AS4 B2B messaging for Rust, embeddable: Peppol, eDelivery, ENTSOG, the BDEW profile of the German energy market, classic AS2."
+standards = ["RFC 4130", "OASIS ebMS3 / AS4", "eDelivery AS4 1.15", "Peppol AS4", "BDEW AS4-Profil 1.2"]
 
 [[member]]
 id = "rubo4e"
@@ -657,7 +657,7 @@ kind = "protocol"
 layer = "telecom"
 domain = "telco"
 status = "active"
-role = "Checks network plans for the German federal broadband funding against the GIS-Nebenbestimmungen 5.1 and 6.0 per phase: Shapefile and GeoJSON read without C, fields, values, references, geometry, lengths and the questions reviewers ask; findings in the authority's terms; a command line and a checker in the browser that uploads nothing."
+role = "Checks network plans for the German federal broadband funding against the GIS-Nebenbestimmungen 5.1 and 6.0 per phase: Shapefile, GeoJSON and the phase-1 CSV read without C, fields, values, references, geometry, lengths and the questions reviewers ask; ids followed across phases; the construction supervision delivery checked; findings in the authority's terms; a command line and a checker in the browser that uploads nothing."
 standards = ["GIS-Nebenbestimmungen 5.1", "GIS-Nebenbestimmungen 6.0", "ESRI Shapefile", "GeoJSON"]
 standards_crate = true   # the federal data standard for funded fibre networks; trasse reads it
 
@@ -705,8 +705,8 @@ kind = "library"
 layer = "evidence"
 domain = "energy"
 status = "early"
-role = "What the EEG pays a renewable plant: the negative-price rule (§ 51) in every version first, then the anzulegender Wert, degression and deductions, cited by paragraph and checked against the TSOs' per-slot tables and the Bundesnetzagentur's published rates."
-standards = ["EEG 2023", "EEG 2021", "EEG 2017", "EEG 2014"]
+role = "What the EEG pays a renewable plant: the negative-price rule (§ 51) in every version, the anzulegender Wert, degression and deductions, and the grid-connection limits of § 8, cited by paragraph and checked against the TSOs' per-slot tables and the Bundesnetzagentur's published rates."
+standards = ["EEG 2027", "EEG 2023", "EEG 2021", "EEG 2017", "EEG 2014"]
 
 [[member]]
 id = "bilarem"
@@ -743,7 +743,7 @@ kind = "protocol"
 layer = "money"
 domain = "shared"
 status = "core"
-role = "The European e-invoice: semantic model, 334 business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung."
+role = "The European e-invoice: semantic model, business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung; checked against the KoSIT validator in CI."
 standards = ["EN 16931", "XRechnung", "ZUGFeRD"]
 
 [[member]]
@@ -864,7 +864,7 @@ kind = "library"
 layer = "runtime"
 domain = "shared"
 status = "experimental"
-role = "A hash-chained journal of decided facts: verifiable with sha256sum, signed, crash-safe, with a spool that lets personal data be erased, owed deliveries, and failover on an object store or a Raft group."
+role = "A hash-chained journal of decided facts: verifiable with sha256sum, signed, crash-safe, with a spool that lets personal data be erased, owed deliveries, failover on an object store or a Raft group, and witnesses that cosign another log's checkpoints."
 standards = ["SHA-256", "Ed25519", "Raft"]
 
 # ── Lakehouse (experimental) ─────────────────────────────────────────────
@@ -1007,12 +1007,6 @@ home  = "ems"
 crate  = "esales-energy"  # national charges for energy quotes, from abgaben
 home   = "esales"
 sector = "energy"
-
-[[policy.g9.exception]]
-from  = "esales"
-to    = "abgaben"
-crate = "abgaben"
-until = "esales-energy fills the charges port"
 
 # Third-party versions every member shares. Reported by `just matrix` and on the
 # site's version matrix; `just check` enforces them once `enforce = true`.

@@ -1,5 +1,5 @@
 {%- set cat = get_url(path="@/docs/catalogue.md", lang=lang) -%}
 <div class="plat {{ p.domain }}">
-  <p class="plat-meta"><span class="badge {{ p.status }}">{{ trans(key="st_" ~ p.status, lang=lang) }}</span> {% if p.unreleased %}<span class="soon">{{ trans(key="not_released", lang=lang) }}</span>{% else %}v{{ p.version }}{% endif %} · {{ p.tests }} {{ trans(key="tests", lang=lang) }} · {{ p.commits }} {{ trans(key="commits", lang=lang) }} · <a href="{{ p.docs }}">{{ trans(key="nav_docs", lang=lang) }}</a> · <a href="{{ p.repo }}">{{ trans(key="source", lang=lang) }}</a></p>
+  <p class="plat-meta"><span class="badge {{ p.status }}">{{ trans(key="st_" ~ p.status, lang=lang) }}</span> {% if p.unreleased %}<span class="soon">{{ trans(key="not_released", lang=lang) }}</span>{% else %}v{{ p.version }}{% endif %} · {{ p.tests }} {{ trans(key="tests", lang=lang) }} · {{ p.commits }} {{ trans(key="commits", lang=lang) }}{% if not p.unreleased %} · <a href="{{ p.docs }}">{{ trans(key="nav_docs", lang=lang) }}</a> · <a href="{{ p.repo }}">{{ trans(key="source", lang=lang) }}</a>{% endif %}</p>
   <p class="plat-uses"><strong>{{ trans(key="built_from", lang=lang) }}:</strong> {% for d, v in p.deps %}<a class="chip mini" href="{{ cat }}#{{ d }}">{{ d }}</a>{% endfor %}</p>
 </div>

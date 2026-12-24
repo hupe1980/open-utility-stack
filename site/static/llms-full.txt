@@ -8,13 +8,13 @@ The platforms are reference implementations: run their services, or build your o
 
 Source: https://hupe1980.github.io/open-utility-stack/docs/introduction/
 
-> Open Utility Stack is open-source software for multi-utilities: platforms for energy, e-mobility and telco, built from standalone Rust crates.
+> What Open Utility Stack is: open-source software for German multi-utilities, with platforms for energy, e-mobility and fibre built from standalone Rust crates.
 
 Open Utility Stack is open-source software for running a multi-utility: deployable
 platforms for energy, e-mobility and telco, built from Rust protocol and library crates
 that each work on their own.
 
-## What is Open Utility Stack?
+## Terms {#what-is-open-utility-stack}
 
 - **Multi-utility:** a company, typically a German *Stadtwerk*, that is at once
   electricity and gas supplier, distribution grid operator, metering point operator,
@@ -34,15 +34,15 @@ that each work on their own.
 | **ems** | Energy | Energy management for homes, buildings and industrial sites: §14a control, dynamic tariffs, PV, battery, heat pump, EV |
 | **fms** | Energy | DSO flexibility management: low-voltage feeder load from the grid model, §14a limits, every decision recorded as evidence |
 | **flexpool** | Energy | Virtual power plant: pools sites for day-ahead, intraday, balancing (aFRR/mFRR) and Redispatch |
-| **quartier** | Energy | The rented building: the Betriebskostenabrechnung down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) |
+| **quartier** | Energy | The rented building: the service-charge statement (Betriebskostenabrechnung) with heating and CO₂ costs, each amount derived to its receipt. Not released |
 | **gridplan** | Energy | Low-voltage grid planning: hundreds of possible futures per street, each an unbalanced power flow; the year a limit breaks and the cheapest fix that lasts |
 | **emob** | E-mobility | CPO and eMSP back office: stations, driver cards, tariffs, Eichrecht-verified billing, roaming, AFIR |
 | **telco** | Telco | Fibre and telco billing: contracts, tariffs, usage, sealed invoices, provider switching |
-| **esales** | Cross-domain | Sales for every product line: signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission, SEPA payout |
+| **esales** | Cross-domain | Sales for every product line: signed recomputable offers, checkout, a seller's CRM, lawful calls, partner commission, SEPA payout. Not released |
 | **fieldlink** | Cross-domain | Contracted field work: who may do the job, whether the visit is complete, what is owed, a signed Akte per job |
 | **konto** | Cross-domain | One customer account for every sector: party, contract account, ledger, payments, dunning, a bill that proves itself |
-| **nameplate** | Cross-domain | The installed base: which device is where, its Eichfrist, replacement rounds, rollout waves; meters first |
-| **trasse** | Cross-domain | An open GIS for utility networks, electricity and fibre first; checks the network plan of a funded fibre build-out down to which home reaches the PoP |
+| **nameplate** | Cross-domain | The installed meter base: which meter is where, its Eichfrist, replacement rounds, rollout waves |
+| **trasse** | Cross-domain | An open GIS for electricity and fibre networks; checks the network plan of a funded fibre build-out down to which home reaches the PoP. Not released |
 
 Details and status per platform: [Platforms](@/docs/platforms.md).
 
@@ -61,17 +61,15 @@ Details and status per platform: [Platforms](@/docs/platforms.md).
 | Runtime | The agent runtime agentplane, a hash-chained fact journal, CloudEvents, Kafka, a schema registry client, time-series storage, raw Ethernet |
 | Lakehouse & data sharing | Experimental Iceberg crates (a policy-enforcing catalog, table maintenance, change data capture, a read-only query lens, OpenLineage); the Dataspace Protocol |
 
-Every crate is released on crates.io and useful without the rest: a device maker can
-embed `eebus` in a heat pump without running `mako`. Full list: the
-[catalogue](@/docs/catalogue.md).
+Every crate is on crates.io and useful alone: a device maker can embed `eebus` in a heat
+pump without running `mako`. Full list: the [catalogue](@/docs/catalogue.md).
 
 ## How is membership decided?
 
 Membership is the hand-maintained list in the umbrella repository's `stack.toml`.
 
 - A crate belongs because it serves the multi-utility, not because a platform depends
-  on it.
-- Every crate is a standalone product.
+  on it. Every crate is a standalone product.
 - Platforms are reference implementations. Run their services as they are, build your
   own on the same crates (platforms publish `-events` and `-service` crates for this),
   or replace a platform with any system that speaks the same
@@ -81,12 +79,12 @@ Membership is the hand-maintained list in the umbrella repository's `stack.toml`
 
 - **Not a monorepo.** Each member has its own repository, releases and documentation.
   The umbrella holds the map, not the code.
-- **Not finished.** Every member is pre-1.0. The [roadmap](@/docs/roadmap.md) and each
-  member's status section say what is proven.
+- **Not finished.** Every member is pre-1.0; each member's status section says what is
+  proven. See the [roadmap](@/docs/roadmap.md).
 - **Not affiliated** with any standards body, regulator or vendor. Standards are
   implemented from their public or purchased specifications.
 
-## Where to go next
+## Further reading
 
 - [Why utilities need a new stack](@/docs/background.md)
 - [Platforms](@/docs/platforms.md) and the [catalogue](@/docs/catalogue.md)
@@ -97,15 +95,15 @@ Membership is the hand-maintained list in the umbrella repository's `stack.toml`
 
 Source: https://hupe1980.github.io/open-utility-stack/docs/getting-started/
 
-> Run a platform demo, add a single crate, or set up the umbrella workspace to build the version matrix and check the contracts.
+> How to start with Open Utility Stack: run a platform demo, add a single Rust crate, or set up the umbrella workspace to build the version matrix.
 
 There are three ways in: run one platform's demo from its repository, add a single
 crate to your project, or clone the umbrella workspace to work on the stack as a whole.
 
 ## How do I run a platform demo? {#run-a-platform-demo}
 
-Run each demo from the platform's own checkout. All demo data is invented. Each README
-says what the demo needs (Docker, Rust or both); `just doctor` lists missing tools.
+Run each demo from the platform's own checkout; all demo data is invented. Each README
+says what the demo needs (Docker, Rust or both), and `just doctor` lists missing tools.
 
 | You work in … | Platform | Run |
 |---|---|---|
@@ -117,11 +115,9 @@ says what the demo needs (Docker, Rust or both); `just doctor` lists missing too
 | Aggregator, virtual power plant | flexpool | `just demo`: a replayed market day, 400 assets in two pools, the desk on port 8380 |
 | E-mobility | emob | `just demo`: seven services, three simulated OCPP stations, a local OCPI peer |
 | Fibre and telco | telco | `just demo`: a year of bills, the Desk on port 9400 |
-| Sales, partners, call centre | esales | `just demo`, then sign in as **Innendienst** on port 9090 (not released yet) |
 | Field work and contractors | fieldlink | `just demo`: a sample Stadtwerk on http://127.0.0.1:8080/dev |
 | Installed devices and Eichfristen | nameplate | `just demo`: nameplate beside fieldlink, the desk on port 8080 |
 | Customer accounts and bills | konto | `just portal`: household and community bills in memory; or `just demo` in Docker |
-| Network plans, GIS | trasse | `cargo install --locked --git https://github.com/hupe1980/trasse trasse`, then `trasse demo --open` |
 
 ## How do I use a single crate? {#use-a-single-crate}
 
@@ -140,8 +136,8 @@ Feature flags are in each crate's documentation. Many have a `no_std` core with 
 ## How do I set up the umbrella workspace? {#set-up-the-umbrella-workspace}
 
 The umbrella repository holds the manifest (`stack.toml`), the contracts, the script
-that reads member checkouts, and this site. Clone each member you need beside it, in a
-folder named after the member; `just matrix` reads whichever are present.
+that reads member checkouts, and this site. Clone the members you need beside it, each in
+a folder named after it; `just matrix` reads whichever are present.
 
 Requirements: Python 3.11+, [`just`](https://just.systems),
 [`zola`](https://www.getzola.org), and [`uv`](https://docs.astral.sh/uv/) for the
@@ -151,7 +147,7 @@ contracts.
 git clone https://github.com/hupe1980/open-utility-stack
 cd open-utility-stack
 just matrix     # read every member, write site/data/matrix.json, print drift
-just check      # the same, exit 1 on drift, a dependency violation or a calendar error
+just check      # writes nothing; exit 1 on drift, a dependency violation or a calendar error
 just contracts  # check every contract schema, example and refused case
 just status     # branch, dirty state and last commit of every member
 just serve      # this site on http://127.0.0.1:1111
@@ -167,27 +163,25 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/background/
 
 > Why German utilities need new software: liberalisation, decentralisation and new laws turned annual meter reading into a regulated real-time market.
 
-Utility software was built to read a meter once a year and send one invoice. Liberalisation,
-decentralised generation and a steady stream of laws have turned that business into a
-regulated, real-time market with many roles. This page names what changed and what the
-software must do as a result.
+Utility software was built to read a meter once a year and send one invoice.
+Liberalisation, decentralised generation and new laws have turned that business into a
+regulated real-time market with many roles, and the software must now be composable,
+exact, evidence-producing and open.
 
 ## What changed? {#from-annual-readings-to-quarter-hours}
 
-For most of the twentieth century a utility's IT read the meter once a year, sent an
-invoice and kept the customer record. Power flowed one way. The software matched:
-monolithic billing, batch jobs, integrations left alone for a decade. Three changes
-ended that.
+Power used to flow one way, and the software matched: monolithic billing, batch jobs,
+integrations left alone for a decade. Three changes ended that.
 
 **Liberalisation (Germany, from 1998).** EU unbundling split one company into roles: the
 *supplier* (Lieferant), the *grid operator* (Netzbetreiber) and later the *metering point
 operator* (Messstellenbetreiber). They may sit in one Stadtwerk group but must talk like
-strangers: standardised messages, regulated deadlines, no shortcuts. In Germany this is
-the *Marktkommunikation*. See [The German energy market](@/docs/energy-market.md).
+strangers, through standardised messages with regulated deadlines: the
+*Marktkommunikation*. See [The German energy market](@/docs/energy-market.md).
 
 **Decentralisation.** Millions of rooftop PV systems, batteries, heat pumps and wallboxes
 made consumers *prosumers*. The low-voltage grid sees reverse flows and evening peaks
-when cars charge. Grid operators must now *see* and sometimes *steer* single devices
+when cars charge. Grid operators must *see* and sometimes *steer* single devices
 below the substation. See [Grid, metering and flexibility](@/docs/grid-flexibility.md).
 
 **Digitalisation by law.** Smart-meter rollout (MsbG), §14a EnWG control, dynamic
@@ -209,28 +203,27 @@ A mid-sized one runs, under one roof:
 | Energy services: PV, heat pumps, HEMS, tenant power | EEG, GEG, MsbG | Households, installers, the grid operator |
 | Fibre (FTTH) | TKG | Other carriers (provider switch), open-access partners, end customers |
 
-Each business usually runs on a different vendor's system, joined by file transfers and
-manual work. The same customer sits in four databases; the same reading is validated
-three times; every vendor re-implements the same invoice arithmetic.
+Each business usually runs on a separate system, joined by file transfers and manual
+work. The same customer sits in four databases, and the same reading is validated three
+times.
 
 ## Which forces act at once? {#four-forces-arriving-at-once}
 
 ### 1 · Regulation every six months
 
-The BDEW publishes new *format versions* (Formatversionen) every April and October: a
-coordinated set of EDIFACT message guides, application handbooks and code lists. On top
-come BNetzA *Festlegungen* on processes, balancing (MaBiS), Redispatch, e-mobility and
-energy sharing; AS4 as transport (BDEW AS4 profile 1.2); and API web services beside
-EDIFACT, while existing use cases stay in EDIFACT (BNetzA notice no. 58). Each release is
-a project for every market participant.
+The BDEW publishes new *format versions* (Formatversionen) every April and October:
+EDIFACT message guides, application handbooks and code lists. On top come BNetzA
+*Festlegungen* on processes, balancing (MaBiS), Redispatch, e-mobility and energy
+sharing; AS4 as transport (BDEW AS4 profile 1.2); and API web services beside EDIFACT,
+while existing use cases stay in EDIFACT (BNetzA notice no. 58).
 
 ### 2 · Flexibility becomes the business
 
 Since 2024, §14a EnWG lets grid operators limit heat pumps, wallboxes and batteries in
 exchange for lower grid charges. Suppliers must offer dynamic tariffs. Energy sharing
 under §42c EnWG lets neighbours share generation through the public grid. The value lies
-in coordinating devices behind the meter with the grid and the market, which today live
-in separate systems.
+in coordinating devices behind the meter with the grid and the market, which usually
+live in separate systems.
 
 ### 3 · Software must be accountable
 
@@ -238,29 +231,27 @@ The EU Cyber Resilience Act requires manufacturers to report exploited vulnerabi
 from September 2026; its full obligations apply from December 2027. NIS2 and the German
 KRITIS rules extend security duties across the energy sector. Eichrecht (MessEG/MessEV)
 lets a driver verify every kilowatt-hour they pay for. GoBD requires immutable books.
-B2B e-invoicing becomes mandatory between 2025 and 2028. Each asks: *can you prove it?*
+B2B e-invoicing is mandatory in stages from 2025 to 2028. Each asks: *can you prove it?*
 
 ### 4 · AI in operations, with a person in charge
 
 Utilities work through large exception queues: rejected messages (APERAK), clearing cases
 (*Klärfälle*), implausible readings, disputed invoices. Language models prepare such
-cases well, but regulators and auditors do not accept "the model decided". The workable
-pattern: an assistant *proposes* inside a governed, replayable runtime; a person
-*decides*.
+cases well, but auditors do not accept "the model decided". So an assistant *proposes*
+inside a governed, replayable runtime, and a person *decides*.
 
 ## What must utility software do? {#what-utility-software-must-do}
 
-Six requirements follow, and the stack is built on them:
+Six requirements follow; the stack is built on them.
 
 1. **Composable, not monolithic.** Adopt one part, such as market communication, §14a
    control or the charging back office, next to the existing core.
 2. **Regulation as tested code.** Rules, deadlines and formats implemented once, cited
-   to their source, tested against conformance suites, released on the regulator's
-   calendar.
+   to their source, tested, released on the regulator's calendar.
 3. **Exact by construction.** No floating-point energy or money. Time in Europe/Berlin,
    including 23- and 25-hour days.
 4. **Edge to ledger.** One stack speaks to the heat pump, the substation, the market
-   partner and the bank, so no evidence is lost between systems.
+   partner and the bank, so no evidence is lost in between.
 5. **Evidence everywhere.** Signed readings, signed journals, a tamper-evident ledger,
    an evidence bundle per control action.
 6. **Open and verifiable.** A regulator, an auditor or a council can read the code;
@@ -274,9 +265,10 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/energy-market/
 
 > How German energy market communication works: market roles, MaLo and MeLo IDs, EDIFACT and PIDs, AS4, GPKE and WiM, deadlines and format versions.
 
-German electricity and gas market communication (*Marktkommunikation*, MaKo) is a set of
-standardised messages between market roles, each tied to a business process and a deadline:
-a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform implements it.
+German electricity and gas market communication (*Marktkommunikation*, MaKo) is the exchange
+of standardised EDIFACT messages between market roles, each tied to a business process and a
+deadline: a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform
+implements it.
 
 ## Which market roles are there?
 
@@ -291,8 +283,8 @@ a supplier switch, a meter reading, a grid-charge invoice. The `mako` platform i
 | Energieserviceanbieter | ESA | A third party that receives meter data with the customer's consent |
 | Einsatzverantwortlicher / Betreiber der technischen Ressource | EIV / BTR | Redispatch 2.0 roles for controllable plants |
 
-A Stadtwerk group often holds several roles. Unbundling requires them to use the same
-market processes as unrelated partners.
+A Stadtwerk group often holds several roles; unbundling makes them use the same market
+processes as unrelated partners.
 
 ## How are locations and market partners identified? {#locations-and-identifiers}
 
@@ -337,13 +329,13 @@ message against the MIG and the AHB conditions of its PID.
 ## How are messages transported? {#transport-as2-as4-and-what-comes-next}
 
 - **AS4** (OASIS ebMS 3) is mandatory for electricity since April 2024 and for gas since
-  April 2025; the BDEW **AS4-Profil 1.2** applies since 1 October 2026. It gives signed and
-  encrypted messages, receipts and certificates from the energy sector's PKI.
+  April 2025; the BDEW **AS4-Profil 1.2** applies since 1 October 2026. Messages are signed
+  and encrypted, receipted, and certified through the energy sector's PKI.
 - **API web services** cover two electricity uses beside EDIFACT: identifying a market
   location and controlling smart-meter devices. BNetzA notice no. 58 keeps UTILTS and the
   other formats in EDIFACT.
 
-`asx` implements AS4 with the BDEW profile, and AS2; `mako`'s makod runs the gateway with
+`asx` implements AS2 and AS4, for the BDEW profile as for Peppol and eDelivery; `mako`'s makod runs the gateway with
 mutual TLS. `energy-api` implements the web services.
 
 ## Which market processes are there? {#processes}
@@ -363,10 +355,10 @@ mutual TLS. `energy-api` implements the web services.
 
 ## How do deadlines (Fristen) work?
 
-Most deadlines count **working days** (*Werktage*): weekends and public holidays don't count,
-and some holidays differ by federal state. APERAK replies have short windows, registrations
-need lead time (*Vorlauf*), and MaBiS runs on daily and monthly cycles. `mako-fristen` computes
-them from the rules and the holiday calendar.
+Most deadlines count **working days** (*Werktage*), without weekends and public holidays.
+APERAK replies have short windows, registrations need lead time (*Vorlauf*), and MaBiS runs
+on daily and monthly cycles. `mako-fristen` computes them from the rules and the MaKo holiday
+calendar.
 
 ## Why is a day not always 24 hours? {#time-the-hardest-easy-problem}
 
@@ -391,23 +383,22 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/grid-flexibility/
 
 > How German grids are metered and steered: smart-meter gateways, §14a EnWG control of heat pumps and wallboxes, IEC 61850 and 104, and flexibility markets.
 
-German distribution grids are becoming observed and steered networks: smart-meter gateways
-measure, §14a EnWG lets grid operators limit flexible devices when a cable nears its limit, and
+German distribution grids are metered by smart-meter gateways and steered under §14a EnWG,
+which lets a grid operator limit heat pumps and wallboxes when a cable nears its limit;
 flexibility markets pay for shifted load. The platforms **imsys**, **ems**, **fms** and
-**flexpool** work in this chain.
+**flexpool** cover this chain.
 
 ## Why does the low-voltage grid need control?
 
-A street of twenty houses once peaked at perhaps 40 kW. Ten 11 kW wallboxes and ten heat
-pumps can push the same cable well over 100 kW, and rooftop PV reverses the flow at noon.
-Rebuilding every cable takes decades. The faster answer is to **measure** the grid and
+Wallboxes, heat pumps and rooftop PV can push a street's cable past its rating, and
+rebuilding every cable takes decades. Grid operators therefore **measure** the grid and
 **briefly reduce** flexible devices when a cable nears its limit. `gridplan` shows, street by
 street, in which year a limit breaks and which fix lasts.
 
 ## How does a smart-meter gateway (iMSys) work?
 
-Germany's intelligent metering system is specified by the BSI (Federal Office for
-Information Security):
+The BSI (Federal Office for Information Security) specifies Germany's intelligent metering
+system:
 
 <figure class="diagram">
 <pre>
@@ -467,14 +458,12 @@ capacity.
 
 ## Which protocols run substations and telecontrol?
 
-Above the low-voltage grid, substations and control centres speak their own protocols:
-
 | Protocol | Where | Member |
 |---|---|---|
 | **IEC 61850** | Substation automation: GOOSE for fast protection signals, Sampled Values for digitised current and voltage, MMS for client/server access, SCL for configuration | `iec61850-kit` |
 | **IEC 60870-5-101/104** | Telecontrol between control centres and stations; the dominant SCADA protocol in Europe | `iec60870` |
 | **IEC 61968/61970 CIM, CGMES** | The grid model: topology, equipment and parameters, exchanged between operators | `cim-kit` |
-| **IEC 62351** | Security for the protocols above | `utility-pki` (TLS and certificate profiles) |
+| **IEC 62351** | Security for the protocols above: TLS for IEC 104 (part 3), GOOSE replay protection (part 6) | `iec60870`, `iec61850-kit` |
 
 ## Where does shifted load earn money?
 
@@ -487,7 +476,7 @@ Above the low-voltage grid, substations and control centres speak their own prot
 | **Dynamic tariffs** | Since 2025 suppliers must offer tariffs that follow the exchange price, so a battery or car can charge when power is cheap |
 
 **flexpool** pools batteries, homes and depots, plans day-ahead and intraday auctions, bids
-FCR and aFRR capacity and answers UFTP requests, all in a market sandbox. **OpenADR 3**
+FCR and aFRR capacity and answers UFTP requests, against a market sandbox. **OpenADR 3**
 (`openadr`) and **S2** (`s2-kit`, EN 50491-12-2) carry price and flexibility signals to
 devices.
 
@@ -503,9 +492,9 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/emobility/
 
 > How public EV charging works in Germany: ISO 15118, OCPP, OCPI and OICP roaming, CPO and eMSP, Eichrecht with OCMF, AFIR and balancing in the energy market.
 
-A public charging session links the car, the charger, the operator's backend, a roaming
-partner and the driver's invoice, each over its own protocol, under German measurement law
-and EU rules. **emob** runs the backend of that chain; member crates cover each protocol.
+Public EV charging in Germany links car, charger, the operator's backend, roaming partners
+and the driver's invoice over ISO 15118, OCPP, OCPI or OICP and OCMF, under Eichrecht and
+AFIR. **emob** runs the backend; member crates cover each protocol.
 
 ## Which protocols link car, charger and backend?
 
@@ -537,16 +526,16 @@ and EU rules. **emob** runs the backend of that chain; member crates cover each 
 - **Roaming hub**: a clearing house between many CPOs and eMSPs (Hubject with OICP, others
   with OCPI).
 
-Many Stadtwerke are both CPO and eMSP. **emob** runs both roles in one system: CSMS, eMSP,
-tariff engine, roaming, billing, an operator desk ("Heute") and a driver portal.
+**emob** runs both roles in one system: CSMS, eMSP, tariff engine, roaming, billing, an
+operator desk ("Heute") and a customer portal.
 
 ## How does Eichrecht make kilowatt-hours verifiable?
 
-German measurement law (MessEG/MessEV) requires that the driver can verify the energy they
-pay for. Chargers sign their meter readings, and the driver checks the signature with the
-public key, typically in the S.A.F.E. transparency software. **ocmf** parses and verifies
-these signed records without re-serialising the signed bytes, for all seven signature curves
-of the format. emob shows the meter key and the verification on every receipt.
+German measurement law (MessEG/MessEV) requires that drivers can verify the energy they pay
+for. Chargers sign their meter readings; the driver checks the signature with the public key,
+typically in the S.A.F.E. transparency software. **ocmf** verifies these records on the signed
+bytes as received, for all seven signature algorithms of the format. emob shows the meter key
+and the verdict on every receipt.
 
 ## Which charging rules apply? AFIR and German law
 
@@ -561,19 +550,17 @@ of the format. emob shows the meter key and the verification on every receipt.
 
 ## How is charging balanced in the energy market?
 
-Energy delivered at a public charger must be balanced in a supplier's balancing group,
-quarter hour by quarter hour. BNetzA's *NZR-EMob* rules let a driver bring their own supplier
-to a public charger ("Modell 2"), with charging points aggregated in a virtual balancing area.
-emob splits each session into quarter-hour slots with their measurement provenance;
-`mako-emob` handles the market messages. Bidirectional charging (V2G) adds feed-in to the
-same chain.
+Energy delivered at a public charger is balanced in a supplier's balancing group, quarter
+hour by quarter hour. BNetzA's *NZR-EMob* rules let a driver bring their own supplier to a
+public charger ("Modell 2"), with charging points aggregated in a virtual balancing area.
+emob splits each session into quarter hours with their measurement provenance; `mako-emob`
+handles the market messages.
 
 ## Why exact decimals for prices and energy?
 
-Charging tariffs combine energy, time, parking and flat fees, and rounding errors add up across
-sessions and roaming partners. `emob` keeps money and energy as exact decimals, never binary
-floats, and its quarter-hour split conserves energy exactly; `ocpi-kit` rates tariffs in exact
-decimals.
+Tariffs combine energy, time, parking and flat fees, and rounding errors add up across
+sessions and roaming partners. `emob` and `ocpi-kit` keep money and energy as exact decimals,
+never binary floats, and emob's quarter-hour split conserves energy exactly.
 
 # Telco and fibre
 
@@ -582,9 +569,9 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/telco/
 > How German fibre operators work: NetCo and ServiceCo, S/PRI ordering, WBCI provider switch under §59 TKG, mediation, TM Forum APIs and transparent bills.
 
 A Stadtwerk that builds **fibre-to-the-home** (FTTH) networks becomes a telecom operator under
-the Telecommunications Act (TKG), with its own carrier interfaces and billing. The `telco`
-platform bills it with the stack's money crates (`billing`, `en16931`, `sepa`, `doubleentry`), as
-`mako` does; `konto` can put the rated charges of all three on one bill per customer.
+the Telecommunications Act (TKG), with carrier interfaces such as S/PRI and WBCI and its own
+billing. The `telco` platform rates fibre and telephony and explains every charge; `konto`
+issues the invoice and puts the charges of `telco`, `mako` and `emob` on one bill per customer.
 
 ## What are NetCo, ServiceCo and open access?
 
@@ -595,37 +582,35 @@ Fibre networks are often split into roles:
 - **Open access**: other providers rent access to the NetCo's lines and serve their own
   customers.
 
-The German industry interfaces for ordering and provisioning such access are **S/PRI**
-(supplier/partner interfaces), specified by the industry working group AK S&P.
-`telco-interop` implements them.
+Such access is ordered and provisioned over **S/PRI** (supplier/partner interfaces),
+specified by the industry working group AK S&P and implemented by `telco-interop`.
 
 ## How does a provider switch work under §59 TKG (WBCI)?
 
-Customers in Germany may switch telecom provider without losing service for more than one
-working day and keep their number (§59 TKG). Carriers coordinate the switch through **WBCI**
-(Wechselprozess bei Carrier-Interconnection), a standardised message exchange between the old
-and the new provider with deadlines, much like the supplier switch in energy.
-`telco-interop` implements WBCI as sans-I/O crates.
+Customers may switch telecom provider with at most one working day without service and keep
+their number (§59 TKG). The old and new provider agree the switch over **WBCI**
+(Wechselprozess bei Carrier-Interconnection), a standardised message exchange with deadlines.
+`telco-interop` implements WBCI and S/PRI as sans-I/O crates.
 
 ## What does mediation do with usage records?
 
-Networks produce raw usage records: call detail records (CDRs), data sessions and roaming
-records (GSMA TAP). Before billing they must be deduplicated, correlated, validated and
-reconciled so that the totals balance. That is **mediation**, implemented by the zero-I/O
-`mediation` crate (3GPP TS 32.298, GSMA TAP).
+**Mediation** turns raw usage records (call detail records, data sessions, GSMA TAP roaming
+records) into billable usage: deduplicated, correlated, validated and reconciled so that the
+totals balance. The `mediation` crate implements it; `telco` uses it for fixed-line switch
+records.
 
 ## What are the TM Forum Open APIs?
 
-The TM Forum standardises the industry's business APIs: product catalogue, product ordering,
-customer bill, usage and many more. `rutmf` provides Rust types and clients, v5 first, so
-`telco` can integrate with OSS/BSS systems that speak them.
+The TM Forum standardises the industry's business APIs, such as product catalogue, product
+ordering, customer bill and usage. `rutmf` provides Rust types and clients, v5 first; `telco`
+uses them for bills and usage.
 
 ## What must a telecom bill show?
 
-The TKG sets what a bill must contain (§62 TKG) and gives customers the right to an itemised bill
-(*Einzelverbindungsnachweis*, §65 TKG). `telco` turns contract, tariff and usage into a sealed
-invoice with a plain-German explanation per charge, issues it as an EN 16931 e-invoice where
-required, collects via SEPA and books it into a tamper-evident ledger.
+The TKG sets what a bill must contain (§62 TKG) and gives customers the right to an itemised
+bill (*Einzelverbindungsnachweis*, §65 TKG). `telco` turns contract, tariff and usage into rated
+charges with a plain-German explanation each and hands every closed month to `konto`, which
+issues the invoice (PDF, XRechnung, ZUGFeRD) and collects it. Prepaid credit stays in `telco`.
 
 # Heat and water
 
@@ -633,48 +618,44 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/heat/
 
 > How district heating and water work for a German Stadtwerk: AVBFernwärmeV price clauses, FFVAV metering, the WPG, CO2 costs, and what the stack covers.
 
-Many Stadtwerke supply **district heating** (*Fernwärme*) and **drinking water** besides
-electricity and gas. Both are local monopolies with their own laws and their own
-bills. In this stack, `mako` bills heat and water in the same engine as electricity and gas,
-`pipegrid` calculates heat networks, and `metering` provides the quantities for heating cost
-allocation in rented buildings.
+District heating (*Fernwärme*) and drinking water are local monopolies with their own laws
+and bills. In this stack, `mako` bills both in the same engine as electricity and gas,
+`pipegrid` calculates heat networks, and `metering` splits heating costs in rented buildings.
 
 ## How is district heating different from electricity and gas?
 
-District heating has no market communication and no supplier switch. The network operator
-is usually also the supplier, so contract, meter and bill sit with one company. It is
-regulated mainly through supply conditions (**AVBFernwärmeV**), metering and billing rules
-(**FFVAV**) and the heat planning act (**WPG**), not through unbundling and BNetzA
-processes.
+District heating has no market communication and no supplier switch: the network operator
+is usually the supplier, so contract, meter and bill sit with one company. It is regulated
+through supply conditions (**AVBFernwärmeV**), metering and billing rules (**FFVAV**) and the
+heat planning act (**WPG**), not through unbundling and BNetzA processes.
 
 By **31 December 2026**, heat meters must be readable remotely (§ 3 FFVAV); from 2027
 customers receive monthly consumption information. The [regulatory calendar](@/docs/roadmap.md)
-lists such dates with the members they affect.
+lists such dates.
 
 ## What must a district heating price clause contain?
 
 Under § 24 Abs. 4 AVBFernwärmeV, a price change clause must reflect both the **cost of
 generating and supplying the heat** (cost element) and the **conditions on the heat market**
-(market element). The supplier must state the clause's factors clearly and completely.
-A typical working price clause takes the form `AP = AP0 × (a + b·K/K0 + c·M/M0)`, with a
+(market element), with its factors stated clearly and completely. A typical working price
+clause takes the form `AP = AP0 × (a + b·K/K0 + c·M/M0)`, with a
 cost index K, a market index M and weights that sum to one.
 
-**In the stack:** `mako` bills a heat working price that is linked to one index. The bill
-line states the formula with its figures. A missing index value is flagged, never silently
-replaced by a fixed price. Clauses with several weighted indices, as in the form above, are
-not modelled.
+**In the stack:** `mako` bills a working price clause with one or more weighted cost and market
+indices, adjustment dates and an index lag, and prints each step with its figures on the bill
+line. A clause that misses the cost or the market element is refused, and a missing index value
+refuses the bill, never replaced by a fixed price.
 
 ## What does a district heating bill show?
 
 A heat bill in `mako` can carry a monthly basic price, a capacity price per kW
 (annual or monthly) and a working price per kWh. Besides these prices it shows:
 
-- **CO₂ cost.** Under the CO₂ cost allocation act (**CO2KostAufG**), a heat supplier states
-  the CO₂ cost it bore for the delivered heat. A fully renewable network states zero.
-- **Renewable share.** The bill states the share of renewable energy in the delivered heat.
-- **VAT by period.** District heating carries 19 % VAT. The temporary 7 % rate
-  (1 October 2022 to 31 March 2024) is applied by delivery period, and a billing period
-  that crosses a rate change is flagged for splitting.
+- **CO₂ cost** borne for the delivered heat (**CO2KostAufG**); zero for a fully renewable
+  network.
+- **Renewable share** of the delivered heat.
+- **VAT by period:** 19 %, or 7 % for deliveries from 1 October 2022 to 31 March 2024; a
+  billing period that crosses the change is flagged for splitting.
 
 Every bill is also issued as an EN 16931 e-invoice.
 
@@ -682,16 +663,16 @@ Every bill is also issued as an EN 16931 e-invoice.
 
 The Wärmeplanungsgesetz (WPG) requires heat networks to draw at least **30 % of their heat
 from renewable sources or unavoidable waste heat by 2030** and **80 % by 2040** (§ 29 WPG).
-For existing networks, operators must also draw up a plan for this transformation (§ 32 WPG).
-Planning that transformation starts with the network itself: which supply temperature each
-consumer still needs, and where pressure and temperature fall short.
+Operators of existing networks must plan this transformation (§ 32 WPG), starting with the
+supply temperature each consumer still needs.
 
-**In the stack:** `pipegrid` calculates steady-state flow in district heating and gas
-networks, radial or meshed: pressures, mass flows, temperatures and heat losses. It solves a
-year of hours in one call, reads networks written by pandapipes, and runs from Rust and
-Python. For each hour it finds the lowest supply temperature at which every consumer is still
-served, and the consumer that sets it; for a schedule already in use it names the hours and
-consumers with the smallest temperature and pressure margins.
+**In the stack:** `pipegrid` calculates flow in radial or meshed district heating
+and gas networks: pressures, mass flows, temperatures and heat losses, for a year of hours in
+one call, from Rust or Python, on networks written by pandapipes. For each hour it finds the
+lowest supply temperature that still serves every consumer and the consumer that sets it; for
+a schedule in use it names the hours and consumers with the smallest temperature and pressure
+margins. It also calculates how long a temperature change takes to reach each consumer, and
+calibrates pipe roughness and heat loss from a few sensors.
 
 ## How are heating costs split in a rented building?
 
@@ -701,15 +682,14 @@ and the rest follows floor area or volume. Tenants with remotely readable meters
 monthly consumption information.
 
 **In the stack:** `metering` calculates each user's exact share of a heating or hot-water cost
-pool, the heat for central hot water, the monthly consumption information and whether an
-estimate is permitted. Every function cites its clause.
+pool, the monthly consumption information and whether an estimate is permitted, each citing
+its clause.
 
 ## How is drinking water billed?
 
-Water supply follows its own supply conditions (**AVBWasserV**). Drinking water carries the
-reduced VAT rate of 7 %. Wastewater is often a public-law municipal fee, split into a fee
-for wastewater (measured as fresh water minus deductions) and one for rainwater (measured by
-sealed area).
+Water supply follows its own supply conditions (**AVBWasserV**), and drinking water carries
+7 % VAT. Wastewater is often a public-law municipal fee, split into a fee for wastewater
+(fresh water minus deductions) and one for rainwater (by sealed area).
 
 **In the stack:** `mako` bills water as its own division: fresh water, metered deductions
 such as a garden meter, and the split wastewater fee. A public-law fee is kept apart from the
@@ -719,15 +699,12 @@ taxable supply on the bill.
 
 A heat pump is billed and controlled as an electricity customer: § 14a EnWG lets the grid
 operator limit it in exchange for lower grid charges. See
-[Grid, metering and flexibility](@/docs/grid-flexibility.md) for the control chain and `ems`
-for the home that runs it.
+[§ 14a control of heat pumps](@/docs/grid-flexibility.md) for the control chain.
 
 ## What does the stack not cover?
 
 - Operating a heat network: plant scheduling and supply temperature control.
-- Price clauses with several weighted indices.
-- The monthly consumption information that district heating customers receive under the
-  FFVAV, produced from the supplier's own meter data.
+- The monthly consumption information for district heating customers under the FFVAV.
 
 # Architecture of Open Utility Stack
 
@@ -840,7 +817,7 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/platforms/
 
 > The Open Utility Stack platforms: what each runs, for which market role, and how to deploy it as is or build your own on the same crates.
 
-A **platform** is a reference implementation for one or more market roles: a set of deployable services built from the published crates listed under it. Each runs on its own.
+A **platform** is a reference implementation for one or more market roles: deployable services built from the published crates listed under it. Each runs on its own.
 
 ## Run a platform or build your own
 
@@ -850,9 +827,9 @@ Every platform publishes what its services are made of:
 - a `-events` crate with its event types and schemas;
 - a `-service` crate with the runtime its own services use (configuration, health probes, telemetry).
 
-A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. The [contracts](@/docs/contracts.md) keep the pieces interchangeable: a system that speaks them can take a platform's place. Running platforms together is the subject of the [roadmap](@/docs/roadmap.md).
+A team can deploy a platform as it is, replace one of its services with its own, or build a different system on the same crates. The [contracts](@/docs/contracts.md) keep the pieces interchangeable: a system that speaks them can take a platform's place.
 
-# Catalogue
+# Catalogue of platforms and crates
 
 Source: https://hupe1980.github.io/open-utility-stack/docs/catalogue/
 
@@ -867,8 +844,8 @@ which standards it implements, its current version and its status. It is generat
 - **core**: load-bearing and actively developed.
 - **active**: real code and tests, still finding its shape.
 - **early**: first commits, scope agreed.
-- **experimental**: on trial in the stack; real code, but no platform builds on it yet,
-  and its place may change.
+- **experimental**: on trial in the stack; real code, but no platform builds on it, and
+  its place may change.
 
 **Domain colours:** <span style="color:var(--energy)">energy</span>,
 <span style="color:var(--emobility)">e-mobility</span>,
@@ -896,9 +873,9 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/principles/
 
 > The six engineering principles of Open Utility Stack, and the Bronze, Silver and Gold tiers that show how far each member is proven.
 
-Every member of Open Utility Stack follows six engineering principles, and three quality
-tiers, Bronze, Silver and Gold, say how far a member is proven. The table at the end
-shows where each member stands.
+Every member of Open Utility Stack follows six engineering principles. Three quality
+tiers, Bronze, Silver and Gold, say how far a member is proven; the table at the end
+shows where each stands.
 
 ## Which engineering principles apply? {#engineering-principles}
 
@@ -910,20 +887,20 @@ Silver tier asks for a CI gate that fails if a float type appears.
 
 ### Sans-I/O cores
 A protocol is a state machine, not a socket. Cores consume and produce bytes and events,
-which makes them portable (microcontroller, server, browser), deterministic and
-testable exhaustively.
+so they are portable (microcontroller, server, browser), deterministic and fully
+testable.
 
 ### Regulation, cited
 A rule from a regulation names its source: the Festlegung, the clause, the AHB table,
-the PDF page. Citations are checked against the source documents where licences allow,
-so a reviewer, auditor or regulator can check the code against the law.
+the PDF page. Where licences allow, citations are checked against the source documents, so an
+auditor can compare the code with the law.
 
 ### Proof over claims
 Every member states what is proven and what is not. Proof means conformance suites,
 interoperability statements (PICS), differential tests against independent
 implementations (for example EVerest, Josev, exificient, Gurux, chip-tool, rs-matter,
-libIEC61850, lib60870, pandapower), fuzzing, mutation testing and live peers. "Pre-1.0"
-and "not tested against a peer" stay on the page until an artefact removes them.
+libIEC61850, lib60870, pandapower), fuzzing, mutation testing and live peers. "Not tested against a peer" stays on the
+page until an artefact proves otherwise.
 
 ### Evidence trails
 Operations leave evidence a third party can check: signed meter values, signed event
@@ -939,8 +916,8 @@ AUT-1 to AUT-6). Every calculation of record is recomputed before it takes effec
 
 ## What do Bronze, Silver and Gold mean? {#quality-tiers-bronze-silver-gold}
 
-Each criterion can be checked from a member's repository. `just matrix` scores Bronze
-for every member; the table below shows the result.
+Each criterion can be checked in a member's repository. `just matrix` scores Bronze for
+every member; the table below shows the result.
 
 | Tier | Meaning | Criteria |
 |---|---|---|
@@ -976,61 +953,56 @@ lags. The page is regenerated with `just matrix`.
 
 Source: https://hupe1980.github.io/open-utility-stack/docs/conventions/
 
-> The MUST and SHOULD rules for connecting to Open Utility Stack: contract ownership, the CloudEvents profile, idempotent commands, AI autonomy levels.
+> The rules every system follows to join Open Utility Stack: contract ownership, the CloudEvents profile, idempotent commands, AI autonomy levels, versioning.
 
 The conventions are the normative rules for every system that exchanges contracts with
-Open Utility Stack: a platform, an adapter for a vendor system, or your own code. A
-system that follows them can take any role in the stack without anyone else changing
-code.
+Open Utility Stack, whether a platform, a vendor adapter or your own code. A system that
+follows them can fill any role in the stack without anyone else changing code.
 
 - MUST, SHOULD and MAY are used as in [BCP 14](https://www.rfc-editor.org/info/bcp14)
   (RFC 2119, RFC 8174).
-- Every rule has an id, such as `CE-3`, and says how it is checked. The conformance
-  probes report passed, failed or unsupported per id.
-- **Version:** conventions 1, 2026-11-29. A change that tightens a rule gets a new
-  version, like any contract, with a deprecation window once the stack runs in
-  production.
+- Every rule has an id, such as `CE-3`. The machine-readable profiles and their checker
+  are in the [contracts folder](https://hupe1980.github.io/open-utility-stack/contracts/README.md).
+- **Version:** conventions 1, 2026-11-29. A change that tightens a rule is a new version.
 
 ## Which rules apply between platforms (G1–G9)? {#seam-rules-g1-g9}
 
 | Id | Rule | Checked by |
 |---|---|---|
-| **G1** | **Every contract has exactly one owner and is published as data, never as a shared crate.** A *port* (a command a platform needs filled) belongs to that platform; an *event* to its emitter; a *role contract* (what every filler of a role emits, such as `order@1` or `appointment@1`) is a profile of the standard it follows, kept in the umbrella's contracts catalogue. All three are JSON Schema plus a probe. Consumers generate or write their own types. A platform's published events catalogue (type names, schema URIs, payload types) is not a contract; the schema is. | the catalogue lists one owner per contract; no member depends on another platform's crate (`just check`) |
-| **G2** | **Events are routed by contract, not by sender.** A consumer MUST select events by `dataschema`, never by a `type` prefix. The emitter keeps its own `type` namespace (`de.<platform>.*`). | consumer probe: the same payload under a foreign `type` is still handled |
-| **G3** | **Use a standard payload where one exists.** TM Forum Open APIs for cross-sector shapes (order, usage, bill, account, party, appointment); BO4E, pinned, for energy details; the EDI@Energy API-Webdienste exactly as published; OCPI concepts for charging; EN 16931 for invoices. Extensions are namespaced attributes, never a fork. | schema review; extensions live under a namespace |
-| **G4** | **Events carry the business state they promise, not just a key.** A receiver needs no read access to the sender to act. Personal data is limited by G7. | the schema has the state fields; probe without callback credentials |
+| **G1** | **Every contract has exactly one owner and is published as data, never as a shared crate.** A *port* (a command a platform needs filled) belongs to that platform, an *event* to its emitter, a *role contract* (what every filler of a role emits, such as `order@1`) to the umbrella's contracts catalogue. Each is a JSON Schema plus a probe; consumers write or generate their own types. | the catalogue holds the role contracts; G9 |
+| **G2** | **Route by contract, not by sender.** A consumer MUST select events by `dataschema`, never by a `type` prefix. The emitter keeps its own `type` namespace (`de.<platform>.*`). | consumer probe: the same payload under a foreign `type` is still handled |
+| **G3** | **Use a standard payload where one exists:** TM Forum Open APIs for cross-sector shapes (order, usage, bill, account, party, appointment); BO4E, pinned, for energy details; the EDI@Energy API-Webdienste as published; OCPI concepts for charging; EN 16931 for invoices. Extensions are namespaced, never a fork. | schema review |
+| **G4** | **An event carries the business state it promises, not just a key.** The receiver needs no read access to the sender to act. Personal data is limited by G7. | probe without callback credentials |
 | **G5** | **Commands are idempotent, and their outcome arrives as events.** See [the client reference](#the-client-reference-and-idempotency). | REF-1 to REF-6 |
-| **G6** | **Name roles, not platforms.** Configuration and documentation say "the contract system", "the market-communication gateway", never a product name. | configuration keys and docs name roles |
-| **G7** | **Broadcast business state, not personal data.** Every event declares its classification (CE-6). Personal data not every consumer needs (bank, contact, birth date) stays behind a reference: the `dataref` claim check or a call with the receiver's own credentials. Every role that holds personal data emits `erasure@1`, and every consumer acts on it. Crypto-shredding is defence in depth, not proof of erasure. | schema scan for personal fields in broadcast events; erasure probe |
-| **G8** | **Platforms do not invent authentication between themselves; the operator brings it.** Webhooks are signed with [Standard Webhooks](https://www.standardwebhooks.com/). No unauthenticated endpoint that changes state on a network port. No shared static secret (an API key or bearer token baked into both sides) as the way one platform authenticates another: the operator puts its own standard in front (a gateway, OIDC, a service mesh). A webhook signing key (`whsec_`) per sender and receiver, rotated with two keys accepted during the overlap, does not count as a shared static secret. A receiver accepts a `webhook-timestamp` within 300 seconds of its own clock, either way (the reference libraries' tolerance); a sender signs each attempt when it sends it and never reuses an old signature. Where a platform must know its caller, it chooses how. A platform that takes the operator's OAuth access tokens validates them as [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068) JWTs (`typ` `at+jwt`, its own audience); an MCP endpoint names the issuer in [RFC 9728](https://www.rfc-editor.org/rfc/rfc9728) metadata. | probe: unsigned webhooks are refused; a timestamp 301 seconds old is refused, one 299 seconds old is accepted; a state-changing endpoint on a network port refuses an unauthenticated call |
-| **G9** | **Dependencies point down, never sideways.** A platform depends on standalone and standards crates, never on another platform's internal crate. A crate is judged by what it depends on, not by the workspace it lives in: a crate that depends on no platform crate and knows no stack is standalone, even when it is developed in a platform's repository. A cross-domain platform (esales, fieldlink, konto, nameplate, trasse) depends on no sector crate. | `just check`, from `cargo metadata` and `stack.toml` |
+| **G6** | **Name roles, not platforms.** Configuration and docs say "the contract system", "the market-communication gateway", never a product name. | review of configuration keys and docs |
+| **G7** | **Broadcast business state, not personal data.** Every event declares its classification (CE-6). Personal data not every consumer needs (bank, contact, birth date) stays behind a reference: the `dataref` claim check, or a call with the receiver's own credentials. Every role that holds personal data emits `erasure@1`, and every consumer acts on it. Crypto-shredding is defence in depth, not proof of erasure. | schema scan of broadcast events; erasure probe |
+| **G8** | **The operator brings authentication between platforms.** Webhooks are signed with [Standard Webhooks](https://www.standardwebhooks.com/). No unauthenticated state-changing endpoint on a network port. No shared static secret (an API key or token baked into both sides) as the way one platform authenticates another; the operator puts a gateway, OIDC or a service mesh in front. A per-pair webhook signing key (`whsec_`), rotated with two keys valid during the overlap, is allowed. A receiver accepts a `webhook-timestamp` within 300 seconds of its clock, either way; a sender signs each attempt when sending and never reuses a signature. A platform that takes the operator's OAuth access tokens validates them as [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068) JWTs (`typ` `at+jwt`, its own audience); an MCP endpoint names the issuer in [RFC 9728](https://www.rfc-editor.org/rfc/rfc9728) metadata. | probe: refuses an unsigned webhook, a 301 s old timestamp and an unauthenticated state-changing call; accepts 299 s |
+| **G9** | **Dependencies point down, never sideways.** A platform depends on standalone and standards crates, never on another platform's internal crate. A crate that depends on no platform crate and knows no stack is standalone, even inside a platform's repository. A cross-domain platform (esales, fieldlink, konto, nameplate, trasse) keeps sector crates out of its core: only an adapter crate that fills one of its ports for one sector may depend on them, and only the unpublished daemon wires an adapter in. | `just check`, from every member's `Cargo.toml` and `stack.toml` |
 
 ## What is the CloudEvents profile? {#the-cloudevents-profile}
 
 Events between platforms are [CloudEvents 1.0.2](https://github.com/cloudevents/spec).
-Extensions have no official standing in CloudEvents, so this profile pins exactly which
-ones are used and how.
+This profile fixes which extension attributes are used and how.
 
 | Id | Attribute | Rule |
 |---|---|---|
-| **CE-1** | `id`, `source` | `source` + `id` is unique, so a consumer MUST deduplicate on that pair, per authenticated sender: the same pair from another sender is not a duplicate but a conflict (`409`), because `source` is only what the sender claims. An `id` is at most 256 characters and stays unique across a restore: a counter a restored database rewinds is not an id (use a UUIDv7, or put the database's epoch in the id). The tenant is part of `source`, for example `https://estate.example/tenants/swm/esales`; there is no tenancy extension. The emitting component may follow the platform (`…/tenants/swm/emob/billd`); consumers never parse past the tenant. |
-| **CE-2** | `type` | `de.<platform>.<aggregate>.<event>` in the past tense: `de.esales.order.accepted`. The aggregate may be dotted where a platform groups them: `de.mako.gpke.lieferbeginn.completed`, `de.fms.flex.request.sent`. Meaning comes from `dataschema` (G2). **Subscriptions** are written as [CloudEvents Subscriptions API](https://github.com/cloudevents/spec/blob/main/subscriptions/spec.md) filters (a working draft): `exact` on `dataschema` for a contract (G2), `prefix: "de.ems.grid."` or `suffix: ".erased"` on `type` within a namespace; an infix match is the `sql` dialect (`type LIKE 'de.%.rechnung.%'`). Filters are case-sensitive, and an invalid filter is refused, never skipped. Glob patterns (`*`, `?`) are not a subscription language. |
-| **CE-3** | `dataschema` | **Required.** The contract's URI, carrying its major version only: `urn:open-utility-stack:product-lifecycle:1` for a role contract (the schema's `$id` in the umbrella's `contracts/`), the owner's own URI for a port or event, which MUST carry the major in the path (`…/events/v1/<type>.json`); an older unversioned path stays served for the deprecation window (CE-11). It is an absolute URI **without a fragment**, as CloudEvents types it (RFC 3986 § 4.3), and names the schema of `data` itself, not an envelope schema. A definition sent on its own has its own `$id`: `urn:open-utility-stack:erasure:1:confirmation`, `urn:open-utility-stack:order:1:request`. Consumers match it exactly. An additive change keeps the URI; a breaking change gets a new major and a new URI (see [Contract versions](#contract-versions)). |
-| **CE-4** | `subject` | The business reference the event is about, for filtering by middleware that cannot read `data`. For a command's outcome it MUST equal `data.client_reference` (REF-2). An event about another object the command changed (a product an order created) has that object's id as `subject`. Optional otherwise. |
-| **CE-5** | `partitionkey` | **Required,** except where the contracts table sets none (`erasure@1` and its Confirmation, which name no aggregate): the aggregate the event is about, such as a contract or job. Events with the same key are ordered. On Kafka the record key MUST equal it; the binding does not map it by default, so every producer opts in. Over signed webhooks a sender's key SHOULD bound the partitions it may write (a site's key, that site's events), and a receiver MAY refuse an event outside them. |
-| **CE-6** | `dataclassification`, `dataregulation`, `datacategory` | `dataclassification` **required**: `public`, `internal`, `confidential` or `restricted`. It is set **per event**: a catalogue entry gives the default for its type, and an emitter MAY raise it for one event (an alarm about one household's battery is personal data) but never lower it. In events with personal data, `dataregulation` includes `GDPR` (the attribute is a comma-separated list: `GDPR,ISO-27001` is valid). `datacategory` (`non-sensitive`, `standard`, `sensitive` or `special-category`) is **required whenever `dataregulation` is set**; a receiver never assumes a default. This profile closes the lists: a consumer MUST reject an event that lacks `dataclassification` or carries a value outside them. |
-| **CE-7** | `correlationid`, `causationid` | Required on every event caused by a command or another event: `correlationid` is the whole chain, `causationid` the direct cause's `id`. These are technical; the business reference stays in `data` (REF-1). |
-| **CE-8** | `traceparent`, `tracestate` | Hop-by-hop trace context travels in the transport's headers (W3C Trace Context). The attributes, when set, carry the trace that **started** the chain and MUST NOT be rewritten per hop. **Spans follow the OpenTelemetry semantic conventions for [messaging](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/) and [CloudEvents](https://opentelemetry.io/docs/specs/semconv/cloudevents/cloudevents-spans/) spans:** the span that processes an event SHOULD link to the event's creation context, read from its `traceparent`; it MAY take that context as parent only for a single event processed outside any other span, and is NOT RECOMMENDED to when it runs inside another span. An event produced from several inputs continues its own process's trace, links each input, and names its direct cause by `causationid` (CE-7). The link lives on the exported span, not in a CloudEvents attribute. Spans carry `cloudevents.event_id` and `cloudevents.event_source` (required) and `cloudevents.event_type`, `cloudevents.event_subject` (recommended). **Trace ids** are random, or derived (so replayed inputs give identical events) with the W3C Level 2 `random` flag cleared; either way an id is unique per trace. |
-| **CE-9** | `sequence` | Optional: a per-`partitionkey` counter, lexicographically ordered (zero-padded), for consumers that see webhooks out of order. |
-| **CE-10** | `authtype`, `authid` | Required on events an agent or a person caused (AUT-6): who acted, for the audit trail. Informational only; security is G8. |
-| **CE-11** | `deprecated`, `deprecationfrom`, `deprecationsunset`, `deprecationmigration` | Set by the emitter on every event of a contract version in its deprecation window (at least 12 months). Before production there is no window (see Contract versions). |
-| **CE-12** | `time` | RFC 3339 with a UTC offset of `Z`. Business dates (a delivery day, a billing period) are in `data` and name their zone. |
+| **CE-1** | `id`, `source` | A consumer MUST deduplicate on `source` + `id`, per authenticated sender; the same pair from another sender is a conflict (`409`), not a duplicate. An `id` has at most 256 characters and stays unique across a database restore (use a UUIDv7, or put the database's epoch in the id). The tenant is part of `source` (`https://estate.example/tenants/swm/esales`, optionally `…/emob/billd`); there is no tenancy extension, and consumers never parse past the tenant. |
+| **CE-2** | `type` | `de.<platform>.<aggregate>.<event>` in the past tense: `de.esales.order.accepted`. The aggregate may be dotted: `de.mako.gpke.lieferbeginn.completed`. Meaning comes from `dataschema` (G2). Subscriptions are [CloudEvents Subscriptions API](https://github.com/cloudevents/spec/blob/main/subscriptions/spec.md) filters: `exact` on `dataschema` for a contract, `prefix` or `suffix` on `type` within a namespace, the `sql` dialect for an infix match (`type LIKE 'de.%.rechnung.%'`). Filters are case-sensitive; an invalid filter is refused, never skipped. Globs (`*`, `?`) are not a subscription language. |
+| **CE-3** | `dataschema` | **Required.** An absolute URI **without a fragment** that names the schema of `data` and carries the major version only. A role contract uses its schema's `$id` (`urn:open-utility-stack:product-lifecycle:1`); a port or event uses its owner's URI with the major in the path (`…/events/v1/<type>.json`). A definition sent on its own has its own `$id` (`urn:open-utility-stack:order:1:request`). Consumers match it exactly. |
+| **CE-4** | `subject` | The business reference the event is about, for middleware that cannot read `data`. For a command's outcome it MUST equal `data.client_reference` (REF-2); for another object the command changed, it is that object's id. Optional otherwise. |
+| **CE-5** | `partitionkey` | **Required,** except where a profile sets none (`erasure@1` and its confirmation): the aggregate the event is about, such as a contract or job. Events with the same key are ordered. On Kafka the record key MUST equal it; producers set it explicitly. Over signed webhooks a sender's key SHOULD bound the partitions it may write, and a receiver MAY refuse an event outside them. |
+| **CE-6** | `dataclassification`, `dataregulation`, `datacategory` | `dataclassification` is **required**: `public`, `internal`, `confidential` or `restricted`, set per event. The catalogue gives a type's default; an emitter MAY raise it for one event, never lower it. An event with personal data has `GDPR` in `dataregulation` (a comma-separated list). `datacategory` (`non-sensitive`, `standard`, `sensitive`, `special-category`) is **required whenever `dataregulation` is set**. A consumer MUST reject an event without `dataclassification` or with a value outside these lists. |
+| **CE-7** | `correlationid`, `causationid` | Required on every event caused by a command or another event: `correlationid` names the whole chain, `causationid` the direct cause's `id`. The business reference stays in `data` (REF-1). |
+| **CE-8** | `traceparent`, `tracestate` | Hop-by-hop trace context travels in transport headers (W3C Trace Context). The attributes, when set, carry the trace that **started** the chain and MUST NOT be rewritten per hop. Spans follow the OpenTelemetry [messaging](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/) and [CloudEvents](https://opentelemetry.io/docs/specs/semconv/cloudevents/cloudevents-spans/) conventions: the processing span links to the event's creation context, and an event built from several inputs links each one. Trace ids are random, or derived for reproducible replays with the W3C Level 2 `random` flag cleared. |
+| **CE-9** | `sequence` | Optional: a counter per `partitionkey`, zero-padded so it sorts lexicographically, for consumers that receive webhooks out of order. |
+| **CE-10** | `authtype`, `authid` | Required on events an agent or a person caused (AUT-6), for the audit trail. Informational only; security is G8. |
+| **CE-11** | `deprecated`, `deprecationfrom`, `deprecationsunset`, `deprecationmigration` | Set on every event of a contract version in its deprecation window (see [Contract versions](#contract-versions)). |
+| **CE-12** | `time` | RFC 3339 in UTC (`Z`). Business dates (a delivery day, a billing period) are in `data` with their zone. |
 
-**Binding modes.** Over webhooks, events travel in **structured mode**
-(`application/cloudevents+json`): the Standard Webhooks signature covers only the body,
-so attributes sent as HTTP headers in binary mode would be unsigned. Over Kafka, binary
-mode, with the record key set by CE-5. Batches are JSON arrays of structured events
-(`application/cloudevents-batch+json`), each deduplicated on its own (CE-1).
+**Binding modes.** Over webhooks, events are in **structured mode**
+(`application/cloudevents+json`), because the Standard Webhooks signature covers only the
+body. Over Kafka, binary mode with the record key from CE-5. A batch is a JSON array of
+structured events (`application/cloudevents-batch+json`), each deduplicated on its own.
 
 ## How are commands made idempotent? {#the-client-reference-and-idempotency}
 
@@ -1039,71 +1011,65 @@ it to the end.
 
 | Id | Rule |
 |---|---|
-| **REF-1** | A command carries `client_reference` in its body: an opaque string of 1 to 128 printable ASCII characters, chosen by the sender, compared byte for byte. The receiver never parses, trims or normalises it. Its identity is the pair (authenticated sender, `client_reference`), so two senders cannot collide. |
-| **REF-2** | Every event about the command's outcome carries `data.client_reference` unchanged, and `subject` with the same value (CE-4). `data` is normative: a consumer MUST correlate on `data.client_reference`. `subject` lets a broker filter, and the two MUST NOT differ. The outcome is the profile that answers the command (`order@1` for an order). An event about an object the command changed (`product-lifecycle@1`) is a separate event: its own `id`, `subject` the object's id, `data.client_reference` still the command's, the same `correlationid`. |
-| **REF-3** | Over REST, the command also carries the HTTP `Idempotency-Key` header with the same value, as in the IETF [Idempotency-Key draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) (draft -09). |
-| **REF-4** | A repeated command with the same content returns the original acknowledgement. The same reference with different content is refused with `422`, a missing reference with `400`, an `Idempotency-Key` that differs from the body's `client_reference` with `400`, a repeat while the first is still being processed with `409`, each as RFC 9457 problem details. A refusal is permanent: a reference is never reused. |
-| **REF-5** | The receiver publishes how long it remembers references, and it is at least 30 days. A reference seen again after that window is refused, not executed twice. |
-| **REF-6** | The outcome arrives as lifecycle events, for an order the states of `order@1` (`acknowledged`, `rejected`, `inProgress`, `completed`, `failed`, …) and for the product `product-lifecycle@1`; the synchronous answer is only an acknowledgement. |
-| **REF-7** | **Market messages correlate by their full reference tuple**, never by a MaLo, a MeLo or a document number alone: the original's BGM document number and transaction number (CNI; REQOTE, QUOTES, ORDERS and ORDRSP have none, so their document number stands alone), the market partner ids of both sides with their roles, and the direction. A location can carry several processes at once, and numbers repeat across partners. The rules are in the contracts' `common/market-correlation.md`. |
+| **REF-1** | A command carries `client_reference` in its body: 1 to 128 printable ASCII characters, chosen by the sender, compared byte for byte, never parsed, trimmed or normalised. Its identity is the pair (authenticated sender, `client_reference`). |
+| **REF-2** | Every event about the command's outcome carries `data.client_reference` unchanged and `subject` with the same value. Consumers MUST correlate on `data.client_reference`. An event about an object the command changed (`product-lifecycle@1` after `order@1`) has its own `id`, the object's id as `subject`, the command's `data.client_reference` and the same `correlationid`. |
+| **REF-3** | Over REST, the command also carries the HTTP `Idempotency-Key` header with the same value ([IETF draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) -09). |
+| **REF-4** | A repeat with the same content returns the original acknowledgement. Refused as RFC 9457 problem details: the same reference with different content `422`; a missing reference `400`; an `Idempotency-Key` that differs from `client_reference` `400`; a repeat while the first is in progress `409` with `Retry-After`. A sender retries on `Retry-After`, a `5xx` or no answer, and treats every other `4xx` as final. A refused reference is never reused. |
+| **REF-5** | The receiver publishes how long it remembers references, at least 30 days. A reference seen after that window is refused, never executed twice. |
+| **REF-6** | The outcome arrives as lifecycle events (`order@1` for the order, `product-lifecycle@1` for the product); the synchronous answer is only an acknowledgement. |
+| **REF-7** | **Market messages correlate by their full reference tuple**, never by a MaLo, MeLo or document number alone: the original's BGM document number and transaction number (REQOTE, QUOTES, ORDERS and ORDRSP have none), both market partner ids with their roles, and the direction. See [market correlation](https://hupe1980.github.io/open-utility-stack/contracts/common/market-correlation.md). |
 
-The client reference is a business name, chosen by a person's system and quoted in
-letters and calls. `correlationid` is a technical chain id set by the runtime (CE-7).
-Keep them apart: a retry gets a new `id` and the same `client_reference`.
+`client_reference` is a business name, quoted in letters and calls; `correlationid` is a
+technical chain id set by the runtime (CE-7). A retry gets a new `id` and the same
+`client_reference`.
 
 ## How much may an AI agent do? {#autonomy-levels}
 
-An AI agent never decides how much it may do. Every operation it can call declares one
-of four levels, and the runtime enforces it, never a prompt.
+Every operation an agent can call declares one of four levels, and the runtime enforces
+it, never a prompt.
 
 | Level | Meaning | Mechanism | MCP tool annotations |
 |---|---|---|---|
 | `read` | answers questions | a plain tool call | `readOnlyHint: true` |
-| `propose` | creates a draft, a reply or an approval request; the system keeps the decision | the core records the proposal | `readOnlyHint: false`, `destructiveHint: false` |
-| `act-with-approval` | dispatches after a person approved this exact call | an oversight task in agentplane | as the operation is; the approval is bound to the call's arguments |
-| `act` | dispatches on its own | policy-gated and journaled | as the operation is, with `idempotentHint` true only if REF-4 holds |
+| `propose` | creates a draft, a reply or an approval request | the core records the proposal | `readOnlyHint: false`, `destructiveHint: false` |
+| `act-with-approval` | dispatches after a person approved this exact call | an approval in agentplane, bound to the call's arguments | as the operation is |
+| `act` | dispatches on its own | policy-gated and journaled | as the operation is; `idempotentHint` true only if REF-4 holds |
 
 | Id | Rule |
 |---|---|
-| **AUT-1** | The level is declared per operation in the OpenAPI `x-mcp` extension, next to the tool name. A tool with no REST twin declares it in its MCP `_meta` under the same key (`"x-mcp": {"level": "read"}`). **An operation without a declared level is not exposed** to an agent: the MCP surface that would carry it refuses to start and names the tool; it never silently leaves the tool out. |
-| **AUT-2** | The ceiling comes from the decision class of what the operation affects: **D0** operational (no effect on a person): up to `act`. **D1** reversible business step: `act` only inside an envelope a person approved, with a recorded way back. **D2** significant for a person (credit, refusing or ending a contract, dunning towards a supply stop): `propose`; the person's decision is then carried out by `act-with-approval`. **D3** a device, a limit, the grid: `read`, and `propose` an explanation; no AI on the control path. |
-| **AUT-3** | **Never `act` by default** for an operation that moves money, concludes or changes a contract, switches a physical device or limits a customer's supply (§ 14a EnWG, a Sperrung). Raising it needs D1 and an envelope (AUT-2). |
-| **AUT-4** | Enforcement is in the runtime (agentplane's policy gate, Cedar), not in the model: the model never sees a tool above its level. MCP annotations match the level so clients can warn a person, but they are untrusted hints, never the enforcement. |
-| **AUT-5** | Calculations of record stay deterministic: prices, quantities, limits, invoices, deadlines, EDIFACT. An agent may propose or explain them; before anything takes effect, the core recomputes and checks it. |
-| **AUT-6** | Every event an agent causes carries `authtype` and `authid` (CE-10), and its decision is in the journal with the inputs it saw. |
+| **AUT-1** | The level is declared per operation in the OpenAPI `x-mcp` extension (`"x-mcp": {"level": "read"}`); a tool without a REST twin declares it in its MCP `_meta` under the same key. An MCP surface with an undeclared operation refuses to start and names the tool. |
+| **AUT-2** | The ceiling follows the decision class of what the operation affects. **D0** operational, no effect on a person: up to `act`. **D1** a reversible business step: `act` only inside an envelope a person approved, with a recorded way back. **D2** significant for a person (credit, refusing or ending a contract, dunning towards a supply stop): `propose`, and the person's decision runs as `act-with-approval`. **D3** a device, a limit, the grid: `read`, and `propose` an explanation; no AI on the control path. |
+| **AUT-3** | **Never `act` by default** for an operation that moves money, concludes or changes a contract, switches a device or limits a supply (§ 14a EnWG, a Sperrung). Raising it needs D1 and an envelope. |
+| **AUT-4** | The runtime enforces the level (agentplane's policy gate, Cedar): the model never sees a tool above its level. MCP annotations match the level but are hints, never the enforcement. |
+| **AUT-5** | Calculations of record stay deterministic: prices, quantities, limits, invoices, deadlines, EDIFACT. An agent may propose or explain them; the core recomputes and checks before anything takes effect. |
+| **AUT-6** | Every event an agent causes carries `authtype` and `authid` (CE-10), and the journal keeps its decision with the inputs it saw. |
 
 ## Which health checks and metrics does a daemon serve? {#operations}
 
-One rule, so an operator's probes and dashboards work alike on every platform.
-
 | Id | Rule |
 |---|---|
-| **OPS-1** | A daemon SHOULD serve `/livez`, `/readyz` (the Kubernetes names) and OpenMetrics at `/metrics` on a separate operations listener, never on the public port. Metric names start with the platform's name (`fms_`, `ems_`). Telemetry names the daemon as OpenTelemetry's `service.name` and the platform as `service.namespace`, so the three `accountingd`s stay apart; images are `<platform>-<daemon>`. No label carries personal data: no premises, meter, reading, account or certificate subject. |
+| **OPS-1** | A daemon SHOULD serve `/livez`, `/readyz` and OpenMetrics at `/metrics` on a separate operations listener, never on the public port. Metric names start with the platform name (`fms_`, `ems_`). OpenTelemetry `service.name` is the daemon and `service.namespace` the platform, so same-named daemons stay apart; images are `<platform>-<daemon>`. No label carries personal data (premises, meter, reading, account, certificate subject). |
 
-## How contracts are versioned {#contract-versions}
+## How are contracts versioned? {#contract-versions}
 
-- **JSON Schema is the contract.** AsyncAPI 3 documents may be generated from it for
-  discovery, never the other way round.
-- **Producer schemas are closed** (`additionalProperties: false`), so an additive change
-  can be proven compatible. **Consumers are tolerant readers:** they ignore a field they
-  do not know and never refuse a profile for one (no `deny_unknown_fields`), so an
-  additive change breaks nobody.
-- **An additive change keeps the `dataschema`; a breaking change is a new major and a new URI.**
-  `oasdiff breaking` checks every OpenAPI change, schema compatibility checks every event
-  change, in CI.
-- **Before production, a breaking change is a hard cut.** While no deployment of the
-  emitter or of a consumer runs in production, the new major replaces the old one in the
-  next release: the old schema and code path are removed, the CHANGELOG says what broke,
-  no CE-11 attributes, no dual emission. Emitter and consumers release together. The new
-  URI still makes a consumer that has not switched refuse the event instead of misreading
-  it.
-- **From the first production deployment**, which the platform announces in its CHANGELOG,
-  the previous major stays supported for at least 12 months, announced with CE-11 and in
-  the catalogue.
-- **Conformance is spec-driven.** Every contract ships a probe any implementer runs
-  against their own system, so any vendor can prove its adapter.
+- **JSON Schema is the contract.** AsyncAPI 3 documents may be generated from it, never
+  the other way round.
+- **Producer schemas are closed** (`additionalProperties: false`). **Consumers are
+  tolerant readers:** they ignore unknown fields (no `deny_unknown_fields`) and never check
+  what they receive against the closed producer schema.
+- **Additive keeps the `dataschema`; breaking is a new major and a new URI.** CI runs
+  `oasdiff breaking` on every OpenAPI change and a compatibility check on every event
+  schema change.
+- **Before production, a breaking change is a hard cut:** the new major replaces the old
+  in the same release, the old schema and code path are removed, emitter and consumers
+  release together, and the CHANGELOG says what broke. No CE-11 attributes, no dual
+  emission.
+- **From a platform's first production deployment** (announced in its CHANGELOG), the
+  previous major stays supported for at least 12 months, announced with CE-11 and in the
+  catalogue.
+- **Every contract ships a probe** that any implementer runs against their own system.
 
-# Contracts
+# Role contracts
 
 Source: https://hupe1980.github.io/open-utility-stack/docs/contracts/
 
@@ -1132,42 +1098,44 @@ Source: https://hupe1980.github.io/open-utility-stack/docs/ai-and-data/
 
 > How Open Utility Stack uses AI and data: models propose, rules check, people decide; models measured on published tests; scored forecasts; a governed lakehouse.
 
-The stack uses AI where it reads what rules cannot (a question in plain words, an unfamiliar
-export, a photo of a nameplate) and keeps every bill, limit and deadline in deterministic code.
-Four rules apply:
+The stack uses AI to read what rules cannot (a question in plain words, an unfamiliar export,
+a photo of a nameplate) and keeps every bill, limit and deadline in deterministic code. Four
+rules apply:
 
 1. **Calculations of record stay deterministic.** Prices, quantities, limits, invoices and
    deadlines come from code that cites its rule. A model may propose or explain them; the core
    recomputes before anything takes effect ([Conventions](@/docs/conventions.md#autonomy-levels), AUT-5).
-2. **A model proposes, rules check, a person decides.** Every proposal arrives in a fixed shape
-   and passes the same checks as any other input.
-3. **A model is measured before it is used,** on published test sets with thresholds, and the
+2. **A model proposes, rules check, a person decides.** A proposal has a fixed shape and
+   passes the same checks as any other input.
+3. **A model is measured before it is used,** on published test sets with thresholds; the
    results are published, misses included.
 4. **Your data stays where you put it.** A model can run in your own data centre; without a
    model, only the proposals are missing.
 
-## Where does AI run today?
+## Where does the stack use AI?
 
 | Where | What AI does | What keeps it honest |
 |---|---|---|
 | **nameplate**, the meter register | Turns a question into a query, an unfamiliar ERP export into an import profile, a meter type into a row of the verification table, a photo into a nameplate's fields | The query parser, the full import and the register's rules check every proposal; nothing is written until a person accepts it |
 | **telco**, fibre billing | Explains why a bill line costs what it costs and drafts a reply to the customer | Rules recompute the line and cite the tariff rule, contract date or usage behind each claim; a draft with a number the explanation lacks is withheld |
 | **Every platform with MCP tools** | Assistants read, check and propose through the platform's own operations | Each operation declares its autonomy level; the runtime enforces it, and the model never sees a tool above its level |
-| **agentplane**, the agent runtime | Runs agents durably and replayably | A hash-chained journal is the plan of record; a policy gate decides every call |
+| **agentplane**, the agent runtime | Runs agents durably; a run can be resumed and replayed | A hash-chained journal is the plan of record; a policy gate decides every call |
 
 ## How are models measured?
 
 **nameplate** scores any model on four published test sets: 200 questions, 500 meter types,
 5 ERP export dialects and 300 rendered nameplates, with thresholds of 90 to 99 %. On
 15 December 2026, two open models running locally passed none; the better one reached 36 %,
-55 %, 0 % and 59 %. The features stay behind the rules, and every result, misses included, is
-published ([nameplate: AI proposals](https://hupe1980.github.io/nameplate/docs/ai/)).
+55 %, 0 % and 59 %. All results are in
+[nameplate's AI documentation](https://hupe1980.github.io/nameplate/docs/ai/).
 
-**fms** ranks its day-ahead feeder forecast against Chronos-2 and `probcast`'s baselines on the
-FeederBW data, with paired 95 % intervals. On ten held-out feeders with the same weather, it
-ties Chronos-2 on the weighted interval score and does better at the daily peak.
+**fms** ranks its day-ahead feeder forecast against Chronos-3 and `probcast`'s baselines on the
+FeederBW data, with paired 95 % intervals. On 37 held-out feeders with the same day-ahead weather,
+Chronos-3 is 13 % better on the weighted interval score and level at the daily peak; fms's 80 %
+interval covers 80 % of the quarter hours. fms keeps its own forecast because every step can be
+recomputed.
 
-The pattern for every AI feature: a rules version first, a model only where it does better on
+Every AI feature starts as a rules version; a model replaces it only where it does better on
 the same tests.
 
 ## Which members work with grid data?
@@ -1177,24 +1145,24 @@ the same tests.
 | `gridflow` | Power flow for distribution grids, four-wire and unbalanced, and **state estimation**: weighted least squares from smart-meter and feeder measurements, with bad-data detection |
 | `gridplan` | Draws hundreds of possible futures of heat pumps, cars and solar per street, and shows which streets hold in which year |
 | `probcast` | **Probabilistic forecasts and how to judge them:** quantiles, conformal calibration, proper scores (pinball loss, WIS), interval coverage, peak alarms, paired comparisons, baselines |
-| `pipegrid` | Finds, hour by hour over a year, the lowest supply temperature at which a heat network still serves every consumer, and which consumer sets it |
+| `pipegrid` | Finds, hour by hour over a year, the lowest supply temperature at which a heat network still serves every consumer, and which consumer sets it; follows temperature changes through the pipes and calibrates itself from a few sensors |
 | `utilnet` | One network model in which every connection says **how it is known**: recorded, or inferred with its evidence; paths, rings and the customers a cut affects |
 | `geopkg` | GeoPackage in pure Rust: reads, edits, creates and validates the files and writes the changesets QGIS and geodiff sync with; checked against SQLite, GDAL and geodiff |
 
 ## What is in the data platform?
 
-Metering and market data belong to the utility. The data members keep it queryable and governed
-on infrastructure the utility runs:
+The data members keep metering and market data queryable and governed on infrastructure the
+utility runs itself:
 
 | Member | Role |
 |---|---|
 | `meterstore` | Metering time series: recent readings in PostgreSQL, settled history in Apache Iceberg, one SQL statement across both |
 | `chronix` | An embedded time-series database with analytics built in |
-| `rustcdc` (experimental) | Change data capture from PostgreSQL, MySQL, SQL Server and others behind one interface |
+| `rustcdc` | Change data capture from PostgreSQL, MySQL, MariaDB and SQL Server behind one interface |
 | `krafka`, `schemreg` | Apache Kafka client and schema-registry client for event streams |
-| `rustberg` (experimental) | An Iceberg catalog that enforces row and column restrictions with Cedar policy on every request |
-| `berglens` (experimental) | Read-only, governed SQL over Iceberg, with metrics and data-contract quality checks |
-| `rustlineage` (experimental) | OpenLineage for Rust: where each table came from |
+| `rustberg` | An Iceberg catalog that enforces row and column restrictions with Cedar policy on every request |
+| `berglens` | Read-only, governed SQL over Iceberg, with metrics and data-contract quality checks |
+| `rustlineage` | OpenLineage for Rust: where each table came from |
 | `dataspace` | The Eclipse Dataspace Protocol, for sharing data under a contract |
 | `factlog` | A signed, hash-chained journal of decided facts; one record can be proven with an RFC 9162 proof against a signed checkpoint |
 
@@ -1280,7 +1248,7 @@ used on this site, one sentence each.
 | **aFRR / mFRR** | Automatic / manual frequency restoration reserve: balancing products TSOs buy to hold 50 Hz |
 | **AFIR** | The EU Alternative Fuels Infrastructure Regulation: rules for public charging, incl. ad-hoc payment and price transparency |
 | **AHB** (Anwendungshandbuch) | BDEW application handbook: for each use case (PID), which message fields are mandatory, conditional or forbidden |
-| **AgNes** | The BNetzA process to redesign grid charges; no Festlegung yet |
+| **AgNes** | The BNetzA's determination of the general system of electricity grid charges (2026-12-22); grid charges follow it from 2029 |
 | **APERAK** | The EDIFACT application error and acknowledgement message |
 | **AS2 / AS4** | B2B transport protocols; AS4 (ebMS 3) is mandatory for German electricity market communication |
 | **AVBFernwärmeV** | The ordinance on general conditions for district heating supply; § 24 sets what a price change clause must contain |
@@ -1367,22 +1335,22 @@ used on this site, one sentence each.
 # Members
 
 - [mako](https://github.com/hupe1980/mako): platform, platforms. Market communication and settlement for German electricity and gas: 84 workflows over 494 Prüfidentifikatoren, AS4, grid/EEG/energy billing, ledger, portal — 14 services, MCP agents.
-- [imsys](https://github.com/hupe1980/imsys): platform, platforms. Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and profiles from the gateways and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators.
+- [imsys](https://github.com/hupe1980/imsys): platform, platforms. Smart-meter gateway administration (GWA) for the intelligent metering system: orders deliveries and power limits from the gateways, proves from the gateway's log that a device confirmed its limit, and never sees a reading (TR-03109-1 § 2.2.3); on PostgreSQL, with gateway, meter and EMT simulators.
 - [ems](https://github.com/hupe1980/ems): platform, platforms. Energy management behind the meter: hemsd for homes, bemsd for buildings, industrial sites, a fleet desk and a household portal.
 - [fms](https://github.com/hupe1980/fms): platform, platforms. DSO flexibility management: estimate low-voltage feeder loading from the CIM model, compute §14a limits, record every decision as evidence.
-- [flexpool](https://github.com/hupe1980/flexpool): platform, platforms. Virtual power plant: pools ems sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch — replayed in a market sandbox first.
-- [quartier](https://github.com/hupe1980/quartier): platform, platforms (not released yet). The rented building: the Betriebskostenabrechnung derived down to the receipt, a tenant portal, rooftop PV shared among tenants (§ 42b, Mieterstrom) and meter values ordered as Energieserviceanbieter.
-- [gridplan](https://github.com/hupe1980/gridplan): platform, platforms. Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts; command line, a report in the browser, and a service for many streets.
+- [flexpool](https://github.com/hupe1980/flexpool): platform, platforms. Virtual power plant: pools batteries, homes, heat sites and parks for day-ahead, intraday, aFRR/mFRR and Redispatch, bids only what every member can deliver, and checks the TSO's answer to each schedule; replayed in a market sandbox first.
+- quartier: platform, platforms (not released). The rented building: the Betriebskostenabrechnung with heating and CO₂ costs, each amount derived down to the receipt, a second person releasing every run.
+- [gridplan](https://github.com/hupe1980/gridplan): platform, platforms. Low-voltage grid planning under uncertainty: draws hundreds of possible futures of heat pumps, electric cars and solar per street, runs unbalanced power flows on each, and names the year a limit breaks and the cheapest fix that lasts, phase turns and flexible connections included; command line, a report in the browser, and a service for many streets.
 - [emob](https://github.com/hupe1980/emob): platform, platforms. Self-hosted CPO + eMSP platform: stations, driver cards, prices, Eichrecht-verified billing, roaming settlement, AFIR compliance as code.
-- [telco](https://github.com/hupe1980/telco): platform, platforms. Fibre and telco billing: contract, tariff and usage become a sealed invoice with a plain-German explanation per charge.
-- [esales](https://github.com/hupe1980/esales): platform, platforms (not released yet). Sales across energy, telco and mobility: offers with signed, recomputable prices, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout — 6 services, MCP agents.
+- [telco](https://github.com/hupe1980/telco): platform, platforms. Fibre and telco rating: contract, tariff and usage become charges with a plain-German explanation each; konto issues the invoice. Prepaid credit stays here.
+- esales: platform, platforms (not released). Sales across energy, telco and mobility: offers with signed, recomputable prices, checkout, a seller's CRM, lawful calls, partner commission and SEPA payout — 6 services, MCP agents.
 - [fieldlink](https://github.com/hupe1980/fieldlink): platform, platforms. Contracted field work: whether a firm and its Monteur may do the job, whether the visit's evidence is complete, and what the week's statement owes — with a signed Akte per job.
-- [konto](https://github.com/hupe1980/konto): platform, platforms. One customer account for every sector: party, contract account, ledger, payments, dunning and the bill that proves itself. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges and proposes, never decides, a suspension.
+- [konto](https://github.com/hupe1980/konto): platform, platforms. One customer account for every sector: contract account, ledger, payments and payouts, dunning and the bill that proves itself; the bill's recipient comes from the contract system. Contracts stay in the engines (mako, telco, emob); konto bills their rated charges, sends payment runs to the bank over EBICS, and proposes, never decides, a suspension.
 - [nameplate](https://github.com/hupe1980/nameplate): platform, platforms. The installed base: which device is installed where, its Eichfrist and due dates, lots, replacement rounds and rollout waves, and the work requests that carry them out. Meters first; the work is fieldlink's, the market messages mako's.
-- [trasse](https://github.com/hupe1980/trasse): platform, platforms (not released yet). An open GIS for utility networks, electricity and fibre first: where a line lies, what it connects, since when, and how we know. Every change is a proposal with its evidence. It checks the network plan of a funded fibre build-out: which homes reach the PoP, and which paths rest on the drawing alone.
+- trasse: platform, platforms (not released). An open GIS for utility networks, electricity and fibre first: where a line lies, what it connects, since when, and how we know. Every change is a proposal with its evidence. It checks the network plan of a funded fibre build-out: which homes reach the PoP, and which paths rest on the drawing alone.
 - [eebus](https://github.com/hupe1980/eebus): protocol, device. SHIP + SPINE, both actors, 28 use cases (LPC, LPP, MPC, CEVC …) — the §14a control path into the home.
 - [s2-kit](https://github.com/hupe1980/s2-kit): protocol, device. S2 JSON (36 messages) and S2 Connect — device-agnostic flexibility between a CEM and an appliance.
-- [cls-eedi](https://github.com/hupe1980/cls-eedi): protocol, device. KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel.
+- [cls-eedi](https://github.com/hupe1980/cls-eedi): protocol, device. KEO CLS.EEDI backend and local-device roles: power limits, state reads, signed readings over the CLS channel; a limit reaches the device through a control box or the gateway, with the same delivery evidence either way.
 - [dlms-cosem-kit](https://github.com/hupe1980/dlms-cosem-kit): protocol, device. DLMS/COSEM client and server, sans-I/O, no_std, caller-provided buffers; DSMR P1.
 - [sml-kit](https://github.com/hupe1980/sml-kit): protocol, device. SML for German electricity meters: transport framing, TL encoding, typed readings from the optical interface or the gateway LMN; sans-I/O, no_std, no allocator.
 - [mbus-kit](https://github.com/hupe1980/mbus-kit): protocol, device. Wired and wireless M-Bus for heat, water and gas meters: link layers, application layer and data records with exact values; OMS encryption (modes 5, 7, 10).
@@ -1398,7 +1366,7 @@ used on this site, one sentence each.
 - [cim-kit](https://github.com/hupe1980/cim-kit): protocol, grid. IEC Common Information Model and CGMES 3 for power systems — the grid model fms reads its feeders from.
 - [uftp](https://github.com/hupe1980/uftp): protocol, grid. UFTP 3.1 (USEF Flex Trading Protocol, LF Energy Shapeshifter), sans I/O: all 26 messages, CS1 (Ed25519) signing and a receive pipeline — the wire between a DSO that buys flexibility (fms) and an aggregator that sells it (flexpool).
 - [gridflow](https://github.com/hupe1980/gridflow): library, grid. Power flow, state estimation, IEC 60909 short circuit and hosting capacity for distribution grids in pure Rust: unbalanced four-wire, radial and meshed, tap changers; Power Grid Model input; Python, CLI, WebAssembly.
-- [pipegrid](https://github.com/hupe1980/pipegrid): library, grid. Steady-state flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures, methane and hydrogen, time series; reads pandapipes networks; Python wheels.
+- [pipegrid](https://github.com/hupe1980/pipegrid): library, grid. Flow in district-heating and gas networks in pure Rust: pressures, flows and temperatures with transport delays, calibration from sensors, natural gas and hydrogen blends up to 350 bar; reads pandapipes networks; Python wheels.
 - [geoinfodok](https://github.com/hupe1980/geoinfodok): protocol, grid. The German land register (ALKIS) from NAS files as a stream: parcels, buildings, addresses and every other object with its geometry, heights and arcs kept; extracts and updates applied to a checked stock; personal data only on request; bounded memory, fuzzed.
 - [utilnet](https://github.com/hupe1980/utilnet): library, grid. One network model for electricity, fibre, gas, water and heat: connections that say how they are known, cable in duct in trench, open points, tracing, feeders for power flow, and questions with stable ids whose answers survive a re-import.
 - [geopkg](https://github.com/hupe1980/geopkg): library, grid. GeoPackage in pure Rust: read, edit, create and validate the files, and sync the changesets that QGIS and geodiff exchange, in the browser too.
@@ -1409,7 +1377,7 @@ used on this site, one sentence each.
 - [ocmf](https://github.com/hupe1980/ocmf): protocol, charging. Parse, verify and sign OCMF records for German Eichrecht without re-serialising the signed bytes; all seven curves.
 - [datex2](https://github.com/hupe1980/datex2): protocol, charging. DATEX II v3.7 in XML and JSON, including the AFIR recharging profile: emob's static and dynamic charge-point feed to the national access point.
 - [edifact](https://github.com/hupe1980/edifact): protocol, market. ISO 9735 parser, writer and validator: zero-copy, derive macros, bounded against hostile input.
-- [asx](https://github.com/hupe1980/asx): protocol, market. Embeddable AS2 and AS4 — BDEW AS4-Profil 1.2 end-to-end, Peppol, eDelivery, ENTSOG — pure-Rust crypto.
+- [asx](https://github.com/hupe1980/asx): protocol, market. AS2 and AS4 B2B messaging for Rust, embeddable: Peppol, eDelivery, ENTSOG, the BDEW profile of the German energy market, classic AS2.
 - [rubo4e](https://github.com/hupe1980/bo4e-rs): protocol, market. The BO4E object model, generated from upstream JSON Schema, with check-digit-validated MaLo/MeLo/NeLo/EIC/OBIS IDs.
 - [edi-energy](https://github.com/hupe1980/mako/tree/main/crates/edi-energy): protocol, market. EDI@Energy EDIFACT parser, validator and builder, with the message and application guides read from BDEW's published MIGs and AHBs.
 - [dvgw-edi](https://github.com/hupe1980/mako/tree/main/crates/dvgw-edi): protocol, market. DVGW EDIFACT for the gas transport market: ALOCAT, NOMINT, NOMRES and SSQNOT.
@@ -1420,16 +1388,16 @@ used on this site, one sentence each.
 - [telco-interop](https://github.com/hupe1980/telco-interop): protocol, telecom. German carrier interfaces: WBCI for the §59 TKG provider switch, S/PRI for open-access fibre orders.
 - [rutmf](https://github.com/hupe1980/tmforum): protocol, telecom. Rust types and clients for TM Forum Open APIs, v5 first.
 - [mediation](https://github.com/hupe1980/mediation): protocol, telecom. Zero-I/O arithmetic between a telecom network and billing: dedup, correlation, reconciliation that must balance.
-- [fibreplan](https://github.com/hupe1980/fibreplan): protocol, telecom. Checks network plans for the German federal broadband funding against the GIS-Nebenbestimmungen 5.1 and 6.0 per phase: Shapefile and GeoJSON read without C, fields, values, references, geometry, lengths and the questions reviewers ask; findings in the authority's terms; a command line and a checker in the browser that uploads nothing.
+- [fibreplan](https://github.com/hupe1980/fibreplan): protocol, telecom. Checks network plans for the German federal broadband funding against the GIS-Nebenbestimmungen 5.1 and 6.0 per phase: Shapefile, GeoJSON and the phase-1 CSV read without C, fields, values, references, geometry, lengths and the questions reviewers ask; ids followed across phases; the construction supervision delivery checked; findings in the authority's terms; a command line and a checker in the browser that uploads nothing.
 - [metering](https://github.com/hupe1980/metering): protocol, evidence. The checkable reference for German metering quantities: exact decimals, 23/25-hour days, the 06:00 gas day, every rule cited by clause.
 - [flexibility](https://github.com/hupe1980/flexibility): library, evidence. Grid flexibility as exact, replayable arithmetic: limits, schedules and envelopes in one sign convention, versioned baseline methods, and the settlement of delivered flexibility that DSO and aggregator both recompute.
 - [meterstore](https://github.com/hupe1980/meterstore): protocol, evidence. Hot/cold metering storage: PostgreSQL for the recent window, Iceberg for history, one SQL statement across both. Sized for 1M measuring points.
 - [renewables](https://github.com/hupe1980/renewables): library, evidence. What a PV or wind plant can produce from the weather: sun position, irradiance on the module plane, PV systems, power curves and hub-height wind; no_std, checked against pvlib, windpowerlib, OpenOA, bsrn and pvanalytics.
-- [eeg](https://github.com/hupe1980/eeg): library, evidence. What the EEG pays a renewable plant: the negative-price rule (§ 51) in every version first, then the anzulegender Wert, degression and deductions, cited by paragraph and checked against the TSOs' per-slot tables and the Bundesnetzagentur's published rates.
+- [eeg](https://github.com/hupe1980/eeg): library, evidence. What the EEG pays a renewable plant: the negative-price rule (§ 51) in every version, the anzulegender Wert, degression and deductions, and the grid-connection limits of § 8, cited by paragraph and checked against the TSOs' per-slot tables and the Bundesnetzagentur's published rates.
 - [bilarem](https://github.com/hupe1980/bilarem): library, evidence. Redispatch 2.0 settlement after BilAReM: the energy a curtailed plant lost, comparison windows, Wind-Bin, the balancing models and deadlines, exact and cited, with a command and a browser calculator.
 - [probcast](https://github.com/hupe1980/probcast): library, evidence. Probabilistic energy forecasting: quantile forecasts, conformal calibration, proper scores (pinball, WIS, coverage), reliability diagnostics, baselines, ensembles and model comparison; Python wheels.
 - [billing](https://github.com/hupe1980/billing): protocol, money. Integer-exact invoice arithmetic: tariffs, tiers, VAT breakdown, Skonto, Abschlag, credits.
-- [en16931](https://github.com/hupe1980/en16931): protocol, money. The European e-invoice: semantic model, 334 business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung.
+- [en16931](https://github.com/hupe1980/en16931): protocol, money. The European e-invoice: semantic model, business rules, UBL, CII, ZUGFeRD/Factur-X, XRechnung; checked against the KoSIT validator in CI.
 - [sepa](https://github.com/hupe1980/sepa): protocol, money. SEPA credit transfer, instant, direct debit, Verification of Payee and camt statements — checked against pinned ISO 20022 XSDs.
 - [doubleentry](https://github.com/hupe1980/doubleentry): protocol, money. Immutable, tamper-evident double-entry bookkeeping on an RFC 6962 Merkle log.
 - [ebics-kit](https://github.com/hupe1980/ebics-kit): protocol, money. The bank channel, EBICS 3.0 (H005), customer side: onboarding with the initialisation letter, key changes, upload and download of payment files and statements; a sans-I/O core and the ebics command.
@@ -1442,7 +1410,7 @@ used on this site, one sentence each.
 - [chronix](https://github.com/hupe1980/chronix): library, runtime. Embedded-first time-series database with analytics built in: a Cargo dependency inside a gateway binary, or a server behind Grafana.
 - [rawether](https://github.com/hupe1980/rawether): library, runtime. Raw layer-2 Ethernet I/O: whole frames on a named interface, with a TPACKET_V3 receive ring — the transport under GOOSE and Sampled Values.
 - [schemreg](https://github.com/hupe1980/schemreg): library, runtime. Async schema-registry client for Kafka: Confluent framing (schema ID, GUID, header), Apicurio v3 and AWS Glue — the compatibility check behind every event schema on the wire.
-- [factlog](https://github.com/hupe1980/factlog): library, runtime. A hash-chained journal of decided facts: verifiable with sha256sum, signed, crash-safe, with a spool that lets personal data be erased, owed deliveries, and failover on an object store or a Raft group.
+- [factlog](https://github.com/hupe1980/factlog): library, runtime. A hash-chained journal of decided facts: verifiable with sha256sum, signed, crash-safe, with a spool that lets personal data be erased, owed deliveries, failover on an object store or a Raft group, and witnesses that cosign another log's checkpoints.
 - [rustberg](https://github.com/hupe1980/rustberg): library, data. Policy-first Iceberg REST catalog: Cedar on every request, row and column restrictions with scan plans that name only permitted files, scoped storage credentials, and an audit trail of every grant.
 - [bergman](https://github.com/hupe1980/bergman): library, data. Rust-native Iceberg maintenance: compaction, delete-file and deletion-vector retirement, snapshot expiry, manifest re-packing, orphan cleanup — the steps that turn a logical erasure into a physical one.
 - [rustcdc](https://github.com/hupe1980/rustcdc): library, data. Change data capture behind one Source trait (PostgreSQL, MySQL, MariaDB, SQL Server, Snowflake), one envelope and one checkpoint model; the server lands changes in Kafka or Iceberg.

@@ -105,14 +105,30 @@ event = "MiSpeL decided (BNetzA 618-25-02); before 2027-09-30 only with the grid
 members = ["ems", "emob", "mako"]
 
 [[event]]
-date = "2026-12"
-event = "AgNes framework determination expected (GBK-25-01-1#3; draft 2026-08-06), with further changes announced and proclamation not before week 52; the new grid-charge system applies from 2029, when StromNEV expires"
-members = ["billing", "metering"]
+date = "2026-12-22"
+since = true
+# https://www.bundesnetzagentur.de/DE/Beschlusskammern/GBK/Ebene1_Rahmen/AgNes/start.html
+event = "AgNes framework determination issued by the Große Beschlusskammer (GBK-25-01-1#3), served by public notice as of 2027-01-01; grid charges on its basis from 2029-01-01"
+members = ["billing", "metering", "mako"]
+
+[[event]]
+date = "2027-01-01"
+# https://www.recht.bund.de/bgbl/1/2026/393/VO.html
+event = "Stromsteuer 0.1 ct/kWh for 2027 only (§ 16 StromStG, BGBl. 2026 I Nr. 393); bills covering 2026 and 2027 show both rates, and prices announced before fall by the cut (§ 118(55) EnWG)"
+members = ["abgaben", "mako", "esales"]
+
+[[event]]
+date = "2026-12-23"
+since = true
+# https://www.recht.bund.de/bgbl/1/2026/425/VO.html and https://www.recht.bund.de/bgbl/1/2026/426/VO.html
+event = "EEG 2027 (BGBl. 2026 I Nr. 426) and the grid-connection law (Nr. 425) promulgated, signed 2026-12-21; both in force 2027-01-01, § 42(5) EnWG on 2027-08-01. The EEG's claims for plants after 2026 wait for the Commission's state-aid approval (§ 104)"
+members = ["eeg", "mako", "konto", "esales", "ems", "flexpool", "fms", "imsys", "gridplan"]
 
 [[event]]
 date = "2026-12-18"
+since = true
 # https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions)
-event = "Bundesrat on the EEG 2027 and the grid-connection package, passed by the Bundestag on 2026-12-10 (BT-Drs. 21/9691, 21/9679); both are meant to apply from 2027-01-01 but are not law before promulgation, and the EEG's support also needs EU state-aid approval"
+event = "Bundesrat on the EEG 2027 and the grid-connection package, passed by the Bundestag on 2026-12-10 (BT-Drs. 21/9691, 21/9679); both promulgated since. Passed the Bundesrat on 2026-12-18, together with the Stromsteuer cut to the EU minimum for 2027; EU approval of the EEG open"
 members = ["eeg", "mako", "esales", "ems", "flexpool", "fms", "imsys"]
 
 [[event]]
@@ -130,7 +146,8 @@ members = []
 
 [[event]]
 date = "2026-12-16"
-event = "KWKG amendment expected in cabinet (Referentenentwurf of 2026-12-03, hearing until 2026-12-09; support for plants commissioned by the end of 2033). Under current law, plants must start operating by 2026-12-31"
+since = true
+event = "KWKG amendment passed by the cabinet: support for plants commissioned by the end of 2033, 7 ct/kWh up to 500 kW and 6.2 ct/kWh up to 2 MW; parliament aims for Q1 2027. Under current law, plants must start operating by 2026-12-31"
 members = ["mako", "flexpool"]
 
 [[event]]
@@ -141,7 +158,7 @@ members = ["mako", "esales"]
 [[event]]
 date = "2026-12-31"
 event = "Heat meters remotely readable (FFVAV § 3 Abs. 3, the supplier's own duty, no hardship exception) and heat cost allocators (HeizkostenV § 5 Abs. 3, the landlord, unless technically impossible or unreasonably costly); monthly consumption information from 2027"
-members = ["mbus-kit", "meterstore", "nameplate"]
+members = ["mbus-kit", "meterstore", "nameplate", "quartier"]
 
 [[event]]
 date = "2026-12-31"
@@ -157,6 +174,11 @@ members = ["en16931", "konto"]
 date = "2027-01-01"
 event = "AFIR: existing chargers of 50 kW or more on the TEN-T network, built before 2024-04-13, offer ad-hoc card payment (Art. 5(1) Regulation (EU) 2023/1804)"
 members = ["emob"]
+
+[[event]]
+date = "2027-01-01"
+event = "Redispatch without balancing by the grid operator: reimbursement per quarter hour at 72.5 % ID-AEP + 27.5 % reBAP + 1.35 €/MWh, until 2031-12-31 (BK8-26-001-A)"
+members = ["bilarem", "mako"]
 
 [[event]]
 date = "2027-03-15"
@@ -210,6 +232,11 @@ event = "E-invoice issuing for all B2B"
 members = ["en16931", "konto"]
 
 [[event]]
+date = "2028-01-01"
+event = "BK8-26-001-A: a grid operator whose advance notices are late for more than 20 % of the volume bears 3.90 €/MWh of the excess"
+members = ["bilarem", "mako"]
+
+[[event]]
 date = "2028-06-01"
 event = "§ 42c energy sharing in adjacent balancing areas in the same control area"
 members = ["mako"]
@@ -226,8 +253,9 @@ members = []
 
 [[event]]
 date = "2029-01-01"
-event = "AgNes grid charges"
-members = ["metering", "billing"]
+# https://www.bundesnetzagentur.de/DE/Beschlusskammern/GBK/Ebene1_Rahmen/AgNes/start.html (Tenor 1.2, 8.2, 8.5)
+event = "AgNes grid charges replace StromNEV: low voltage up to 100,000 kWh a year pays a base and an energy price, prosumers a surcharge of 70–90 % of the base price (once per shared building supply, none under § 14a module 2); above it a capacity price on capacity booked by 10 December (at least 15 % of last year's peak, derived from the load profile if none is booked)"
+members = ["metering", "billing", "mako", "gridplan"]
 
 [[event]]
 date = "open"
@@ -236,7 +264,7 @@ members = ["mako", "konto"]
 
 [[event]]
 date = "open"
-event = "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) and block 2 undecided; no official go-live date (industry estimates range from 2028 to late 2029)"
+event = "API-Webdienste stay limited to MaLo-Ident and Steuern (Mitteilung 58); MaBiS-Hub block 1 (BK6-24-210-1) decided 2026-12-16: operation in steps from 2030, uniform rules by 2031-10-01 (BDEW); block 2 (balancing-group settlement) undecided"
 members = ["asx", "mako"]
 
 [[event]]
@@ -324,36 +352,54 @@ members = ["imsys"]
 
 [[event]]
 date = "2027-08-01"
-# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
-event = "EEG 2027: the solar values of § 48(1) and (2) degress by 1 % every six months for plants commissioned from that date (§ 49); § 42(5) EnWG on electricity labelling takes effect (Art. 9) (subject to promulgation)"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions); promulgated as BGBl. 2026 I Nr. 426 and 425
+event = "EEG 2027: the solar values of § 48(1) and (2) degress by 1 % every six months for plants commissioned from that date (§ 49); § 42(5) EnWG on electricity labelling takes effect (Art. 9); the print keeps § 49 as the committee text had it"
 members = ["eeg", "mako", "esales", "konto"]
 
 [[event]]
 date = "2027-01-01"
-# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
-event = "EEG 2027 and the grid-connection package take effect if promulgated: new sale options by size, the market premium on the yearly market value, a refinancing contribution from 200 kW (§ 21d), smart meters for generators above 2 kW (MsbG); provisions that create a claim wait for the Commission's state-aid approval, announced in the Bundesanzeiger (§ 104 EEG)"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions); promulgated as BGBl. 2026 I Nr. 426 and 425
+event = "EEG 2027 and the grid-connection package take effect: new sale options by size, the market premium on the yearly market value, a refinancing contribution from 200 kW (§ 21d), smart meters for generators above 2 kW (MsbG); provisions that create a claim wait for the Commission's state-aid approval, announced in the Bundesanzeiger (§ 104 EEG)"
 members = ["eeg", "mako", "konto", "imsys", "ems", "gridplan"]
 
 [[event]]
 date = "2027-04-01"
-# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
-event = "Grid-connection package: TSOs submit their procedures for ranking connection requests (§ 17a EnWG); distribution operators may adopt them (subject to promulgation)"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions); promulgated as BGBl. 2026 I Nr. 426 and 425
+event = "Grid-connection package: TSOs submit their procedures for ranking connection requests (§ 17a EnWG); distribution operators may adopt them"
 members = ["gridplan"]
 
 [[event]]
 date = "2027-07-01"
-# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
-event = "Connection caps of § 8(1) EEG (70 % for ground-mounted solar, 280 W/m² rotor area for onshore wind; 50 % and 245 W/m² in capacity-limited areas) apply to solar bid or commissioned from that date and wind permitted from now (subject to promulgation)"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions); promulgated as BGBl. 2026 I Nr. 426 and 425
+event = "Connection caps of § 8(1) EEG (70 % for ground-mounted solar, 280 W/m² rotor area for onshore wind; 50 % and 245 W/m² in capacity-limited areas) apply to solar bid or commissioned from that date and wind permitted from now"
 members = ["eeg", "gridplan"]
 
 [[event]]
 date = "2028-01-01"
-# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
-event = "Grid-connection package: online connection enquiries and a common digital portal from 135 kW (§§ 17c, 17e EnWG); curtailment at the connection point for 100 kW to 1 MW (§ 13a(1b) EnWG), above 1 MW from 2029 (subject to promulgation)"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions); promulgated as BGBl. 2026 I Nr. 426 and 425
+event = "Grid-connection package: online connection enquiries and a common digital portal from 135 kW (§§ 17c, 17e EnWG); curtailment at the connection point for 100 kW to 1 MW (§ 13a(1b) EnWG), above 1 MW from 2029"
 members = ["gridplan", "fms"]
 
 [[event]]
 date = "2030-01-01"
-# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions, advance copies)
-event = "EEG 2027: for tenders after 2029 and plants commissioned from that date, a negative intraday reference price also zeroes payment and contribution (§ 51); the price is defined by ordinance (§ 88e) (subject to promulgation)"
+# https://dserver.bundestag.de/btd/21/096/2109691.pdf and https://dserver.bundestag.de/btd/21/096/2109679.pdf (committee versions); promulgated as BGBl. 2026 I Nr. 426 and 425
+event = "EEG 2027: for tenders after 2029 and plants commissioned from that date, a negative intraday reference price also zeroes payment and contribution (§ 51); the price is defined by ordinance (§ 88e)"
 members = ["eeg"]
+
+[[event]]
+date = "2027-03-31"
+# https://www.bundesnetzagentur.de/DE/Beschlusskammern/GBK/Ebene1_Rahmen/AgNes/start.html (AgNes 17.8)
+event = "AgNes: operators of generation and storage with a final investment decision before the notice prove it to their grid operator to keep § 118(6) EnWG"
+members = ["mako", "flexpool"]
+
+[[event]]
+date = "2028-05-01"
+# https://www.bundesnetzagentur.de/DE/Beschlusskammern/GBK/Ebene1_Rahmen/AgNes/start.html (AgNes 17.9)
+event = "AgNes: distribution operators identify prosumer withdrawal points for the first time and tell each supplier through market communication"
+members = ["mako"]
+
+[[event]]
+date = "2028-07-01"
+# https://www.bundesnetzagentur.de/DE/Beschlusskammern/GBK/Ebene1_Rahmen/AgNes/start.html (AgNes 8.3)
+event = "AgNes: suppliers show the prosumer status on the energy bill"
+members = ["mako", "konto"]

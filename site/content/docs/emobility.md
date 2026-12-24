@@ -2,15 +2,15 @@
 title = "E-mobility"
 description = "How public EV charging works in Germany: ISO 15118, OCPP, OCPI and OICP roaming, CPO and eMSP, Eichrecht with OCMF, AFIR and balancing in the energy market."
 weight = 13
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "Background"
 short = "E-mobility"
 +++
 
-A public charging session links the car, the charger, the operator's backend, a roaming
-partner and the driver's invoice, each over its own protocol, under German measurement law
-and EU rules. **emob** runs the backend of that chain; member crates cover each protocol.
+Public EV charging in Germany links car, charger, the operator's backend, roaming partners
+and the driver's invoice over ISO 15118, OCPP, OCPI or OICP and OCMF, under Eichrecht and
+AFIR. **emob** runs the backend; member crates cover each protocol.
 
 ## Which protocols link car, charger and backend?
 
@@ -42,16 +42,16 @@ and EU rules. **emob** runs the backend of that chain; member crates cover each 
 - **Roaming hub**: a clearing house between many CPOs and eMSPs (Hubject with OICP, others
   with OCPI).
 
-Many Stadtwerke are both CPO and eMSP. **emob** runs both roles in one system: CSMS, eMSP,
-tariff engine, roaming, billing, an operator desk ("Heute") and a driver portal.
+**emob** runs both roles in one system: CSMS, eMSP, tariff engine, roaming, billing, an
+operator desk ("Heute") and a customer portal.
 
 ## How does Eichrecht make kilowatt-hours verifiable?
 
-German measurement law (MessEG/MessEV) requires that the driver can verify the energy they
-pay for. Chargers sign their meter readings, and the driver checks the signature with the
-public key, typically in the S.A.F.E. transparency software. **ocmf** parses and verifies
-these signed records without re-serialising the signed bytes, for all seven signature curves
-of the format. emob shows the meter key and the verification on every receipt.
+German measurement law (MessEG/MessEV) requires that drivers can verify the energy they pay
+for. Chargers sign their meter readings; the driver checks the signature with the public key,
+typically in the S.A.F.E. transparency software. **ocmf** verifies these records on the signed
+bytes as received, for all seven signature algorithms of the format. emob shows the meter key
+and the verdict on every receipt.
 
 ## Which charging rules apply? AFIR and German law
 
@@ -66,16 +66,14 @@ of the format. emob shows the meter key and the verification on every receipt.
 
 ## How is charging balanced in the energy market?
 
-Energy delivered at a public charger must be balanced in a supplier's balancing group,
-quarter hour by quarter hour. BNetzA's *NZR-EMob* rules let a driver bring their own supplier
-to a public charger ("Modell 2"), with charging points aggregated in a virtual balancing area.
-emob splits each session into quarter-hour slots with their measurement provenance;
-`mako-emob` handles the market messages. Bidirectional charging (V2G) adds feed-in to the
-same chain.
+Energy delivered at a public charger is balanced in a supplier's balancing group, quarter
+hour by quarter hour. BNetzA's *NZR-EMob* rules let a driver bring their own supplier to a
+public charger ("Modell 2"), with charging points aggregated in a virtual balancing area.
+emob splits each session into quarter hours with their measurement provenance; `mako-emob`
+handles the market messages.
 
 ## Why exact decimals for prices and energy?
 
-Charging tariffs combine energy, time, parking and flat fees, and rounding errors add up across
-sessions and roaming partners. `emob` keeps money and energy as exact decimals, never binary
-floats, and its quarter-hour split conserves energy exactly; `ocpi-kit` rates tariffs in exact
-decimals.
+Tariffs combine energy, time, parking and flat fees, and rounding errors add up across
+sessions and roaming partners. `emob` and `ocpi-kit` keep money and energy as exact decimals,
+never binary floats, and emob's quarter-hour split conserves energy exactly.

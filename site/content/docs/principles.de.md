@@ -2,16 +2,16 @@
 title = "Technische Prinzipien und Qualitätsstufen"
 description = "Die sechs technischen Prinzipien von Open Utility Stack und die Stufen Bronze, Silber und Gold, die zeigen, wie weit jedes Mitglied erprobt ist."
 weight = 24
-updated = 2026-12-15
+updated = 2026-12-24
 [extra]
 group = "The stack"
 data = "quality"
 short = "Prinzipien & Qualität"
 +++
 
-Jedes Mitglied von Open Utility Stack folgt sechs technischen Prinzipien, und drei
-Qualitätsstufen, Bronze, Silber und Gold, sagen, wie weit ein Mitglied erprobt ist. Die
-Tabelle am Ende zeigt, wo jedes Mitglied steht.
+Jedes Mitglied von Open Utility Stack folgt sechs technischen Prinzipien. Drei
+Qualitätsstufen, Bronze, Silber und Gold, sagen, wie weit ein Mitglied erprobt ist; die
+Tabelle am Ende zeigt, wo jedes steht.
 
 ## Welche technischen Prinzipien gelten? {#technische-prinzipien}
 
@@ -24,22 +24,20 @@ ein Gleitkommatyp auftaucht.
 
 ### Sans-I/O-Kerne
 Ein Protokoll ist ein Zustandsautomat, kein Socket. Kerne nehmen Bytes und Ereignisse
-entgegen und geben Bytes und Ereignisse aus. Das macht sie portabel (Mikrocontroller,
-Server, Browser), deterministisch und vollständig testbar.
+entgegen und geben sie aus. Dadurch sind sie portabel (Mikrocontroller, Server, Browser),
+deterministisch und vollständig testbar.
 
 ### Regulierung, mit Quelle
 Eine Regel aus einer Vorschrift nennt ihre Quelle: die Festlegung, die Klausel, die
 AHB-Tabelle, die PDF-Seite. Wo Lizenzen es erlauben, werden die Zitate gegen die
-Quelldokumente geprüft, sodass Prüfer, Auditoren oder Regulierer den Code mit dem Gesetz
-abgleichen können.
+Quelldokumente geprüft, sodass Prüfer den Code mit dem Gesetz abgleichen können.
 
 ### Nachweis statt Behauptung
 Jedes Mitglied sagt, was nachgewiesen ist und was nicht. Nachweis heißt:
 Konformitätstests, Interoperabilitätserklärungen (PICS), Differenztests gegen unabhängige
 Implementierungen (etwa EVerest, Josev, exificient, Gurux, chip-tool, rs-matter,
-libIEC61850, lib60870, pandapower), Fuzzing, Mutationstests und echte Gegenstellen. „Vor
-1.0“ und „nicht gegen eine Gegenstelle getestet“ bleiben auf der Seite, bis ein Artefakt
-sie widerlegt.
+libIEC61850, lib60870, pandapower), Fuzzing, Mutationstests und echte Gegenstellen. „Nicht gegen
+eine Gegenstelle getestet“ bleibt auf der Seite, bis ein Artefakt es widerlegt.
 
 ### Nachvollziehbare Spuren
 Betriebsabläufe hinterlassen Nachweise, die ein Dritter prüfen kann: signierte Messwerte,
@@ -47,7 +45,7 @@ signierte Ereignisjournale mit externen Zeugen, ein Hauptbuch auf einem Merkle-L
 RFC 6962, ein Entscheidungsprotokoll je Steuerhandlung.
 
 ### Menschen entscheiden
-Assistenten laufen auf einer kontrollierten Laufzeit mit Richtlinien, dauerhaften
+Assistenten laufen in einer kontrollierten Laufzeitumgebung mit Richtlinien, dauerhaften
 Journalen und Wiederholbarkeit. Sie bereiten vor, prüfen und schlagen vor; eine Person
 mit der passenden Rolle entscheidet. Ein Assistent handelt allein nur bis zu der Stufe,
 die eine Operation erklärt, und einen Geschäftsschritt nur innerhalb eines Rahmens, den
@@ -56,7 +54,7 @@ AUT-1 bis AUT-6). Jede maßgebliche Berechnung wird neu gerechnet, bevor sie wir
 
 ## Was bedeuten Bronze, Silber und Gold? {#qualitatsstufen-bronze-silber-gold}
 
-Jedes Kriterium lässt sich am Repository eines Mitglieds prüfen. `just matrix` bewertet
+Jedes Kriterium lässt sich im Repository eines Mitglieds prüfen. `just matrix` bewertet
 Bronze für jedes Mitglied; die Tabelle unten zeigt das Ergebnis.
 
 | Stufe | Bedeutung | Kriterien |
